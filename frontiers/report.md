@@ -1,6 +1,6 @@
 # Short augmentations at the surplus boundary and in sparse graphs
 
-This is a follow-up to [the baseline note](../matching_note.md). The proofs below are mathematical proofs. The [computational checks](#6-reproduction-and-evidence) are independent tests on finite inputs. None of the new statements has been formalized in Lean. [Literature notes](literature.md) distinguish prior ingredients from the contributions here.
+This report continues [the baseline note](../matching_note.md). The [Lean 4 proofs](../lean/README_FRONTIERS.md) cover the surplus construction, repair labels and several sparse graph bounds. The text gives the complexity arguments and running times. The [computational checks](#6-reproduction-and-evidence) test finite instances independently. The [literature notes](literature.md) distinguish earlier work from the results here.
 
 **Sparse update.** The [addendum](sparse_addendum.md) proves unrestricted hardness at four for 2-degenerate graphs, including simultaneous arboricity two and exclusion of $K_{3,3}$. It also gives exact component transfer, a cut algorithm at three, and high-girth and dense four-cycle-free results.
 

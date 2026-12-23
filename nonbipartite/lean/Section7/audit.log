@@ -2,7 +2,7 @@ Section 7 sources: 9. Forbidden tokens: 0.
 Verified all 36 original SHA-256 hashes.
 All 27 pre-existing Blossom files match the snapshot.
 Running lake build Blossom
-Running lake env C:\Users\cmfli\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe -c import os; print(os.environ['LEAN_PATH'])
+Running lake env C:\Users\<redacted>\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe -c import os; print(os.environ['LEAN_PATH'])
 Running lean --root=Section7/.lake -o .lake\build\section7\SplitGrid.olean Section7\.lake\SplitGrid.lean
 Running lean --root=Section7/.lake -o .lake\build\section7\GridRoutes.olean Section7\.lake\GridRoutes.lean
 Running lean --root=Section7/.lake -o .lake\build\section7\GridEmbedding.olean Section7\.lake\GridEmbedding.lean

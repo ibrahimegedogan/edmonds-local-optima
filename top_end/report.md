@@ -2,11 +2,11 @@
 
 For matchings on **every bipartite graph**, the problem is fixed-parameter tractable in the co-budget $c$. The key bound is global. If a witness exists, all but at most $3(c-1)+2$ edges of any maximum matching belong to **every** maximum matching. This leaves a small part on which it matters which edges can occur together.
 
-On **general graphs**, $c=1$ is polynomial even with arbitrary deficiency. The corresponding test at $c=2$ fails on an infinite planar family where every edge belongs to a perfect matching. I do not have a classification for general graphs at fixed $c\ge2$.
+On **general graphs**, §4 gives a polynomial-time test for $c=1$ at arbitrary deficiency. The planar family in §4.3 shows why counting individually allowed edges fails at $c=2$. Later reports give polynomial-time algorithms for [$c=2$](../top_end_general/report.md) and for [every fixed $c\ge1$](../top_end_c3/report.md).
 
 For **independent sets on bipartite graphs**, the answer is **co-W[1]-complete** in $c$ and polynomial for each fixed $c$. The complement is important. A clique gives a *short improvement* that rules out a proposed local optimum.
 
-These are mathematical arguments with computational checks. They have not been formalized in Lean. The labels below concern the arguments here and the cited inputs, with no claim of priority. [Literature and source checks](literature.md) · [Reproduction and logs](#7-reproduction-and-scope-of-the-checks).
+The [Lean 4 proofs](lean/README.md) cover the matching criteria, the enumeration of perfect matchings in §4.3 and the independent-set reduction. The table includes the later results on general graphs. Running times and complexity classifications are outside Lean. No priority is claimed. [Literature and source checks](literature.md) · [Reproduction and logs](#7-reproduction-and-scope-of-the-checks).
 
 ## 1. Classification and conventions
 
@@ -16,8 +16,8 @@ All graphs are finite, simple and undirected. Write $N=|V|$, $m=|E|$, $n=\nu(G)$
 |---|---|---|---|---|
 | Matching, balanced bipartite PM | **PROVED** linear | **PROVED** P | **PROVED** FPT | **PROVED** NP-complete¹ |
 | Matching, arbitrary bipartite | **PROVED** linear for strict drop, linear for size decision given $n$ | **PROVED** P | **PROVED** FPT | **PROVED** NP-complete |
-| Matching, general graphs, with or without PM | **PROVED** P | **OPEN here**, in NP | **OPEN here** | **PROVED** NP-complete¹ |
-| Matching, planar general graphs | **PROVED** P | **OPEN here** | **OPEN here** | NP-complete without the PM promise², PM case left open here |
+| Matching, general graphs, with or without PM | **PROVED** P | **PROVED** P | **PROVED** XP | **PROVED** NP-complete¹ |
+| Matching, planar general graphs | **PROVED** P | **PROVED** P | **PROVED** XP | NP-complete without the PM promise², PM case left open here |
 | Independent set, bipartite | **PROVED** P | **PROVED** P | **PROVED** co-W[1]-complete, XP | **PROVED** NP-hard and coNP-hard, in $\Sigma_2^P$. Exact level open here |
 
 ¹ For the PM case use the [existing fixed-radius theorem](../matching_note.md) at radius 3 and $b=n-1$ on its unbounded hard instances, mapping $c=n-3$. General includes bipartite. If a genuinely non-bipartite instance is required, add a disjoint $K_4$, add two to $b$ and recompute $c$ at the same radius. Every maximal matching of $K_4$ is perfect and the minima add over components.
@@ -165,13 +165,15 @@ Set $M=\{b_i a_{i+1}:i<t\}\cup\{xy\}$. There are $n=t+1$ pairs in a PM. The five
 
 Every displayed choice works. Their union covers every edge, and each PM contains exactly one edge of $M$. Thus $\ell(M)=n-1$, and no size-$n-1$ matching can do better since every edge is allowed. In fact each edge of $M$ is selected by its own PM. No two can be selected together. Consequently even the number of individually allowed edges **in the witness** is unbounded at $c=2$. This defeats both the bipartite bound and an attempted enumeration of only $O(c)$ individually allowed witness edges.
 
-### 4.4 What is left at higher co-budgets
+### 4.4 Other approaches at higher co-budgets
 
 **An additional tractable parameter.** Steps 2–4 of §3.2 work unchanged on *any* graph if we parameterize by $p=n-|D|$, the number of nonforced pairs in one maximum matching. Free vertices are independent even in general graphs, and the twin and overlap arguments use no coloring. Compute $S$ directly without the bipartite rejection rule in step 1. The resulting time for the strict-drop question is $2^{O(p^2)}N^{O(1)}$. For the full size threshold this gives FPT in $p+c$ using §2. The family above has $p=n$ at $c=2$, so this alone does not settle the co-budget question.
 
 An exact finite formulation puts a Boolean variable on each edge, imposes matching constraints and size $n-1$, and forbids selecting every edge of each $c$-matching $T$ for which $\nu(G-V(T))=n-c$. This is equivalent to (1) because any $c$ common edges extend to a maximum matching and conversely. At $c=2$ these are pair conflicts plus the cardinality constraint. The cardinality constraint prevents concluding tractability from 2-SAT. For any fixed $c$ the list is polynomial, but solving it is a separate question. Alternatively one can generate a violated constraint by weighted matching. Neither approach here proves P or hardness.
 
-Guessing the $q$ exterior edges does yield a residual forbidden-edge instance at co-budget one. However, the residual witness is not uniquely determined. On the path $0,\ldots,5$ with extra edges $13,24$, the unique PM is $01,23,45$. Both $\{12,34\}$ and $\{13,24\}$ are forbidden-edge matchings exposing $0,5$. Uniqueness of the PM follows from the leaves. Restoring exterior endpoints requires a fresh global test, as even the bipartite $C_8$ shows. The Hamiltonian path approach to hardness at one is resolved by §4.1. At two and higher I have neither an XP algorithm nor a valid fixed-parameter hardness reduction on unrestricted graphs.
+Guessing the $q$ exterior edges does yield a residual forbidden-edge instance at co-budget one. However, the residual witness is not uniquely determined. On the path $0,\ldots,5$ with extra edges $13,24$, the unique PM is $01,23,45$. Both $\{12,34\}$ and $\{13,24\}$ are forbidden-edge matchings exposing $0,5$. Uniqueness of the PM follows from the leaves. Restoring exterior endpoints requires a fresh global test, as even the bipartite $C_8$ shows. The Hamiltonian path approach to hardness at one is resolved by §4.1.
+
+The [later XP algorithm](../top_end_c3/report.md) uses a bounded-width chain and simultaneous localization. Its polynomial exponent depends on $c$. Fixed-parameter tractability in $c$ remains open here.
 
 ## 5. Independent sets on bipartite graphs
 
