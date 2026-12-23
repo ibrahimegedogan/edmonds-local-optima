@@ -1,6 +1,8 @@
 cff-version: 1.2.0
-title: "Matching Local Optima: Complexity Thresholds and Lean 4 Formalization (1,800 Theorems)"
-message: "If you use this Lean 4 formalization, graph-theory library components, or mathematical notes, please cite this repository."
+title: "Minimum-size k-maximal matchings"
+version: "1.0.0"
+doi: "10.5281/zenodo.25579524"
+message: "Please cite this repository if you use the notes or Lean proofs."
 type: software
 authors:
   - family-names: "Doğan"
@@ -18,12 +20,13 @@ keywords:
   - k-maximal-matching
   - combinatorial-optimization
   - formal-verification
-abstract: >-
-  A self-contained research archive and 1,800-theorem Lean 4 formalization studying
-  minimum-size k-maximal matchings across both ends of Manlove's (1998) local-optima
-  hierarchy: the bottom-end P vs. NP-complete transition at k = 2 -> 3, sparse and
-  planar/non-bipartite regimes, and an unconditional polynomial-time (XP) classification
-  at the top end (radius nu(G) - c) for every fixed c >= 1 on arbitrary general graphs.
-  Includes standalone Lean 4 proofs of Edmonds' perfect-matching polytope integrality,
-  the Tutte-Berge / Gallai-Edmonds decomposition, and the Carvalho-Lucchesi-Murty
-  tight-cut exclusion theorem for bricks.
+abstract:
+  These notes and Lean 4 proofs study the minimum size of a k-maximal matching.
+  On bipartite graphs with a perfect matching, deciding whether a nonmaximum
+  k-maximal matching exists takes polynomial time for k = 1 or 2 and is
+  NP-complete for every fixed k ≥ 3. The notes also cover sparse, planar and
+  non-bipartite graphs. For k = ν(G) − c and every fixed c ≥ 1, the minimum
+  size can be computed in polynomial time on finite simple graphs.
+  The Lean proofs include the integrality of the perfect matching polytope,
+  the Tutte–Berge formula, the Gallai–Edmonds decomposition and the exclusion
+  of nontrivial tight cuts in bricks.
