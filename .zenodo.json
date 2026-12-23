@@ -1,0 +1,22 @@
+{
+  "title": "Matching Local Optima: Complexity Thresholds and Lean 4 Formalization (1,800 Theorems)",
+  "upload_type": "software",
+  "description": "A research archive and 1,800-theorem Lean 4 formalization of minimum-size k-maximal matchings across Manlove's (1998) hierarchy, including Edmonds' perfect-matching polytope integrality, Gallai-Edmonds / Tutte-Berge decomposition, Carvalho-Lucchesi-Murty tight-cut exclusion for bricks, dual-tree metric clipping, and polynomial-time decision equivalences at radius nu(G) - c for every fixed c >= 1 on arbitrary general graphs.",
+  "creators": [
+    {
+      "name": "Doğan, İbrahim Ege",
+      "affiliation": "Koç University"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "matching theory",
+    "Edmonds matching polytope",
+    "Gallai-Edmonds decomposition",
+    "k-maximal matching",
+    "combinatorial optimization",
+    "graph theory"
+  ]
+}

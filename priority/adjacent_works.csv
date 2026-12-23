@@ -1,0 +1,19 @@
+queries,id,year,title,link,pdf,indexed_abstract,terms
+1,W2211879059,2023,Recovery of disrupted airline operations using k-maximum matching in graphs,https://doi.org/10.1016/j.ejor.2017.12.033,https://www.sciencedirect.com/science/article/am/pii/S0377221717311669,False,
+1,W2725137878,2018,"On improving matchings in trees, via bounded-length augmentations",https://doi.org/10.1016/j.dam.2018.05.021,,False,
+1 2,W7125516023,2026,Computational complexity,https://doi.org/10.1016/b978-0-44-345150-8.00008-x,,False,
+2,W4409206690,2025,Stochastic discrete event simulation of airline network and maintenance operations,https://doi.org/10.1016/j.jairtraman.2025.102789,,True,
+2,W4323669080,2023,Dispeç Kaynaklı Aksaklıkların Diğer Operasyon Birimlerine Etkisi,https://doi.org/10.51513/jitsa.1239693,https://dergipark.org.tr/tr/download/article-file/2906254,True,
+3,W4409401180,2025,A mathematical model and heuristic approaches for runway rescheduling,https://doi.org/10.1017/aer.2025.16,https://www.cambridge.org/core/services/aop-cambridge-core/content/view/04EA8400B0ECF48E72B24223F704F446/S0001924025000168a.pdf/div-class-title-a-mathematical-model-and-heuristic-approaches-for-runway-rescheduling-div.pdf,True,
+3 4,W4386083442,2017,Recovery of disrupted airline operations using k-Maximum Matching in graphs,https://doi.org/10.1016/j.endm.2017.10.002,,False,
+4,W4321438440,2015,Recovery of disrupted airline operations using k-Maximum Matching in Graphs,https://inria.hal.science/hal-01116487,https://inria.hal.science/hal-01116487/document,True,augmenting bipartite matching
+4,W7128641238,2025,Bipartite Matching is in Catalytic Logspace,https://doi.org/10.1109/focs63196.2025.00022,,True,bipartite derandomization:•matching: matching
+7,W1798700822,2001,Generalized maximal independence parameters for trees,http://research.library.mun.ca/1287/3/Mercer_John.pdf,https://memorial.scholaris.ca/bitstreams/fbcb1ecf-6cc3-4d2b-8308-0c939c0c6fa7/download,True,bipartite k-maximal k-maximality
+8,W2103599375,2010,Matchability and k -maximal matchings,https://doi.org/10.1016/j.dam.2010.09.006,,False,
+9,W3162327319,2021,Maximally Satisfying Lower Quotas in the Hospitals/Residents Problem with Ties,https://doi.org/10.4230/lipics.stacs.2022.31,https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.31/LIPIcs.STACS.2022.31.pdf,True,matching matchings
+9,W7117988080,2026,"Price Competition in Linear Fisher Markets: Stability, Equilibrium and Personalization",https://doi.org/10.1007/978-3-032-08560-3_8,,False,
+11,W2142702167,1994,Average-case analysis of algorithms for matchings and related problems,https://doi.org/10.1145/195613.195663,https://dl.acm.org/doi/pdf/10.1145/195613.195663,True,augmenting augmenting-path bipartite matching matchings
+15,W7148419460,2016,Pavages Aléatoires,https://doi.org/10.70675/ba21ef85z3d5dz4204z87a4z8ab39532dc49,,True,
+15,W2344563181,2015,Algebraic methods in graph theory,https://doi.org/10.58088/a53t-cc68,https://udspace.udel.edu/bitstreams/290efd3b-dc98-4239-8e31-0a7e546a396f/download,True,matchings
+17,W3004524574,2020,Engineering fast almost optimal algorithms for bipartite graph matching: Extended version,https://hal.inria.fr/hal-02463717,https://inria.hal.science/hal-02463717v3/file/ipbuESA20.pdf,True,bipartite matching matchings
+17,W7224824772,2026,What Survives Label Downsampling? Exact Region Survival for Coarse Segmentation Targets,https://doi.org/10.48550/arxiv.2610.39880,https://arxiv.org/pdf/2610.39880,True,matching

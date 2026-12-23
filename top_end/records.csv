@@ -1,0 +1,546 @@
+database,i,id,year,title,doi
+OpenAlex,1,https://openalex.org/W2103599375,2010,Matchability and k -maximal matchings,https://doi.org/10.1016/j.dam.2010.09.006
+OpenAlex,1,https://openalex.org/W7138909063,2026,Finding One Local Optimum Is Easy—but What About Two?,https://doi.org/10.1609/aaai.v40i43.41029
+OpenAlex,1,https://openalex.org/W7159583225,2026,Extremal graphs for average size of maximal matchings in bicyclic graphs,https://doi.org/10.48550/arxiv.2604.28033
+OpenAlex,1,https://openalex.org/W2026622138,2007,Bilateral matching with Latin squares,https://doi.org/10.1016/j.jmateco.2006.10.001
+OpenAlex,1,https://openalex.org/W7241607568,2026,Edge Dominating Set is NP-complete on Chordal Graphs,https://doi.org/10.48550/arxiv.2611.37170
+OpenAlex,1,https://openalex.org/W4413452259,2025,Maximal matchings in multiple ring networks with shared link,https://doi.org/10.5592/co/ccd.2024.11
+OpenAlex,1,https://openalex.org/W1973053550,2014,On vertex independence number of uniform hypergraphs,https://doi.org/10.2478/ausi-2014-0022
+OpenAlex,1,https://openalex.org/W7252632223,2026,Analogical Reasoning Between Concept Lattices for Safety-Critical Knowledge Transfer,https://doi.org/10.48550/arxiv.2612.25564
+OpenAlex,1,https://openalex.org/W2009996267,2011,Link scheduling in multi-transmit-receive wireless networks,https://doi.org/10.1109/lcn.2011.6115187
+OpenAlex,1,https://openalex.org/W4229001186,2022,Differentially Private Simple Linear Regression,https://doi.org/10.2478/popets-2022-0041
+OpenAlex,1,https://openalex.org/W1533301948,2002,"Exponential Speedup of Fixed-Parameter Algorithms on K 3,3-Minor-Free or K 5-Minor-Free Graphs",https://doi.org/10.1007/3-540-36136-7_24
+OpenAlex,1,https://openalex.org/W4323050894,2023,Properties of Concurrent Algorithms that Allow Asynchrony,https://doi.org/10.48550/arxiv.2302.14834
+OpenAlex,1,https://openalex.org/W787096304,2012,Studying Network Optimization in the Context of Self-Stabilization,https://doi.org/10.7936/k7ht2mjj
+OpenAlex,1,https://openalex.org/W3119389798,2021,Refined notions of parameterized enumeration kernels with applications to matching cut enumeration,https://doi.org/10.1016/j.jcss.2021.07.005
+OpenAlex,2,https://openalex.org/W1798700822,2001,Generalized maximal independence parameters for trees,
+OpenAlex,2,https://openalex.org/W2077326803,2013,Independent domination in graphs: A survey and recent results,https://doi.org/10.1016/j.disc.2012.11.031
+OpenAlex,2,https://openalex.org/W7167092877,2026,Optimal b-Colourings and Fall Colourings in $H$-Free Graphs,https://doi.org/10.4230/lipics.wg.2026.2
+OpenAlex,4,https://openalex.org/W1484841927,1998,Minimaximal and maximinimal optimisation problems : a partial order-based approach,
+OpenAlex,4,https://openalex.org/W2810141563,2018,Aspects of upper defensive alliances,https://doi.org/10.1016/j.dam.2018.05.061
+OpenAlex,4,https://openalex.org/W4210554953,2022,Globally minimal defensive alliances,https://doi.org/10.1016/j.ipl.2022.106253
+OpenAlex,4,https://openalex.org/W2077427081,2013,The b-domatic number of a graph,https://doi.org/10.7151/dmgt.1709
+OpenAlex,4,https://openalex.org/W2416495215,2016,A probabilistic study of generalized solution concepts in satisfiability testing and constraint programming,https://doi.org/10.1016/j.tcs.2016.04.041
+OpenAlex,4,https://openalex.org/W7128730991,2026,Parameterized Algorithms for Locally Minimal Defensive Alliance,https://doi.org/10.1007/978-3-032-17801-5_24
+OpenAlex,4,https://openalex.org/W3147336403,2021,Algorithmic aspects of upper edge domination,https://doi.org/10.1016/j.tcs.2021.03.038
+OpenAlex,4,https://openalex.org/W3165111159,2025,Parameterized complexity of locally minimal defensive alliances,https://doi.org/10.1016/j.dam.2025.05.001
+OpenAlex,4,https://openalex.org/W2030628018,2004,Combined super-/substring and super-/subsequence problems,https://doi.org/10.1016/s0304-3975(04)00090-8
+OpenAlex,4,https://openalex.org/W2981213845,2019,"Domination chain: Characterisation, classical complexity, parameterised complexity and approximability",https://doi.org/10.1016/j.dam.2019.10.005
+OpenAlex,4,https://openalex.org/W2897335006,2021,On the complexity of solution extension of optimization problems,https://doi.org/10.1016/j.tcs.2021.10.017
+OpenAlex,4,https://openalex.org/W1904355337,2011,A Characterization of b‐Perfect Graphs,https://doi.org/10.1002/jgt.20635
+OpenAlex,4,https://openalex.org/W7106560745,2025,Total b-chromatic Colouring of Graphs,https://doi.org/10.1016/j.procs.2025.10.332
+OpenAlex,4,https://openalex.org/W7167092877,2026,Optimal b-Colourings and Fall Colourings in $H$-Free Graphs,https://doi.org/10.4230/lipics.wg.2026.2
+OpenAlex,5,https://openalex.org/W7212338178,2015,O utrzymywaniu dwudzielnych skojarzeń online za pomocą ścieżek powiększających,
+OpenAlex,7,https://openalex.org/W7140317704,2026,"Gabow's $O(\sqrt{n}m)$ Maximum Cardinality Matching Algorithm, Revisited",https://doi.org/10.48550/arxiv.2603.22909
+OpenAlex,7,https://openalex.org/W2169124940,1989,Expanding graphs and the average-case analysis of algorithms for matchings and related problems,https://doi.org/10.1145/73007.73060
+OpenAlex,7,https://openalex.org/W2142702167,1994,Average-case analysis of algorithms for matchings and related problems,https://doi.org/10.1145/195613.195663
+OpenAlex,7,https://openalex.org/W7223775642,2017,Extending Search Phases in the Micali-Vazirani Algorithm,https://doi.org/10.4230/lipics.sea.2017.10
+OpenAlex,7,https://openalex.org/W1537382387,2004,Searching Randomly for Maximum Matchings,https://doi.org/10.17877/de290r-15362
+OpenAlex,7,https://openalex.org/W46037667,1985,An interactive design and fault location tool for electronic circuits,https://doi.org/10.6100/ir242145
+OpenAlex,8,https://openalex.org/W2038143369,1989,Solution to a problem of C. D. Godsil regarding bipartite graphs with unique perfect matching,https://doi.org/10.1007/bf02122687
+OpenAlex,8,https://openalex.org/W2560030687,2016,Invertibility of graphs with a unique perfect matching,https://doi.org/10.48550/arxiv.1612.02234
+OpenAlex,8,https://openalex.org/W4403196409,2024,On invertible non-bipartite unicyclic graphs with a unique perfect matching and their smallest positive eigenvalues,https://doi.org/10.13001/ela.2024.8519
+OpenAlex,8,https://openalex.org/W2785660271,2018,Unique perfect matchings and proof nets,https://doi.org/10.4230/lipics.fscd.2018.25
+OpenAlex,8,https://openalex.org/W2998460306,2017,Inverses of Bipartite Graphs,https://doi.org/10.1007/s00493-016-3502-y
+OpenAlex,8,https://openalex.org/W2021311190,2013,Inverses of triangular matrices and bipartite graphs,https://doi.org/10.1016/j.laa.2013.03.002
+OpenAlex,8,https://openalex.org/W2982464349,2020,"Unique perfect matchings, forbidden transitions and proof nets for linear logic with Mix",https://doi.org/10.23638/lmcs-16(1:27)2020
+OpenAlex,8,https://openalex.org/W7125968759,2026,Sedentary quantum walks on bipartite and planar graphs,https://doi.org/10.4153/s0008414x26102752
+OpenAlex,8,https://openalex.org/W2162656786,1990,An optimal algorithm for on-line bipartite matching,https://doi.org/10.1145/100216.100262
+OpenAlex,8,https://openalex.org/W2737410789,2017,Inverses of bicyclic graphs,https://doi.org/10.13001/1081-3810.3322
+OpenAlex,8,https://openalex.org/W2033906420,2006,On unimodular graphs,https://doi.org/10.1016/j.laa.2006.10.017
+OpenAlex,8,https://openalex.org/W2914610067,2013,Graph Invertibility,https://doi.org/10.1007/s00373-013-1319-7
+OpenAlex,8,https://openalex.org/W3086488478,2022,Relations between global forcing number and maximum anti-forcing number of a graph,https://doi.org/10.1016/j.dam.2022.01.010
+OpenAlex,8,https://openalex.org/W2732228634,2017,Inverses of weighted graphs,https://doi.org/10.1016/j.laa.2017.06.041
+OpenAlex,8,https://openalex.org/W2790000939,2017,On the inverse of a class of weighted graphs,https://doi.org/10.13001/1081-3810.3421
+OpenAlex,8,https://openalex.org/W4417296372,2025,The Full P-vertex Problem and Perfect Matchings for Bipartite Graphs,https://doi.org/10.48550/arxiv.2512.10590
+OpenAlex,8,https://openalex.org/W7250223754,2026,Independent matching witnesses and sharp interpolation for Grundy domination,https://doi.org/10.5281/zenodo.25034576
+OpenAlex,8,https://openalex.org/W2002247578,2014,Bipartite Matching Heuristics with Quality Guarantees on Shared Memory Parallel Computers,https://doi.org/10.1109/ipdps.2014.63
+OpenAlex,8,https://openalex.org/W3134079430,2018,Inverting non-invertible trees,https://doi.org/10.48550/arxiv.1801.00111
+OpenAlex,8,https://openalex.org/W2968161575,2018,On the anti-forcing number of graph powers,https://doi.org/10.48550/arxiv.1807.08156
+OpenAlex,8,https://openalex.org/W4221104840,2022,Group inverses of matrices associated with certain graph classes,https://doi.org/10.13001/ela.2022.6717
+OpenAlex,8,https://openalex.org/W2029943728,2012,A generalization of Littleʼs Theorem on Pfaffian orientations,https://doi.org/10.1016/j.jctb.2012.07.004
+OpenAlex,8,https://openalex.org/W1519280321,1995,Chapter 3 Matching,https://doi.org/10.1016/s0927-0507(05)80120-3
+OpenAlex,8,https://openalex.org/W7163554985,2026,"Cubic graphs, $S$-minors and conformal minors",https://doi.org/10.48550/arxiv.2606.04173
+OpenAlex,8,https://openalex.org/W4407697569,2026,Excluded conformal minors of Birkhoff–von Neumann graphs with equal global forcing number and maximum anti-forcing number,https://doi.org/10.1016/j.dam.2026.08.028
+OpenAlex,8,https://openalex.org/W4413839944,2025,Semistrong edge colorings of planar graphs,https://doi.org/10.1007/s10878-025-01346-8
+OpenAlex,8,https://openalex.org/W7220990627,2026,Limit of the octahedron recurrence with GUE boundary data,https://doi.org/10.48550/arxiv.2610.09121
+OpenAlex,8,https://openalex.org/W2157425599,2011,On forcing matching number of boron–nitrogen fullerene graphs,https://doi.org/10.1016/j.dam.2011.05.006
+OpenAlex,8,https://openalex.org/W7249394384,2026,On the Complexity of Forcing and Anti-Forcing Parameters of Graphs,https://doi.org/10.48550/arxiv.2612.13418
+OpenAlex,8,https://openalex.org/W7219851061,2026,Potential Stability and Signed Nests in Negative-Edge Trees,https://doi.org/10.5281/zenodo.23139918
+OpenAlex,9,https://openalex.org/W1965983807,2014,On Graphs with a Unique Perfect Matching,https://doi.org/10.1007/s00373-014-1463-8
+OpenAlex,9,https://openalex.org/W2785660271,2018,Unique perfect matchings and proof nets,https://doi.org/10.4230/lipics.fscd.2018.25
+OpenAlex,9,https://openalex.org/W2962901871,2018,On some graphs with a unique perfect matching,https://doi.org/10.1016/j.ipl.2018.07.008
+OpenAlex,9,https://openalex.org/W2560030687,2016,Invertibility of graphs with a unique perfect matching,https://doi.org/10.48550/arxiv.1612.02234
+OpenAlex,9,https://openalex.org/W233256833,2014,A short proof of Kotzig's theorem,https://doi.org/10.48550/arxiv.1402.0949
+OpenAlex,9,https://openalex.org/W2982464349,2020,"Unique perfect matchings, forbidden transitions and proof nets for linear logic with Mix",https://doi.org/10.23638/lmcs-16(1:27)2020
+OpenAlex,9,https://openalex.org/W2058336700,1999,Unique maximum matching algorithms,https://doi.org/10.1145/301250.301273
+OpenAlex,9,https://openalex.org/W2076062247,2001,Unique Maximum Matching Algorithms,https://doi.org/10.1006/jagm.2001.1167
+OpenAlex,9,https://openalex.org/W1988475301,2009,Forcing matching numbers of fullerene graphs,https://doi.org/10.1016/j.dam.2009.10.013
+OpenAlex,9,https://openalex.org/W2912464737,2019,Constrained path-finding and structure from acyclicity,https://doi.org/10.48550/arxiv.1901.07028
+OpenAlex,9,https://openalex.org/W2522948411,2012,Perfect Matching and Circuit Cover of Graphs,https://doi.org/10.33915/etd.3569
+OpenAlex,9,https://openalex.org/W2149893488,2009,Deciding the deterministic property for soliton graphs,https://doi.org/10.26493/1855-3974.46.b2f
+OpenAlex,9,https://openalex.org/W4392509667,2024,"The $A_{\alpha}$-spectral Radius and $[a,b]$-factors in Graphs",https://doi.org/10.11650/tjm/240301
+OpenAlex,9,https://openalex.org/W4414243494,2025,On sign-invertible graphs,https://doi.org/10.1016/j.dam.2025.09.005
+OpenAlex,9,https://openalex.org/W3086488478,2022,Relations between global forcing number and maximum anti-forcing number of a graph,https://doi.org/10.1016/j.dam.2022.01.010
+OpenAlex,9,https://openalex.org/W1998621342,1987,Matching structure and the matching lattice,https://doi.org/10.1016/0095-8956(87)90021-9
+OpenAlex,9,https://openalex.org/W2130856473,2015,On the anti-forcing number of fullerene graphs,https://doi.org/10.48550/arxiv.1503.01900
+OpenAlex,9,https://openalex.org/W2987505511,2019,On the König deficiency of zero-reducible graphs,https://doi.org/10.1007/s10878-019-00466-2
+OpenAlex,9,https://openalex.org/W3130826741,2021,Characterizing the fullerene graphs with the minimum forcing number 3,https://doi.org/10.1016/j.dam.2021.02.001
+OpenAlex,9,https://openalex.org/W2911804697,2007,Generating bricks,https://doi.org/10.1016/j.jctb.2007.01.002
+OpenAlex,9,https://openalex.org/W4404988657,2024,Cubic bricks that every b-invariant edge is forcing,https://doi.org/10.48550/arxiv.2411.17295
+OpenAlex,9,https://openalex.org/W2777026024,2018,Dynamic Bridge-Finding in Õ (log 2 n) Amortized Time,https://doi.org/10.1137/1.9781611975031.3
+OpenAlex,9,https://openalex.org/W2904680011,2018,The Tight Cut Decomposition of Matching Covered Uniformable Hypergraphs,https://doi.org/10.48550/arxiv.1812.05461
+OpenAlex,9,https://openalex.org/W2486936045,2005,Matching structure and Pfaffian orientations of graphs,
+OpenAlex,9,https://openalex.org/W3209188005,2022,"Spectral radius and [a,b]-factors in graphs",https://doi.org/10.1016/j.disc.2022.112892
+OpenAlex,9,https://openalex.org/W7221803337,2026,Perfect matchings in planar 3-connected graphs: girth five and minimum degree five,https://doi.org/10.48550/arxiv.2610.16648
+OpenAlex,9,https://openalex.org/W7252702536,2026,Degree thirteen in three-dimensional Manhattan minimum spanning trees,https://doi.org/10.5281/zenodo.25345259
+OpenAlex,9,https://openalex.org/W4415332087,2025,Claw-free bricks that every $b$-invariant edge is solitary,https://doi.org/10.48550/arxiv.2509.23114
+OpenAlex,9,https://openalex.org/W2912903014,1996,Perfect matchings and series-parallel graphs: multiplicatives proof nets as R&B-graphs,https://doi.org/10.1016/s1571-0661(05)80416-5
+OpenAlex,9,https://openalex.org/W7250227626,2026,"Strongly equitable list coloring under local density, clique, or fractional coloring bounds",https://doi.org/10.5281/zenodo.25038984
+OpenAlex,10,https://openalex.org/W2033718639,2006,The number of matchings in random graphs,https://doi.org/10.1088/1742-5468/2006/05/p05003
+OpenAlex,10,https://openalex.org/W2012370661,2010,On disjoint matchings in cubic graphs,https://doi.org/10.1016/j.disc.2010.02.007
+OpenAlex,10,https://openalex.org/W2751658478,2021,Full rainbow matchings in graphs and hypergraphs,https://doi.org/10.1017/s0963548320000620
+OpenAlex,10,https://openalex.org/W3161447578,2021,Quantum search of matching on signed graphs,https://doi.org/10.1007/s11128-021-03089-x
+OpenAlex,10,https://openalex.org/W4415183834,2026,Hamiltonian paths extending a set of matchings in hypercubes,https://doi.org/10.1007/s10878-026-01418-3
+OpenAlex,10,https://openalex.org/W1651471687,2014,Matching Covered Graphs with Three Removable Classes,https://doi.org/10.37236/2657
+OpenAlex,10,https://openalex.org/W2009268323,1999,Ear Decompositions of Matching Covered Graphs,https://doi.org/10.1007/s004930050051
+OpenAlex,10,https://openalex.org/W3110047458,2020,"On matchings and related problems in graphs, hypergraphs, and doubly stochastic matrices",https://doi.org/10.70675/95155c09zae4az4a3bzbf62z39f75f79a96c
+OpenAlex,10,https://openalex.org/W7211888038,2026,"Lower bounds for the number of Tverberg partitions: an LP barrier, matchings, and amplification",https://doi.org/10.5281/zenodo.22582214
+OpenAlex,10,https://openalex.org/W7250217483,2026,A short proof of the 3-Decomposition Conjecture,https://doi.org/10.48550/arxiv.2612.14904
+OpenAlex,10,https://openalex.org/W4393144230,2024,Perfect Matchings: A Theory of Matching Covered Graphs,https://doi.org/10.1007/978-3-031-47504-7
+OpenAlex,10,https://openalex.org/W2963541587,2018,On perfect matchings in matching covered graphs,https://doi.org/10.1002/jgt.22411
+OpenAlex,10,https://openalex.org/W7250090576,2026,Total coloring of pseudorandom graphs,https://doi.org/10.5281/zenodo.25017553
+OpenAlex,10,https://openalex.org/W4408325170,2025,Claw-free minimal matching covered graphs,https://doi.org/10.1016/j.dam.2025.02.045
+OpenAlex,10,https://openalex.org/W7170157933,2026,Cubic vertices of minimal matching covered graphs,https://doi.org/10.1016/j.dam.2026.07.009
+OpenAlex,10,https://openalex.org/W1653070257,2015,Existences of rainbow matchings and rainbow matching covers,https://doi.org/10.1016/j.disc.2015.05.015
+OpenAlex,10,https://openalex.org/W7246653259,2026,Total coloring beyond an independent set,https://doi.org/10.5281/zenodo.24895229
+OpenAlex,10,https://openalex.org/W4414684083,2025,Wheel‐Like Bricks and Minimal Matching Covered Graphs,https://doi.org/10.1002/jgt.23288
+OpenAlex,10,https://openalex.org/W2745779757,2018,Ramsey-nice families of graphs,https://doi.org/10.1016/j.ejc.2018.04.007
+OpenAlex,10,https://openalex.org/W7242437854,2026,Dominant colorings of Ferrers diagrams: three distinct row lengths and four-length extensions,https://doi.org/10.5281/zenodo.24767106
+OpenAlex,10,https://openalex.org/W7252406347,2026,Zero entries and empty bundles in fair lotteries with one surplus good,https://doi.org/10.5281/zenodo.25256301
+OpenAlex,10,https://openalex.org/W3022029076,2020,Equivalence classes in matching covered graphs,https://doi.org/10.1016/j.disc.2020.111945
+OpenAlex,10,https://openalex.org/W2229001197,2012,"Computing the Nucleolus of Matching, Cover and Clique Games",https://doi.org/10.1609/aaai.v26i1.8242
+OpenAlex,10,https://openalex.org/W2735360649,2015,Graphes et couplages en Coq,
+OpenAlex,10,https://openalex.org/W2620293451,2018,On Two Unsolved Problems Concerning Matching Covered Graphs,https://doi.org/10.1137/17m1138704
+OpenAlex,10,https://openalex.org/W7162405275,2026,Tight cuts in matching covered graphs,https://doi.org/10.48550/arxiv.2605.25695
+OpenAlex,10,https://openalex.org/W4394710655,2026,Extremal minimal bipartite matching covered graphs,https://doi.org/10.4310/joc.260511231633
+OpenAlex,10,https://openalex.org/W3166985861,2021,Laminar tight cuts in matching covered graphs,https://doi.org/10.1016/j.jctb.2021.05.003
+OpenAlex,10,https://openalex.org/W2904323524,2020,On nonfeasible edge sets in matching‐covered graphs,https://doi.org/10.1002/jgt.22555
+OpenAlex,10,https://openalex.org/W2170132163,2005,An O (VE) algorithm for ear decompositions of matching-covered graphs,https://doi.org/10.1145/1103963.1103969
+OpenAlex,11,https://openalex.org/W2967699226,2019,Parameterized Algorithms for Maximum Cut with Connectivity Constraints,https://doi.org/10.4230/lipics.ipec.2019.13
+OpenAlex,11,https://openalex.org/W2997214368,2019,Parameterized Algorithms for Maximum Cut with Connectivity Constraints,
+OpenAlex,11,https://openalex.org/W3007648427,2020,"On Minimum Dominating Sets in cubic and (claw,H)-free graphs",https://doi.org/10.48550/arxiv.2002.12232
+OpenAlex,11,https://openalex.org/W3165111159,2025,Parameterized complexity of locally minimal defensive alliances,https://doi.org/10.1016/j.dam.2025.05.001
+OpenAlex,11,https://openalex.org/W2151864939,2007,Counting the number of independent sets in chordal graphs,https://doi.org/10.1016/j.jda.2006.07.006
+OpenAlex,11,https://openalex.org/W2502941697,2013,Independent domination in finitely defined classes of graphs: Polynomial algorithms,https://doi.org/10.1016/j.dam.2013.08.030
+OpenAlex,11,https://openalex.org/W3088857247,2021,Finding a maximum minimal separator: Graph classes and fixed-parameter tractability,https://doi.org/10.1016/j.tcs.2021.03.006
+OpenAlex,11,https://openalex.org/W2151423246,2012,Fast algorithms for min independent dominating set,https://doi.org/10.1016/j.dam.2012.01.003
+OpenAlex,11,https://openalex.org/W3040717149,2021,Computing the Largest Bond and the Maximum Connected Cut of a Graph,https://doi.org/10.1007/s00453-020-00789-1
+OpenAlex,11,https://openalex.org/W3089108840,2021,(In)approximability of maximum minimal FVS,https://doi.org/10.1016/j.jcss.2021.09.001
+OpenAlex,11,https://openalex.org/W2335836144,2018,Online Dominating Set,https://doi.org/10.1007/s00453-018-0519-1
+OpenAlex,11,https://openalex.org/W2004153594,2003,Approximation algorithms for the traveling salesman problem,https://doi.org/10.1007/s001860200239
+OpenAlex,11,https://openalex.org/W4405654066,2024,Exploring algorithmic solutions for the Independent Roman Domination problem in graphs,https://doi.org/10.1016/j.dam.2024.12.017
+OpenAlex,11,https://openalex.org/W2900137045,2018,Weighted Upper Edge Cover: Complexity and Approximability,https://doi.org/10.7155/jgaa.00519
+OpenAlex,11,https://openalex.org/W2077326803,2013,Independent domination in graphs: A survey and recent results,https://doi.org/10.1016/j.disc.2012.11.031
+OpenAlex,11,https://openalex.org/W2981213845,2019,"Domination chain: Characterisation, classical complexity, parameterised complexity and approximability",https://doi.org/10.1016/j.dam.2019.10.005
+OpenAlex,11,https://openalex.org/W2017267326,2014,On minimum weakly connected independent sets for wireless sensor networks: properties and enumeration algorithm,https://doi.org/10.1051/ro/2014040
+OpenAlex,11,https://openalex.org/W4233520042,2019,"Combinatorial Algorithms: 30th International Workshop, IWOCA 2019, Pisa, Italy, July 23–25, 2019, Proceedings",https://doi.org/10.1007/978-3-030-25005-8
+OpenAlex,11,https://openalex.org/W2600162651,2017,Adding isolated vertices makes some greedy online algorithms optimal,https://doi.org/10.1016/j.dam.2017.02.025
+OpenAlex,11,https://openalex.org/W2625060274,2017,The many facets of upper domination,https://doi.org/10.1016/j.tcs.2017.05.042
+OpenAlex,11,https://openalex.org/W4308585169,2022,Domination number and feedback vertex number of complements of line graphs,https://doi.org/10.1080/09728600.2022.2142863
+OpenAlex,11,https://openalex.org/W1856729396,2012,A Branch-and-Reduce Algorithm for Finding a Minimum Independent Dominating Set,https://doi.org/10.46298/dmtcs.563
+OpenAlex,11,https://openalex.org/W1503109951,2026,"Cliques, colouring and satisfiability : from structure to algorithms",https://doi.org/10.82444/warw.33640432
+OpenAlex,11,https://openalex.org/W4381827622,2023,Advancements in Research Mathematics through AI: A Framework for Conjecturing,https://doi.org/10.48550/arxiv.2306.12917
+OpenAlex,11,https://openalex.org/W2512912683,2018,Subset sum problems with digraph constraints,https://doi.org/10.1007/s10878-018-0262-1
+OpenAlex,11,https://openalex.org/W1994306154,2002,Differential approximation results for the traveling salesman problem with distances 1 and 2,https://doi.org/10.1016/s0377-2217(02)00222-9
+OpenAlex,11,https://openalex.org/W1537516439,2013,Fixed Parameter Inapproximability for Clique and SetCover in Time Super-exponential in OPT,https://doi.org/10.48550/arxiv.1310.2711
+OpenAlex,11,https://openalex.org/W3000847434,2020,"The Minimum Dominating Set problem is polynomial for (claw, P8)-free graphs",https://doi.org/10.48550/arxiv.2001.07554
+OpenAlex,11,https://openalex.org/W2406503936,2016,The minimum weakly connected independent set problem: Polyhedral results and Branch–and–Cut,https://doi.org/10.1016/j.disopt.2016.04.006
+OpenAlex,11,https://openalex.org/W2588089295,2015,Um estudo sobre conjuntos cliques-dominantes em grafos,https://doi.org/10.47749/t/unicamp.2015.954851
+OpenAlex,12,https://openalex.org/W7223731079,2026,Maximum Matchings and Short Voting Paths,https://doi.org/10.4230/lipics.mfcs.2026.56
+OpenAlex,12,https://openalex.org/W3104045073,2024,Maximum Matchings and Popularity,https://doi.org/10.1137/22m1523248
+OpenAlex,12,https://openalex.org/W3207564899,2022,The popular assignment problem: when cardinality is more important than popularity,https://doi.org/10.1137/1.9781611977073.6
+OpenAlex,12,https://openalex.org/W4286898520,2021,The popular assignment problem: when cardinality is more important than popularity,https://doi.org/10.48550/arxiv.2110.10984
+OpenAlex,12,https://openalex.org/W2034045334,2013,Forbidden subgraphs and the König–Egerváry property,https://doi.org/10.1016/j.dam.2013.04.020
+OpenAlex,12,https://openalex.org/W7204189115,2026,Matching in Geometric Uniform Hypergraphs,https://doi.org/10.4230/lipics.esa.2026.48
+OpenAlex,12,https://openalex.org/W1798612907,2008,Efficient algorithms for bipartite matching problems with preferences,
+OpenAlex,12,https://openalex.org/W7203936465,2026,A Canonical m-Atomic Decomposition of Bipartite Graphs via a Grid Model,https://doi.org/10.48550/arxiv.2608.20051
+OpenAlex,12,https://openalex.org/W2962904287,2020,The stable marriage problem with ties and restricted edges,https://doi.org/10.1016/j.disopt.2020.100571
+OpenAlex,12,https://openalex.org/W2339633154,2016,Complexity and algorithms in matching problems under preferences,https://doi.org/10.14279/depositonce-5076
+OpenAlex,12,https://openalex.org/W2964601315,2019,Extension of Some Edge Graph Problems: Standard and Parameterized Complexity,https://doi.org/10.1007/978-3-030-25027-0_13
+OpenAlex,12,https://openalex.org/W4385146798,2023,"Extension of some edge graph problems: Standard, parameterized and approximation complexity",https://doi.org/10.1016/j.dam.2023.06.042
+OpenAlex,12,https://openalex.org/W7168299426,2026,Complexity of partitioned-items response problems: matchings and perfect matchings,https://doi.org/10.48550/arxiv.2607.09953
+OpenAlex,12,https://openalex.org/W7204923036,2026,The (Parameterized) Complexity of Ordering a Graph While Avoiding a Forbidden Pattern,https://doi.org/10.4230/lipics.ipec.2026.26
+OpenAlex,12,https://openalex.org/W7250720067,2026,Distance repertoires in dense square grids and square tori,https://doi.org/10.5281/zenodo.25130730
+OpenAlex,12,https://openalex.org/W4390575691,2024,"Arborescences, Colorful Forests, and Popularity",https://doi.org/10.1137/1.9781611977912.131
+OpenAlex,12,https://openalex.org/W2127618615,2010,Edge-Removal and Non-Crossing Configurations in Geometric Graphs,https://doi.org/10.46298/dmtcs.525
+OpenAlex,12,https://openalex.org/W2509758454,2016,Stable Marriage and Roommates problems with restricted edges: Complexity and approximability,https://doi.org/10.1016/j.disopt.2016.03.002
+OpenAlex,12,https://openalex.org/W2987505511,2019,On the König deficiency of zero-reducible graphs,https://doi.org/10.1007/s10878-019-00466-2
+OpenAlex,12,https://openalex.org/W2767096986,2017,A note on extreme sets,https://doi.org/10.5614/ejgta.2017.5.2.9
+OpenAlex,12,https://openalex.org/W1597649928,2007,Crown reductions for the Minimum Weighted Vertex Cover problem,https://doi.org/10.1016/j.dam.2007.03.026
+OpenAlex,12,https://openalex.org/W3006290891,2022,Approximating Multistage Matching Problems,https://doi.org/10.1007/s00453-022-00951-x
+OpenAlex,12,https://openalex.org/W3118464246,2021,Strong structural input and state observability of linear time-invariant systems: Graphical conditions and algorithms,https://doi.org/10.1016/j.ejcon.2020.12.004
+OpenAlex,12,https://openalex.org/W7162647202,2026,Small-scale operations on graphic sequences,https://doi.org/10.48550/arxiv.2605.28280
+OpenAlex,12,https://openalex.org/W7243404039,2026,At most 15 parts of Hamming diameter at most seven for diameter-eight subsets of the Boolean 12-cube (computer-assisted),https://doi.org/10.5281/zenodo.24875823
+OpenAlex,12,https://openalex.org/W3038030638,2024,Popular Matchings with One-Sided Bias,https://doi.org/10.1145/3638764
+OpenAlex,12,https://openalex.org/W4401852526,2024,Manipulating the outcome of stable marriage and roommates problems,https://doi.org/10.1016/j.geb.2024.08.010
+OpenAlex,12,https://openalex.org/W2201539039,2017,Graph Realizations Constrained by Skeleton Graphs,https://doi.org/10.37236/5459
+OpenAlex,12,https://openalex.org/W2149893488,2009,Deciding the deterministic property for soliton graphs,https://doi.org/10.26493/1855-3974.46.b2f
+OpenAlex,12,https://openalex.org/W4226399619,2022,Online Elicitation of Necessarily Optimal Matchings,https://doi.org/10.1609/aaai.v36i5.20451
+OpenAlex,13,https://openalex.org/W2103599375,2010,Matchability and k -maximal matchings,https://doi.org/10.1016/j.dam.2010.09.006
+OpenAlex,13,https://openalex.org/W7138909063,2026,Finding One Local Optimum Is Easy—but What About Two?,https://doi.org/10.1609/aaai.v40i43.41029
+OpenAlex,13,https://openalex.org/W2171949108,1995,A rounding technique for the polymatroid membership problem,https://doi.org/10.1016/0024-3795(93)00222-l
+OpenAlex,13,https://openalex.org/W2285879236,1999,"An implementation study of flow algorithms in unit capacity, undirected networks",
+OpenAlex,13,https://openalex.org/W1511764930,2004,MAXIMAL SETS OF FACTORS,
+OpenAlex,13,https://openalex.org/W4312226092,2022,A Cantor–Bernstein theorem for infinite matroids,https://doi.org/10.4310/joc.2023.v14.n2.a5
+OpenAlex,13,https://openalex.org/W3085974363,2020,On a linking property of infinite matroids,
+OpenAlex,13,https://openalex.org/W2967322466,2020,The index of Lie poset algebras,https://doi.org/10.1016/j.jcta.2020.105331
+OpenAlex,13,https://openalex.org/W4413361392,2025,Finding Near-Optimal Maximum Set of Disjoint $k$-Cliques in Real-World Social Networks,https://doi.org/10.1109/icde65448.2025.00248
+OpenAlex,13,https://openalex.org/W3174344191,2021,SSE and SSD: Page-Efficient Searchable Symmetric Encryption,https://doi.org/10.1007/978-3-030-84252-9_6
+OpenAlex,13,https://openalex.org/W7240036986,2026,Approximating Minimum Two-Edge-Connected Spanning Subgraphs of Cubic Graphs in Quadratic and Near-Linear Time,https://doi.org/10.5281/zenodo.24559797
+OpenAlex,13,https://openalex.org/W2577697440,2018,Large deviations theory for Markov jump models of chemical reaction networks,https://doi.org/10.1214/17-aap1344
+OpenAlex,13,https://openalex.org/W2414619114,2013,Scalable Mining of Large Graphs and Its Applications,
+OpenAlex,13,https://openalex.org/W3167034228,2021,From Independent Sets and Vertex Colorings to Isotropic Spaces and Isotropic Decompositions: Another Bridge between Graphs and Alternating Matrix Spaces,https://doi.org/10.1137/19m1299128
+OpenAlex,13,https://openalex.org/W2550114399,2007,Structure Analysis of Some Generalizations of Matchings and Matroids Under Algorithmic Aspects,
+OpenAlex,13,https://openalex.org/W7239378722,2025,Forced structures and connectivity problems in digraphs,https://doi.org/10.70675/c8935dd1z53c9z42f2zab30z81815a55c742
+OpenAlex,13,https://openalex.org/W2885759676,2017,Large Deviations Theory for Chemical Reaction Networks,https://doi.org/10.13097/archive-ouverte/unige:96574
+OpenAlex,14,https://openalex.org/W1798700822,2001,Generalized maximal independence parameters for trees,
+OpenAlex,14,https://openalex.org/W10677382,1985,Minimum maximal graphs with forbidden subgraphs,
+OpenAlex,15,https://openalex.org/W2033071594,2012,"Review of matching theory, by László Lovász and Michael D. Plummer",https://doi.org/10.1145/2421096.2421104
+OpenAlex,15,https://openalex.org/W2577053083,1988,MATCHING THEORY (Annals of Discrete Mathematics 29),https://doi.org/10.1112/blms/20.3.272
+OpenAlex,15,https://openalex.org/W2022269624,1996,An application of matching theory of edge-colourings,https://doi.org/10.1016/0012-365x(96)89437-4
+OpenAlex,15,https://openalex.org/W2065899657,1988,"Lovász, L.; Plummer, M. D., Matching Theory. Budapest, Akadémiai Kiadó 1986. XXXIII, 544 S., Ft 680,—. ISBN 9630541688",https://doi.org/10.1002/zamm.19880680310
+OpenAlex,15,https://openalex.org/W4403237909,2024,Basilica: New canonical decomposition in matching theory,https://doi.org/10.1002/jgt.23190
+OpenAlex,15,https://openalex.org/W2016833440,1992,Matching theory—a sampler: from Dénes König to the present,https://doi.org/10.1016/0012-365x(92)90640-2
+OpenAlex,15,https://openalex.org/W4308545206,2022,Matching theory and Barnette's conjecture,https://doi.org/10.1016/j.disc.2022.113249
+OpenAlex,15,https://openalex.org/W2170132163,2005,An O (VE) algorithm for ear decompositions of matching-covered graphs,https://doi.org/10.1145/1103963.1103969
+OpenAlex,15,https://openalex.org/W2411340147,2009,Matching theory: subgraphs with degree constraints and other properties,https://doi.org/10.14288/1.0079982
+OpenAlex,15,https://openalex.org/W4301176488,2014,Matching,https://doi.org/10.1007/978-3-031-79266-3_4
+OpenAlex,15,https://openalex.org/W2165352378,2005,An O(VE) algorithm for ear decompositions of matching-covered graphs,
+OpenAlex,15,https://openalex.org/W2036636716,2011,Associated primes of powers of edge ideals,https://doi.org/10.1007/s13348-011-0045-9
+OpenAlex,15,https://openalex.org/W3044289343,2020,Bipartite Graft I: Dulmage-Mendelsohn Decomposition for Combs,https://doi.org/10.48550/arxiv.2007.12943
+OpenAlex,15,https://openalex.org/W2204113134,2015,A Graph Theoretic Proof of the Tight Cut Lemma,https://doi.org/10.48550/arxiv.1512.08870
+OpenAlex,15,https://openalex.org/W3122515880,2022,The general graph matching game: Approximate core,https://doi.org/10.1016/j.geb.2022.01.017
+OpenAlex,15,https://openalex.org/W4407750933,2025,A note on the 2-factor Hamiltonicity Conjecture,https://doi.org/10.1016/j.disc.2025.114442
+OpenAlex,15,https://openalex.org/W7160778678,2026,On the equivalence between Sachs extendability and Sachs criticality,https://doi.org/10.61091/um127-07
+OpenAlex,15,https://openalex.org/W2159444474,2012,The chromatic gap and its extremes,https://doi.org/10.1016/j.jctb.2012.06.001
+OpenAlex,15,https://openalex.org/W2963005543,2016,Robust Assignments via Ear Decompositions and Randomized Rounding,https://doi.org/10.4230/lipics.icalp.2016.71
+OpenAlex,15,https://openalex.org/W7214991679,2026,A sandwich theorem for the spectrum of graph coverings,https://doi.org/10.48550/arxiv.2609.36341
+OpenAlex,15,https://openalex.org/W2157785917,2011,Analysis of multi-stage open shop processing systems,https://doi.org/10.4230/lipics.stacs.2011.484
+OpenAlex,15,https://openalex.org/W1903086238,2004,Profile Based Topology Control and Routing in Wireless Optical Networks,
+OpenAlex,15,https://openalex.org/W3022369708,2012,Analysis of multi-stage open shop processing systems,https://doi.org/10.1007/s10107-012-0580-5
+OpenAlex,15,https://openalex.org/W7131687403,2026,Leaky Coaxial Cable-Based Generalized Pinching-Antenna Systems With Dual-Port Feeding,https://doi.org/10.1109/tcomm.2026.3752735
+OpenAlex,15,https://openalex.org/W7164557848,2026,Leveraging Matchings in Constrained Fair Division with a Conflict Graph,https://doi.org/10.1007/978-3-032-38782-0_17
+OpenAlex,15,https://openalex.org/W7125497981,2026,Counting point configurations in projective space,https://doi.org/10.48550/arxiv.2601.15421
+OpenAlex,15,https://openalex.org/W2747330772,2016,Invertibility and Largest Eigenvalue of Symmetric Matrix Signings,https://doi.org/10.48550/arxiv.1611.03624
+OpenAlex,15,https://openalex.org/W3005220679,2020,A Note on the Rationing of Divisible and Indivisible Goods in a General Network,https://doi.org/10.2139/ssrn.3525716
+OpenAlex,15,https://openalex.org/W7133293827,2026,From Graph Theory to Transformer Surgery: Four Principles for Semantic Stability Under Pressure,https://doi.org/10.5281/zenodo.18845914
+OpenAlex,15,https://openalex.org/W2884233753,2018,Hall’s and Kőnig’s theorem in graphs and hypergraphs,https://doi.org/10.1016/j.disc.2018.06.013
+OpenAlex,18,https://openalex.org/W3110047458,2020,"On matchings and related problems in graphs, hypergraphs, and doubly stochastic matrices",https://doi.org/10.70675/95155c09zae4az4a3bzbf62z39f75f79a96c
+OpenAlex,18,https://openalex.org/W2990755239,2019,"Partitioning, matching, and ordering: Combinatorial scientific computing with matrices and tensors",
+OpenAlex,19,https://openalex.org/W1488229411,2015,Anti-forcing numbers of perfect matchings of graphs,https://doi.org/10.1016/j.dam.2015.08.024
+OpenAlex,19,https://openalex.org/W2287814470,2015,Anti-forcing spectra of perfect matchings of graphs,https://doi.org/10.1007/s10878-015-9986-3
+OpenAlex,19,https://openalex.org/W2964206588,2017,Extremal anti-forcing numbers of perfect matchings of graphs,https://doi.org/10.1016/j.dam.2017.02.024
+OpenAlex,19,https://openalex.org/W2181478339,2011,Forcing on Perfect Matchings - A Survey,
+OpenAlex,19,https://openalex.org/W2795052996,2018,Forcing and anti-forcing edges in bipartite graphs,https://doi.org/10.1016/j.dam.2018.03.027
+OpenAlex,19,https://openalex.org/W3015326785,2020,Forcing and anti-forcing polynomials of perfect matchings of a pyrene system,https://doi.org/10.48550/arxiv.2004.05112
+OpenAlex,19,https://openalex.org/W7203942095,2026,Hardness of Forcing Unique Perfect Matchings in Bipartite Graphs of Maximum Degree 3,https://doi.org/10.48550/arxiv.2608.18617
+OpenAlex,19,https://openalex.org/W3215869494,2021,Computing the forcing and anti-forcing numbers of perfect matchings for graphs by integer linear programmings,https://doi.org/10.46793/match.87-3.561l
+OpenAlex,19,https://openalex.org/W3086488478,2022,Relations between global forcing number and maximum anti-forcing number of a graph,https://doi.org/10.1016/j.dam.2022.01.010
+OpenAlex,19,https://openalex.org/W3088769599,2022,Some novel minimax results for perfect matchings of hexagonal systems,https://doi.org/10.1016/j.dam.2022.06.017
+OpenAlex,19,https://openalex.org/W2606224933,2017,Tight upper bound on the maximum anti-forcing numbers of graphs,https://doi.org/10.23638/dmtcs-19-3-9
+OpenAlex,19,https://openalex.org/W4409363197,2025,Finding spanning trees with perfect matchings,https://doi.org/10.1016/j.dam.2025.04.001
+OpenAlex,19,https://openalex.org/W7249394384,2026,On the Complexity of Forcing and Anti-Forcing Parameters of Graphs,https://doi.org/10.48550/arxiv.2612.13418
+OpenAlex,19,https://openalex.org/W2548688872,2016,Anti-forcing spectrum of any cata-condensed hexagonal system is continuous,https://doi.org/10.1007/s11464-016-0605-0
+OpenAlex,19,https://openalex.org/W2130856473,2015,On the anti-forcing number of fullerene graphs,https://doi.org/10.48550/arxiv.1503.01900
+OpenAlex,19,https://openalex.org/W4321481999,2023,Forcing and anti-forcing polynomials of a type of polyomino graphs,https://doi.org/10.1007/s40314-023-02228-7
+OpenAlex,19,https://openalex.org/W2740508351,2017,"On the maximum forcing and anti-forcing numbers of (4,6) -fullerenes",https://doi.org/10.1016/j.dam.2017.07.009
+OpenAlex,19,https://openalex.org/W4372356386,2023,Matching anti-forcing polynomials of catacondensed hexagonal systems,https://doi.org/10.1016/j.dam.2023.04.017
+OpenAlex,19,https://openalex.org/W3107561217,2023,Maximizing the Minimum and Maximum Forcing Numbers of Perfect Matchings of Graphs,https://doi.org/10.1007/s10114-023-1020-6
+OpenAlex,19,https://openalex.org/W2968161575,2018,On the anti-forcing number of graph powers,https://doi.org/10.48550/arxiv.1807.08156
+OpenAlex,19,https://openalex.org/W4297541867,2022,Anti-Forcing Spectra of Convex Hexagonal Systems,https://doi.org/10.3390/math10193511
+OpenAlex,19,https://openalex.org/W4220731830,2022,Continuous forcing spectrum of regular hexagonal polyhexes,https://doi.org/10.1016/j.amc.2022.127058
+OpenAlex,19,https://openalex.org/W4407697569,2026,Excluded conformal minors of Birkhoff–von Neumann graphs with equal global forcing number and maximum anti-forcing number,https://doi.org/10.1016/j.dam.2026.08.028
+OpenAlex,19,https://openalex.org/W4384274005,2023,"The Number of Perfect Matchings in (3,6)-Fullerene",https://doi.org/10.1051/wujns/2023283192
+OpenAlex,19,https://openalex.org/W4400596816,2021,Graphs where each spanning tree has a perfect matching,https://doi.org/10.55016/ojs/cdm.v16i3.62279
+OpenAlex,19,https://openalex.org/W4413974928,2025,Continuous forcing spectra of perfect matchings of convex hexagonal systems,https://doi.org/10.26493/2820-6657.4.a42
+OpenAlex,19,https://openalex.org/W2254583934,2016,Construction and characterization of graphs whose each spanning tree has a perfect matching,https://doi.org/10.48550/arxiv.1602.00196
+OpenAlex,19,https://openalex.org/W4306169284,2022,Some tight bounds on the minimum and maximum forcing numbers of graphs,https://doi.org/10.1016/j.dam.2022.09.014
+OpenAlex,19,https://openalex.org/W4386028482,2023,Di-Forcing Polynomials for Cyclic Ladder Graphs CLn,https://doi.org/10.3390/math11163598
+OpenAlex,19,https://openalex.org/W3205656464,2021,"Matching forcing polynomial of generalized Petersen graph GP(n, 2)",https://doi.org/10.48550/arxiv.2110.03978
+OpenAlex,20,https://openalex.org/W2103599375,2010,Matchability and k -maximal matchings,https://doi.org/10.1016/j.dam.2010.09.006
+OpenAlex,20,https://openalex.org/W7138909063,2026,Finding One Local Optimum Is Easy—but What About Two?,https://doi.org/10.1609/aaai.v40i43.41029
+OpenAlex,20,https://openalex.org/W7159583225,2026,Extremal graphs for average size of maximal matchings in bicyclic graphs,https://doi.org/10.48550/arxiv.2604.28033
+OpenAlex,20,https://openalex.org/W2026622138,2007,Bilateral matching with Latin squares,https://doi.org/10.1016/j.jmateco.2006.10.001
+OpenAlex,20,https://openalex.org/W7241607568,2026,Edge Dominating Set is NP-complete on Chordal Graphs,https://doi.org/10.48550/arxiv.2611.37170
+OpenAlex,20,https://openalex.org/W4413452259,2025,Maximal matchings in multiple ring networks with shared link,https://doi.org/10.5592/co/ccd.2024.11
+OpenAlex,20,https://openalex.org/W1973053550,2014,On vertex independence number of uniform hypergraphs,https://doi.org/10.2478/ausi-2014-0022
+OpenAlex,20,https://openalex.org/W7252632223,2026,Analogical Reasoning Between Concept Lattices for Safety-Critical Knowledge Transfer,https://doi.org/10.48550/arxiv.2612.25564
+OpenAlex,20,https://openalex.org/W2009996267,2011,Link scheduling in multi-transmit-receive wireless networks,https://doi.org/10.1109/lcn.2011.6115187
+OpenAlex,20,https://openalex.org/W4229001186,2022,Differentially Private Simple Linear Regression,https://doi.org/10.2478/popets-2022-0041
+OpenAlex,20,https://openalex.org/W1533301948,2002,"Exponential Speedup of Fixed-Parameter Algorithms on K 3,3-Minor-Free or K 5-Minor-Free Graphs",https://doi.org/10.1007/3-540-36136-7_24
+OpenAlex,20,https://openalex.org/W4323050894,2023,Properties of Concurrent Algorithms that Allow Asynchrony,https://doi.org/10.48550/arxiv.2302.14834
+OpenAlex,20,https://openalex.org/W787096304,2012,Studying Network Optimization in the Context of Self-Stabilization,https://doi.org/10.7936/k7ht2mjj
+OpenAlex,20,https://openalex.org/W3119389798,2021,Refined notions of parameterized enumeration kernels with applications to matching cut enumeration,https://doi.org/10.1016/j.jcss.2021.07.005
+OpenAlex,21,https://openalex.org/W2103599375,2010,Matchability and k -maximal matchings,https://doi.org/10.1016/j.dam.2010.09.006
+OpenAlex,21,https://openalex.org/W3120953703,2021,An Auction Algorithm for Bipartite Matching in Streaming and Massively Parallel Computation Models,https://doi.org/10.1137/1.9781611976472.18
+OpenAlex,21,https://openalex.org/W4296396242,2025,On the Randomized Locality of Matching Problems in Regular Graphs,https://doi.org/10.4230/lipics.disc.2025.40
+OpenAlex,21,https://openalex.org/W7167831175,2026,"On the Assadi Liu Tarjan Auction Algorithm for Bipartite Matching: Simplification, Alternative Analysis, and Hard Instance",https://doi.org/10.4230/lipics.esa.2026.120
+OpenAlex,21,https://openalex.org/W7159583225,2026,Extremal graphs for average size of maximal matchings in bicyclic graphs,https://doi.org/10.48550/arxiv.2604.28033
+OpenAlex,21,https://openalex.org/W7241607568,2026,Edge Dominating Set is NP-complete on Chordal Graphs,https://doi.org/10.48550/arxiv.2611.37170
+OpenAlex,21,https://openalex.org/W4413452259,2025,Maximal matchings in multiple ring networks with shared link,https://doi.org/10.5592/co/ccd.2024.11
+OpenAlex,21,https://openalex.org/W3511569,2012,RateOptimal scheduling schemes for asynchronous InputQueued packet switches,https://doi.org/10.1145/2425248.2425274
+OpenAlex,21,https://openalex.org/W2121996784,2003,Video clip retrieval by maximal matching and optimal matching in graph theory,https://doi.org/10.1109/icme.2003.1220918
+OpenAlex,21,https://openalex.org/W2730115778,2017,An Out-of-Order Load-Store Queue for Spatial Computing,https://doi.org/10.1109/fccm.2017.26
+OpenAlex,21,https://openalex.org/W4386523714,2023,On the conformability of regular line graphs,https://doi.org/10.1051/ro/2023140
+OpenAlex,21,https://openalex.org/W2993998591,2015,A Graph Partitioning Model of Congressional Redistricting,
+OpenAlex,21,https://openalex.org/W4386716270,2023,An improved partition merging algorithm to account for maximum waiting time in carpools,https://doi.org/10.54254/2755-2721/6/20230389
+OpenAlex,21,https://openalex.org/W2404033570,2002,CHARACTERIZATION OF GENERIC PROPERTIES OF LINEAR STRUCTURED SYSTEMS FOR EFFICIENT COMPUTATIONS,
+OpenAlex,21,https://openalex.org/W3011297607,1992,Fast optimal parallel algorithms for maximal matching in sparse graphs,
+OpenAlex,21,https://openalex.org/W2811238923,2018,Maximal Independent Sets and Maximal Matchings in Series-Parallel and Related Graph Classes,https://doi.org/10.4230/lipics.aofa.2018.18
+OpenAlex,21,https://openalex.org/W4404433607,2024,MSO Sets and MTES for Dummies,https://doi.org/10.4230/oasics.dx.2024.13
+OpenAlex,21,https://openalex.org/W2146750584,2006,Database support for matching: limitations and opportunities,https://doi.org/10.1145/1142473.1142484
+OpenAlex,21,https://openalex.org/W2098365623,2010,CLUSTERING GENE EXPRESSION DATA USING AN EFFECTIVE DISSIMILARITY MEASURE1,https://doi.org/10.2316/journal.210.2010.1.210-1014
+OpenAlex,21,https://openalex.org/W2065074947,2005,On uniform k-partition problems,https://doi.org/10.1016/j.dam.2005.02.013
+OpenAlex,21,https://openalex.org/W4408296978,2025,Trees maximizing the number of almost-perfect matchings,https://doi.org/10.2298/aadm230824006c
+OpenAlex,21,https://openalex.org/W7222929369,2026,Improved Pass Complexity for Semi-Streaming Matching in General Graphs via Budgeted Price Approach,https://doi.org/10.48550/arxiv.2610.22718
+OpenAlex,21,https://openalex.org/W2238378032,2015,Counting maximal matchings in linear polymers,https://doi.org/10.26493/1855-3974.851.167
+OpenAlex,21,https://openalex.org/W4304192499,2021,Technical Report: Using Static Analysis to Compute Benefit of Tolerating Consistency,https://doi.org/10.48550/arxiv.2108.09418
+OpenAlex,21,https://openalex.org/W1010805699,2001,ON^|^ldquo;MINIMAL LINK CONDITION EFFECTS^|^rdquo;,https://doi.org/10.9793/elsj1984.18.378
+OpenAlex,21,https://openalex.org/W2407068241,2016,A matrix-algebraic formulation of distributed-memory maximal cardinality matching algorithms in bipartite graphs,https://doi.org/10.1016/j.parco.2016.05.007
+OpenAlex,21,https://openalex.org/W3119312460,2021,A Breezing Proof of the KMW Bound,https://doi.org/10.1137/1.9781611976472.21
+OpenAlex,21,https://openalex.org/W7138909063,2026,Finding One Local Optimum Is Easy—but What About Two?,https://doi.org/10.1609/aaai.v40i43.41029
+OpenAlex,21,https://openalex.org/W2949586253,2015,Optimal Dynamic Distributed MIS,https://doi.org/10.48550/arxiv.1507.04330
+OpenAlex,21,https://openalex.org/W4380874761,2023,Optimal Message-Passing with Noisy Beeps,https://doi.org/10.1145/3583668.3594594
+OpenAlex,22,https://openalex.org/W2093776691,1980,Generating All Maximal Independent Sets: NP-Hardness and Polynomial-Time Algorithms,https://doi.org/10.1137/0209042
+OpenAlex,22,https://openalex.org/W1798700822,2001,Generalized maximal independence parameters for trees,
+OpenAlex,22,https://openalex.org/W2053303140,1990,GENERALISED MAXIMAL INDEPENDENCE PARAMETERS FOR PATHS AND CYCLES,https://doi.org/10.1080/16073606.1990.9631607
+OpenAlex,22,https://openalex.org/W7117131506,2025,On the number of maximal independent sets and maximal induced bipartite subgraphs in $K_4$-free graphs,https://doi.org/10.48550/arxiv.2512.19356
+OpenAlex,22,https://openalex.org/W2003716176,1988,GENERALISED MAXIMAL INDEPENDENCE AND CLIQUE NUMBERS OF GRAPHS,https://doi.org/10.1080/16073606.1988.9632153
+OpenAlex,22,https://openalex.org/W2154820349,2001,VISOR: Vast Independence System Optimization Routine,https://doi.org/10.1007/s00453-001-0030-x
+OpenAlex,22,https://openalex.org/W4287662327,2022,Dynamic Approximate Maximum Independent Set on Massive Graphs,https://doi.org/10.1109/icde53745.2022.00183
+OpenAlex,22,https://openalex.org/W7138909063,2026,Finding One Local Optimum Is Easy—but What About Two?,https://doi.org/10.1609/aaai.v40i43.41029
+OpenAlex,22,https://openalex.org/W3042901989,2020,Dynamic Geometric Independent Set,https://doi.org/10.48550/arxiv.2007.08643
+OpenAlex,22,https://openalex.org/W2133098934,2003,Efficient selection of inputs and outputs for robust control,https://doi.org/10.1109/cdc.1999.833253
+OpenAlex,22,https://openalex.org/W2169289640,2002,Input/output selection for planar tensegrity models,https://doi.org/10.1109/cdc.2001.980868
+OpenAlex,22,https://openalex.org/W2903656247,2018,Improved distributed algorithms for coloring interval graphs with application to multicoloring trees,https://doi.org/10.1016/j.tcs.2018.11.028
+OpenAlex,22,https://openalex.org/W3119528091,2017,Improved Distributed Algorithms for Coloring Interval Graphs with Application to Multicoloring Trees,https://doi.org/10.1007/978-3-319-72050-0_15
+OpenAlex,22,https://openalex.org/W7223769478,2023,"Quantum Algorithms for Graph Coloring and other Partitioning, Covering, and Packing Problems",https://doi.org/10.48550/arxiv.2311.08042
+OpenAlex,22,https://openalex.org/W2803082133,2022,Distributed minimum vertex coloring and maximum independent set in chordal graphs,https://doi.org/10.1016/j.tcs.2022.04.047
+OpenAlex,22,https://openalex.org/W4254852668,1974,Dacey Graphs,https://doi.org/10.1017/s1446788700029232
+OpenAlex,22,https://openalex.org/W7242383513,2026,Generating all trees with a prescribed number of maximal independent sets,https://doi.org/10.5281/zenodo.24800704
+OpenAlex,22,https://openalex.org/W297160816,2002,On the Number of Maximal Independent Sets in a Graph,https://doi.org/10.7146/brics.v9i15.21733
+OpenAlex,22,https://openalex.org/W2526166222,2011,New Algorithm for the Sum Coloring Problem,
+OpenAlex,22,https://openalex.org/W1553349991,2005,Edge Expansion of Cubical Complexes,https://doi.org/10.48550/arxiv.math/0506478
+OpenAlex,22,https://openalex.org/W2460865404,2018,Blocker size via matching minors,https://doi.org/10.1016/j.disc.2018.04.004
+OpenAlex,22,https://openalex.org/W2145897869,2010,An interdomain sector mediating allostery in Hsp70 molecular chaperones,https://doi.org/10.1038/msb.2010.65
+OpenAlex,22,https://openalex.org/W2562794389,2016,On the Sizes of Maximal Independent Sets of Cylindrical Grid Graphs,https://doi.org/10.5540/tema.2016.017.03.0367
+OpenAlex,22,https://openalex.org/W2077326803,2013,Independent domination in graphs: A survey and recent results,https://doi.org/10.1016/j.disc.2012.11.031
+OpenAlex,22,https://openalex.org/W2075003686,2002,A 4-colour problem for dense triangle-free graphs,https://doi.org/10.1016/s0012-365x(01)00340-5
+OpenAlex,22,https://openalex.org/W4400879114,2024,An Efficient and Robust Distributed Vertex Coloring Algorithm in Wireless Networks,https://doi.org/10.21203/rs.3.rs-4651070/v1
+OpenAlex,22,https://openalex.org/W2105135751,2014,Hitting All Maximal Independent Sets of a Bipartite Graph,https://doi.org/10.1007/s00453-013-9847-3
+OpenAlex,22,https://openalex.org/W2155568223,2006,Fast convergence in self-stabilizing wireless networks,https://doi.org/10.1109/icpads.2006.47
+OpenAlex,22,https://openalex.org/W1587123489,2006,,https://doi.org/10.4086/toc.2006.v002a002
+OpenAlex,22,https://openalex.org/W2963216095,2016,Matrix compression using the Nyström method,https://doi.org/10.3233/ida-160854
+OpenAlex,23,https://openalex.org/W2394600128,2015,On the Parameterized Complexity of Girth and Connectivity Problems on Linear Matroids,https://doi.org/10.1007/978-3-319-21840-3_47
+OpenAlex,23,https://openalex.org/W7242005847,2026,Forced Elements in Matroid Intersection,https://doi.org/10.5281/zenodo.24710369
+OpenAlex,23,https://openalex.org/W4377990691,2023,Matroid-constrained vertex cover,https://doi.org/10.1016/j.tcs.2023.113977
+OpenAlex,23,https://openalex.org/W2528998587,2012,"Some Topics concerning Graphs, Signed Graphs and Matroids",
+OpenAlex,23,https://openalex.org/W4226219275,2022,Double circuits in bicircular matroids,https://doi.org/10.48550/arxiv.2203.12549
+OpenAlex,23,https://openalex.org/W4391612222,2024,Lattice Path Bicircular Matroids,https://doi.org/10.1007/s00373-023-02749-2
+OpenAlex,23,https://openalex.org/W1941604706,2016,Batch Codes Through Dense Graphs Without Short Cycles,https://doi.org/10.1109/tit.2016.2524007
+OpenAlex,23,https://openalex.org/W7109964874,2025,Beating Competitive Ratio 4 for Graphic Matroid Secretary,https://doi.org/10.4230/lipics.esa.2025.52
+OpenAlex,23,https://openalex.org/W2079125810,2013,On an extremal hypergraph problem related to combinatorial batch codes,https://doi.org/10.1016/j.dam.2013.08.046
+OpenAlex,23,https://openalex.org/W4403815860,2026,Impartial selection under combinatorial constraints,https://doi.org/10.1007/s00182-026-01014-z
+OpenAlex,23,https://openalex.org/W2791238638,2018,On erasure combinatorial batch codes,https://doi.org/10.3934/amc.2018003
+OpenAlex,23,https://openalex.org/W2022267471,2012,Full Spark Frames,https://doi.org/10.1007/s00041-012-9235-4
+OpenAlex,23,https://openalex.org/W2122340891,2013,"The Computational Complexity of the Restricted Isometry Property, the Nullspace Property, and Related Concepts in Compressed Sensing",https://doi.org/10.1109/tit.2013.2290112
+OpenAlex,23,https://openalex.org/W2005969771,2013,Certifying the Restricted Isometry Property is Hard,https://doi.org/10.1109/tit.2013.2248414
+OpenAlex,23,https://openalex.org/W2980741061,2022,The exact complexity of the Tutte polynomial,https://doi.org/10.1201/9780429161612-9
+OpenAlex,23,https://openalex.org/W4386351269,2023,Oriented cobicircular matroids are GSP,https://doi.org/10.1016/j.disc.2023.113686
+OpenAlex,23,https://openalex.org/W4288090816,2019,The exact complexity of the Tutte polynomial,https://doi.org/10.48550/arxiv.1910.08915
+OpenAlex,23,https://openalex.org/W7213513847,2026,On the Strong Matroid Secretary Conjecture and Beyond,https://doi.org/10.48550/arxiv.2609.19118
+OpenAlex,23,https://openalex.org/W4416114839,2025,The polytope of all matroids,https://doi.org/10.1007/s00029-025-01103-z
+OpenAlex,23,https://openalex.org/W3082323976,2020,On the Complexity of Recovering Incidence Matrices,https://doi.org/10.4230/lipics.esa.2020.50
+OpenAlex,23,https://openalex.org/W2963031626,2017,Isotropic Matroids III: Connectivity,https://doi.org/10.37236/5937
+OpenAlex,23,https://openalex.org/W7203965747,2026,"Exterior-Algebra Port Holonomy in the Caccetta–Häggkvist Packet Reduction: No-Go Results, a Cycle-Type Defect Inequality, Stochastic Scattering, and Reproducible Finite Certificates",https://doi.org/10.5281/zenodo.22058310
+OpenAlex,23,https://openalex.org/W4242867367,2015,Blocking Optimal k-Arborescences,https://doi.org/10.1137/1.9781611974331.ch115
+OpenAlex,23,https://openalex.org/W7214923522,2026,Merino-Welsh inequalities for matroids with controlled lattices of cyclic flats,https://doi.org/10.48550/arxiv.2609.38047
+OpenAlex,23,https://openalex.org/W2466026934,2016,Bicircular matroids representable over GF(4) or GF(5),https://doi.org/10.1016/j.disc.2016.03.017
+OpenAlex,23,https://openalex.org/W2095644825,2012,A note on packing spanning trees in graphs and bases in matroids,https://doi.org/10.48550/arxiv.1203.1014
+OpenAlex,23,https://openalex.org/W1484902913,2016,On the Covering Dimension of a Linear Code,https://doi.org/10.1109/tit.2016.2538768
+OpenAlex,23,https://openalex.org/W4213002492,2022,Rainbow and monochromatic circuits and cocircuits in binary matroids,https://doi.org/10.1016/j.disc.2022.112830
+OpenAlex,23,https://openalex.org/W7213326980,2026,The Matroid Secretary Conjecture is True,https://doi.org/10.48550/arxiv.2609.14555
+OpenAlex,23,https://openalex.org/W2949385533,2013,Blocking Optimal Arborescences,https://doi.org/10.1007/978-3-642-36694-9_7
+OpenAlex,24,https://openalex.org/W7247719088,2026,Missing Residues in Bipartite Perfect Matchings,https://doi.org/10.5281/zenodo.24951127
+OpenAlex,24,https://openalex.org/W7225323791,2026,Hadamard Powers on Bipartite Cones and Block Decompositions,https://doi.org/10.5281/zenodo.23969836
+OpenAlex,24,https://openalex.org/W2570664570,2003,Z-transformation graphs of perfect matchings of plane bipartite graphs,https://doi.org/10.1016/s0012-365x(03)00319-4
+OpenAlex,24,https://openalex.org/W1988625554,2004,Resolution of the Symmetric Nonnegative Inverse Eigenvalue Problem for Matrices Subordinate to a Bipartite Graph,https://doi.org/10.1023/b:post.0000042733.60148.47
+OpenAlex,24,https://openalex.org/W4417051788,2025,Odd Cuts in Bipartite Grafts II: Structure and Universality of Decapital Distance Components,https://doi.org/10.48550/arxiv.2503.23973
+OpenAlex,24,https://openalex.org/W4306169284,2022,Some tight bounds on the minimum and maximum forcing numbers of graphs,https://doi.org/10.1016/j.dam.2022.09.014
+OpenAlex,24,https://openalex.org/W4399198303,2026,Resonance Graphs that are Daisy Cubes: from Hypercubes to Independent Sets via Resonant Sets,https://doi.org/10.1007/s40840-026-02122-5
+OpenAlex,24,https://openalex.org/W4407697569,2026,Excluded conformal minors of Birkhoff–von Neumann graphs with equal global forcing number and maximum anti-forcing number,https://doi.org/10.1016/j.dam.2026.08.028
+OpenAlex,24,https://openalex.org/W7250723983,2026,Proof of the Chen–Lih–Wu Conjecture on Equitable Coloring,https://doi.org/10.5281/zenodo.25111901
+OpenAlex,24,https://openalex.org/W3138175242,1998,Average-Case Analysis of Dynamic Graph Algorithms,https://doi.org/10.1007/pl00009186
+OpenAlex,24,https://openalex.org/W4382763208,2023,Exploring chemical compound space with a graph-based recommender system,https://doi.org/10.48550/arxiv.2306.16496
+OpenAlex,24,https://openalex.org/W2963917767,2017,NC Algorithms for Weighted Planar Perfect Matching and Related Problems,https://doi.org/10.4230/lipics.icalp.2018.97
+OpenAlex,24,https://openalex.org/W3003639791,2019,"Matching Is as Easy as the Decision Problem, in the NC Model",https://doi.org/10.4230/lipics.itcs.2020.54
+OpenAlex,24,https://openalex.org/W7241675104,2026,Local profile capacity and global realization in metric dimension,https://doi.org/10.5281/zenodo.24669985
+OpenAlex,24,https://openalex.org/W1597649928,2007,Crown reductions for the Minimum Weighted Vertex Cover problem,https://doi.org/10.1016/j.dam.2007.03.026
+OpenAlex,24,https://openalex.org/W7252901130,2026,Local Duplicate Suppression in Vector Search with Overlapping Lists,https://doi.org/10.83249/s0vy-y368
+OpenAlex,24,https://openalex.org/W3020603630,2021,Incompressibility of H-free edge modification problems: Towards a dichotomy,https://doi.org/10.1016/j.jcss.2021.11.001
+OpenAlex,24,https://openalex.org/W2994969896,2020,Quantum protocols for few-qubit devices,
+OpenAlex,24,https://openalex.org/W7221789891,2026,Computing Fair and Efficient Indivisible Chore Allocations with Bounded Surplus,https://doi.org/10.1007/978-3-032-38782-0_22
+OpenAlex,24,https://openalex.org/W7242030324,2026,Computing Fair and Efficient Indivisible Chore Allocations with Bounded Surplus,https://doi.org/10.48550/arxiv.2612.00556
+OpenAlex,24,https://openalex.org/W7240943262,2026,The Permanent Minimum for Zero-Diagonal Doubly Stochastic Matrices,https://doi.org/10.5281/zenodo.24656924
+OpenAlex,25,https://openalex.org/W7203893504,2026,The Parameterized Complexity of Maximum Span on Natural Matroid Classes,https://doi.org/10.4230/lipics.mfcs.2026.95
+OpenAlex,25,https://openalex.org/W2964576225,2021,Parameterized Pre-Coloring Extension and List Coloring Problems,https://doi.org/10.1137/20m1323369
+OpenAlex,25,https://openalex.org/W1940407805,2012,Don't Be Strict in Local Search!,https://doi.org/10.1609/aaai.v26i1.8128
+OpenAlex,25,https://openalex.org/W4323362850,2023,Expansion Lemma—Variations and Applications to Polynomial-Time Preprocessing,https://doi.org/10.3390/a16030144
+OpenAlex,25,https://openalex.org/W2953117637,2012,Don't Be Strict in Local Search!,
+OpenAlex,25,https://openalex.org/W1626677565,2010,Propagating Conjunctions of AllDifferent Constraints,https://doi.org/10.1609/aaai.v24i1.7554
+OpenAlex,25,https://openalex.org/W3173313197,2024,Preprocessing to reduce the search space: Antler structures for feedback vertex set,https://doi.org/10.1016/j.jcss.2024.103532
+OpenAlex,26,https://openalex.org/W2077326803,2013,Independent domination in graphs: A survey and recent results,https://doi.org/10.1016/j.disc.2012.11.031
+OpenAlex,26,https://openalex.org/W2145337305,2012,Independent Domination on Tree Convex Bipartite Graphs,https://doi.org/10.1007/978-3-642-29700-7_12
+OpenAlex,26,https://openalex.org/W2945415682,2019,Independent Domination in Bipartite Cubic Graphs,https://doi.org/10.1007/s00373-019-02043-0
+OpenAlex,26,https://openalex.org/W2173684163,2013,Independent Domination: Reductions from Circular- and Triad-Convex Bipartite Graphs to Convex Bipartite Graphs,https://doi.org/10.1007/978-3-642-38756-2_16
+OpenAlex,26,https://openalex.org/W2067689334,2013,Independent domination in subcubic bipartite graphs of girth at least six,https://doi.org/10.1016/j.dam.2013.08.035
+OpenAlex,26,https://openalex.org/W3085817308,2019,Independent Domination in Directed Graphs,https://doi.org/10.48550/arxiv.1909.05121
+OpenAlex,26,https://openalex.org/W2756163709,2017,Independent domination in subcubic graphs of girth at least six,https://doi.org/10.1016/j.disc.2017.08.025
+OpenAlex,26,https://openalex.org/W3157746251,2021,Independent domination in subcubic graphs,https://doi.org/10.1007/s10878-021-00743-z
+OpenAlex,26,https://openalex.org/W2288972009,2020,Independent domination versus weighted independent domination,https://doi.org/10.1016/j.ipl.2020.105914
+OpenAlex,26,https://openalex.org/W4309652817,2022,On independent domination of regular graphs,https://doi.org/10.1002/jgt.22912
+OpenAlex,26,https://openalex.org/W2017593566,2005,Satgraphs and independent domination. Part 1,https://doi.org/10.1016/j.tcs.2005.08.038
+OpenAlex,26,https://openalex.org/W7201966597,2026,A Degree Threshold for Independent Domination in Generalized Prisms,https://doi.org/10.48550/arxiv.2608.07956
+OpenAlex,26,https://openalex.org/W3136538932,2021,Independent Domination Subdivision in Graphs,https://doi.org/10.1007/s00373-020-02269-3
+OpenAlex,26,https://openalex.org/W2984462642,2019,Forcing Independent Domination Number of a Graph,https://doi.org/10.29020/nybg.ejpam.v12i4.3484
+OpenAlex,26,https://openalex.org/W2085459007,2005,A note on the independent domination number of subset graph,https://doi.org/10.1007/s10587-005-0042-9
+OpenAlex,26,https://openalex.org/W2058196189,2007,Independent domination in triangle-free graphs,https://doi.org/10.1016/j.disc.2007.07.010
+OpenAlex,26,https://openalex.org/W2084029063,2002,Independent domination and matchings in graphs,https://doi.org/10.1016/s0012-365x(02)00304-7
+OpenAlex,26,https://openalex.org/W4308724060,2022,Domination and Independent Domination in Extended Supergrid Graphs,https://doi.org/10.3390/a15110402
+OpenAlex,26,https://openalex.org/W352495130,2009,Independent Domination in Complementary Prisms.,
+OpenAlex,26,https://openalex.org/W7213473528,2026,Independent domination in central graphs,https://doi.org/10.48550/arxiv.2609.16357
+OpenAlex,26,https://openalex.org/W4308741679,2022,Independent domination of graphs with bounded maximum degree,https://doi.org/10.1016/j.jctb.2022.10.004
+OpenAlex,26,https://openalex.org/W4399879567,2024,Independent domination in the graph defined by two consecutive levels of the n-cube,https://doi.org/10.1016/j.dam.2024.05.028
+OpenAlex,26,https://openalex.org/W7248085511,2026,"Lean 4 formalization of ""Revisiting d-distance (independent) domination in trees and in bipartite graphs"" (arXiv:2508.12804v1)",
+OpenAlex,26,https://openalex.org/W2502941697,2013,Independent domination in finitely defined classes of graphs: Polynomial algorithms,https://doi.org/10.1016/j.dam.2013.08.030
+OpenAlex,26,https://openalex.org/W4399697421,2024,Independent domination versus packing in subcubic graphs,https://doi.org/10.1016/j.dam.2024.06.007
+OpenAlex,26,https://openalex.org/W3004945501,2020,On the Total Outer k-Independent Domination Number of Graphs,https://doi.org/10.3390/math8020194
+OpenAlex,26,https://openalex.org/W1990831313,2008,On the inapproximability of independent domination in 2P3 -free perfect graphs,https://doi.org/10.1016/j.tcs.2008.11.023
+OpenAlex,26,https://openalex.org/W7138471156,2026,A note on independent domination ratio of regular graphs,https://doi.org/10.1016/j.disc.2026.115106
+OpenAlex,26,https://openalex.org/W4367680209,2023,A tight bound for independent domination of cubic graphs without 4‐cycles,https://doi.org/10.1002/jgt.22968
+OpenAlex,26,https://openalex.org/W4406474586,2024,Independent Domination in Claw-Free Cubic Graphs,https://doi.org/10.53941/ams.2024.100003
+zbMATH,9,5703759,2010,Forcing matching numbers of fullerene graphs,10.1016/j.dam.2009.10.013
+zbMATH,9,1656028,2001,Unique maximum matching algorithms,10.1006/jagm.2001.1167
+zbMATH,9,6484843,2015,On graphs with a unique perfect matching,10.1007/s00373-014-1463-8
+zbMATH,9,6631049,1999,Unique maximum matching algorithms,10.1145/301250.301273
+zbMATH,9,900176560,2014,A short proof of Kotzig's theorem,
+zbMATH,10,1376202,1999,Ear decompositions of matching covered graphs,10.1007/s004930050051
+zbMATH,10,6340180,2014,Matching covered graphs with three removable classes,
+zbMATH,10,7808717,2024,Perfect matchings. A theory of matching covered graphs,10.1007/978-3-031-47504-7
+zbMATH,10,7158245,2020,On essentially 4-edge-connected cubic bricks,10.37236/8594
+zbMATH,10,8031925,2025,Claw-free minimal matching covered graphs,10.1016/j.dam.2025.02.045
+zbMATH,10,5702008,2010,A lower bound on the number of removable ears of 1-extendable graphs,10.1016/j.disc.2009.10.024
+zbMATH,10,7574700,2022,Bicritical graphs without removable edges,10.1016/j.dam.2022.04.026
+zbMATH,10,7835148,2024,Removable edges in claw-free bricks,10.1007/s00373-024-02769-6
+zbMATH,10,7948534,2025,Removable edges in near-bipartite bricks,10.1002/jgt.23173
+zbMATH,10,8125578,2026,Wheel-like bricks and minimal matching covered graphs,10.1002/jgt.23288
+zbMATH,10,902592641,2024,Planar wheel-like bricks,
+zbMATH,10,8005226,2025,Independent removable edges in cubic bricks,10.37236/12540
+zbMATH,10,8270170,2026,\(b\)-invariant edges in near-bipartite bricks,10.1002/jgt.70078
+zbMATH,10,902613477,2024,Cubic bricks that every b-invariant edge is forcing,
+zbMATH,10,8244273,2026,Cubic vertices of minimal matching covered graphs,10.1016/j.dam.2026.07.009
+zbMATH,10,6257558,2013,Removable edges in near-bricks,
+zbMATH,10,7826713,2024,Removable edges in Halin graphs,10.1016/j.dam.2024.01.030
+zbMATH,10,7914878,2024,A note on removable edges in near-bricks,10.46298/dmtcs.11747
+zbMATH,10,903133840,2026,Bricks in which every removable edge is solitary,
+zbMATH,10,903305315,2026,On minimal elementary graphs,
+zbMATH,10,903091929,2026,Near-bipartite bricks in which every b-invariant edge is a forcing edge,
+zbMATH,10,900524671,2022,Removable edges in cubic matching covered graphs,
+zbMATH,12,7883587,2021,The popular assignment problem: when cardinality is more important than popularity,10.1137/1.9781611977073.6
+zbMATH,13,5836565,2011,Matchability and \(k\)-maximal matchings,10.1016/j.dam.2010.09.006
+zbMATH,15,4002097,1986,Matching theory,
+zbMATH,15,5601600,2009,Matching theory,
+zbMATH,15,7195249,2020,Extendability and criticality in matching theory,10.1007/s00373-020-02139-y
+zbMATH,15,6863588,2016,Matchings,
+zbMATH,15,867631,1991,Matching extension and connectivity in graphs. II,
+zbMATH,15,1652821,2001,Balanced network flows. IV: Duality and structure theory.,10.1002/net.1013
+zbMATH,15,5916932,2011,Factors and factorizations of graphs. Proof techniques in factor theory,10.1007/978-3-642-21919-1
+zbMATH,15,5180235,2007,Generating bricks,10.1016/j.jctb.2007.01.002
+zbMATH,15,932562,1996,An application of matching theory of edge-colourings,10.1016/0012-365X(96)89437-4
+zbMATH,15,4185652,1988,On a theorem of König on bipartite graphs,
+zbMATH,15,5540924,2008,Ear decompositions in combed graphs,
+zbMATH,15,6477831,2005,An \(O(VE)\) algorithm for ear decompositions of matching-covered graphs,10.1145/1103963.1103969
+zbMATH,15,6354853,2005,An \(O(VE)\) algorithm for ear decompositions of matching-covered graphs,
+zbMATH,15,6340180,2014,Matching covered graphs with three removable classes,
+zbMATH,15,5702008,2010,A lower bound on the number of removable ears of 1-extendable graphs,10.1016/j.disc.2009.10.024
+zbMATH,15,6453005,2014,The numbers of perfect matching in three types of 3-regular graphs,
+zbMATH,15,7808717,2024,Perfect matchings. A theory of matching covered graphs,10.1007/978-3-031-47504-7
+zbMATH,15,7835148,2024,Removable edges in claw-free bricks,10.1007/s00373-024-02769-6
+zbMATH,15,21745,1991,A new assignment model and its algorithms,
+zbMATH,15,1659320,2001,On generalizations of matching-covered graphs,10.1006/eujc.2001.0505
+zbMATH,15,7473089,2022,On the expected number of perfect matchings in cubic planar graphs,10.5565/PUBLMAT6612213
+zbMATH,15,8005226,2025,Independent removable edges in cubic bricks,10.37236/12540
+zbMATH,15,223447,1993,Gadget classification,10.1007/BF01195327
+zbMATH,15,7948534,2025,Removable edges in near-bipartite bricks,10.1002/jgt.23173
+zbMATH,15,637289,1994,Efficient algorithms for computing the matching and chromatic polynomials for series-parallel graphs,
+zbMATH,15,8125578,2026,Wheel-like bricks and minimal matching covered graphs,10.1002/jgt.23288
+zbMATH,15,903305315,2026,On minimal elementary graphs,
+zbMATH,15,7826713,2024,Removable edges in Halin graphs,10.1016/j.dam.2024.01.030
+zbMATH,15,7561375,2018,Planar maximum matching: towards a parallel algorithm,10.4230/LIPIcs.ISAAC.2018.21
+zbMATH,15,7290408,2020,Antifactors of regular bipartite graphs,10.23638/DMTCS-22-1-16
+zbMATH,19,6541329,2016,Anti-forcing numbers of perfect matchings of graphs,10.1016/j.dam.2015.08.024
+zbMATH,19,6687856,2017,Anti-forcing spectra of perfect matchings of graphs,10.1007/s10878-015-9986-3
+zbMATH,19,6715553,2017,Extremal anti-forcing numbers of perfect matchings of graphs,10.1016/j.dam.2017.02.024
+zbMATH,19,7574735,2022,Some novel minimax results for perfect matchings of hexagonal systems,10.1016/j.dam.2022.06.017
+zbMATH,19,7483885,2022,Relations between global forcing number and maximum anti-forcing number of a graph,10.1016/j.dam.2022.01.010
+zbMATH,19,7529359,2022,Continuous forcing spectrum of regular hexagonal polyhexes,10.1016/j.amc.2022.127058
+zbMATH,19,8284135,2027,Excluded conformal minors of Birkhoff-von Neumann graphs with equal global forcing number and maximum anti-forcing number,10.1016/j.dam.2026.08.028
+zbMATH,19,6991610,2017,Tight upper bound on the maximum anti-forcing numbers of graphs,
+zbMATH,19,6872578,2018,Forcing and anti-forcing edges in bipartite graphs,10.1016/j.dam.2018.03.027
+zbMATH,19,903290021,2026,On the Complexity of Forcing and Anti-Forcing Parameters of Graphs,
+zbMATH,19,903139625,2026,Hardness of Forcing Unique Perfect Matchings in Bipartite Graphs of Maximum Degree 3,
+zbMATH,20,5836565,2011,Matchability and \(k\)-maximal matchings,10.1016/j.dam.2010.09.006
+zbMATH,21,5836565,2011,Matchability and \(k\)-maximal matchings,10.1016/j.dam.2010.09.006
+zbMATH,22,4075120,1988,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,10.1080/16073606.1988.9632153
+zbMATH,22,3696521,1980,Generating all maximal independent sets: NP-hardness and polynomial-time algorithms,10.1137/0209042
+zbMATH,22,957383,1996,A finiteness theorem for maximal independent sets,10.1007/BF01858464
+zbMATH,22,6061,1990,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,10.1007/s10853-006-0518-5
+zbMATH,22,902916136,2025,On the number of maximal independent sets and maximal induced bipartite subgraphs in $K_4$-free graphs,
+zbMATH,22,6882079,2018,Blocker size via matching minors,10.1016/j.disc.2018.04.004
+zbMATH,22,8144531,2024,"Quantum algorithms for graph coloring and other partitioning, covering, and packing problems",10.4230/LIPIcs.ICALP.2024.69
+zbMATH,22,1632043,2001,VISOR: Vast independence system optimization routine,
+zbMATH,26,8249847,2026,A note on independent domination in almost-regular graphs,10.22049/cco.2026.31146.2756
+zbMATH,26,7074936,2019,Independent domination in bipartite cubic graphs,10.1007/s00373-019-02043-0
+zbMATH,26,844146,1995,Distance independent domination in graphs,
+zbMATH,26,2083664,2004,Maximum sizes of graphs with given domination parameters,10.1016/j.disc.2003.07.010
+zbMATH,26,5953311,2010,Domination in intuitionistic fuzzy graphs,
+zbMATH,26,5917555,2010,Domination in hypergraphs. II. New directions,
+zbMATH,26,7490323,2022,An improved upper bound on the independent domination number in cubic graphs of girth at least six,10.1007/s00373-021-02446-y
+zbMATH,26,6057328,2012,Independent domination on tree convex bipartite graphs,10.1007/978-3-642-29700-7_12
+zbMATH,26,6797434,2018,Independent domination in subcubic graphs of girth at least six,10.1016/j.disc.2017.08.025
+zbMATH,26,6225379,2013,Independent domination in complementary prisms,
+zbMATH,26,7473261,2022,Independent domination in subcubic graphs,10.1007/s10878-021-00743-z
+zbMATH,26,6344106,2014,Independent domination in subcubic bipartite graphs of girth at least six,10.1016/j.dam.2013.08.035
+zbMATH,26,7077022,2019,On independent domination in planar cubic graphs,10.7151/dmgt.2105
+zbMATH,26,64304,1992,Some Nordhaus-Gaddum-type results,10.1002/jgt.3190160305
+zbMATH,26,7745215,2021,Domination versus independent domination in regular graphs,10.1002/jgt.22711
+zbMATH,26,7649347,2023,On \(\alpha\)-excellent graphs,10.1007/s40840-022-01456-0
+zbMATH,26,5541028,2008,Global alliances and independent domination in some classes of graphs,
+zbMATH,26,8027995,2025,Augmenting graphs to partition their vertices into a total dominating set and an independent dominating set,10.7494/OpMath.2025.45.2.179
+zbMATH,26,1018517,1997,Gallai-type theorems and domination parameters,10.1016/S0012-365X(97)00231-8
+zbMATH,26,6279069,2013,Independent domination: reductions from circular- and triad-convex bipartite graphs to convex bipartite graphs,10.1007/978-3-642-38756-2_16
+zbMATH,26,8171160,2026,Revisiting \(d\)-distance (independent) domination in trees and in bipartite graphs,10.1016/j.disc.2025.114972
+zbMATH,26,5492407,2008,The independent domination number of maximal triangle-free graphs,
+zbMATH,26,6813629,2017,On the complexity of some bondage problems in graphs,
+zbMATH,26,6738536,2017,A note on the independent domination number versus the domination number in bipartite graphs.,10.21136/CMJ.2017.0068-16
+zbMATH,26,7919023,2024,Independent domination in the graph defined by two consecutive levels of the \(n\)-cube,10.1016/j.dam.2024.05.028
+zbMATH,26,8281236,2027,Algorithmic complexity of three domination subdivision number problems in graphs,10.22049/cco.2025.29896.2213
+zbMATH,26,6445938,2015,On secure domination in graphs,10.1016/j.ipl.2015.05.006
+zbMATH,26,8296782,2026,Note on bipartite domination in outerplanar graphs.,10.61091/ars168-04
+zbMATH,26,7384323,2019,On the complexity of some hop domination parameters,10.5614/ejgta.2019.7.1.6
+zbMATH,26,2066780,2003,The bottleneck independent domination on the classes of bipartite graphs and block graphs.,10.1016/S0020-0255(03)00182-8
+arXiv,2,http://arxiv.org/abs/2512.19356v1,2025,On the number of maximal independent sets and maximal induced bipartite subgraphs in $K_4$-free graphs,
+arXiv,2,http://arxiv.org/abs/1606.06263v1,2016,Blocker size via matching minors,
+arXiv,5,http://arxiv.org/abs/1402.0949v1,2014,A short proof of Kotzig's theorem,
+arXiv,5,http://arxiv.org/abs/1901.07028v2,2019,Constrained path-finding and structure from acyclicity,

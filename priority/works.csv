@@ -1,0 +1,279 @@
+queries,id,year,title,link,pdf,indexed_abstract,terms
+1 2 3 4 10 29 32,W2103599375,2010,Matchability and k -maximal matchings,https://doi.org/10.1016/j.dam.2010.09.006,,False,
+1 2 4 6 10,W7138909063,2026,Finding One Local Optimum Is Easy—but What About Two?,https://doi.org/10.1609/aaai.v40i43.41029,,True,
+1 2 3 4,W7159583225,2026,Extremal graphs for average size of maximal matchings in bicyclic graphs,https://doi.org/10.48550/arxiv.2604.28033,https://arxiv.org/pdf/2604.28033,True,matchings
+1 2,W2026622138,2007,Bilateral matching with Latin squares,https://doi.org/10.1016/j.jmateco.2006.10.001,,False,
+1 2 4 19 22 33,W7241607568,2026,Edge Dominating Set is NP-complete on Chordal Graphs,https://doi.org/10.48550/arxiv.2611.37170,https://arxiv.org/pdf/2611.37170,True,manlove
+1 2 4,W4413452259,2025,Maximal matchings in multiple ring networks with shared link,https://doi.org/10.5592/co/ccd.2024.11,https://doi.org/10.5592/co/ccd.2024.11,True,matching matchings
+1 2 22 33,W1973053550,2014,On vertex independence number of uniform hypergraphs,https://doi.org/10.2478/ausi-2014-0022,https://www.sciendo.com/pdf/10.2478/ausi-2014-0022,True,
+1 2 3,W7252632223,2026,Analogical Reasoning Between Concept Lattices for Safety-Critical Knowledge Transfer,https://doi.org/10.48550/arxiv.2612.25564,https://arxiv.org/pdf/2612.25564,True,matching
+1 2,W2009996267,2011,Link scheduling in multi-transmit-receive wireless networks,https://doi.org/10.1109/lcn.2011.6115187,,True,
+1 2,W4229001186,2022,Differentially Private Simple Linear Regression,https://doi.org/10.2478/popets-2022-0041,,True,
+1 2 10,W1533301948,2002,"Exponential Speedup of Fixed-Parameter Algorithms on K 3,3-Minor-Free or K 5-Minor-Free Graphs",https://doi.org/10.1007/3-540-36136-7_24,,False,
+1 2,W4323050894,2023,Properties of Concurrent Algorithms that Allow Asynchrony,https://doi.org/10.48550/arxiv.2302.14834,https://arxiv.org/pdf/2302.14834,True,
+1 2,W787096304,2012,Studying Network Optimization in the Context of Self-Stabilization,https://doi.org/10.7936/k7ht2mjj,https://openscholarship.wustl.edu/context/cse_research/article/1087/viewcontent/WUCSE_2012_62.pdf,True,
+1 2,W3119389798,2021,Refined notions of parameterized enumeration kernels with applications to matching cut enumeration,https://doi.org/10.1016/j.jcss.2021.07.005,https://www.sciencedirect.com/science/article/pii/S0022000021000696/pdf,True,matching
+3,W1518546215,1997,"Algorithms for enumerating all perfect, maximum and maximal matchings in bipartite graphs",https://doi.org/10.1007/3-540-63890-3_11,,False,
+3,W7225038100,2026,Counts of maximal matchings in a graph need not be log-concave,https://doi.org/10.5281/zenodo.23861938,https://hexagonmath.org/pdf/2611.00863,True,inclusion-maximal matchings
+3,W7133230185,2023,A Combinatorial Algorithm for Approximating the Optimal Transport in the Parallel and MPC Settings,https://doi.org/10.52202/075280-0948,,True,
+3 4,W2811238923,2018,Maximal Independent Sets and Maximal Matchings in Series-Parallel and Related Graph Classes,https://doi.org/10.4230/lipics.aofa.2018.18,https://drops.dagstuhl.de/storage/00lipics/lipics-vol110-aofa2018/LIPIcs.AofA.2018.18/LIPIcs.AofA.2018.18.pdf,True,matchings
+3,W15767173,2013,Algorithms for Grid Graphs in the MapReduce Model,https://digitalcommons.unl.edu/computerscidiss/66,https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1082&context=computerscidiss,True,matching
+3,W3208305809,2021,An Improved Scheduling Algorithm for Traveling Tournament Problem with Maximum Trip Length Two,https://doi.org/10.4230/oasics.atmos.2021.16,https://drops.dagstuhl.de/storage/01oasics/oasics-vol096-atmos2021/OASIcs.ATMOS.2021.16/OASIcs.ATMOS.2021.16.pdf,True,
+3 4,W2238378032,2015,Counting maximal matchings in linear polymers,https://doi.org/10.26493/1855-3974.851.167,https://amc-journal.eu/index.php/amc/article/download/851/913,True,matching matchings
+3,W4410013534,2025,"Abundant Neighborhoods, Two‐Sided Markets, and Maximal Matchings",https://doi.org/10.1002/nav.22265,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/nav.22265,True,matching matchings matchings: rank‐maximal
+3,W7166843019,2026,Proceedings of the ACM Symposium on Principles of Distributed Computing,https://doi.org/10.1145/3796701,,True,matching
+3 4,W3119312460,2021,A Breezing Proof of the KMW Bound,https://doi.org/10.1137/1.9781611976472.21,,True,matching matchings
+3,W4411178596,2025,Optimal message-passing with noisy beeps,https://doi.org/10.1007/s00446-025-00488-6,https://link.springer.com/content/pdf/10.1007/s00446-025-00488-6.pdf,True,matching
+3,W4386790344,2021,Thai variable-length question classification for e-commerce platform using machine learning with topic modeling feature,https://doi.org/10.58837/chula.the.2021.119,http://cuir.car.chula.ac.th/bitstream/123456789/79929/1/6278510623.pdf,True,
+3 4,W4380874761,2023,Optimal Message-Passing with Noisy Beeps,https://doi.org/10.1145/3583668.3594594,https://dl.acm.org/doi/pdf/10.1145/3583668.3594594,True,matching
+3,W7161241833,2026,Distributed Approximate Maximum Matching and Minimum Vertex Cover via Generalized Graph Decomposition,https://doi.org/10.1145/3796701.3815909,,True,matching
+3,W7248817660,2026,Stochastic Matchings and Maximality,https://doi.org/10.48550/arxiv.2612.09257,https://arxiv.org/pdf/2612.09257,True,$\textit{maximal}$ bipartite matching matchings
+3,W7239413113,2026,TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming,https://doi.org/10.48550/arxiv.2611.31233,https://arxiv.org/pdf/2611.31233,True,
+3,W2531751807,2015,Exploratory designs of unconditionally secure distributed oblivious transfer protocols,https://doi.org/10.25903/7pe1-pq97,https://researchonline.jcu.edu.au/43771/1/43771-corniaux-2016-thesis.pdf,True,
+3,W2949415775,2013,Distributed Connectivity Decomposition,https://doi.org/10.48550/arxiv.1311.5317,https://arxiv.org/pdf/1311.5317,True,
+3,W7117962874,2024,Decoding Agc1 deficiency: bioinformatics approaches to unveil the functional implications of Slc25a12 on the transcriptome and epigenome,https://doi.org/10.48676/unibo/amsdottorato/11300,https://amsdottorato.unibo.it/id/eprint/11300/1/Balboni_Nicola_tesi.pdf,True,
+4,W3120953703,2021,An Auction Algorithm for Bipartite Matching in Streaming and Massively Parallel Computation Models,https://doi.org/10.1137/1.9781611976472.18,,True,bipartite matching matchings
+4,W4296396242,2025,On the Randomized Locality of Matching Problems in Regular Graphs,https://doi.org/10.4230/lipics.disc.2025.40,,True,matching matching:
+4,W7167831175,2026,"On the Assadi Liu Tarjan Auction Algorithm for Bipartite Matching: Simplification, Alternative Analysis, and Hard Instance",https://doi.org/10.4230/lipics.esa.2026.120,https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.120/LIPIcs.ESA.2026.120.pdf,True,augmenting bipartite iterations/maximal matching matchings
+4,W3511569,2012,RateOptimal scheduling schemes for asynchronous InputQueued packet switches,https://doi.org/10.1145/2425248.2425274,,True,
+4,W2121996784,2003,Video clip retrieval by maximal matching and optimal matching in graph theory,https://doi.org/10.1109/icme.2003.1220918,,True,bipartite matching
+4,W2730115778,2017,An Out-of-Order Load-Store Queue for Spatial Computing,https://doi.org/10.1109/fccm.2017.26,,True,
+4,W4386523714,2023,On the conformability of regular line graphs,https://doi.org/10.1051/ro/2023140,https://www.rairo-ro.org/articles/ro/pdf/2023/05/ro230152.pdf,True,
+4,W2993998591,2015,A Graph Partitioning Model of Congressional Redistricting,https://scholar.rose-hulman.edu/cgi/viewcontent.cgi?article=1031&context=rhumj,,True,
+4,W4386716270,2023,An improved partition merging algorithm to account for maximum waiting time in carpools,https://doi.org/10.54254/2755-2721/6/20230389,https://www.ewadirect.com/proceedings/ace/article/view/2571/pdf,True,matching
+4,W2404033570,2002,CHARACTERIZATION OF GENERIC PROPERTIES OF LINEAR STRUCTURED SYSTEMS FOR EFFICIENT COMPUTATIONS,https://dml.cz/handle/10338.dmlcz/135483,https://dml.cz/bitstream/handle/10338.dmlcz/135483/Kybernetika_38-2002-5_2.pdf,True,
+4,W3011297607,1992,Fast optimal parallel algorithms for maximal matching in sparse graphs,https://escholarship.org/uc/item/3zk6d29x,,True,matchings
+4,W4404433607,2024,MSO Sets and MTES for Dummies,https://doi.org/10.4230/oasics.dx.2024.13,https://drops.dagstuhl.de/storage/01oasics/oasics-vol125-dx2024/OASIcs.DX.2024.13/OASIcs.DX.2024.13.pdf,True,
+4,W2146750584,2006,Database support for matching: limitations and opportunities,https://doi.org/10.1145/1142473.1142484,https://dl.acm.org/doi/pdf/10.1145/1142473.1142484,True,graph-matching matching
+4,W2098365623,2010,CLUSTERING GENE EXPRESSION DATA USING AN EFFECTIVE DISSIMILARITY MEASURE1,https://doi.org/10.2316/journal.210.2010.1.210-1014,https://actapress.com/pdfviewer.aspx?paperID=41484,True,
+4,W2065074947,2005,On uniform k-partition problems,https://doi.org/10.1016/j.dam.2005.02.013,https://www.sciencedirect.com/science/article/pii/S0166218X05000892/pdf,False,
+4,W4408296978,2025,Trees maximizing the number of almost-perfect matchings,https://doi.org/10.2298/aadm230824006c,http://www.doiserbia.nb.rs/ft.aspx?id=1452-86302500006C,True,matchings
+4,W7222929369,2026,Improved Pass Complexity for Semi-Streaming Matching in General Graphs via Budgeted Price Approach,https://doi.org/10.48550/arxiv.2610.22718,https://arxiv.org/pdf/2610.22718,True,augmenting-path-based bipartite matching
+4,W4304192499,2021,Technical Report: Using Static Analysis to Compute Benefit of Tolerating Consistency,https://doi.org/10.48550/arxiv.2108.09418,https://arxiv.org/pdf/2108.09418,True,
+4,W1010805699,2001,ON^|^ldquo;MINIMAL LINK CONDITION EFFECTS^|^rdquo;,https://doi.org/10.9793/elsj1984.18.378,https://www.jstage.jst.go.jp/article/elsj1984/18/2/18_2_378/_pdf,True,matching maximal
+4,W2407068241,2016,A matrix-algebraic formulation of distributed-memory maximal cardinality matching algorithms in bipartite graphs,https://doi.org/10.1016/j.parco.2016.05.007,https://www.sciencedirect.com/science/article/am/pii/S0167819116300370,False,
+4,W2949586253,2015,Optimal Dynamic Distributed MIS,https://doi.org/10.48550/arxiv.1507.04330,https://arxiv.org/pdf/1507.04330,True,
+4,W4313463306,2023,Analyzing Program Transitions to Compute Benefit of Tolerating Consistency Violation Faults,https://doi.org/10.1145/3571306.3571391,https://dl.acm.org/doi/pdf/10.1145/3571306.3571391?download=true,True,
+4,W3175157312,2021,Differentially Private Algorithms for Graphs Under Continual Observation,https://doi.org/10.4230/lipics.esa.2021.42,https://drops.dagstuhl.de/storage/00lipics/lipics-vol204-esa2021/LIPIcs.ESA.2021.42/LIPIcs.ESA.2021.42.pdf,True,matching
+4,W3216570687,2021,High-Level Synthesis of Dynamically Scheduled Circuits,https://doi.org/10.5075/epfl-thesis-7211,https://infoscience.epfl.ch/record/287473/files/EPFL_TH7211.pdf,True,
+4,W3160385022,2022,Time- and Query-optimal Quantum Algorithms Based on Decision Trees,https://doi.org/10.1145/3519269,,True,bipartite bipartiteness matching
+4,W2949363820,2020,Maximal Independent Sets and Maximal Matchings in Series-Parallel and Related Graph Classes,https://doi.org/10.37236/8683,https://www.combinatorics.org/ojs/index.php/eljc/article/download/v27i1p5/pdf,True,matchings
+4,W7167675026,2026,Energy-Efficient Aggregation and Minimum-Degree Spanning Trees in Radio Networks,https://doi.org/10.1145/3816782.3819229,,True,
+4,W2337692797,2016,Exact and Inexact Methods for Graph Similarity in Structural Pattern RecognitionPhD thesis of Vincenzo Carletti.,https://hal.science/tel-01311047v1,https://hal.science/tel-01311047/file/These-Vincenzo-Carletti-2016.pdf,True,graphmatching matching
+4,W1595087073,2009,The Diagnostic Challenge Competition: Probabilistic Techniques for Fault Diagnosis in Electrical Power Systems,https://doi.org/10.1184/r1/6711110,https://ntrs.nasa.gov/api/citations/20100024258/downloads/20100024258.pdf,True,
+4,W7225844861,2026,Maximality and stability in matching markets,https://doi.org/10.26481/dis.20261207vt,https://cris.maastrichtuniversity.nl/files/327576826/c9443.pdf,True,
+4,W2951254008,2016,New Deterministic Approximation Algorithms for Fully Dynamic Matching,https://doi.org/10.48550/arxiv.1604.05765,https://arxiv.org/pdf/1604.05765,True,bipartite matching
+4,W2146851396,2010,Edge coloring BIBDS and constructing MOELRs,https://doi.org/10.37099/mtu.dc.etds/202,https://digitalcommons.mtu.edu/cgi/viewcontent.cgi?article=1201&context=etds,True,augmenting matchings
+5,W1484842588,2008,Strongly Maximal Matchings in Infinite Graphs,https://doi.org/10.37236/860,https://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1r136/pdf,True,$w$-maximal matching
+5,W4281900381,2022,Strongly maximal matchings and strongly minimal covers,https://doi.org/10.48550/arxiv.2206.02576,https://arxiv.org/pdf/2206.02576,True,
+5,W2170962268,2014,$$b$$ b -Coloring is NP-hard on Co-bipartite Graphs and Polytime Solvable on Tree-Cographs,https://doi.org/10.1007/s00453-014-9921-5,,False,
+5,W4416364429,2026,Counterexamples to Conjectures on Strong Maximality and Minimality,https://doi.org/10.37236/14948,https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i2p11/pdf,True,matchings
+5,W2076891803,2008,Menger’s theorem for infinite graphs,https://doi.org/10.1007/s00222-008-0157-3,,False,
+5,W4404988233,2026,The Aharoni–Korman conjecture is false,https://doi.org/10.1007/s11856-026-2940-5,https://link.springer.com/content/pdf/10.1007/s11856-026-2940-5.pdf,True,
+5,W4310437251,2022,The Lovász-Cherkassky theorem in countable graphs,https://doi.org/10.1016/j.jctb.2022.11.001,,True,
+5,W2528378291,2016,On subgroups and Schreier graphs of finitely generated groups,https://doi.org/10.13097/archive-ouverte/unige:87976,https://access.archive-ouverte.unige.ch/access/metadata/508af692-2825-4ccd-9640-6451a2a80c8b/download,True,
+5,W7167218338,2026,The structure of FAC posets and the Aharoni--Korman conjecture,https://doi.org/10.48550/arxiv.2607.02500,https://arxiv.org/pdf/2607.02500,True,
+6 24,W2888394449,2019,Detecting strong cliques,https://doi.org/10.1016/j.disc.2019.06.010,https://www.sciencedirect.com/science/article/pii/S0012365X19302067/pdf,False,
+6,W7223769478,2023,"Quantum Algorithms for Graph Coloring and other Partitioning, Covering, and Packing Problems",https://doi.org/10.48550/arxiv.2311.08042,https://drops.dagstuhl.de/storage/00lipics/lipics-vol297-icalp2024/LIPIcs.ICALP.2024.69/LIPIcs.ICALP.2024.69.pdf,True,
+6,W2105135751,2014,Hitting All Maximal Independent Sets of a Bipartite Graph,https://doi.org/10.1007/s00453-013-9847-3,,False,
+6 7 18 19 32 34,W7167092877,2026,Optimal b-Colourings and Fall Colourings in $H$-Free Graphs,https://doi.org/10.4230/lipics.wg.2026.2,https://drops.dagstuhl.de/storage/00lipics/lipics-vol376-wg2026/LIPIcs.WG.2026.2/LIPIcs.WG.2026.2.pdf,True,
+6 7 19 24,W2077326803,2013,Independent domination in graphs: A survey and recent results,https://doi.org/10.1016/j.disc.2012.11.031,https://www.sciencedirect.com/science/article/pii/S0012365X13000083/pdf,False,
+6,W2900138580,2017,Homogeneous sets in graphs and hypergraphs,https://doi.org/10.5287/ora-rda0a9pnd,https://ora.ox.ac.uk/objects/uuid:23a05b21-773b-4bf9-8776-1bd4b10c3c34/files/m51fe9298d497d4fba312d426f1c75761,True,matching minor-matching
+7 9 25 32,W1798700822,2001,Generalized maximal independence parameters for trees,http://research.library.mun.ca/1287/3/Mercer_John.pdf,https://memorial.scholaris.ca/bitstreams/fbcb1ecf-6cc3-4d2b-8308-0c939c0c6fa7/download,True,bipartite k-maximal k-maximality
+9,W10677382,1985,Minimum maximal graphs with forbidden subgraphs,https://dml.cz/handle/10338.dmlcz/128710,https://dml.cz/bitstream/handle/10338.dmlcz/128710/MathSlov_35-1985-1_11.pdf,True,matching
+10,W2550114399,2007,Structure Analysis of Some Generalizations of Matchings and Matroids Under Algorithmic Aspects,http://kups.ub.uni-koeln.de/2113/1/MeineDiss.pdf,https://kups.ub.uni-koeln.de/2113/1/MeineDiss.pdf,True,matching matchings
+10,W4413655369,2025,A Dynamic Matching Approach of Manufacturing Tasks and Resources in Industrial Internet Platform,https://doi.org/10.1145/3749566.3749573,https://dl.acm.org/doi/pdf/10.1145/3749566.3749573,True,matching
+10,W2973239615,2019,A Fuzzy Selection Compressive Sampling Matching Pursuit Algorithm for its Practical Application,https://doi.org/10.1109/access.2019.2941725,https://ieeexplore.ieee.org/ielx7/6287639/8600701/08842550.pdf,True,matching
+10,W7118817531,2026,Generating Diverse TSP Tours via a Combination of Graph Pointer Network and Dispersion,https://doi.org/10.48550/arxiv.2601.01132,https://arxiv.org/pdf/2601.01132,True,
+10,W2097576162,2013,I/O-efficient planar range skyline and attrition priority queues,https://doi.org/10.1145/2463664.2465225,,True,matching
+10,W7236541430,2025,Rethinking and Improving Autoformalization: Towards a Faithful Metric and a Dependency Retrieval-based Approach,https://proceedings.iclr.cc/paper_files/paper/2025/hash/d630537fc4402cfa3ebbc7450a0cac91-Abstract-Conference.html,https://proceedings.iclr.cc/paper_files/paper/2025/file/d630537fc4402cfa3ebbc7450a0cac91-Paper-Conference.pdf,True,augmenting
+10,W4406746269,2025,A Framework for the Design of Efficient Diversification Algorithms for Packing and Covering Problems,https://doi.org/10.48550/arxiv.2501.12261,https://arxiv.org/pdf/2501.12261,True,
+10 19,W7215075114,2026,Dummy Agents in Allocation Mechanisms: Is Clearinghouse Manipulation Possible?,https://doi.org/10.2139/ssrn.7543808,https://doi.org/10.2139/ssrn.7543808,False,
+10,W2769754405,2017,Fully Convolutional Network and Region Proposal for Instance Identification with Egocentric Vision,https://doi.org/10.1109/iccvw.2017.281,,True,
+10,W2985763446,2019,Formation of a Copper(II)–Tyrosyl Complex at the Active Site of Lytic Polysaccharide Monooxygenases Following Oxidation by H2O2,https://doi.org/10.1021/jacs.9b09833,https://pubs.acs.org/doi/pdf/10.1021/jacs.9b09833,True,
+10,W4402961821,2024,ML-SemReg: Boosting Point Cloud Registration with Multi-level Semantic Consistency,https://doi.org/10.1007/978-3-031-72784-9_2,,False,
+10,W7167716088,2026,A generalised cross-ratio and limits of local heights,https://doi.org/10.48550/arxiv.2607.06477,https://arxiv.org/pdf/2607.06477,True,
+10,W4415313786,2025,Permutation-Invariant Spectral Learning via Dyson Diffusion,https://doi.org/10.48550/arxiv.2510.08535,https://arxiv.org/pdf/2510.08535,True,
+10,W1635111306,2011,On Making Directed Graphs Eulerian,https://doi.org/10.48550/arxiv.1101.4283,https://arxiv.org/pdf/1101.4283,True,matching
+10,W7250227495,2026,Tight Approximation Bounds for Clock Auctions,https://doi.org/10.48550/arxiv.2612.15114,https://arxiv.org/pdf/2612.15114,True,matching
+10,W7203878852,2026,"SIGMA: Symmetry-aware, Intelligent, Geometric, Multi-faced Adaptive Traffic Control for Reliable Intelligent Transportation Systems",https://doi.org/10.48550/arxiv.2608.18263,https://arxiv.org/pdf/2608.18263,True,
+10,W2419150289,2010,Genome Rearrangements: Structural Inference and Functional Consequences,https://doi.org/10.20381/ruor-13298,https://ruor.uottawa.ca/bitstreams/18a77e4c-c1a5-449f-8d37-73b6b4867824/download,True,
+10,W3167034228,2021,From Independent Sets and Vertex Colorings to Isotropic Spaces and Isotropic Decompositions: Another Bridge between Graphs and Alternating Matrix Spaces,https://doi.org/10.1137/19m1299128,,True,bipartite matchings
+10,W2607566495,2017,Temporal Action Localization by Structured Maximal Sums,https://doi.org/10.1109/cvpr.2017.342,,True,
+10,W2066063175,2013,A study in facial regions saliency: a fuzzy measure approach,https://doi.org/10.1007/s00500-013-1064-0,https://link.springer.com/content/pdf/10.1007/s00500-013-1064-0.pdf,True,
+10,W2090511017,2009,Maximal and minimal representations of gapped and non-gapped motifs of a string,https://doi.org/10.1016/j.tcs.2009.07.015,https://www.sciencedirect.com/science/article/pii/S0304397509004769/pdf,False,
+10,W3089866190,2020,Refined Analysis of Asymptotically-Optimal Kinodynamic Planning in the State-Cost Space,https://doi.org/10.1109/icra40945.2020.9197236,,True,
+10,W1511764930,2004,MAXIMAL SETS OF FACTORS,https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/173,https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/173/152,True,
+10,W2091071112,2004,Distributed suffix trees,https://doi.org/10.1016/j.jda.2004.08.004,https://www.sciencedirect.com/science/article/pii/S1570866704000516/pdf,False,
+10,W2095418989,2009,Private information via the Unruh effect,https://doi.org/10.1088/1126-6708/2009/08/074,https://iopscience.iop.org/article/10.1088/1126-6708/2009/08/074/pdf,False,
+10,W2967322466,2020,The index of Lie poset algebras,https://doi.org/10.1016/j.jcta.2020.105331,,False,
+10,W2132446289,2009,Source-language entailment modeling for translating unknown terms,https://doi.org/10.3115/1690219.1690257,https://dl.acm.org/doi/pdf/10.5555/1690219.1690257,True,
+10,W4312226092,2022,A Cantor–Bernstein theorem for infinite matroids,https://doi.org/10.4310/joc.2023.v14.n2.a5,,True,
+10,W3085974363,2020,On a linking property of infinite matroids,https://arxiv.org/pdf/2009.08439.pdf,,True,
+10,W4385767993,2023,Diverse Approximations for Monotone Submodular Maximization Problems with a Matroid Constraint,https://doi.org/10.24963/ijcai.2023/617,https://www.ijcai.org/proceedings/2023/0617.pdf,True,
+10,W7240036986,2026,Approximating Minimum Two-Edge-Connected Spanning Subgraphs of Cubic Graphs in Quadratic and Near-Linear Time,https://doi.org/10.5281/zenodo.24559797,https://zenodo.org/records/24559798/files/2ECSS.pdf,True,
+10,W4394770144,2024,LLaMA-LoRA Neural Prompt Engineering: A Deep Tuning Framework for Automatically Generating Chinese Text Logical Reasoning Thinking Chains,https://doi.org/10.1162/dint_a_00251,https://direct.mit.edu/dint/article-pdf/doi/10.1162/dint_a_00251/2362108/dint_a_00251.pdf,True,
+10,W2542517113,2016,A Coupled Hidden Markov Random Field model for simultaneous face clustering and tracking in videos,https://doi.org/10.1016/j.patcog.2016.10.022,https://www.sciencedirect.com/science/article/am/pii/S0031320316303387,False,
+10,W7212124059,2026,Time-Frequency Geometric Cross-Attention for Chunked Vision-Language-Action Models,https://doi.org/10.48550/arxiv.2609.09925,https://arxiv.org/pdf/2609.09925,True,
+10,W4414857771,2025,"Maximum Biclique for Star 1,2,3 -free and Bounded Bimodularwidth Twin-free Bipartite Graphs $\star$",https://doi.org/10.48550/arxiv.2510.04621,https://arxiv.org/pdf/2510.04621,True,biclique bipartite
+10,W2285879236,1999,"An implementation study of flow algorithms in unit capacity, undirected networks",http://hdl.handle.net/1721.1/80628,https://dspace.mit.edu/bitstream/1721.1/80628/2/46894154-MIT.pdf,True,
+10,W2766043538,2017,An uncertain model-based approach for identifying dynamic protein complexes in uncertain protein-protein interaction networks,https://doi.org/10.1186/s12864-017-4131-6,https://bmcgenomics.biomedcentral.com/track/pdf/10.1186/s12864-017-4131-6,True,
+10,W2038534735,1999,Bounded Stable Sets: Polytopes and Colorings,https://doi.org/10.1137/s089548019630978x,,True,
+10,W3043232031,2020,Parameterized Verification of Systems with Global Synchronization and Guards,https://doi.org/10.1007/978-3-030-53288-8_15,https://link.springer.com/content/pdf/10.1007%2F978-3-030-53288-8_15.pdf,True,
+10,W4413361392,2025,Finding Near-Optimal Maximum Set of Disjoint $k$-Cliques in Real-World Social Networks,https://doi.org/10.1109/icde65448.2025.00248,,True,
+10,W3120790515,2022,Wasserstein Barycenters Are NP-Hard to Compute,https://doi.org/10.1137/21m1390062,,True,
+10,W4402289115,2024,Evolutionary Multi-objective Diversity Optimization,https://doi.org/10.1007/978-3-031-70085-9_8,,False,
+10,W2414619114,2013,Scalable Mining of Large Graphs and Its Applications,https://figshare.com/articles/thesis/Scalable_Mining_of_Large_Graphs_and_Its_Applications/10923188,https://ndownloader.figshare.com/files/19419950,True,
+10,W4386430795,2023,Optimization of Columnar NoSQL Data Warehouse Model with Clarans Clustering Algorithm,https://doi.org/10.31577/cai_2023_3_762,https://www.cai.sk/ojs/index.php/cai/article/download/2023_3_762/1238,True,
+10,W7172403567,2026,Clinical application of deep learning-based measurement of glomerular morphometry in IgAN,https://doi.org/10.3389/fimmu.2026.1910367,https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2026.1910367/pdf,True,
+10,W4402879579,2024,Few-Shot Classification Based on Sparse Dictionary Meta-Learning,https://doi.org/10.3390/math12192992,https://www.mdpi.com/2227-7390/12/19/2992/pdf?version=1727333282,True,
+10,W4416558409,2025,Similarity-Based Retrieval over Homomorphic Encryption,https://doi.org/10.1007/978-3-032-10759-6_1,,True,
+10,W3174344191,2021,SSE and SSD: Page-Efficient Searchable Symmetric Encryption,https://doi.org/10.1007/978-3-030-84252-9_6,,False,
+10,W4415334882,2025,On the sensitivity of CDAWG-grammars,https://doi.org/10.48550/arxiv.2503.02415,https://arxiv.org/pdf/2503.02415,True,
+10,W1976756212,2012,Wavelet trees: A survey,https://doi.org/10.2298/csis110606004m,http://www.doiserbia.nb.rs/ft.aspx?id=1820-02141200004M,True,
+10,W7223234713,2026,Accelerated primal-dual dynamics and algorithms for strongly convex-concave bilinear saddle point problems,https://doi.org/10.48550/arxiv.2610.29723,https://arxiv.org/pdf/2610.29723,True,
+10,W7248879288,2026,Certified Bounds for KL-Constrained Robust Optimal Transport via $ε$-Contamination Sets,https://doi.org/10.48550/arxiv.2612.11935,https://arxiv.org/pdf/2612.11935,True,
+10,W1966109511,2015,On the termination of some biclique operators on multipartite graphs,https://doi.org/10.1016/j.dam.2015.02.006,https://www.sciencedirect.com/science/article/pii/S0166218X15000621/pdf,False,
+10,W4401700153,2024,Sparse Integer Programming Is Fixed-Parameter Tractable,https://doi.org/10.1287/moor.2023.0162,,True,
+10,W7154358519,2026,BoxTuning: Directly Injecting the Object Box for Multimodal Model Fine-Tuning,https://doi.org/10.48550/arxiv.2604.11136,https://arxiv.org/pdf/2604.11136,True,
+10,W7167909460,2026,"Entropy, Inhibition and Memory in Balanced Spiking Reservoirs",https://doi.org/10.3390/e28070784,https://www.mdpi.com/1099-4300/28/7/784/pdf?version=1783687174,True,
+10,W7152063240,2024,Learning Hierarchical Models from Demonstrations for Deliberate Planning and Acting,https://doi.org/10.70675/fb7e8a69z7edez4142z9e20z74d8f17c6cc9,,True,
+10,W2767771467,2017,Metabolic and Performance Effects of Yerba Mate on Well-trained Cyclists,https://doi.org/10.1249/mss.0000000000001482,,True,submaximal
+10,W2791345332,2018,A systematic review of approaches to modelling lower limb muscle forces during gait: Applicability to clinical gait analyses,https://doi.org/10.1016/j.gaitpost.2018.02.005,,False,
+10,W1969661839,1997,A reflection on call-by-value,https://doi.org/10.1145/267959.269968,https://dl.acm.org/doi/pdf/10.1145/267959.269968,True,
+10,W1517854288,1989,Concept learning from examples : Theoretical foundations,https://repository.tilburguniversity.edu/bitstreams/bc602cd1-b468-453e-9024-52f91c09d6eb/download,https://pure.uvt.nl/ws/portalfiles/portal/5297211/FPAVLPJ5613560.pdf,True,
+10,W7155102416,2026,ConforNets: Latents-Based Conformational Control in OpenFold3,https://doi.org/10.48550/arxiv.2604.18559,https://pmc.ncbi.nlm.nih.gov/articles/PMC13131846/pdf/nihpp-2604.18559v1.pdf,True,
+10,W2962761061,2017,Unsupervised Joint Mining of Deep Features and Image Labels for Large-Scale Radiology Image Categorization and Scene Recognition,https://doi.org/10.1109/wacv.2017.116,,True,
+10,W3154641364,2021,"eIF5A hypusination, boosted by dietary spermidine, protects from premature brain aging and mitochondrial dysfunction",https://doi.org/10.1016/j.celrep.2021.108941,https://www.cell.com/article/S2211124721002552/pdf,True,
+10,W7221644440,2026,Sm3+-Doped Y2Ge2O7 Orange-Red Phosphor Prepared via the Sol–Gel Method for Multimodal Applications: A Study of of the Effect of Dopant Concentration on Structural and Optical Properties,https://doi.org/10.1021/acsomega.6c05178,https://pubs.acs.org/acsodf/article-pdf/doi/10.1021/acsomega.6c05178/68840249/acsomega.6c05178.pdf,True,
+10,W2624164732,2017,Insight in Information : from Abstract to Anomaly,https://dspace.library.uu.nl/handle/1874/349106,https://dspace.library.uu.nl/server/api/core/bitstreams/edb9a413-729b-4d64-98ce-d50120b8e2d2/content,True,
+10,W2968968085,2019,Learning in Low Data Regimes for Image and Video Understanding,https://doi.org/10.15168/11572_368728,https://iris.unitn.it/bitstream/11572/368728/2/Thesis_22.pdf,True,
+10,W7144290144,2012,Finding homogeneous collections of dense subgraphs using constraint-based data mining approaches,https://doi.org/10.70675/a50e454ez6289z444cz8363ze1fe581ec2de,,True,
+10,W4300716125,2022,Semi-supervised learning for visual relation annotation,https://doi.org/10.32657/10356/161913,,True,
+10,W3215496870,2021,SCP-Tree: Finding Multiple Nearest Parking Spots With Minimal Group Travel Cost,https://doi.org/10.1109/access.2021.3131229,https://ieeexplore.ieee.org/ielx7/6287639/6514899/09627897.pdf,True,
+10,W7164188344,2026,Coarsening at random for spatial transcriptomics: identifiability conditions for cell-type deconvolution,https://doi.org/10.5281/zenodo.20422883,https://zenodo.org/records/20422884/files/spatial-coarsening.pdf,True,
+10,W2757922331,2015,Data parallel algebraic multigrid,http://hdl.handle.net/2142/72802,https://www.ideals.illinois.edu/items/72991/bitstreams/193137/data.pdf,True,
+10,W4416037001,2025,Multilingual Prompting for Improving LLM Generation Diversity,https://doi.org/10.18653/v1/2025.emnlp-main.324,https://aclanthology.org/2025.emnlp-main.324.pdf,True,
+10,W2473774524,2013,Interpreting and Answering Keyword Queries using Web Knowledge Bases,http://hdl.handle.net/10012/7728,https://uwspace.uwaterloo.ca/bitstream/10012/7728/1/Pound_Jeffrey.pdf,True,
+10,W7240285546,2015,Autonomous multi-robot topological spatial cognition,https://avesis.bogazici.edu.tr/advisingTheses/details/0e4e1957-cad5-4b3a-8dad-e2f89d9cf729/oai,https://avesis.bogazici.edu.tr/file?id=2ff6f9e7-f704-4ad7-9f0e-ff93816d6dc1,True,
+10,W7250226549,2026,"A Two-Sided Gap Theorem for Magic-Depth-Two Circuits with Unentangled Resource States, and a Sign Obstruction for Entangled Cubic Preparations",https://doi.org/10.5281/zenodo.24992201,https://zenodo.org/records/24992202/files/manuscript.pdf,True,
+10,W7172395969,2026,An Identifiability Theory of Masked Prediction: Mode Blindness and Mask Schedules,https://doi.org/10.48550/arxiv.2608.01383,https://arxiv.org/pdf/2608.01383,True,
+10,W3041711039,2020,"Impact of Whole Body Electromyostimulation on Velocity, Power and Body Composition in Postmenopausal Women: A Randomized Controlled Trial",https://doi.org/10.3390/ijerph17144982,https://www.mdpi.com/1660-4601/17/14/4982/pdf,True,
+10,W2284495606,2015,Discovering Reliable Communities In Uncertain Graphs,http://rave.ohiolink.edu/etdc/view?acc_num=kent1426814395,https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=kent1426814395&disposition=inline,True,
+10,W7213334172,2026,Synthetic Nearest Neighbors: Extending Synthetic Controls for Matrix Completion with Missing Not at Random Data,https://doi.org/10.48550/arxiv.2609.13586,https://arxiv.org/pdf/2609.13586,True,
+10,W7240324749,2019,Network flows with conflict constraints,https://avesis.bogazici.edu.tr/advisingTheses/details/12df42cd-6024-40ae-ba5f-86bd6b8de070/oai,https://avesis.bogazici.edu.tr/file?id=72cdb834-18e9-4b5d-813f-a11f7d102765,True,
+10,W4417248105,2025,Higher-Order Color Voronoi Diagrams and the Colorful Clarkson-Shor Framework,https://doi.org/10.4230/lipics.socg.2025.12,https://drops.dagstuhl.de/storage/00lipics/lipics-vol332-socg2025/LIPIcs.SoCG.2025.12/LIPIcs.SoCG.2025.12.pdf,True,
+10,W4389286406,2023,Brain-Inspired Machine Intelligence: A Survey of Neurobiologically-Plausible Credit Assignment,https://doi.org/10.31219/osf.io/xukqf,https://osf.io/xukqf/download,True,
+10,W4400909495,2024,SACH: Significant-Attributed Community Search in Heterogeneous Information Networks,https://doi.org/10.1109/icde60146.2024.00254,,True,
+10,W7160872176,2026,Breakdown of adiabatic scaling and noise-induced functional synchronization in deeply quiescent excitable systems,https://doi.org/10.1063/5.0341643,https://pubs.aip.org/aip/cha/article-pdf/doi/10.1063/5.0341643/21167295/103119_1_5.0341643.pdf,True,
+10,W2899631759,2018,Construction and Quality Evaluation of Heterogeneous Hierarchical Topic Models,https://doi.org/10.48550/arxiv.1811.02820,https://arxiv.org/pdf/1811.02820,True,
+10,W2624979842,2015,Label Propagation for Hypergraph Partitioning,https://doi.org/10.5445/ir/1000063440,,True,
+10 19,W3196339742,2008,Wide and fault diameters of Cartesian graph bundles,https://dk.um.si/IzpisGradiva.php?id=49381,,True,
+10,W2615724062,2007,The efficient market hypothesis through the eyes of an artificial technical analyst,https://nbn-resolving.org/urn:nbn:de:gbv:8-diss-21219,https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00002154/d2121.pdf,True,
+10,W4414651213,2025,SYNOSIS: Image Synthesis Pipeline for Machine Vision in Metal Surface Inspection,https://doi.org/10.3390/s25196016,,True,
+10,W2102277539,2010,Inferring Best Strategies from the Aggregation of Information from Multiple Agents: The Cultural Approach,http://hdl.handle.net/2099.1/11319,,True,
+10,W7147026375,2016,Approches bayésiennes non paramétriques et apprentissage de dictionnaire pour les problèmes inverses en traitement d'image,https://doi.org/10.70675/393e2e51zb1ecz4f84z9141za231e3a44dbe,,True,
+10,W7223383493,2026,Multi-Token Prediction and Alternative Tokenization Improve Learning Latent Multi-Hop Graph Search at Scale,https://doi.org/10.48550/arxiv.2610.31439,https://arxiv.org/pdf/2610.31439,True,
+10,W7252408938,2026,No Finite Reversible Entanglement-Generating Set for Three-Qubit Pure States,https://doi.org/10.48550/arxiv.2612.22293,https://arxiv.org/pdf/2612.22293,True,bipartite
+10,W4414169498,2025,Mysterious triality and the exceptional symmetry of loop spaces,https://doi.org/10.1007/s11005-025-01977-2,,False,
+10,W4395039747,2024,Dose–Response Modelling of Resistance Exercise Across Outcome Domains in Strength and Conditioning: A Meta-analysis,https://doi.org/10.1007/s40279-024-02006-3,https://link.springer.com/content/pdf/10.1007/s40279-024-02006-3.pdf,True,
+10,W4309879537,2022,On the computation of equilibria in monotone and potential stochastic hierarchical games,https://doi.org/10.1007/s10107-022-01897-2,,False,
+12 23,W7248162334,2026,Salvador on almost-bipartite graphs,https://hexagonmath.org/2612.00716,https://hexagonmath.org/pdf/2612.00716,True,augmenting bipartite matching
+12 23,W2947846483,2020,Bounding and approximating minimum maximal matchings in regular graphs,https://doi.org/10.1016/j.disc.2020.112243,,False,
+12 23,W1562017546,2005,A Tight Analysis of the Maximal Matching Heuristic,https://doi.org/10.1007/11533719_71,,False,
+12 13 23,W2754758920,2017,On two extensions of equimatchable graphs,https://doi.org/10.1016/j.disopt.2017.08.002,https://www.sciencedirect.com/science/article/pii/S1572528616301438/pdf,False,
+12 18 23 32,W3147336403,2021,Algorithmic aspects of upper edge domination,https://doi.org/10.1016/j.tcs.2021.03.038,,False,
+12 23,W4360832445,2023,Critical Relaxed-Stable Matchings with Ties in the Many-to-Many Setting,https://doi.org/10.48550/arxiv.2303.12325,https://arxiv.org/pdf/2303.12325,True,bipartite matching
+12 23,W2133670222,2009,Approximation algorithms for covering problems in dense graphs,https://dipot.ulb.ac.be/dspace/bitstream/2013/210359/1/393cc780-ca7e-49a0-bec1-773668d285c6.txt,https://dipot.ulb.ac.be/dspace/bitstream/2013/210359/1/393cc780-ca7e-49a0-bec1-773668d285c6.txt,True,matching
+12 23,W4372620530,2022,Uncertain Measure and its Application in Minimum Weighted Maximal Matching Problem,https://doi.org/10.22130/scma.2022.552238.1098,https://scma.maragheh.ac.ir/article_253577_d415653e8c7c8c5effb73a1b0ff70287.pdf,True,matching
+12 13 23,W4306406274,2023,Smallest maximal matchings of graphs,https://doi.org/10.15672/hujms.1095437,https://dergipark.org.tr/en/download/article-file/2340757,True,matching matchings
+12 23,W3035052232,2017,On the Approximation Method and the P versus NP Problem,https://doi.org/10.48550/arxiv.1708.03486,https://arxiv.org/pdf/1708.03486,True,
+12 23,W2184540354,2015,Maximal assortative matching for complex network graphs,https://doi.org/10.1016/j.jksuci.2015.10.004,https://www.sciencedirect.com/science/article/pii/S1319157815001238/pdf,True,matching
+12 23,W2133312780,2003,Approximability results for stable marriage problems with ties,https://doi.org/10.1016/s0304-3975(03)00321-9,https://www.sciencedirect.com/science/article/pii/S0304397503003219/pdf,False,
+12 23,W3162327319,2021,Maximally Satisfying Lower Quotas in the Hospitals/Residents Problem with Ties,https://doi.org/10.4230/lipics.stacs.2022.31,https://drops.dagstuhl.de/storage/00lipics/lipics-vol219-stacs2022/LIPIcs.STACS.2022.31/LIPIcs.STACS.2022.31.pdf,True,matching matchings
+12 23,W7117988080,2026,"Price Competition in Linear Fisher Markets: Stability, Equilibrium and Personalization",https://doi.org/10.1007/978-3-032-08560-3_8,,False,
+13,W2884274930,2021,Triangle‐free equimatchable graphs,https://doi.org/10.1002/jgt.22750,,True,equimatchable matchings nonbipartite
+13,W2460958546,2018,Equimatchable claw-free graphs,https://doi.org/10.1016/j.disc.2018.06.043,https://www.sciencedirect.com/science/article/pii/S0012365X18302140/pdf,False,
+13,W4402705845,2024,Characterization of Equimatchable Even-Regular Graphs,https://doi.org/10.48550/arxiv.2408.15552,https://arxiv.org/pdf/2408.15552,True,equimatchable
+13,W2953974932,2015,Impartial Intersection Restriction Games,https://doi.org/10.22215/etd/2015-11045,https://repository.library.carleton.ca/downloads/hh63sw547,True,matching
+13,W2561003901,2016,Some extremal and structural problems in graph theory,https://scholarcommons.sc.edu/etd/3753,https://scholarcommons.sc.edu/cgi/viewcontent.cgi?article=4766&context=etd,True,matchings
+14,W2169124940,1989,Expanding graphs and the average-case analysis of algorithms for matchings and related problems,https://doi.org/10.1145/73007.73060,https://dl.acm.org/doi/pdf/10.1145/73007.73060,True,augmenting bipartite matching matchings non-bipartite
+14,W2142702167,1994,Average-case analysis of algorithms for matchings and related problems,https://doi.org/10.1145/195613.195663,https://dl.acm.org/doi/pdf/10.1145/195613.195663,True,augmenting augmenting-path bipartite matching matchings
+14,W4309955167,2022,Worst-Case to Expander-Case Reductions,https://doi.org/10.4230/lipics.itcs.2023.1,https://drops.dagstuhl.de/storage/00lipics/lipics-vol251-itcs2023/LIPIcs.ITCS.2023.1/LIPIcs.ITCS.2023.1.pdf,True,matching
+14,W2043262092,1993,Fast parallel matching in expander graphs,https://doi.org/10.1145/165231.166107,https://dl.acm.org/doi/pdf/10.1145/165231.166107,True,bipartite matching
+14 16,W7213234188,2026,Maximum Matching on Regular Nonbipartite Graphs,https://doi.org/10.48550/arxiv.2609.14126,https://arxiv.org/pdf/2609.14126,True,augmenting bipartite matching non-bipartite nonbipartite
+14,W2735449077,2018,Fully polynomial FPT algorithms for some classes of bounded clique-width graphs,https://doi.org/10.1137/1.9781611975031.176,https://epubs.siam.org/doi/pdf/10.1137/1.9781611975031.176,True,matching
+14,W2565562138,2003,Evolutionary Algorithms and the Maximum Matching Problem,https://doi.org/10.17877/de290r-5774,,True,augmenting bipartite matching
+14,W1537382387,2004,Searching Randomly for Maximum Matchings,https://doi.org/10.17877/de290r-15362,https://eldorado.tu-dortmund.de/bitstreams/879e767a-f79b-4400-8002-6c614b5aad8a/download,True,augmenting matching
+14,W2949142592,2019,Fully Polynomial FPT Algorithms for Some Classes of Bounded Clique-width Graphs,https://doi.org/10.1145/3310228,,True,matching
+14,W3173768286,2021,Beating the Folklore Algorithm for Dynamic Matching,https://doi.org/10.4230/lipics.itcs.2022.111,https://drops.dagstuhl.de/storage/00lipics/lipics-vol215-itcs2022/LIPIcs.ITCS.2022.111/LIPIcs.ITCS.2022.111.pdf,True,bipartite matching
+14 15,W7212338178,2015,O utrzymywaniu dwudzielnych skojarzeń online za pomocą ścieżek powiększających,https://repozytorium.uw.edu.pl//handle/item/1407,http://repozytorium.uw.edu.pl/bitstreams/5d234db7-3bfe-4cf7-8dbc-babd64fe7271/download,True,augmenting bipartite matching matchings
+16,W1963707128,1980,On maximal independent sets of vertices in claw-free graphs,https://doi.org/10.1016/0095-8956(80)90074-x,https://www.sciencedirect.com/science/article/pii/009589568090074X/pdf,False,
+16,W2783336934,2020,Online maximum matching with recourse,https://doi.org/10.1007/s10878-020-00641-w,,True,matching
+16,W3115625065,2020,The use of a pruned modular decomposition for Maximum Matching algorithms on some graph classes,https://doi.org/10.1016/j.dam.2020.12.018,https://www.sciencedirect.com/science/article/pii/S0166218X20305333/pdf,False,
+16,W3005016500,2018,The Use of a Pruned Modular Decomposition for Maximum Matching Algorithms on Some Graph Classes,https://doi.org/10.4230/lipics.isaac.2018.6,https://drops.dagstuhl.de/storage/00lipics/lipics-vol123-isaac2018/LIPIcs.ISAAC.2018.6/LIPIcs.ISAAC.2018.6.pdf,True,matching matchings
+16,W2953251822,2018,The use of a pruned modular decomposition for Maximum Matching algorithms on some graph classes,https://hal.science/hal-01955985,https://hal.archives-ouvertes.fr/hal-01955985/file/mod-ext-matching.pdf,True,matching matchings
+16,W2394937873,2014,An Approximation Algorithm for the Stable Marriage Problem with Ties and Incomplete Lists,https://tigerprints.clemson.edu/all_dissertations/1615,https://open.clemson.edu/cgi/viewcontent.cgi?article=2616&context=all_dissertations,True,bipartite matching matchings
+16,W2805026693,2018,On the approximability of the stable marriage problem with one-sided ties,https://doi.org/10.48550/arxiv.1805.05391,https://arxiv.org/pdf/1805.05391,True,matching matchings
+16,W2196164983,2013,Extremal problems for labelling of graphs and distance in digraphs,http://hdl.handle.net/2142/45527,https://www.ideals.illinois.edu/items/45509/bitstreams/134822/data.pdf,True,
+16,W7150742719,2020,Online computation beyond standard models,https://doi.org/10.70675/09c6b43dzd511z4bccz957ez939beb960300,,True,
+17,W2119042505,1997,Using maximality and minimality conditions to construct inequality chains,https://doi.org/10.1016/s0012-365x(96)00356-1,https://www.sciencedirect.com/science/article/pii/S0012365X96003561/pdf,False,
+18,W2030628018,2004,Combined super-/substring and super-/subsequence problems,https://doi.org/10.1016/s0304-3975(04)00090-8,https://www.sciencedirect.com/science/article/pii/S0304397504000908/pdf,False,
+18 32,W2810141563,2018,Aspects of upper defensive alliances,https://doi.org/10.1016/j.dam.2018.05.061,,False,
+18 32,W2981213845,2019,"Domination chain: Characterisation, classical complexity, parameterised complexity and approximability",https://doi.org/10.1016/j.dam.2019.10.005,,False,
+18 32,W3165111159,2025,Parameterized complexity of locally minimal defensive alliances,https://doi.org/10.1016/j.dam.2025.05.001,,False,
+18 32,W2897335006,2021,On the complexity of solution extension of optimization problems,https://doi.org/10.1016/j.tcs.2021.10.017,,False,
+19,W2125010663,2014,"Free riding and participation in large scale, multi-hospital kidney exchange",https://doi.org/10.3982/te1357,https://onlinelibrary.wiley.com/doi/pdfdirect/10.3982/TE1357,True,matchings
+19,W2166983590,2011,"Individual rationality and participation in large scale, multi-hospital kidney exchange",https://doi.org/10.1145/1993574.1993625,,True,
+19,W1538391249,2011,"Individual Rationality and Participation in Large Scale, Multi-Hospital Kidney Exchange",https://doi.org/10.3386/w16720,https://doi.org/10.3386/w16720,True,
+19,W1977557143,2003,An inequality for polymatroid functions and its applications,https://doi.org/10.1016/s0166-218x(02)00455-9,https://www.sciencedirect.com/science/article/pii/S0166218X02004559/pdf,False,
+20,W2027960705,1993,On the depth of combinatorial optimization problems,https://doi.org/10.1016/0166-218x(93)90003-7,https://www.sciencedirect.com/science/article/pii/0166218X93900037/pdf,False,
+20,W4404531707,2024,Multi-Label Feature Selection with Feature–Label Subgraph Association and Graph Representation Learning,https://doi.org/10.3390/e26110992,https://www.mdpi.com/1099-4300/26/11/992/pdf?version=1731916698,True,
+21,W7225393441,2026,Minimum-Cost $k$-Arborescence Packing in $\tilde O(km+k^4 n)$ Time,https://doi.org/10.48550/arxiv.2611.08256,https://arxiv.org/pdf/2611.08256,True,augmenting
+21,W7223731075,2022,Sublinear-Round Parallel Matroid Intersection,https://doi.org/10.4230/lipics.icalp.2022.25,https://drops.dagstuhl.de/storage/00lipics/lipics-vol229-icalp2022/LIPIcs.ICALP.2022.25/LIPIcs.ICALP.2022.25.pdf,True,augmenting
+21,W7106228543,2025,Beyond Uncertainty Sets: Leveraging Optimal Transport to Extend Conformal Predictive Distributions to Multivariate Settings,https://doi.org/10.48550/arxiv.2511.15146,https://arxiv.org/pdf/2511.15146,True,matching
+21,W2950905676,2019,Approximation algorithms in combinatorial scientific computing,https://doi.org/10.1017/s0962492919000035,,True,-matching matching
+22,W4414971692,2025,The R(1)W(1) Communication Model for Self-Stabilizing Distributed Algorithms,https://doi.org/10.48550/arxiv.2510.04644,https://arxiv.org/pdf/2510.04644,True,matching
+22,W2155807153,2011,Comparison of Bayesian Clustering and Edge Detection Methods for Inferring Boundaries in Landscape Genetics,https://doi.org/10.3390/ijms12020865,https://www.mdpi.com/1422-0067/12/2/865/pdf?version=1403141337,True,
+22,W4403663231,2024,Generalized Independence Test,https://doi.org/10.48550/arxiv.2409.07745,https://arxiv.org/pdf/2409.07745,True,
+24,W2562794389,2016,On the Sizes of Maximal Independent Sets of Cylindrical Grid Graphs,https://doi.org/10.5540/tema.2016.017.03.0367,,True,
+25,W2053303140,1990,GENERALISED MAXIMAL INDEPENDENCE PARAMETERS FOR PATHS AND CYCLES,https://doi.org/10.1080/16073606.1990.9631607,,True,k-maximal
+26,W7252313236,2019,Independence number of maximal planar graphs,https://zbmath.org/7962775,,False,
+26,W4401397802,2024,Independence Number and Maximal Chromatic Polynomials of Connected Graphs,https://doi.org/10.1007/s00373-024-02824-2,,False,
+26,W2965330813,2019,"The Independence Number of the Birkhoff Polytope Graph, and Applications to Maximally Recoverable Codes",https://doi.org/10.1137/18m1205856,,True,bipartite
+26,W2744400745,2017,"The Independence Number of the Birkhoff Polytope Graph, and Applications to Maximally Recoverable Codes",https://doi.org/10.1109/focs.2017.31,,True,bipartite
+26,W4407998293,2025,The minimum number of maximal independent sets in graphs with given order and independence number,https://doi.org/10.1016/j.dam.2025.02.027,,False,
+26,W4297060651,2022,On disjoint maximum and maximal independent sets in graphs and inverse independence number,https://doi.org/10.1142/s1793830922501658,,True,
+26,W7248780922,2024,Independence number and connectivity of maximal connected domination vertex critical graphs,https://doi.org/10.22049/cco.2023.28629.1639,,False,
+26,W4292424343,2019,"Inequalities of Independence Number, Clique Number and Connectivity of Maximal Connected Domination Critical Graphs",https://doi.org/10.48550/arxiv.1906.07619,https://arxiv.org/pdf/1906.07619,True,
+26,W2380924508,2011,Maximal signless Laplacian spectral radius of bicyclic graphs with given independence number,http://hdsfdxzkb.xml-journal.net/en/article/id/24590,,True,
+26,W7250715910,2026,"Verification code for ""The independence number and maximal independent sets of triangular grid graphs""",https://doi.org/10.5281/zenodo.25139576,,True,
+27,W2246364945,1995,Generalizing NP-completeness proofs for bipartite graphs and chordal graphs,https://open.clemson.edu/arv_dissertations/1682,,True,
+28,W1484841927,1998,Minimaximal and maximinimal optimisation problems : a partial order-based approach,https://ethos.bl.uk/OrderDetails.do?uin=uk.bl.ethos.264259,,True,minimaximal
+32,W2000838329,1999,The b-chromatic number of a graph,https://doi.org/10.1016/s0166-218x(98)00146-2,https://www.sciencedirect.com/science/article/pii/S0166218X98001462/pdf,False,
+32,W1818012002,2002,On the b-Chromatic Number of Graphs,https://doi.org/10.1007/3-540-36379-3_27,,False,
+32,W1525726608,2006,edge dominating set: Efficient Enumeration-Based Exact Algorithms,https://doi.org/10.1007/11847250_13,,False,
+32,W2043166964,2007,On the b-continuity property of graphs,https://doi.org/10.1016/j.dam.2007.04.011,,False,
+32 34,W7106560745,2025,Total b-chromatic Colouring of Graphs,https://doi.org/10.1016/j.procs.2025.10.332,,True,
+32,W2613719104,2012,b-coloring of some bipartite graphs,https://hal.science/hal-00764253,,True,bipartite
+32,W2416495215,2016,A probabilistic study of generalized solution concepts in satisfiability testing and constraint programming,https://doi.org/10.1016/j.tcs.2016.04.041,https://www.sciencedirect.com/science/article/pii/S0304397516302201/pdf,False,
+32,W2071463666,2001,On the Hardness of Approximating Some NP-optimization Problems Related to Minimum Linear Ordering Problem,https://doi.org/10.1051/ita:2001121,,True,minimaximal
+32,W4210554953,2022,Globally minimal defensive alliances,https://doi.org/10.1016/j.ipl.2022.106253,,False,
+32,W1604147646,2000,On the Hardness of Approximating Some NP-Optimization Problems Related to Minimum Linear Ordering Problem,https://doi.org/10.1007/3-540-44929-9_15,,False,
+32,W3127887006,2021,Parameterized Complexity of Locally Minimal Defensive Alliances,https://doi.org/10.1007/978-3-030-67899-9_11,,False,
+32,W2077427081,2013,The b-domatic number of a graph,https://doi.org/10.7151/dmgt.1709,https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1709,True,
+32,W4205206904,2021,Invited Talks,https://doi.org/10.1007/978-3-030-75242-2_1,,False,
+32,W7149007365,2019,Extension of NP Optimization Problems,https://doi.org/10.70675/f7dd3434zb39cz4cc8z9795z51c31a47c8cf,,True,
+32,W7125437692,2026,Globally minimal defensive alliances: A parameterized perspective,https://doi.org/10.1016/j.dam.2026.01.022,,False,
+32,W7128730991,2026,Parameterized Algorithms for Locally Minimal Defensive Alliance,https://doi.org/10.1007/978-3-032-17801-5_24,,False,
+32 34,W7252725517,2026,Algorithms for b-chromatic and total b-chromatic colourings in restricted graph classes,https://doi.org/10.5525/gla.thesis.86443,https://theses.gla.ac.uk/86443/3/2026MendozaGranadaPhD.pdf,True,
+33,W2898264679,2018,"An Annotated Glossary of Graph Theory Parameters, with Conjectures",https://doi.org/10.1007/978-3-319-97686-0_14,,False,
+34,W7163869906,2026,Improved bounds on the b-chromatic number using the independence and chromatic numbers,https://doi.org/10.2139/ssrn.7049401,,False,
+34,W3009061045,2023,b-Coloring Parameterized by Clique-Width,https://doi.org/10.1007/s00224-023-10132-0,https://link.springer.com/content/pdf/10.1007/s00224-023-10132-0.pdf,True,
+34,W4412700709,2025,On z-coloring and b∗ -coloring of graphs as improved variants of the b-coloring,https://doi.org/10.1016/j.dam.2025.07.036,,False,
+34,W4412227027,2023,Structural Parameterizations of b-Coloring,https://doi.org/10.4230/lipics.isaac.2023.40,https://drops.dagstuhl.de/storage/00lipics/lipics-vol283-isaac2023/LIPIcs.ISAAC.2023.40/LIPIcs.ISAAC.2023.40.pdf,True,
+34,W4417468089,2025,Finding $b$-colorings Using Feedback Edges,https://doi.org/10.4230/lipics.mfcs.2026.36,https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/LIPIcs.MFCS.2026.36/LIPIcs.MFCS.2026.36.pdf,True,
+34,W4318241249,2023,"A Comparison of the Grundy and b-Chromatic Number of $$K_{2,t}$$ -Free Graphs",https://doi.org/10.1007/s00373-023-02613-3,,False,
+34,W7172482864,2026,From b-Coloring to $b^*$-Coloring: Large Girth and Parameterized Complexity,https://doi.org/10.48550/arxiv.2608.03819,https://arxiv.org/pdf/2608.03819,True,
+34,W7202404333,2026,On ${\rm b}^{\ast}$-Coloring and $z$-Coloring of graphs with high girth,https://doi.org/10.48550/arxiv.2608.12069,https://arxiv.org/pdf/2608.12069,True,
+34,W7236698982,2026,Structural parameterizations of b-coloring,https://doi.org/10.1016/j.tcs.2026.116329,,True,

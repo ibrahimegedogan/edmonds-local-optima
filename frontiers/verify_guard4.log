@@ -1,0 +1,99 @@
+facts: n m maximum_degree girth degeneracy arboricity contains_K33 PM planar connected
+sign pattern [[1], [1]] NO 1356 3430 cadical195/g4 UNSAT
+sign pattern [[1], [1]] any 1352 3424 cadical195/g4 SAT
+sign pattern [[1], [1]] other 1352 3425 cadical195/g4 UNSAT
+sign pattern [[1], [1]] upper 1468 3920 cadical195/g4 UNSAT
+sign pattern [[1, 2], [1], [2]] NO 3334 8532 cadical195/g4 UNSAT
+sign pattern [[1, 2], [1], [2]] any 3322 8512 cadical195/g4 SAT
+sign pattern [[1, 2], [1], [2]] other 3322 8513 cadical195/g4 UNSAT
+sign pattern [[1, 2], [1], [2]] upper 3602 9746 cadical195/g4 UNSAT
+sign pattern [[1, 2], [1, 2], [1, 2], [1, 2]] NO 6162 15862 cadical195/g4 UNSAT
+sign pattern [[1, 2], [1, 2], [1, 2], [1, 2]] any 6146 15826 cadical195/g4 SAT
+sign pattern [[1, 2], [1, 2], [1, 2], [1, 2]] other 6146 15827 cadical195/g4 UNSAT
+sign pattern [[1, 2], [1, 2], [1, 2], [1, 2]] upper 6660 18121 cadical195/g4 UNSAT
+formula [[1], [-1]]
+one-sided facts (58, 217, 49, 4, 2, 2, False, True, False, True)
+one-sided k=4 1344 3394 cadical195/g4 UNSAT
+one-sided facts (175, 685, 161, 4, 2, 2, False, True, False, True)
+one-sided k=4 4152 10648 cadical195/g4 UNSAT
+formula [[1], [1]]
+one-sided facts (58, 217, 49, 4, 2, 2, False, True, False, True)
+one-sided k=4 1344 3394 cadical195/g4 SAT
+one-sided facts (175, 685, 161, 4, 2, 2, False, True, False, True)
+one-sided k=4 4152 10648 cadical195/g4 SAT
+formula [[1, 2], [-1], [-2]]
+one-sided facts (140, 543, 127, 4, 2, 2, False, True, False, True)
+one-sided k=4 3306 8452 cadical195/g4 UNSAT
+one-sided facts (601, 2384, 577, 4, 2, 2, False, True, False, True)
+one-sided k=4 14361 36995 cadical195/g4 UNSAT
+formula [[1, 2, 3], [-1, 2, -3]]
+one-sided facts (215, 842, 199, 4, 2, 2, False, True, False, True)
+one-sided k=4 5103 13089 cadical195/g4 SAT
+one-sided facts (1283, 5105, 1249, 4, 2, 2, False, True, False, True)
+one-sided k=4 30708 79188 cadical195/g4 SAT
+formula [[1, 2, 3], [-1], [-2], [-3]]
+one-sided facts (258, 1013, 241, 4, 2, 2, False, True, False, True)
+one-sided k=4 6132 15742 cadical195/g4 UNSAT
+one-sided facts (1283, 5107, 1249, 4, 2, 2, False, True, False, True)
+one-sided k=4 30714 79214 cadical195/g4 UNSAT
+formula [[1, 2], [1, -2], [-1, 2], [-1, -2]]
+one-sided facts (257, 1011, 241, 4, 2, 2, False, True, False, True)
+one-sided k=4 6114 15706 cadical195/g4 UNSAT
+one-sided facts (2221, 8853, 2177, 4, 2, 2, False, True, False, True)
+one-sided k=4 53208 137292 cadical195/g4 UNSAT
+direct lifts 14 422
+one-sided no tail facts (57, 215, 49, 4, 2, 2, False, True, False, True)
+one-sided no tail k=3 1213 2872 cadical195/g4 SAT
+ endpoints and cost ('p', 'c38', 4) non-default edges [('B', 'q'), ('x', 'a0'), ('s0', 'H'), ('b0', 'y'), ('t0.0', 'c4'), ('r4', 'f0'), ('G', 'c12'), ('r12', 'l0.0'), ('t0.1', 'c18'), ('r18', 'z0'), ('r38', 'l1.0'), ('b1', 'c45'), ('r45', 'z')]
+deleted G routes facts (58, 169, 14, 4, 2, 2, False, True, False, True)
+deleted G routes k=4 1199 2769 cadical195/g4 SAT
+ endpoints and cost ('tip', 'c19', 5) non-default edges [('G', 'q'), ('p', 'y'), ('B', 'f0'), ('t0.0', 'a0'), ('s0', 'H'), ('t0.1', 'c13'), ('r13', 'l0.0'), ('r19', 'z0'), ('b0', 'c27'), ('r27', 'l1.0'), ('b1', 'c44'), ('r44', 'z'), ('x', 'qtip')]
+early mask 0 facts (63, 288, 53, 4, 3, 3, False, True, False, True)
+early mask 0 k=4 1617 4367 cadical195/g4 SAT
+ endpoints and cost ('tip', 'c17', 5) non-default edges [('p', 'y'), ('B', 'q'), ('w0', 'A'), ('t0.1', 'a0'), ('s0', 'z0'), ('b0', 'h0'), ('b1', 'l1.0'), ('G', 'h1'), ('w', 'c0'), ('r0', 'z'), ('r17', 'H'), ('t0.0', 'c19'), ('r19', 'd0'), ('w1', 'c42'), ('r42', 'l0.0'), ('x', 'qtip')]
+early mask 1 facts (63, 289, 53, 4, 3, 3, False, True, False, True)
+early mask 1 k=4 1620 4380 cadical195/g4 UNSAT
+early mask 2 facts (63, 289, 54, 4, 3, 3, False, True, False, True)
+early mask 2 k=4 1620 4380 cadical195/g4 SAT
+ endpoints and cost ('tip', 'c33', 5) non-default edges [('p', 'y'), ('B', 'q'), ('w', 'A'), ('t0.1', 'a0'), ('s0', 'z0'), ('b0', 'h0'), ('b1', 'h1'), ('t0.0', 'c12'), ('r12', 'l0.0'), ('r33', 'H'), ('w0', 'c38'), ('r38', 'd0'), ('w1', 'c41'), ('r41', 'z'), ('G', 'c44'), ('r44', 'l1.0'), ('x', 'qtip')]
+early mask 3 facts (63, 290, 54, 4, 3, 3, False, True, False, True)
+early mask 3 k=4 1623 4393 cadical195/g4 UNSAT
+early mask 4 facts (63, 238, 53, 4, 2, 2, False, True, False, True)
+early mask 4 k=4 1467 3717 cadical195/g4 SAT
+ endpoints and cost ('r0', 'H', 5) non-default edges [('x', 'q'), ('p', 'y'), ('B', 'l0.0'), ('w0', 'A'), ('s0', 'a0'), ('b0', 'h0'), ('b1', 'h1'), ('w', 'c0'), ('G', 'c6'), ('r6', 'z0'), ('t0.0', 'c15'), ('r15', 'l1.0'), ('t0.1', 'c28'), ('r28', 'd0'), ('w1', 'c41'), ('r41', 'z'), ('tip', 'qtip')]
+early mask 5 facts (63, 239, 53, 4, 2, 2, False, True, False, True)
+early mask 5 k=4 1470 3730 cadical195/g4 SAT
+ endpoints and cost ('r33', 'a0', 5) non-default edges [('x', 'q'), ('p', 'y'), ('B', 'z0'), ('w1', 'A'), ('s0', 'H'), ('b0', 'h0'), ('b1', 'h1'), ('w', 'c2'), ('r2', 'l0.0'), ('t0.0', 'c14'), ('r14', 'l1.0'), ('t0.1', 'c21'), ('r21', 'z'), ('w0', 'c33'), ('G', 'c49'), ('r49', 'd0'), ('tip', 'qtip')]
+early mask 6 facts (63, 239, 54, 4, 2, 2, False, True, False, True)
+early mask 6 k=4 1470 3730 cadical195/g4 SAT
+ endpoints and cost ('r48', 'a0', 5) non-default edges [('x', 'q'), ('p', 'y'), ('B', 'z0'), ('w0', 'A'), ('s0', 'H'), ('b0', 'h0'), ('b1', 'h1'), ('w', 'c8'), ('r8', 'd0'), ('t0.0', 'c11'), ('r11', 'z'), ('G', 'c12'), ('r12', 'l0.0'), ('t0.1', 'c25'), ('r25', 'l1.0'), ('w1', 'c48'), ('tip', 'qtip')]
+early mask 7 facts (63, 240, 54, 4, 2, 2, False, True, False, True)
+early mask 7 k=4 1473 3743 cadical195/g4 SAT
+ endpoints and cost ('r16', 'h0', 5) non-default edges [('x', 'A'), ('p', 'H'), ('B', 'q'), ('s0', 'a0'), ('b0', 'y'), ('b1', 'h1'), ('G', 'c0'), ('r0', 'z'), ('w', 'c3'), ('r3', 'l0.0'), ('t0.0', 'c16'), ('t0.1', 'c26'), ('r26', 'z0'), ('w0', 'c39'), ('r39', 'd0'), ('w1', 'c44'), ('r44', 'l1.0'), ('tip', 'qtip')]
+early mask 13 facts (73, 279, 63, 4, 2, 2, False, True, False, True)
+early mask 13 k=4 1710 4350 cadical195/g4 SAT
+ endpoints and cost ('r25', 'h0', 5) non-default edges [('x', 'q'), ('p', 'H'), ('B', 'd0'), ('w1', 'A'), ('s0', 'a0'), ('b0', 'y'), ('b1', 'h1'), ('w', 'c5'), ('r5', 'l1.0'), ('t0.0', 'c13'), ('r13', 'l0.0'), ('G', 'c16'), ('r16', 'z0'), ('t0.1', 'c25'), ('w0', 'c30'), ('r30', 'z'), ('tip', 'qtip')]
+early mask 29 facts (73, 287, 63, 4, 3, 3, True, True, False, True)
+early mask 29 k=4 1734 4454 cadical195/g4 UNSAT
+two-sided base facts (62, 286, 53, 4, 3, 3, False, True, False, True)
+two-sided base k=3 1476 3698 cadical195/g4 SAT
+ endpoints and cost ('w', 'h0', 4) non-default edges [('x', 'q'), ('p', 'H'), ('B', 'd0'), ('w1', 'A'), ('s0', 'a0'), ('b0', 'y'), ('b1', 'h1'), ('t0.0', 'c11'), ('r11', 'z'), ('G', 'c23'), ('r23', 'l0.0'), ('t0.1', 'c24'), ('r24', 'l1.0'), ('w0', 'c37'), ('r37', 'z0')]
+two-sided base facts (62, 286, 53, 4, 3, 3, False, True, False, True)
+two-sided base k=4 1600 4332 cadical195/g4 UNSAT
+two-sided base facts (145, 696, 132, 4, 3, 3, False, True, False, True)
+two-sided base k=3 3536 8955 cadical195/g4 SAT
+ endpoints and cost ('r121', 'c92', 4) non-default edges [('x', 'A'), ('p', 'y'), ('B', 'q'), ('s0', 'a0'), ('s1', 'a1'), ('b0', 'h0'), ('b1', 'h1'), ('b2', 'h2'), ('w', 'c9'), ('r9', 'H'), ('G', 'c16'), ('r16', 'z'), ('t0.0', 'c23'), ('r23', 'l1.0'), ('t0.1', 'c34'), ('r34', 'l0.0'), ('t1.0', 'c63'), ('r63', 'd0'), ('t1.1', 'c69'), ('r69', 'l0.1'), ('w0', 'c90'), ('r90', 'z0'), ('r92', 'z1'), ('w1', 'c105'), ('r105', 'l2.0'), ('w2', 'c121')]
+two-sided base facts (145, 696, 132, 4, 3, 3, False, True, False, True)
+two-sided base k=4 3826 10492 cadical195/g4 UNSAT
+two variables mask 0 facts (146, 698, 132, 4, 3, 3, False, True, False, True)
+two variables mask 0 k=4 3843 10527 cadical195/g4 SAT
+ endpoints and cost ('tip', 'c51', 5) non-default edges [('p', 'y'), ('B', 'q'), ('w', 'A'), ('t0.1', 'a0'), ('s0', 'z0'), ('t1.1', 'a1'), ('s1', 'z1'), ('b0', 'h0'), ('b1', 'l1.0'), ('G', 'h1'), ('b2', 'h2'), ('t0.0', 'c16'), ('r16', 'z'), ('r51', 'H'), ('t1.0', 'c52'), ('r52', 'l0.1'), ('w0', 'c82'), ('r82', 'l0.0'), ('w1', 'c111'), ('r111', 'd0'), ('w2', 'c121'), ('r121', 'l2.0'), ('x', 'qtip')]
+two variables mask 3 facts (146, 700, 133, 4, 3, 3, False, True, False, True)
+two variables mask 3 k=4 3849 10553 cadical195/g4 UNSAT
+two variables mask 13 facts (162, 635, 148, 4, 2, 2, False, True, False, True)
+two variables mask 13 k=4 3846 9868 cadical195/g4 SAT
+ endpoints and cost ('r0', 'h2', 5) non-default edges [('G', 'q'), ('p', 'H'), ('B', 'l0.1'), ('t0.0', 'A'), ('x', 'a0'), ('s0', 'z0'), ('s1', 'a1'), ('b0', 'l0.0'), ('w0', 'h0'), ('b1', 'l1.0'), ('w1', 'h1'), ('b2', 'y'), ('w', 'c0'), ('t0.1', 'c45'), ('r45', 'z1'), ('t1.0', 'c48'), ('r48', 'z'), ('t1.1', 'c72'), ('r72', 'l2.0'), ('w2', 'c127'), ('r127', 'd0'), ('tip', 'qtip')]
+two variables mask 29 facts (162, 656, 148, 4, 4, 3, True, True, False, True)
+two variables mask 29 k=4 3909 10141 cadical195/g4 SAT
+ endpoints and cost ('r18', 'q', 5) non-default edges [('B', 'y'), ('p', 'H'), ('w2', 'A'), ('s0', 'a0'), ('x', 'a1'), ('s1', 'z1'), ('b0', 'l0.1'), ('b1', 'l1.0'), ('b2', 'l2.0'), ('t0.0', 'c18'), ('t0.1', 'c35'), ('r35', 'l0.0'), ('G', 'c49'), ('r49', 'z'), ('t1.0', 'c59'), ('r59', 'z0'), ('t1.1', 'c79'), ('r79', 'd0'), ('tip', 'qtip'), ('w1', 'h0'), ('w', 'h1'), ('w0', 'h2')]
+PASS

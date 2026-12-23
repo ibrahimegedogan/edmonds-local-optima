@@ -1,0 +1,3 @@
+name = "mathlib"
+buildDir = "."
+leanLibDir = "../../../../lean/.lake/packages/mathlib/.lake/build/lib/lean"

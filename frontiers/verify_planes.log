@@ -1,0 +1,28 @@
+facts: n m maximum_degree girth degeneracy arboricity contains_K33 PM planar connected
+q 2 (7, 21, 3, 6, 3, 2, False, True, False, True)
+PG(2) k=3 131 288 cadical195/g4 UNSAT
+PG(2) k=4 145 337 cadical195/g4 UNSAT
+500 random pair trials, rectangle successes, PM completions (0, 0)
+q 3 (13, 52, 4, 6, 4, 3, False, True, False, True)
+PG(3) k=3 284 683 cadical195/g4 UNSAT
+PG(3) k=4 310 800 cadical195/g4 UNSAT
+500 random pair trials, rectangle successes, PM completions (0, 0)
+q 4 (21, 105, 5, 6, 5, 3, False, True, False, True)
+PG(4) k=3 523 1338 cadical195/g4 SAT
+500 random pair trials, rectangle successes, PM completions (38, 38)
+q 5 (31, 186, 6, 6, 6, 4, False, True, False, True)
+PG(5) k=3 866 2319 cadical195/g4 SAT
+500 random pair trials, rectangle successes, PM completions (91, 91)
+q 7 (57, 456, 8, 6, 8, 5, False, True, False, True)
+PG(7) k=3 1936 5523 cadical195/g4 SAT
+500 random pair trials, rectangle successes, PM completions (300, 300)
+q 11 (133, 1596, 12, 6, 12, 7, False, True, False, True)
+PG(11) k=3 6116 18747 cadical195/g4 SAT
+500 random pair trials, rectangle successes, PM completions (488, 488)
+q 13 (183, 2562, 14, 6, 14, 8, False, True, False, True)
+PG(13) k=3 9514 29823 cadical195/g4 SAT
+500 random pair trials, rectangle successes, PM completions (496, 496)
+q 17 (307, 5526, 18, 6, 18, 10, False, True, False, True)
+PG(17) k=3 19646 63543 cadical195/g4 SAT
+500 random pair trials, rectangle successes, PM completions (500, 500)
+PASS

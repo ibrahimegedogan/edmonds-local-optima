@@ -1,0 +1,22 @@
+id,source,query,reported,received,status
+1,OpenAlex,{'filter': 'cites:W4386083442'},3,3,ok
+2,OpenAlex,{'filter': 'cites:W2211879059'},3,3,ok
+3,OpenAlex,{'filter': 'cites:W4321438440'},2,2,ok
+4,OpenAlex,"{'search': '""k-maximum matching"" AND ""augmenting paths"" AND ""maximum size""'}",3,3,ok
+5,OpenAlex,"{'search': '""minimum k-maximum matching""'}",0,0,ok
+6,OpenAlex,"{'search': '""minimum k-maximal matchings""'}",0,0,ok
+7,OpenAlex,"{'search': '""minimum k-maximal independent sets""'}",1,1,ok
+8,OpenAlex,"{'search': '""minimum cardinality"" AND ""k-maximal matching""'}",1,1,ok
+9,OpenAlex,"{'search': '""(k-1,k)"" AND ""augmenting paths"" AND ""minimum maximal matching""'}",2,2,ok
+10,OpenAlex,"{'search': '""maximal matching"" AND ""augmenting paths"" AND ""worst-case local""'}",0,0,ok
+11,OpenAlex,"{'search': '""maximum length of a shortest augmenting path""'}",1,1,ok
+12,OpenAlex,"{'search': '""maximum shortest augmenting path"" AND ""matching""'}",0,0,ok
+13,OpenAlex,"{'search': '""shortest augmenting path"" AND ""all non-maximum matchings""'}",0,0,ok
+14,OpenAlex,"{'search': '""shortest augmenting path"" AND ""arbitrary matching"" AND ""equimatchable""'}",0,0,ok
+15,OpenAlex,"{'search': '""perfect matchings"" AND ""Hamming distance"" AND ""near-perfect matching"" AND ""NP-hard""'}",2,2,ok
+16,OpenAlex,"{'search': '""k-maximal"" AND ""equimatchable"" AND ""matching""'}",0,0,ok
+17,OpenAlex,"{'search': '""matching extendability"" AND ""shortest augmenting path""'}",2,2,ok
+18,OpenAlex,"{'search': '""minimum maximal matching"" AND ""efficient domination"" AND ""subdivision graph""'}",0,0,ok
+19,OpenAlex,"{'search': '""minimum maximal matching"" AND ""Kratochvil"" AND ""perfect code"" AND ""planar""'}",0,0,ok
+20,OpenAlex,"{'search': '""2-maximal matching"" AND ""k-maximum matching""'}",0,0,ok
+21,OpenAlex,"{'search': '""1-maximal matching"" AND ""local optimum"" AND ""3-maximal""'}",0,0,ok

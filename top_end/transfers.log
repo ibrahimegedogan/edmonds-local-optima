@@ -1,0 +1,3 @@
+Cadical195 {'padded_and_identity_no': 106, 'padded_and_identity_yes': 66, 'probe_positive': 8, 'triangle_free': 388, 'triangle': 636}
+Glucose4 {'padded_and_identity_no': 106, 'padded_and_identity_yes': 66, 'probe_positive': 8, 'triangle_free': 388, 'triangle': 636}
+PASS

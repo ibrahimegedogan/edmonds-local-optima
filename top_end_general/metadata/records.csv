@@ -1,0 +1,28 @@
+database,number,id,year,title,doi
+zbMATH,2,7743907,2021,Minimal braces,10.1002/jgt.22628
+zbMATH,2,903264201,2026,The maximum number of edges in minimal $k$-extendable bipartite graphs,
+zbMATH,5,6652545,2013,The minimum cost perfect matching problem with conflict pair constraints,10.1016/j.cor.2012.10.022
+zbMATH,5,6858338,2018,A branch-and-bound algorithm for the minimum cost bipartite perfect matching problem with conflict pair constraints,10.1016/j.endm.2018.01.002
+zbMATH,6,8153204,2026,"Proceedings of the 37th annual ACM-SIAM symposium on discrete algorithms, SODA 2026, Vancouver, Canada, January 11--14, 2026",10.1137/1.9781611978971
+zbMATH,8,6826287,2018,On tight cuts in matching covered graphs,10.4310/JOC.2018.v9.n1.a8
+zbMATH,8,7808717,2024,Perfect matchings. A theory of matching covered graphs,10.1007/978-3-031-47504-7
+zbMATH,8,6843490,2017,Structure of towers and a new proof of the tight cut lemma,10.1007/978-3-319-71150-8_20
+zbMATH,9,6147794,2012,A partially ordered structure and a generalization of the canonical partition for general graphs with perfect matchings,10.1007/978-3-642-35261-4_12
+zbMATH,9,4039943,1990,Undirected distances and the postman-structure of graphs,10.1016/0095-8956(90)90062-5
+zbMATH,11,5836565,2011,Matchability and \(k\)-maximal matchings,10.1016/j.dam.2010.09.006
+zbMATH,16,5703759,2010,Forcing matching numbers of fullerene graphs,10.1016/j.dam.2009.10.013
+zbMATH,18,902643253,2025,"2-extendability of (4,5,6)-fullerenes",
+arXiv,2,http://arxiv.org/abs/2611.29504v1,2026,The maximum number of edges in minimal $k$-extendable bipartite graphs,
+arXiv,6,http://arxiv.org/abs/2610.41735v1,2026,Maximum edge overlap between independent random regular graphs,
+arXiv,8,http://arxiv.org/abs/2605.25695v1,2026,Tight cuts in matching covered graphs,
+arXiv,9,http://arxiv.org/abs/1205.3816v6,2012,A Partially Ordered Structure and a Generalization of the Canonical Partition for General Graphs with Perfect Matchings,
+arXiv,9,http://arxiv.org/abs/1708.01051v1,2017,New Canonical Decomposition in Matching Theory,
+arXiv,16,http://arxiv.org/abs/2009.05746v1,2020,Relations between global forcing number and maximum anti-forcing number of a graph,10.1016/j.dam.2022.01.010
+arXiv,16,http://arxiv.org/abs/1410.0747v1,2014,The maximum forcing number of polyomino,
+arXiv,16,http://arxiv.org/abs/2502.10981v2,2025,Minimum forcing numbers of perfect matchings of circular and prismatic graphs,
+arXiv,16,http://arxiv.org/abs/2611.11813v1,2026,The minimum forcing number of graphs and involutory weighted adjacency matrices,
+arXiv,17,http://arxiv.org/abs/2606.22856v1,2026,G-MASt3R-SfM: Graph-based View Pruning and Multi-stage Optimization for Robust SfM,
+arXiv,17,http://arxiv.org/abs/2503.04127v3,2025,Diff-Reg v2: Diffusion-Based Matching Matrix Estimation for Image Matching and 3D Registration,
+arXiv,17,http://arxiv.org/abs/1406.6854v1,2014,A Fully Automated Latent Fingerprint Matcher with Embedded Self-learning Segmentation Module,
+arXiv,17,http://arxiv.org/abs/2212.09581v2,2022,Reference-based Image and Video Super-Resolution via C2-Matching,
+arXiv,18,http://arxiv.org/abs/2501.05909v1,2025,"2-extendability of (4,5,6)-fullerenes",

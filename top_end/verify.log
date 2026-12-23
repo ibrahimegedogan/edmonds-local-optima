@@ -1,0 +1,6 @@
+NetworkX 3.7 Python 3.12.13
+Isolated chord-pair checks: 1596
+all unlabeled through 7 {'graphs': 1253, 'matchings': 57978, 'delta_max_seen': 7, 'PM': 109, 'bipartite': 150, 'disconnected': 256, 'independent_tests': 457, 'c1': 1245, 'peel_reconstructions': 1085, 'fpt': 185, 'matching_tests': 2283, 'weighted_checks': 1063}
+Additional endpoint twin families, deficiency 100: 5 passed
+seeded {'graphs': 810, 'matchings': 187514, 'delta_max_seen': 9, 'PM': 600, 'bipartite': 608, 'independent_tests': 1345, 'c1': 810, 'weighted_checks': 4213, 'peel_reconstructions': 20020, 'fpt': 1882, 'matching_tests': 2660, 'small_beta': 173, 'disconnected': 210}
+PASS

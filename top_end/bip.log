@@ -1,0 +1,7 @@
+NetworkX 3.7 Python 3.12.13
+all labelled 1x5 {'graphs': 32, 'matchings': 112, 'delta_max_seen': 6, 'disconnected': 31, 'bipartite': 32, 'independent_tests': 129, 'c1': 31, 'peel_reconstructions': 31}
+all labelled 2x5 {'graphs': 1024, 'matchings': 11264, 'delta_max_seen': 7, 'disconnected': 813, 'bipartite': 1024, 'independent_tests': 4165, 'c1': 1023, 'peel_reconstructions': 5017, 'fpt': 956, 'matching_tests': 956, 'weighted_checks': 163}
+all labelled 3x4 {'graphs': 4096, 'matchings': 77824, 'delta_max_seen': 7, 'disconnected': 2301, 'bipartite': 4096, 'independent_tests': 13322, 'c1': 4095, 'peel_reconstructions': 37681, 'fpt': 7159, 'matching_tests': 7159, 'weighted_checks': 1592}
+all labelled 3x5 {'graphs': 32768, 'matchings': 1015808, 'delta_max_seen': 8, 'disconnected': 18547, 'bipartite': 32768, 'independent_tests': 134749, 'peel_reconstructions': 491408, 'matching_tests': 61860}
+all labelled 4x4 {'graphs': 65536, 'matchings': 2654208, 'delta_max_seen': 8, 'disconnected': 29219, 'bipartite': 65536, 'independent_tests': 227444, 'peel_reconstructions': 976920, 'matching_tests': 165773, 'PM': 37823}
+PASS

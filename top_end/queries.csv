@@ -1,0 +1,59 @@
+database,i,search,reported,returned,status
+OpenAlex,1,"""k-maximal matching""",14,14,ok
+OpenAlex,2,"""k-maximal independent set"" AND ""Manlove""",3,3,ok
+OpenAlex,3,"""2-maximal independence number""",0,0,ok
+OpenAlex,4,"""minimaximal and maximinimal optimisation problems""",14,14,ok
+OpenAlex,5,"""longest shortest augmenting path""",1,1,ok
+OpenAlex,6,"""maximum shortest augmenting path""",0,0,ok
+OpenAlex,7,"""length of a shortest augmenting path"" AND ""non-maximum matching""",6,6,ok
+OpenAlex,8,"""unique perfect matching"" AND ""triangular"" AND ""bipartite""",91,30,check cap
+OpenAlex,9,"""unique perfect matching"" AND ""Kotzig""",47,30,check cap
+OpenAlex,10,"""matching covered"" AND ""removable"" AND ""matching""",752,30,check cap
+OpenAlex,11,"""minimum maximal independent set"" AND ""bipartite"" AND ""NP-complete""",31,30,check cap
+OpenAlex,12,"""maximum matchings"" AND ""forbidden edges""",77,30,check cap
+OpenAlex,13,"""k-maximal"" AND ""augmenting path""",17,17,ok
+OpenAlex,14,"""minimum k-maximal"" AND ""independent""",2,2,ok
+OpenAlex,15,"""matching theory"" AND ""Plummer"" AND ""Lovasz""",2153,30,check cap
+OpenAlex,16,"""(nu-c)-maximal matching""",0,0,ok
+OpenAlex,17,"""(alpha-c)-maximal independent set""",0,0,ok
+OpenAlex,18,"""shortest augmenting path"" AND ""near-perfect matching"" AND ""NP-hard""",2,2,ok
+OpenAlex,19,"""perfect matching"" AND ""anti-forcing"" AND ""bipartite""",58,30,check cap
+OpenAlex,20,"""k-maximal matchings""",14,14,ok
+OpenAlex,21,"""2-maximal matching""",42,30,check cap
+OpenAlex,22,"""k-maximal independent""",62,30,check cap
+OpenAlex,23,"""transversal matroid"" AND ""girth""",41,30,check cap
+OpenAlex,24,"""all allowed edges"" AND ""bipartite""",21,21,ok
+OpenAlex,25,"""Hall set"" AND ""parameterized complexity""",7,7,ok
+OpenAlex,26,"""independent domination"" AND ""bipartite""",822,30,check cap
+zbMATH,1,"""k-maximal matching""",0,0,ok
+zbMATH,2,"""k-maximal independent set"" AND ""Manlove""",0,0,ok
+zbMATH,3,"""2-maximal independence number""",0,0,ok
+zbMATH,4,"""minimaximal and maximinimal optimisation problems""",0,0,ok
+zbMATH,5,"""longest shortest augmenting path""",0,0,ok
+zbMATH,6,"""maximum shortest augmenting path""",0,0,ok
+zbMATH,7,"""length of a shortest augmenting path"" AND ""non-maximum matching""",0,0,ok
+zbMATH,8,"""unique perfect matching"" AND ""triangular"" AND ""bipartite""",0,0,ok
+zbMATH,9,"""unique perfect matching"" AND ""Kotzig""",5,5,ok
+zbMATH,10,"""matching covered"" AND ""removable"" AND ""matching""",22,22,ok
+zbMATH,11,"""minimum maximal independent set"" AND ""bipartite"" AND ""NP-complete""",0,0,ok
+zbMATH,12,"""maximum matchings"" AND ""forbidden edges""",1,1,ok
+zbMATH,13,"""k-maximal"" AND ""augmenting path""",1,1,ok
+zbMATH,14,"""minimum k-maximal"" AND ""independent""",0,0,ok
+zbMATH,15,"""matching theory"" AND ""Plummer"" AND ""Lovasz""",34,30,check cap
+zbMATH,16,"""(nu-c)-maximal matching""",0,0,ok
+zbMATH,17,"""(alpha-c)-maximal independent set""",0,0,ok
+zbMATH,18,"""shortest augmenting path"" AND ""near-perfect matching"" AND ""NP-hard""",0,0,ok
+zbMATH,19,"""perfect matching"" AND ""anti-forcing"" AND ""bipartite""",11,11,ok
+zbMATH,20,"""k-maximal matchings""",1,1,ok
+zbMATH,21,"""2-maximal matching""",1,1,ok
+zbMATH,22,"""k-maximal independent""",8,8,ok
+zbMATH,23,"""transversal matroid"" AND ""girth""",0,0,ok
+zbMATH,24,"""all allowed edges"" AND ""bipartite""",0,0,ok
+zbMATH,25,"""Hall set"" AND ""parameterized complexity""",0,0,ok
+zbMATH,26,"""independent domination"" AND ""bipartite""",57,30,check cap
+arXiv,1,"all:""k-maximal matching""",0,0,ok
+arXiv,2,"all:""k-maximal independent set""",2,2,ok
+arXiv,3,"all:""longest shortest augmenting path""",0,0,ok
+arXiv,4,"all:""maximum shortest augmenting path""",0,0,ok
+arXiv,5,"all:""unique perfect matching"" AND all:""Kotzig""",2,2,ok
+arXiv,6,"all:""triangular"" AND all:""unique perfect matching""",0,0,ok

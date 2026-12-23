@@ -1,0 +1,23 @@
+{'free pair tests': 14453, 'gap 1': 1916, 'gap 2': 2343, 'gap 3': 726, 'gap 4': 86, 'gap 5': 4}
+facts: n m maximum_degree girth degeneracy arboricity contains_K33 PM planar connected
+five-edge bundle 2 facts (5, 10, 2, 10, 2, 2, False, True, True, True)
+five-edge bundle 2 k=3 78 149 cadical195/g4 UNSAT
+five-edge bundle 2 facts (5, 10, 2, 10, 2, 2, False, True, True, True)
+five-edge bundle 2 k=4 88 174 cadical195/g4 UNSAT
+five-edge bundle 3 facts (7, 15, 3, 10, 2, 2, False, True, True, True)
+five-edge bundle 3 k=3 113 222 cadical195/g4 UNSAT
+five-edge bundle 3 facts (7, 15, 3, 10, 2, 2, False, True, True, True)
+five-edge bundle 3 k=4 127 259 cadical195/g4 UNSAT
+five-edge bundle 6 facts (13, 30, 6, 10, 2, 2, False, True, True, True)
+five-edge bundle 6 k=3 218 441 cadical195/g4 UNSAT
+five-edge bundle 6 facts (13, 30, 6, 10, 2, 2, False, True, True, True)
+five-edge bundle 6 k=4 244 514 cadical195/g4 UNSAT
+five-edge bundle 12 facts (25, 60, 12, 10, 2, 2, False, True, True, True)
+five-edge bundle 12 k=3 428 879 cadical195/g4 UNSAT
+five-edge bundle 12 facts (25, 60, 12, 10, 2, 2, False, True, True, True)
+five-edge bundle 12 k=4 478 1024 cadical195/g4 UNSAT
+five-edge bundle 24 facts (49, 120, 24, 10, 2, 2, False, True, True, True)
+five-edge bundle 24 k=3 848 1755 cadical195/g4 UNSAT
+five-edge bundle 24 facts (49, 120, 24, 10, 2, 2, False, True, True, True)
+five-edge bundle 24 k=4 946 2044 cadical195/g4 UNSAT
+PASS

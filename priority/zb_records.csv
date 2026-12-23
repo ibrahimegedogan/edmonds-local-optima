@@ -1,0 +1,42 @@
+query,zbMATH,year,title,author codes,doi
+"""k-maximal matchings""",5836565,2011,Matchability and \(k\)-maximal matchings,dean.brian-c hedetniemi.sandra-mitchell hedetniemi.stephen-t lewis.jason mcrae.alice-a,10.1016/j.dam.2010.09.006
+"""3-maximal matching""",5836565,2011,Matchability and \(k\)-maximal matchings,dean.brian-c hedetniemi.sandra-mitchell hedetniemi.stephen-t lewis.jason mcrae.alice-a,10.1016/j.dam.2010.09.006
+"""2-maximal matching""",5836565,2011,Matchability and \(k\)-maximal matchings,dean.brian-c hedetniemi.sandra-mitchell hedetniemi.stephen-t lewis.jason mcrae.alice-a,10.1016/j.dam.2010.09.006
+"""k-maximal independent""",4075120,1988,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,mynhardt.christina-m,10.1080/16073606.1988.9632153
+"""k-maximal independent""",3696521,1980,Generating all maximal independent sets: NP-hardness and polynomial-time algorithms,lawler.eugene-l lenstra.jan-karel rinnooy-kan.alexander-h-g,10.1137/0209042
+"""k-maximal independent""",957383,1996,A finiteness theorem for maximal independent sets,jou.min-jen chang.gerard-jennhwa lin.chiang ma.tze-heng,10.1007/BF01858464
+"""k-maximal independent""",6061,1990,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,cockayne.ernest-j macgillivray.gary mynhardt.christina-m,10.1007/s10853-006-0518-5
+"""k-maximal independent""",902916136,2025,On the number of maximal independent sets and maximal induced bipartite subgraphs in $K_4$-free graphs,hartel.thilo picasarri-arrieta.lucas rautenbach.dieter,
+"""k-maximal independent""",6882079,2018,Blocker size via matching minors,yolov.nikola,10.1016/j.disc.2018.04.004
+"""k-maximal independent""",8144531,2024,"Quantum algorithms for graph coloring and other partitioning, covering, and packing problems",gaspers.serge li.jerry-zirui,10.4230/LIPIcs.ICALP.2024.69
+"""k-maximal independent""",1632043,2001,VISOR: Vast independence system optimization routine,de-jager.bram banens.j,
+"""2-maximal independent""",429067,1993,Maximal independent sets in bipartite graphs,liu.jiuqiang,10.1002/jgt.3190170407
+"""2-maximal independent""",902838210,2026,Infinitely many groups exhibiting intermediate growth in maximal sum-free sets,balogh.jozsef garcia.ramon-i liu.hong.1 yang.neil-n-y,
+"""2-maximal independent""",7566016,2022,New results on independent sets in extensions of \(2K_2\)-free graphs,mosca.raffaele,10.1007/s00373-022-02532-9
+"""2-maximal independent""",6656025,2017,A sufficient condition to extend polynomial results for the maximum independent set problem,mosca.raffaele,10.1016/j.dam.2015.10.023
+"""strongly maximal matching""",858118,1996,A counterexample to Aharoni's strongly maximal matching conjecture,ahlswede.rudolf khachatrian.levon-h,10.1016/0012-365X(95)00243-P
+"""non-maximum matching"" & ""augmenting path""",5067355,2006,Matching algorithms are fast in sparse random graphs,bast.hannah mehlhorn.kurt schafer.guido tamaki.hisao,10.1007/s00224-005-1254-y
+"""non-maximum matching"" & ""augmenting path""",5196846,2004,Matching algorithms are fast in sparse random graphs,bast.hannah mehlhorn.kurt schafer.guido tamaki.hisao,10.1007/b96012
+"""non-maximum matching"" & ""augmenting path""",6559383,2016,Expected time complexity of the auction algorithm and the push relabel algorithm for maximum bipartite matching on random graphs,naparstek.oshri leshem.amir,10.1002/rsa.20578
+"""maximal matchings"" & ""Manlove""",5734774,2008,The stable roommates problem with globally ranked pairs,abraham.david-j levavi.ariel manlove.david-f omalley.gregg,10.1080/15427951.2008.10129167
+"""minimum maximal matching"" & ""packing""",3712006,1980,Edge dominating sets in graphs,yannakakis.mihalis gavril.fanica,10.1137/0138030
+"""minimum maximal matching"" & ""packing""",2245953,2005,A tight analysis of the maximal matching heuristic,cardinal.jean labbe.martine-v langerman.stefan levy.eythan melot.hadrien,10.1007/11533719_71
+"""minimum maximal matching"" & ""packing""",1788735,2001,A polynomial time approximation scheme for the minimum maximal matching problem in planar graphs,nagamochi.hiroshi nishida.yukihiro ibaraki.toshihide,
+"""minimum maximal matching"" & ""packing""",903143506,2026,Domination versus edge domination in regular graphs of degree at least seven,gupta.chakshu,
+"""minimum maximal matching"" & ""packing""",5279208,2008,Minimum maximal matching is NP-hard in regular bipartite graphs,demange.marc ekim.tinaz,10.1007/978-3-540-79228-4_32
+"""minimum maximal matching"" & ""packing""",4039666,1988,Minimum-maximal matching in series-parallel graphs,richey.michael-b parker.r-gary,10.1016/0377-2217(88)90258-5
+"""minimum maximal matching"" & ""packing""",5507788,2009,A \((2 - c \frac{\log {n}}{n})\) approximation algorithm for the minimum maximal matching problem,gotthilf.zvi lewenstein.moshe rainshmidt.elad,10.1007/978-3-540-93980-1_21
+"""minimum maximal matching"" & ""packing""",6516094,2005,Subexponential parameterized algorithms on bounded-genus graphs and \(H\)-minor-free graphs,demaine.erik-d fomin.fedor-v hajiaghayi.mohammad-taghi thilikos.dimitrios-m,10.1145/1101821.1101823
+"""minimum maximal matching"" & ""packing""",6469226,2004,Subexponential parameterized algorithms on graphs of bounded-genus and \(H\)-minor-free graphs,demaine.erik-d fomin.fedor-v hajiaghayi.mohammad-taghi thilikos.dimitrios-m,
+"""minimum maximal matching"" & ""packing""",6382588,2014,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,demange.marc ekim.tinaz tanasescu.cerasela,10.1080/00207160.2013.853052
+"""minimum maximal matching"" & ""packing""",7572590,2021,"Approximation and online algorithms. 19th international workshop, WAOA 2021, Lisbon, Portugal, September 6--10, 2021. Revised selected papers",,10.1007/978-3-030-92702-8
+"""minimum maximal matching"" & ""packing""",6591796,2013,Decomposition algorithms for solving the minimum weight maximal matching problem,bodur.merve ekim.tinaz taskin.zeki-caner,10.1002/net.21516
+"""minimum maximal matching"" & ""packing""",7078699,2019,"Integer programming and combinatorial optimization. 20th international conference, IPCO 2019, Ann Arbor, MI, USA, May 22--24, 2019. Proceedings",,10.1007/978-3-030-17953-3
+"""minimum maximal matching"" & ""packing""",7696120,2023,Domination versus edge domination on claw-free graphs,civan.yusuf deniz.zakir yetim.mehmet-akif,10.1016/j.dam.2023.05.002
+"""minimum maximal matching"" & ""packing""",7541141,2022,Minimum maximal matchings in cubic graphs,cames-van-batenburg.wouter,10.37236/9963
+"""minimum maximal matching"" & ""packing""",6257564,2013,A note on the NP-hardness of two matching problems in induced subgrids,demange.marc ekim.tinaz,
+"""minimum maximal matching"" & ""packing""",6872151,2017,On two extensions of equimatchable graphs,deniz.zakir ekim.tinaz hartinger.tatiana-romina milanic.martin shalom.mordechai,10.1016/j.disopt.2017.08.002
+"""minimum maximal matching"" & ""packing""",6149207,2011,An approximation algorithm dependent on edge-coloring number for minimum maximal matching problem,matsumoto.yusuke kamiyama.naoyuki imai.keiko,10.1016/j.ipl.2011.02.006
+"""minimum maximal matching"" & ""packing""",5272876,2008,"Theory and applications of models of computation. 5th international conference, TAMC 2008, Xi'an, China, April 25--29, 2008. Proceedings",,10.1007/978-3-540-79228-4
+"""minimum maximal matching"" & ""packing""",7666361,2020,On the complexity of minimum maximal uniquely restricted matching,chaudhary.juhi panda.bhawani-sankar,10.1007/978-3-030-64843-5_25
+"""minimum maximal matching"" & ""packing""",7712933,2023,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,bahadir.selim,10.2989/16073606.2022.2057879

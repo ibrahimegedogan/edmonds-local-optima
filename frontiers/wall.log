@@ -1,0 +1,13 @@
+long separated segment constructions 54
+disconnected packing {'packed': 10, 'residual': 4}
+signs free, base table violation (1, 'both') 1164 2716 cadical195/g4 UNSAT
+signs free, base table violation (1, 'source') 1164 2716 cadical195/g4 UNSAT
+signs free, base table violation (1, 'target') 1164 2716 cadical195/g4 UNSAT
+signs free, base table violation (1, 'neither') 1276 3100 cadical195/g4 UNSAT
+signs free, base table violation (2, 'both') 3353 7853 cadical195/g4 UNSAT
+signs free, base table violation (2, 'source') 3353 7853 cadical195/g4 UNSAT
+signs free, base table violation (2, 'target') 3353 7853 cadical195/g4 UNSAT
+signs free, base table violation (2, 'neither') 3673 8967 cadical195/g4 UNSAT
+fixed ends negative 2789 6135 cadical195/g4 UNSAT
+1404 warmup identities, 30 more exact wall cuts/lifts across all residues
+PASS

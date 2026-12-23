@@ -1,0 +1,30 @@
+tiny {'all bip n<=3': 531, 'matchings': 12380, 'blossom graphs': 82, 'PM decisions': 1024, 'tree DP': 1024, 'disconnected': 646, 'isolated': 542, 'leaf': 1128, 'cones': 2355, 'residual': 10636, 'packing comparisons': 11324, 'fixed free sets': 60440, 'also general': 28320, 'near y': 5978, 'far': 271, 'packed': 688, 'near nonedge': 1394, 'all general N<=5': 843}
+random bipartite 0
+random bipartite 500
+random bipartite 1000
+random bipartite 1500
+random bipartite 2000
+PASS seed 171723
+PM decisions 9532
+all bip n<=3 531
+all general N<=5 843
+also general 45136
+blossom graphs 122
+circulant 21
+cones 29947
+cubic PM 700
+disconnected 1176
+far 3514
+fixed free sets 422964
+isolated 611
+leaf 2263
+matchings 1537442
+near nonedge 65440
+near y 160399
+packed 925
+packing comparisons 12104
+path 6
+random general 320
+residual 11179
+subcubic PM 1400
+tree DP 1120

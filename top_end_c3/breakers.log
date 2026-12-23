@@ -1,0 +1,59 @@
+assignment Cadical195 1 5 SAT
+assignment Cadical195 1 6 UNSAT
+assignment Cadical195 2 8 SAT
+assignment Cadical195 2 9 UNSAT
+window Cadical195 False SAT
+window Cadical195 True UNSAT
+project Cadical195 cone1 UNSAT
+project Cadical195 cone3 UNSAT
+project Cadical195 cone5 UNSAT
+project Cadical195 degree UNSAT
+project Cadical195 defect UNSAT
+project Cadical195 span UNSAT
+project Cadical195 small-side UNSAT
+project Cadical195 density UNSAT
+project Cadical195 contacts UNSAT
+arithmetic Cadical195 B 48 L 3000 upper 726 interface 9000072
+class-graph Cadical195 5 1 SAT
+class-graph Cadical195 6 1 UNSAT
+class-graph Cadical195 8 2 SAT
+class-graph Cadical195 9 2 UNSAT
+degree-search Cadical195 4 3 UNSAT 1
+degree-search Cadical195 5 2 UNSAT 4
+degree-search Cadical195 5 3 UNSAT 3
+degree-search Cadical195 6 1 UNSAT 67
+degree-search Cadical195 6 2 UNSAT 38
+degree-search Cadical195 6 3 UNSAT 38
+cone-search Cadical195 1 7 UNSAT 1
+cone-search Cadical195 3 17 LIMIT 40
+cone-search Cadical195 5 27 LIMIT 40
+assignment Glucose4 1 5 SAT
+assignment Glucose4 1 6 UNSAT
+assignment Glucose4 2 8 SAT
+assignment Glucose4 2 9 UNSAT
+window Glucose4 False SAT
+window Glucose4 True UNSAT
+project Glucose4 cone1 UNSAT
+project Glucose4 cone3 UNSAT
+project Glucose4 cone5 UNSAT
+project Glucose4 degree UNSAT
+project Glucose4 defect UNSAT
+project Glucose4 span UNSAT
+project Glucose4 small-side UNSAT
+project Glucose4 density UNSAT
+project Glucose4 contacts UNSAT
+arithmetic Glucose4 B 48 L 3000 upper 726 interface 9000072
+class-graph Glucose4 5 1 SAT
+class-graph Glucose4 6 1 UNSAT
+class-graph Glucose4 8 2 SAT
+class-graph Glucose4 9 2 UNSAT
+degree-search Glucose4 4 3 UNSAT 3
+degree-search Glucose4 5 2 UNSAT 10
+degree-search Glucose4 5 3 UNSAT 7
+degree-search Glucose4 6 1 UNSAT 61
+degree-search Glucose4 6 2 UNSAT 44
+degree-search Glucose4 6 3 UNSAT 49
+cone-search Glucose4 1 7 UNSAT 1
+cone-search Glucose4 3 17 LIMIT 40
+cone-search Glucose4 5 27 LIMIT 40
+PASS

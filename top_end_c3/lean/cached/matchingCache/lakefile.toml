@@ -1,0 +1,3 @@
+name = "matchingCache"
+buildDir = "."
+leanLibDir = "../../../../top_end_general/lean/.lake/build/lib/lean"

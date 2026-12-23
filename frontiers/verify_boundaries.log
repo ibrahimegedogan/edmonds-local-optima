@@ -1,0 +1,216 @@
+facts: n m maximum_degree girth degeneracy arboricity contains_K33 PM planar connected
+distributed [[1], [-1]]
+distributed facts (27, 84, 8, 6, 2, 2, False, True, False, True)
+distributed k=4 573 1355 cadical195/g4 SAT
+ endpoints and cost ('r21', 'Qv0', 5) non-default edges [('x', 'a0'), ('b0', 'y'), ('b1', 'a1'), ('b2', 'a2'), ('t0.1', 'l2.0'), ('t0.0', 'c6'), ('r6', 'z0'), ('r9', 'v0'), ('u1', 'c21'), ('u2', 'c33'), ('r33', 'l1.0'), ('sx0', 'px0'), ('Gl2.0', 'Ql2.0'), ('Gz0', 'Qz0'), ('Gv0', 'c9'), ('Gl1.0', 'Ql1.0')]
+distributed [[1, 2], [-1], [-2]]
+distributed facts (66, 228, 13, 6, 2, 2, False, True, False, True)
+distributed k=4 1473 3617 cadical195/g4 SAT
+ endpoints and cost ('r99', 'Qv1', 5) non-default edges [('b0', 'y'), ('t0.1', 'a0'), ('b1', 'a1'), ('u2', 'a2'), ('b2', 'l2.0'), ('b3', 'a3'), ('b4', 'a4'), ('r3', 'v1'), ('t0.0', 'c6'), ('r6', 'l2.1'), ('r12', 'l4.0'), ('t1.0', 'c36'), ('r36', 'v0'), ('t1.1', 'c69'), ('r69', 'z0'), ('u3', 'c99'), ('u4', 'c126'), ('r126', 'l3.0'), ('sx0', 'px0'), ('Gv0', 'Qv0'), ('Gv1', 'c3'), ('Gl2.1', 'Ql2.1'), ('Gl3.0', 'Ql3.0'), ('x', 'Ql4.0'), ('Gl4.0', 'c12'), ('Gz0', 'Qz0'), ('Gl2.0', 'Ql2.0')]
+distributed [[1], [1]]
+distributed facts (27, 84, 8, 6, 2, 2, False, True, False, True)
+distributed k=4 573 1355 cadical195/g4 SAT
+ endpoints and cost ('r27', 'Ql1.0', 5) non-default edges [('x', 'a0'), ('b0', 'y'), ('b1', 'a1'), ('b2', 'a2'), ('t0.0', 'l2.0'), ('t0.1', 'c6'), ('r6', 'v0'), ('r9', 'l1.0'), ('u1', 'c27'), ('u2', 'c39'), ('r39', 'z0'), ('sx0', 'px0'), ('Gv0', 'Qv0'), ('Gz0', 'Qz0'), ('Gl1.0', 'c9'), ('Gl2.0', 'Ql2.0')]
+unique 0 facts (8, 16, 2, 16, 2, 2, False, True, True, True)
+unique 0 k=3 126 242 cadical195/g4 SAT
+unique 1 facts (8, 9, 2, inf, 1, 1, False, True, True, False)
+unique 1 k=3 91 151 cadical195/g4 UNSAT
+unique 2 facts (3, 5, 2, inf, 1, 1, False, True, True, True)
+unique 2 k=3 41 74 cadical195/g4 UNSAT
+unique 3 facts (3, 3, 1, inf, 1, 1, False, True, True, False)
+unique 3 k=3 31 48 cadical195/g4 UNSAT
+unique 4 facts (8, 16, 2, 16, 2, 2, False, True, True, True)
+unique 4 k=3 126 242 cadical195/g4 SAT
+unique 5 facts (11, 22, 3, 14, 2, 2, False, True, True, True)
+unique 5 k=3 170 331 cadical195/g4 SAT
+unique 6 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 6 k=3 23 41 cadical195/g4 UNSAT
+unique 7 facts (12, 14, 2, inf, 1, 1, False, True, True, False)
+unique 7 k=3 140 236 cadical195/g4 UNSAT
+unique 8 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 8 k=3 23 41 cadical195/g4 UNSAT
+unique 9 facts (9, 17, 4, inf, 1, 1, False, True, True, True)
+unique 9 k=3 132 255 cadical195/g4 SAT
+unique 10 facts (7, 14, 2, 14, 2, 2, False, True, True, True)
+unique 10 k=3 110 211 cadical195/g4 SAT
+unique 11 facts (9, 11, 2, inf, 1, 1, False, True, True, False)
+unique 11 k=3 107 182 cadical195/g4 UNSAT
+unique 12 facts (12, 26, 3, 12, 2, 2, False, True, True, True)
+unique 12 k=3 196 388 cadical195/g4 SAT
+unique 13 facts (5, 9, 3, inf, 1, 1, False, True, True, True)
+unique 13 k=3 72 135 cadical195/g4 UNSAT
+unique 14 facts (11, 23, 3, 12, 2, 2, False, True, True, True)
+unique 14 k=3 177 346 cadical195/g4 SAT
+unique 15 facts (6, 11, 3, inf, 1, 1, False, True, True, True)
+unique 15 k=3 87 165 cadical195/g4 SAT
+unique 16 facts (12, 26, 3, 12, 2, 2, False, True, True, True)
+unique 16 k=3 196 388 cadical195/g4 SAT
+unique 17 facts (6, 8, 2, inf, 1, 1, False, True, True, False)
+unique 17 k=3 74 128 cadical195/g4 UNSAT
+unique 18 facts (5, 9, 2, inf, 1, 1, False, True, True, True)
+unique 18 k=3 73 136 cadical195/g4 SAT
+unique 19 facts (8, 15, 4, inf, 1, 1, False, True, True, True)
+unique 19 k=3 117 225 cadical195/g4 SAT
+unique 20 facts (8, 16, 2, 16, 2, 2, False, True, True, True)
+unique 20 k=3 126 242 cadical195/g4 SAT
+unique 21 facts (6, 8, 3, inf, 1, 1, False, True, True, False)
+unique 21 k=3 73 127 cadical195/g4 UNSAT
+unique 22 facts (13, 26, 2, 26, 2, 2, False, True, True, True)
+unique 22 k=3 206 397 cadical195/g4 SAT
+unique 23 facts (6, 8, 2, inf, 1, 1, False, True, True, False)
+unique 23 k=3 74 128 cadical195/g4 UNSAT
+unique 24 facts (14, 29, 3, 14, 2, 2, False, True, True, True)
+unique 24 k=3 225 439 cadical195/g4 SAT
+unique 25 facts (14, 25, 6, inf, 1, 1, False, True, True, False)
+unique 25 k=3 200 382 cadical195/g4 UNSAT
+unique 26 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 26 k=3 23 41 cadical195/g4 UNSAT
+unique 27 facts (12, 13, 2, inf, 1, 1, False, True, True, False)
+unique 27 k=3 135 223 cadical195/g4 UNSAT
+unique 28 facts (9, 18, 2, 18, 2, 2, False, True, True, True)
+unique 28 k=3 142 273 cadical195/g4 SAT
+unique 29 facts (3, 5, 3, inf, 1, 1, False, True, True, True)
+unique 29 k=3 40 73 cadical195/g4 UNSAT
+unique 30 facts (7, 14, 2, 14, 2, 2, False, True, True, True)
+unique 30 k=3 110 211 cadical195/g4 SAT
+unique 31 facts (8, 12, 3, inf, 1, 1, False, True, True, False)
+unique 31 k=3 104 188 cadical195/g4 UNSAT
+unique 32 facts (13, 27, 3, 12, 2, 2, False, True, True, True)
+unique 32 k=3 209 408 cadical195/g4 SAT
+unique 33 facts (3, 5, 2, inf, 1, 1, False, True, True, True)
+unique 33 k=3 41 74 cadical195/g4 UNSAT
+unique 34 facts (13, 26, 2, 26, 2, 2, False, True, True, True)
+unique 34 k=3 206 397 cadical195/g4 SAT
+unique 35 facts (14, 28, 4, 12, 2, 2, False, True, True, True)
+unique 35 k=3 213 419 cadical195/g4 SAT
+unique 36 facts (13, 28, 3, 12, 2, 2, False, True, True, True)
+unique 36 k=3 212 419 cadical195/g4 SAT
+unique 37 facts (8, 14, 3, inf, 1, 1, False, True, True, False)
+unique 37 k=3 114 214 cadical195/g4 SAT
+unique 38 facts (6, 12, 2, 12, 2, 2, False, True, True, True)
+unique 38 k=3 94 180 cadical195/g4 UNSAT
+unique 39 facts (10, 18, 3, inf, 1, 1, False, True, True, False)
+unique 39 k=3 145 275 cadical195/g4 SAT
+unique 40 facts (7, 14, 2, 14, 2, 2, False, True, True, True)
+unique 40 k=3 110 211 cadical195/g4 SAT
+unique 41 facts (13, 16, 2, inf, 1, 1, False, True, True, False)
+unique 41 k=3 156 267 cadical195/g4 UNSAT
+unique 42 facts (8, 16, 2, 16, 2, 2, False, True, True, True)
+unique 42 k=3 126 242 cadical195/g4 SAT
+unique 43 facts (9, 9, 1, inf, 1, 1, False, True, True, False)
+unique 43 k=3 97 156 cadical195/g4 UNSAT
+unique 44 facts (3, 5, 3, inf, 1, 1, False, True, True, True)
+unique 44 k=3 40 73 cadical195/g4 UNSAT
+unique 45 facts (3, 5, 2, inf, 1, 1, False, True, True, True)
+unique 45 k=3 41 74 cadical195/g4 UNSAT
+unique 46 facts (6, 12, 2, 12, 2, 2, False, True, True, True)
+unique 46 k=3 94 180 cadical195/g4 UNSAT
+unique 47 facts (5, 9, 3, inf, 1, 1, False, True, True, True)
+unique 47 k=3 72 135 cadical195/g4 SAT
+unique 48 facts (14, 30, 3, 14, 2, 2, False, True, True, True)
+unique 48 k=3 228 450 cadical195/g4 SAT
+unique 49 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 49 k=3 23 41 cadical195/g4 UNSAT
+unique test 3 26 YES of 50
+unique 0 facts (4, 7, 3, inf, 1, 1, False, True, True, True)
+unique 0 k=4 64 122 cadical195/g4 UNSAT
+unique 1 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 1 k=4 27 49 cadical195/g4 UNSAT
+unique 2 facts (12, 24, 2, 24, 2, 2, False, True, True, True)
+unique 2 k=4 214 426 cadical195/g4 SAT
+unique 3 facts (12, 17, 3, inf, 1, 1, False, True, True, False)
+unique 3 k=4 176 318 cadical195/g4 UNSAT
+unique 4 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 4 k=4 27 49 cadical195/g4 UNSAT
+unique 5 facts (5, 5, 1, inf, 1, 1, False, True, True, False)
+unique 5 k=4 63 99 cadical195/g4 UNSAT
+unique 6 facts (14, 28, 2, 28, 2, 2, False, True, True, True)
+unique 6 k=4 250 498 cadical195/g4 SAT
+unique 7 facts (10, 18, 5, inf, 1, 1, False, True, True, False)
+unique 7 k=4 162 318 cadical195/g4 UNSAT
+unique 8 facts (7, 11, 3, inf, 1, 1, False, True, True, False)
+unique 8 k=4 107 199 cadical195/g4 UNSAT
+unique 9 facts (12, 23, 4, inf, 1, 1, False, True, True, True)
+unique 9 k=4 204 406 cadical195/g4 SAT
+unique 10 facts (6, 11, 3, inf, 1, 1, False, True, True, True)
+unique 10 k=4 100 194 cadical195/g4 SAT
+unique 11 facts (5, 9, 3, inf, 1, 1, False, True, True, True)
+unique 11 k=4 82 158 cadical195/g4 UNSAT
+unique 12 facts (12, 24, 2, 24, 2, 2, False, True, True, True)
+unique 12 k=4 214 426 cadical195/g4 SAT
+unique 13 facts (13, 17, 3, inf, 1, 1, False, True, True, False)
+unique 13 k=4 186 326 cadical195/g4 UNSAT
+unique 14 facts (10, 20, 2, 20, 2, 2, False, True, True, True)
+unique 14 k=4 178 354 cadical195/g4 SAT
+unique 15 facts (3, 5, 3, inf, 1, 1, False, True, True, True)
+unique 15 k=4 46 86 cadical195/g4 UNSAT
+unique 16 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 16 k=4 27 49 cadical195/g4 UNSAT
+unique 17 facts (9, 16, 3, inf, 1, 1, False, True, True, False)
+unique 17 k=4 148 286 cadical195/g4 UNSAT
+unique 18 facts (11, 22, 2, 22, 2, 2, False, True, True, True)
+unique 18 k=4 196 390 cadical195/g4 SAT
+unique 19 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 19 k=4 27 49 cadical195/g4 UNSAT
+unique 20 facts (7, 8, 2, inf, 1, 1, False, True, True, False)
+unique 20 k=4 94 156 cadical195/g4 UNSAT
+unique 21 facts (3, 5, 3, inf, 1, 1, False, True, True, True)
+unique 21 k=4 46 86 cadical195/g4 UNSAT
+unique 22 facts (7, 10, 3, inf, 1, 1, False, True, True, False)
+unique 22 k=4 103 185 cadical195/g4 UNSAT
+unique 23 facts (11, 20, 3, inf, 1, 1, False, True, True, False)
+unique 23 k=4 181 355 cadical195/g4 UNSAT
+unique 24 facts (14, 28, 2, 28, 2, 2, False, True, True, True)
+unique 24 k=4 250 498 cadical195/g4 SAT
+unique 25 facts (12, 14, 2, inf, 1, 1, False, True, True, False)
+unique 25 k=4 164 276 cadical195/g4 UNSAT
+unique 26 facts (13, 26, 2, 26, 2, 2, False, True, True, True)
+unique 26 k=4 232 462 cadical195/g4 SAT
+unique 27 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 27 k=4 27 49 cadical195/g4 UNSAT
+unique 28 facts (6, 7, 2, inf, 1, 1, False, True, True, False)
+unique 28 k=4 81 135 cadical195/g4 UNSAT
+unique 29 facts (14, 27, 4, inf, 1, 1, False, True, True, True)
+unique 29 k=4 239 477 cadical195/g4 SAT
+unique 30 facts (13, 26, 2, 26, 2, 2, False, True, True, True)
+unique 30 k=4 232 462 cadical195/g4 SAT
+unique 31 facts (4, 6, 3, inf, 1, 1, False, True, True, False)
+unique 31 k=4 59 107 cadical195/g4 UNSAT
+unique 32 facts (6, 11, 3, inf, 1, 1, False, True, True, True)
+unique 32 k=4 99 193 cadical195/g4 UNSAT
+unique 33 facts (9, 14, 3, inf, 1, 1, False, True, True, False)
+unique 33 k=4 138 256 cadical195/g4 UNSAT
+unique 34 facts (7, 10, 2, inf, 1, 1, False, True, True, False)
+unique 34 k=4 104 186 cadical195/g4 UNSAT
+unique 35 facts (13, 24, 3, inf, 1, 1, False, True, True, False)
+unique 35 k=4 216 426 cadical195/g4 UNSAT
+unique 36 facts (12, 24, 2, 24, 2, 2, False, True, True, True)
+unique 36 k=4 214 426 cadical195/g4 SAT
+unique 37 facts (6, 11, 3, inf, 1, 1, False, True, True, True)
+unique 37 k=4 100 194 cadical195/g4 SAT
+unique 38 facts (9, 18, 2, 18, 2, 2, False, True, True, True)
+unique 38 k=4 160 318 cadical195/g4 SAT
+unique 39 facts (11, 12, 2, inf, 1, 1, False, True, True, False)
+unique 39 k=4 146 240 cadical195/g4 UNSAT
+unique 40 facts (13, 26, 2, 26, 2, 2, False, True, True, True)
+unique 40 k=4 232 462 cadical195/g4 SAT
+unique 41 facts (3, 5, 2, inf, 1, 1, False, True, True, True)
+unique 41 k=4 47 87 cadical195/g4 UNSAT
+unique 42 facts (7, 7, 1, inf, 1, 1, False, True, True, False)
+unique 42 k=4 89 141 cadical195/g4 UNSAT
+unique 43 facts (2, 2, 1, inf, 1, 1, False, True, True, False)
+unique 43 k=4 22 34 cadical195/g4 UNSAT
+unique 44 facts (4, 6, 2, inf, 1, 1, False, True, True, False)
+unique 44 k=4 60 108 cadical195/g4 UNSAT
+unique 45 facts (4, 5, 2, inf, 1, 1, False, True, True, False)
+unique 45 k=4 55 93 cadical195/g4 UNSAT
+unique 46 facts (2, 3, 2, inf, 1, 1, False, True, True, True)
+unique 46 k=4 27 49 cadical195/g4 UNSAT
+unique 47 facts (3, 5, 2, inf, 1, 1, False, True, True, True)
+unique 47 k=4 47 87 cadical195/g4 UNSAT
+unique 48 facts (4, 7, 3, inf, 1, 1, False, True, True, True)
+unique 48 k=4 64 122 cadical195/g4 UNSAT
+unique 49 facts (2, 2, 1, inf, 1, 1, False, True, True, False)
+unique 49 k=4 22 34 cadical195/g4 UNSAT
+unique test 4 15 YES of 50
+PASS

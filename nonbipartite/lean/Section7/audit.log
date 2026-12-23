@@ -1,0 +1,22 @@
+Section 7 sources: 9. Forbidden tokens: 0.
+Verified all 36 original SHA-256 hashes.
+All 27 pre-existing Blossom files match the snapshot.
+Running lake build Blossom
+Running lake env C:\Users\cmfli\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe -c import os; print(os.environ['LEAN_PATH'])
+Running lean --root=Section7/.lake -o .lake\build\section7\SplitGrid.olean Section7\.lake\SplitGrid.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\GridRoutes.olean Section7\.lake\GridRoutes.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\GridEmbedding.olean Section7\.lake\GridEmbedding.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\GridBall.olean Section7\.lake\GridBall.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\WeightedCentroid.olean Section7\.lake\WeightedCentroid.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\MatchingLinks.olean Section7\.lake\MatchingLinks.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\Mimicking.olean Section7\.lake\Mimicking.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\ArmChoices.olean Section7\.lake\ArmChoices.lean
+Running lean --root=Section7/.lake -o .lake\build\section7\VerifySection7.olean Section7\.lake\VerifySection7.lean
+Running lean --stdin
+Verified all 36 original SHA-256 hashes.
+All 27 pre-existing Blossom files match the snapshot.
+Kernel replay passed for 9 modules.
+Compiler warnings/errors: 0. Theorems: 80. Other declarations: 33.
+Confirmed 113 #check and 113 #print axioms results.
+Union of dependencies: Classical.choice, Quot.sound, propext
+Unapproved dependencies: 0

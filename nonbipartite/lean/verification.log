@@ -1,0 +1,653 @@
+Blossom.Path {V : Type} (G : SimpleGraph V) (a b : V) (p : List V) : Prop
+Blossom.Path.ends {V : Type} {G : SimpleGraph V} {a b : V} {p : List V} (h : Blossom.Path G a b p) :
+  a ≠ b ∧ a ∉ p ∧ b ∉ p
+Blossom.Path.turn {V : Type} {G : SimpleGraph V} {a b : V} {p : List V} (h : Blossom.Path G a b p) :
+  Blossom.Path G b a p.reverse
+Blossom.Path.cut {V : Type} {G : SimpleGraph V} {a b c : V} {p q : List V} (h : Blossom.Path G a b (p ++ c :: q)) :
+  Blossom.Path G a c p ∧ Blossom.Path G c b q
+Blossom.Path.first {V : Type} {G : SimpleGraph V} {a b : V} {p : List V} (h : Blossom.Path G a b p) (ne : p ≠ []) :
+  ∃ v ∈ p, G.Adj a v
+Blossom.Path.last {V : Type} {G : SimpleGraph V} {a b : V} {p : List V} (h : Blossom.Path G a b p) (ne : p ≠ []) :
+  ∃ v ∈ p, G.Adj b v
+Blossom.Reln (V : Type) : Type
+Blossom.Valid {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) : Prop
+Blossom.supp {V : Type} (M : Blossom.Reln V) : Set V
+Blossom.PM {V : Type} (G : SimpleGraph V) (S : Set V) (M : Blossom.Reln V) : Prop
+Blossom.except {V : Type} (x y : V) : Set V
+Blossom.Near {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) : Prop
+Blossom.D {V : Type} (G : SimpleGraph V) (y : V) : Set V
+Blossom.A {V : Type} (G : SimpleGraph V) (y : V) : Set V
+Blossom.core {V : Type} (G : SimpleGraph V) (y : V) : Set V
+Blossom.C {V : Type} (G : SimpleGraph V) (y : V) : Set V
+Blossom.PM.ends {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {i j : V} {S : Set V} (h : Blossom.PM G S M)
+  (e : M i j) : i ∈ S ∧ j ∈ S
+Blossom.Near.free {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} (h : Blossom.Near G M x y) (z : V) :
+  ¬M x z
+Blossom.Near.exposed {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} (h : Blossom.Near G M x y) :
+  x ∈ Blossom.D G y
+Blossom.nextCore {V : Type} {G : SimpleGraph V} {y a d : V} (h : d ∈ Blossom.D G y) (e : G.Adj d a) :
+  a ∈ Blossom.core G y
+Blossom.restrict {V : Type} (M : Blossom.Reln V) (S : Set V) : Blossom.Reln V
+Blossom.join {V : Type} (M N : Blossom.Reln V) : Blossom.Reln V
+Blossom.Valid.restrictTo {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} (h : Blossom.Valid G M) (S : Set V) :
+  Blossom.Valid G (Blossom.restrict M S)
+Blossom.PM.piece {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {S T : Set V} (h : Blossom.PM G S M)
+  (closed : ∀ ⦃i j : V⦄, M i j → i ∈ T → j ∈ T) : Blossom.PM G (S ∩ T) (Blossom.restrict M T)
+Blossom.PM.combine {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {S T : Set V} (h : Blossom.PM G S M)
+  (u : Blossom.PM G T N) (dj : Disjoint S T) : Blossom.PM G (S ∪ T) (Blossom.join M N)
+Blossom.slide {V : Type} (M : Blossom.Reln V) (x a : V) : Blossom.Reln V
+Blossom.Near.move {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y a b : V} (h : Blossom.Near G M x y)
+  (g : G.Adj x a) (p : M a b) : Blossom.Near G (Blossom.slide M x a) b y
+Blossom.keepEdge {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {x y a c d : V} [Fintype V]
+  (h : Blossom.Near G M x y) (p : M a c) (ha : a ∉ Blossom.D G y) (hc : c ∉ Blossom.D G y) (t : Blossom.Near G N d y) :
+  ∃ W, Blossom.Near G W d y ∧ W a c
+Blossom.separation {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y a c : V} [Fintype V]
+  (h : Blossom.Near G M x y) (p : M c a) (hc : c ∈ Blossom.C G y) : a ∈ Blossom.C G y
+Blossom.coreClosed {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y a c : V} [Fintype V]
+  (h : Blossom.Near G M x y) (p : M a c) (ha : a ∈ Blossom.core G y) : c ∈ Blossom.core G y
+Blossom.outsidePM {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} [Fintype V] (h : Blossom.Near G M x y) :
+  Blossom.PM G (Blossom.C G y) (Blossom.restrict M (Blossom.C G y))
+Blossom.Steps {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) : V → List V → Prop
+Blossom.Aug {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) (p : List V) : Prop
+Blossom.Alternates {V : Type} (M : Blossom.Reln V) (y : V) : V → List V → Prop
+Blossom.Path.tail {V : Type} {G : SimpleGraph V} {x y a b : V} {p : List V} (h : Blossom.Path G x y (a :: b :: p)) :
+  Blossom.Path G b y p
+Blossom.alternating {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V} (v : Blossom.Valid G M)
+  (f : ∀ (z : V), ¬M z y) (r : Blossom.Aug G M x y p) : Blossom.Alternates M y x p
+Blossom.Steps.map {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {x : V} {p : List V} {H : SimpleGraph V}
+  (s : Blossom.Steps G M x p) (g : ∀ i ∈ x :: p, ∀ j ∈ p, G.Adj i j → H.Adj i j) (m : ∀ i ∈ p, ∀ j ∈ p, M i j → N i j) :
+  Blossom.Steps H N x p
+Blossom.Layers {V : Type} (G : SimpleGraph V) (y : V) : V → List V → Prop
+Blossom.evenPrefixes {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V}
+  (h : Blossom.Near G M x y) (s : Blossom.Steps G M x p) (u : (x :: p).Nodup) (avoid : y ∉ p) : Blossom.Layers G y x p
+Blossom.noLeak {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V} (h : Blossom.Near G M x y)
+  (r : Blossom.Aug G M x y p) (i : V) : i ∈ x :: (p ++ [y]) → i ∈ Blossom.core G y
+Blossom.inside {V : Type} (G : SimpleGraph V) (S : Set V) : SimpleGraph V
+Blossom.chainInside {V : Type} {G : SimpleGraph V} {p : List V} {S : Set V} (h : List.IsChain G.Adj p)
+  (sub : ∀ i ∈ p, i ∈ S) : List.IsChain (Blossom.inside G S).Adj p
+Blossom.pathInside {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V} {S : Set V}
+  (r : Blossom.Aug G M x y p) (sub : ∀ i ∈ x :: (p ++ [y]), i ∈ S) :
+  Blossom.Aug (Blossom.inside G S) (Blossom.restrict M S) x y p
+Blossom.liftPath {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V} {S : Set V}
+  (r : Blossom.Aug (Blossom.inside G S) (Blossom.restrict M S) x y p) : Blossom.Aug G M x y p
+Blossom.samePaths {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V}
+  (h : Blossom.Near G M x y) :
+  Blossom.Aug G M x y p ↔
+    Blossom.Aug (Blossom.inside G (Blossom.core G y)) (Blossom.restrict M (Blossom.core G y)) x y p
+Blossom.Short {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) (k : ℕ) : Prop
+Blossom.ell {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) : ℕ∞
+Blossom.ell_le {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {k : ℕ} :
+  Blossom.ell G M x y ≤ ↑k ↔ Blossom.Short G M x y k
+Blossom.equalCosts {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {x y : V} {H : SimpleGraph V}
+  (h : ∀ (p : List V), Blossom.Aug G M x y p ↔ Blossom.Aug H N x y p) : Blossom.ell G M x y = Blossom.ell H N x y
+Blossom.restriction {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} [Fintype V]
+  (h : Blossom.Near G M x y) :
+  Blossom.PM G (Blossom.except x y ∩ Blossom.core G y) (Blossom.restrict M (Blossom.core G y)) ∧
+    Blossom.ell G M x y = Blossom.ell (Blossom.inside G (Blossom.core G y)) (Blossom.restrict M (Blossom.core G y)) x y
+Blossom.extension {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {x y : V} (d : x ∈ Blossom.D G y)
+  (m : Blossom.PM G (Blossom.except x y ∩ Blossom.core G y) M) (n : Blossom.PM G (Blossom.C G y) N) :
+  Blossom.Near G (Blossom.join M N) x y ∧
+    Blossom.restrict (Blossom.join M N) (Blossom.core G y) = M ∧
+      Blossom.ell G (Blossom.join M N) x y = Blossom.ell (Blossom.inside G (Blossom.core G y)) M x y
+Blossom.attainable {V : Type} {G : SimpleGraph V} {x y : V} [Fintype V] (d : x ∈ Blossom.D G y) (z : ℕ∞) :
+  (∃ M, Blossom.Near G M x y ∧ Blossom.ell G M x y = z) ↔
+    ∃ M,
+      Blossom.PM G (Blossom.except x y ∩ Blossom.core G y) M ∧
+        Blossom.ell (Blossom.inside G (Blossom.core G y)) M x y = z
+Blossom.Branch {V : Type} (G : SimpleGraph V) (S : Set V) : Prop
+Blossom.Touch {V : Type} (G : SimpleGraph V) (S T : Set V) : Prop
+Blossom.Triple {V : Type} (G : SimpleGraph V) (S T U : Set V) : Prop
+Blossom.Across {V : Type} (G : SimpleGraph V) (S X Y Z : Set V) : Prop
+Blossom.Minor33 {V : Type} (G : SimpleGraph V) : Prop
+Blossom.singleBranch {V : Type} (G : SimpleGraph V) (a : V) : Blossom.Branch G {a}
+Blossom.interior {V : Type} (p : List V) : Set V
+Blossom.chainConst {V : Type} {G : SimpleGraph V} {a : V} {p : List V} {S : Set V} (f : V → Prop)
+  (flat : ∀ i ∈ S, ∀ j ∈ S, G.Adj i j → (f i ↔ f j)) (h : List.IsChain G.Adj (a :: p)) (sub : ∀ v ∈ a :: p, v ∈ S)
+  (i : V) : i ∈ a :: p → (f a ↔ f i)
+Blossom.interiorBranch {V : Type} {G : SimpleGraph V} {a b : V} {p : List V} (h : Blossom.Path G a b p) (ne : p ≠ []) :
+  Blossom.Branch G (Blossom.interior p)
+Blossom.Route {V : Type} (G : SimpleGraph V) (S : Set V) (a b : V) (d : ℕ) (p : List V) : Prop
+Blossom.Marked {V : Type} (G : SimpleGraph V) (S T : Set V) (a b : V) (d : ℕ) (p : List V) : Prop
+Blossom.Attached {V : Type} (G : SimpleGraph V) (T K : Set V) : Prop
+Blossom.branches {V : Type} {G : SimpleGraph V} {a b : V} {p : List V} {S T K : Set V} {d : ℕ}
+  (h : Blossom.Marked G S T a b d p) (sep : Disjoint S K) (atK : Blossom.Attached G T K) :
+  Blossom.Branch G (Blossom.interior p) ∧ Blossom.Across G (Blossom.interior p) {a} {b} K
+Blossom.threePaths {V : Type} {G : SimpleGraph V} {a b : V} {p q r : List V} {S T K : Set V} {d : ℕ}
+  (sep : Disjoint S K) (connected : Blossom.Branch G K) (atK : Blossom.Attached G T K)
+  (hp : Blossom.Marked G S T a b d p) (hq : Blossom.Marked G S T a b d q) (hr : Blossom.Marked G S T a b d r)
+  (pq : Disjoint (Blossom.interior p) (Blossom.interior q)) (pr : Disjoint (Blossom.interior p) (Blossom.interior r))
+  (qr : Disjoint (Blossom.interior q) (Blossom.interior r)) : Blossom.Minor33 G
+Blossom.blocker {V : Type} {G : SimpleGraph V} {S T K : Set V} (free : ¬Blossom.Minor33 G) (sep : Disjoint S K)
+  (connected : Blossom.Branch G K) (atK : Blossom.Attached G T K) (a b : V) (d : ℕ) :
+  ∃ W, W.card ≤ 2 * d ∧ ∀ (r : List V), Blossom.Marked G S T a b (d + 1) r → ∃ i ∈ r, i ∈ W
+Blossom.Route.turn {V : Type} {G : SimpleGraph V} {a b : V} {p : List V} {S : Set V} {d : ℕ}
+  (h : Blossom.Route G S a b d p) : Blossom.Route G S b a d p.reverse
+Blossom.Route.split {V : Type} {G : SimpleGraph V} {a b c : V} {p q : List V} {S : Set V} {d : ℕ}
+  (h : Blossom.Route G S a b (d + 1) (p ++ c :: q)) : Blossom.Route G S a c d p ∧ Blossom.Route G S c b d q
+Blossom.F : ℕ → ℕ
+Blossom.F_one : Blossom.F 1 = 0
+Blossom.contacts {V : Type} [Fintype V] (G : SimpleGraph V) (S T : Set V) (a b : V) (d : ℕ) : Finset V
+Blossom.contact {V : Type} {G : SimpleGraph V} [Fintype V] {S T : Set V} {a b i : V} {d : ℕ} :
+  i ∈ Blossom.contacts G S T a b d ↔ i ∈ T ∧ ∃ p, Blossom.Route G S a b d p ∧ i ∈ p
+Blossom.turnContact {V : Type} {G : SimpleGraph V} [Fintype V] {S T : Set V} {a b i : V} {d : ℕ}
+  (h : i ∈ Blossom.contacts G S T a b d) : i ∈ Blossom.contacts G S T b a d
+Blossom.pairContacts {V : Type} [Fintype V] (G : SimpleGraph V) (S T : Set V) (d : ℕ) (P : Finset V) : Finset V
+Blossom.pairBound {V : Type} {G : SimpleGraph V} [Fintype V] {S T : Set V} {d : ℕ}
+  (h : ∀ (u v : V), (Blossom.contacts G S T u v d).card ≤ Blossom.F d) (P : Finset V) (sz : P.card = 2) :
+  (Blossom.pairContacts G S T d P).card ≤ Blossom.F d
+Blossom.reduceContact {V : Type} {G : SimpleGraph V} [Fintype V] {S T : Set V} {a b : V} {d : ℕ} {W : Finset V}
+  (hit : ∀ (p : List V), Blossom.Marked G S T a b (d + 1) p → ∃ i ∈ p, i ∈ W) :
+  Blossom.contacts G S T a b (d + 1) ⊆
+    W ∪ (Finset.powersetCard 2 (insert a (insert b W))).biUnion (Blossom.pairContacts G S T d)
+Blossom.contactBound {V : Type} {G : SimpleGraph V} [Fintype V] {S T K : Set V} (free : ¬Blossom.Minor33 G)
+  (sep : Disjoint S K) (connected : Blossom.Branch G K) (atK : Blossom.Attached G T K) (d : ℕ) (a b : V) :
+  (Blossom.contacts G S T a b d).card ≤ Blossom.F d
+Blossom.apexContact {V : Type} {G : SimpleGraph V} [Fintype V] {S T : Set V} (free : ¬Blossom.Minor33 G) {z : V}
+  (outside : z ∉ S) (adj : ∀ i ∈ T, G.Adj i z) (d : ℕ) (a b : V) : (Blossom.contacts G S T a b d).card ≤ Blossom.F d
+Blossom.shortCore {V : Type} (G : SimpleGraph V) (x y : V) (d : ℕ) : Set V
+Blossom.ports {V : Type} (G : SimpleGraph V) (S K : Set V) : Set V
+Blossom.wholeRoute {V : Type} {G : SimpleGraph V} {x y : V} {p : List V} {d : ℕ} (r : Blossom.Path G x y p)
+  (even : p.length % 2 = 0) (l : p.length + 1 ≤ d) : Blossom.Route G (Blossom.shortCore G x y d) x y d p
+Blossom.Within {V : Type} (G : SimpleGraph V) (x v : V) (d : ℕ) : Prop
+Blossom.shortRadius {V : Type} {G : SimpleGraph V} {x y i : V} {d : ℕ}
+  (ne : ∃ p, Blossom.Path G x y p ∧ p.length % 2 = 0 ∧ p.length + 1 ≤ d) (u : i ∈ Blossom.shortCore G x y d) :
+  Blossom.Within (Blossom.inside G (Blossom.shortCore G x y d)) x i d
+Blossom.exteriorBound {V : Type} {G : SimpleGraph V} {x y : V} {d : ℕ} {K : Set V} [Fintype V]
+  (free : ¬Blossom.Minor33 G) (connected : Blossom.Branch G K) (sep : Disjoint (Blossom.shortCore G x y d) K) :
+  (Blossom.ports G (Blossom.shortCore G x y d) K).toFinset.card ≤ 2 + Blossom.F d
+Blossom.Steps.even {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x : V} {p : List V}
+  (s : Blossom.Steps G M x p) : p.length % 2 = 0
+Blossom.shortPaths {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V} {d : ℕ}
+  (l : p.length + 1 ≤ d) :
+  Blossom.Aug G M x y p ↔
+    Blossom.Aug (Blossom.inside G (Blossom.shortCore G x y d)) (Blossom.restrict M (Blossom.shortCore G x y d)) x y p
+Blossom.shortTest {V : Type} (x y : V) (k : ℕ) (M : Blossom.Reln V) (G : SimpleGraph V) :
+  have S := Blossom.shortCore G x y (2 * k - 1);
+  Blossom.Short G M x y k ↔ Blossom.Short (Blossom.inside G S) (Blossom.restrict M S) x y k
+Blossom.Partition {V : Type} (G : SimpleGraph V) (S : Set V) (I : Type) : Type
+Blossom.piece {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} (P : Blossom.Partition G S I) (i : I) : Set V
+Blossom.Table {V : Type} (G : SimpleGraph V) (S K U : Set V) : Prop
+Blossom.Allocation {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} (P : Blossom.Partition G S I) (x y : V) : Type
+Blossom.slot {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {x y : V} {P : Blossom.Partition G S I}
+  (a : Blossom.Allocation P x y) (i : I) : Set V
+Blossom.block {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {x y : V} {P : Blossom.Partition G S I}
+  (a : Blossom.Allocation P x y) (j : Option I) : Set V
+Blossom.outside {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {P : Blossom.Partition G S I} {i : I} {v : V}
+  (h : v ∈ Blossom.piece P i) : v ∉ S
+Blossom.internalBlock {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {x y : V} {P : Blossom.Partition G S I}
+  (a : Blossom.Allocation P x y) {v : V} (h : v ∈ Blossom.block a none) : v ∈ S
+Blossom.externalBlock {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {x y : V} {P : Blossom.Partition G S I}
+  (a : Blossom.Allocation P x y) (i : I) : Blossom.block a (some i) = Blossom.piece P i ∪ Blossom.slot a i
+Blossom.Feasible {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} (P : Blossom.Partition G S I) (x y : V)
+  (M : Blossom.Reln V) : Prop
+Blossom.assign {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} (P : Blossom.Partition G S I) (M : Blossom.Reln V)
+  (v : V) : Option I
+Blossom.assignment {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {M : Blossom.Reln V}
+  (P : Blossom.Partition G S I) (v : Blossom.Valid G M) {u w : V} (e : M u w) (l : u ∈ S) :
+  Blossom.assign P M u = P.owner w
+Blossom.project {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {x y : V} {M : Blossom.Reln V}
+  (P : Blossom.Partition G S I) (h : Blossom.Near G M x y) (left : x ∈ S) (right : y ∈ S) :
+  Blossom.Feasible P x y (Blossom.restrict M S)
+Blossom.assemble {V : Type} {G : SimpleGraph V} {I : Type} {S : Set V} {x y : V} {M : Blossom.Reln V}
+  {P : Blossom.Partition G S I} (ne : x ≠ y) (f : Blossom.Feasible P x y M) :
+  ∃ N, Blossom.Near G N x y ∧ Blossom.restrict N S = M
+Blossom.prescribed {V : Type} {G : SimpleGraph V} {I : Type} {x y : V} {k : ℕ} (ne : x ≠ y)
+  (P : Blossom.Partition G (Blossom.shortCore G x y (2 * k - 1)) I) :
+  (∃ M, Blossom.Near G M x y ∧ ↑k < Blossom.ell G M x y) ↔
+    ∃ N, Blossom.Feasible P x y N ∧ ↑k < Blossom.ell (Blossom.inside G (Blossom.shortCore G x y (2 * k - 1))) N x y
+Blossom.flat {V : Type} (G : SimpleGraph V) (S : Set V) (f : V → Prop) : Prop
+Blossom.classOfVertex {V : Type} (G : SimpleGraph V) (S : Set V) (v : V) : Set V
+Blossom.Index {V : Type} (G : SimpleGraph V) (S : Set V) : Type
+Blossom.components {V : Type} (G : SimpleGraph V) (S : Set V) : Blossom.Partition G S (Blossom.Index G S)
+Blossom.componentBranch {V : Type} {G : SimpleGraph V} {S : Set V} (j : Blossom.Index G S) :
+  Blossom.Branch G (Blossom.piece (Blossom.components G S) j)
+Blossom.boundedTables {V : Type} {G : SimpleGraph V} {x y : V} [Fintype V] (free : ¬Blossom.Minor33 G) (ne : x ≠ y)
+  (k : ℕ) :
+  have S := Blossom.shortCore G x y (2 * k - 1);
+  have P := Blossom.components G S;
+  (∀ (i : Blossom.Index G S), (Blossom.ports G S (Blossom.piece P i)).toFinset.card ≤ 2 + Blossom.F (2 * k - 1)) ∧
+    ((∃ M, Blossom.Near G M x y ∧ ↑k < Blossom.ell G M x y) ↔
+      ∃ N, Blossom.Feasible P x y N ∧ ↑k < Blossom.ell (Blossom.inside G S) N x y)
+Blossom.IncidenceBags {V : Type} {G : SimpleGraph V} {S : Set V} {I J : Type} (P : Blossom.Partition G S I)
+  (T : SimpleGraph J) (B : J → Finset (V ⊕ I)) (w : ℕ) : Prop
+Blossom.TableBags {V : Type} {G : SimpleGraph V} {S : Set V} {I J : Type} (P : Blossom.Partition G S I)
+  (T : SimpleGraph J) (A : J → Finset V) (w : ℕ) : Prop
+Blossom.replaceNode {V : Type} {G : SimpleGraph V} {S : Set V} {I : Type} [Fintype V] (P : Blossom.Partition G S I) :
+  V ⊕ I → Finset V
+Blossom.expandBags {V : Type} {G : SimpleGraph V} {S : Set V} {I J : Type} [Fintype V] (P : Blossom.Partition G S I)
+  (B : J → Finset (V ⊕ I)) (j : J) : Finset V
+Blossom.inExpansion {V : Type} {G : SimpleGraph V} {S : Set V} {I J : Type} {P : Blossom.Partition G S I}
+  {B : J → Finset (V ⊕ I)} [Fintype V] {v : V} {j : J} :
+  v ∈ Blossom.expandBags P B j ↔ Sum.inl v ∈ B j ∨ ∃ i, Sum.inr i ∈ B j ∧ v ∈ Blossom.ports G S (Blossom.piece P i)
+Blossom.runningIntersection {V : Type} {G : SimpleGraph V} {S : Set V} {I J : Type} {T : SimpleGraph J}
+  {P : Blossom.Partition G S I} {B : J → Finset (V ⊕ I)} {w : ℕ} [Fintype V] (q : Blossom.IncidenceBags P T B w) (v : V)
+  (h : v ∈ S) : Blossom.Branch T {j | v ∈ Blossom.expandBags P B j}
+Blossom.replaceBags {V : Type} {G : SimpleGraph V} {S : Set V} {I J : Type} {T : SimpleGraph J}
+  {P : Blossom.Partition G S I} {B : J → Finset (V ⊕ I)} {w : ℕ} [Fintype V] (q : Blossom.IncidenceBags P T B w) {b : ℕ}
+  (pos : 1 ≤ b) (bound : ∀ (i : I), (Blossom.ports G S (Blossom.piece P i)).toFinset.card ≤ b) :
+  Blossom.TableBags P T (Blossom.expandBags P B) (b * w)
+Blossom.pathCoreBags {V : Type} {G : SimpleGraph V} {J : Type} {T : SimpleGraph J} [Fintype V]
+  (free : ¬Blossom.Minor33 G) {x y : V} {d : ℕ} (B : J → Finset (V ⊕ Blossom.Index G (Blossom.shortCore G x y d)))
+  (q : Blossom.IncidenceBags (Blossom.components G (Blossom.shortCore G x y d)) T B (3 * (d + 1) + 1)) :
+  have P := Blossom.components G (Blossom.shortCore G x y d);
+  Blossom.TableBags P T (Blossom.expandBags P B) ((2 + Blossom.F d) * (3 * (d + 1) + 1))
+Blossom.two {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) : Prop
+Blossom.conflict {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) : Prop
+Blossom.direct {V : Type} {G : SimpleGraph V} {x y : V} (g : G.Adj x y) (M : Blossom.Reln V) : Blossom.Aug G M x y []
+Blossom.twoSteps {V : Type} {G : SimpleGraph V} {x y a b : V} {M : Blossom.Reln V} (h : Blossom.Near G M x y)
+  (l : G.Adj x a) (p : M a b) (r : G.Adj b y) : Blossom.Aug G M x y [a, b]
+Blossom.threeSteps {V : Type} {G : SimpleGraph V} {x y a b c d : V} {M : Blossom.Reln V} (h : Blossom.Near G M x y)
+  (l : G.Adj x a) (p : M a b) (m : G.Adj b c) (q : M c d) (r : G.Adj d y) (diff : ¬M b c) :
+  Blossom.Aug G M x y [a, b, c, d]
+Blossom.oneTest {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) : 1 < Blossom.ell G M x y ↔ ¬G.Adj x y
+Blossom.twoTest {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} (h : Blossom.Near G M x y) :
+  2 < Blossom.ell G M x y ↔ ¬G.Adj x y ∧ ¬Blossom.two G M x y
+Blossom.rectangle {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} (h : Blossom.Near G M x y)
+  (ne : ¬G.Adj x y) : 3 < Blossom.ell G M x y ↔ ¬Blossom.conflict G M x y
+Blossom.prune {V : Type} (G : SimpleGraph V) (x y : V) : SimpleGraph V
+Blossom.deletion {V : Type} {x y : V} (ne : x ≠ y) (G : SimpleGraph V) :
+  (∃ M, Blossom.Near G M x y ∧ 2 < Blossom.ell G M x y) ↔
+    ¬G.Adj x y ∧ ∃ M, Blossom.PM (Blossom.prune G x y) (Blossom.except x y) M
+Blossom.Within.step {V : Type} {G : SimpleGraph V} {x a b : V} {k : ℕ} (h : Blossom.Within G x a k) (e : G.Adj a b) :
+  Blossom.Within G x b (k + 1)
+Blossom.far {V : Type} {G : SimpleGraph V} {x y : V} {k : ℕ} (d : x ∈ Blossom.D G y)
+  (l : ¬Blossom.Within G y x (2 * k - 1)) : ∃ M, Blossom.Near G M x y ∧ ↑k < Blossom.ell G M x y
+Blossom.pivot {V : Type} [Fintype V] (G : SimpleGraph V) (y : V) (k : ℕ) (pos : 0 < k) :
+  (∃ x ∈ Blossom.D G y, ¬Blossom.Within G y x (2 * k - 1) ∧ ∃ M, Blossom.Near G M x y ∧ ↑k < Blossom.ell G M x y) ∨
+    (∀ v ∈ Blossom.core G y, Blossom.Within G y v (2 * k)) ∧
+      ((∃ x M, Blossom.Near G M x y ∧ ↑k < Blossom.ell G M x y) ↔
+        ∃ x ∈ Blossom.D G y,
+          ∃ N,
+            Blossom.PM G (Blossom.except x y ∩ Blossom.core G y) N ∧
+              ↑k < Blossom.ell (Blossom.inside G (Blossom.core G y)) N x y)
+Blossom.fresh {V : Type} [Fintype V] (P M : Blossom.Reln V) : Finset (Sym2 V)
+Blossom.freshEdge {V : Type} {a b : V} {P M : Blossom.Reln V} [Fintype V] (q : P a b) (l : ¬M a b) :
+  s(a, b) ∈ Blossom.fresh P M
+Blossom.slidePrice {V : Type} [Fintype V] (P M : Blossom.Reln V) (x a : V) :
+  (Blossom.fresh P M).card ≤ (Blossom.fresh P (Blossom.slide M x a)).card + 1
+Blossom.closePair {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} [Fintype V] (h : Blossom.Near G M x y)
+  (g : G.Adj x y) : ∃ P, Blossom.PM G Set.univ P ∧ (Blossom.fresh P M).card ≤ 1
+Blossom.flipBound {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} {p : List V} [Fintype V]
+  (h : Blossom.Near G M x y) (r : Blossom.Aug G M x y p) :
+  ∃ P, Blossom.PM G Set.univ P ∧ 2 * (Blossom.fresh P M).card ≤ p.length + 2
+Blossom.commonAvoid {V : Type} {G : SimpleGraph V} {x y a : V} {P M : Blossom.Reln V} {i j : V}
+  (h : Blossom.Near G M x y) (u : Blossom.PM G Set.univ P) (g : P x a) (q : P i j) (r : M i j) : i ≠ a ∧ j ≠ a
+Blossom.freshSmaller {V : Type} {G : SimpleGraph V} {x y a : V} {P M : Blossom.Reln V} [Fintype V]
+  (h : Blossom.Near G M x y) (u : Blossom.PM G Set.univ P) (g : P x a) :
+  (Blossom.fresh P (Blossom.slide M x a)).card < (Blossom.fresh P M).card
+Blossom.follow {V : Type} {G : SimpleGraph V} {y : V} {P : Blossom.Reln V} [Fintype V] {M : Blossom.Reln V} {x : V}
+  (h : Blossom.Near G M x y) (u : Blossom.PM G Set.univ P) :
+  ∃ p, Blossom.Aug G M x y p ∧ p.length + 2 ≤ 2 * (Blossom.fresh P M).card ∧ ∀ i ∈ p, ∀ (j : V), M i j → ¬P i j
+Blossom.costIdentity {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} [Fintype V]
+  (h : Blossom.Near G M x y) (k : ℕ) :
+  Blossom.ell G M x y ≤ ↑k ↔ ∃ P, Blossom.PM G Set.univ P ∧ (Blossom.fresh P M).card ≤ k
+Blossom.minimumCost {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} [Fintype V] (h : Blossom.Near G M x y)
+  (existsPM : ∃ P, Blossom.PM G Set.univ P) :
+  ∃ P,
+    Blossom.PM G Set.univ P ∧
+      Blossom.ell G M x y = ↑(Blossom.fresh P M).card ∧
+        ∀ (Q : Blossom.Reln V), Blossom.PM G Set.univ Q → (Blossom.fresh P M).card ≤ (Blossom.fresh Q M).card
+Blossom.branchConnected {V : Type} {G : SimpleGraph V} {S : Set V} :
+  Blossom.Branch G S ↔ (SimpleGraph.induce S G).Connected
+Blossom.TreeBags {V J : Type} (G : SimpleGraph V) (U : Set V) (T : SimpleGraph J) (B : J → Finset V) (cap : ℕ) : Prop
+Blossom.active {V I : Type} {G : SimpleGraph V} {S : Set V} (P : Blossom.Partition G S I) : Set (V ⊕ I)
+Blossom.link {V I : Type} {G : SimpleGraph V} {S : Set V} (P : Blossom.Partition G S I) : V ⊕ I → V ⊕ I → Prop
+Blossom.incidence {V I : Type} {G : SimpleGraph V} {S : Set V} (P : Blossom.Partition G S I) : SimpleGraph (V ⊕ I)
+Blossom.leftRadius {V I : Type} {G : SimpleGraph V} {S : Set V} {x y : V} {d : ℕ} (P : Blossom.Partition G S I)
+  (r : Blossom.Within (Blossom.inside G S) x y d) : Blossom.Within (Blossom.incidence P) (Sum.inl x) (Sum.inl y) d
+Blossom.incidenceRadius {V I : Type} {G : SimpleGraph V} {x y : V} {d : ℕ}
+  (P : Blossom.Partition G (Blossom.shortCore G x y d) I)
+  (path : ∃ p, Blossom.Path G x y p ∧ p.length % 2 = 0 ∧ p.length + 1 ≤ d) (z : V ⊕ I) (hz : z ∈ Blossom.active P) :
+  Blossom.Within (Blossom.incidence P) (Sum.inl x) z (d + 1) ∨ ∀ (w : V ⊕ I), ¬(Blossom.incidence P).Adj z w
+Blossom.incidenceBags {V I J : Type} {G : SimpleGraph V} {S : Set V} {P : Blossom.Partition G S I} {d : ℕ}
+  {T : SimpleGraph J} {B : J → Finset (V ⊕ I)} (ne : ∀ (i : I), (Blossom.piece P i).Nonempty)
+  (h : Blossom.TreeBags (Blossom.incidence P) (Blossom.active P) T B d) : Blossom.IncidenceBags P T B d
+Blossom.torso {V I : Type} {G : SimpleGraph V} {S : Set V} (P : Blossom.Partition G S I) : SimpleGraph V
+Blossom.torsoBags {V I J : Type} {G : SimpleGraph V} {S : Set V} {P : Blossom.Partition G S I} {d : ℕ}
+  {T : SimpleGraph J} {B : J → Finset V} (tree : T.IsTree) (h : Blossom.TableBags P T B d) :
+  Blossom.TreeBags (Blossom.torso P) S T B d
+Blossom.prescribedReduction {V J : Type} {G : SimpleGraph V} {x y : V} {T : SimpleGraph J} [Fintype V]
+  (free : ¬Blossom.Minor33 G) (ne : x ≠ y) (k : ℕ)
+  (B : J → Finset (V ⊕ Blossom.Index G (Blossom.shortCore G x y (2 * k - 1)))) :
+  let d := 2 * k - 1;
+  let S := Blossom.shortCore G x y d;
+  have P := Blossom.components G S;
+  Blossom.TreeBags (Blossom.incidence P) (Blossom.active P) T B (3 * (d + 1) + 1) →
+    Blossom.TreeBags (Blossom.torso P) S T (Blossom.expandBags P B) ((2 + Blossom.F d) * (3 * (d + 1) + 1)) ∧
+      (∀ (i : Blossom.Index G S), ∃ j, ∀ v ∈ Blossom.ports G S (Blossom.piece P i), v ∈ Blossom.expandBags P B j) ∧
+        ((∃ M, Blossom.Near G M x y ∧ ↑k < Blossom.ell G M x y) ↔
+          ∃ N, Blossom.Feasible P x y N ∧ ↑k < Blossom.ell (Blossom.inside G S) N x y)
+Blossom.WalkAug {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) (p : List V) : Prop
+Blossom.WalkShort {V : Type} (G : SimpleGraph V) (M : Blossom.Reln V) (x y : V) (k : ℕ) : Prop
+Blossom.Short.walk {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {k : ℕ} (h : Blossom.Near G M x y)
+  (s : Blossom.Short G M x y k) : Blossom.WalkShort G M x y k
+Blossom.shortWalkSimple {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V}
+  (h : Blossom.Near G M x y) (w : Blossom.WalkAug G M x y p) (l : p.length ≤ 4) : Blossom.Aug G M x y p
+Blossom.walkThroughThree {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {k : ℕ}
+  (h : Blossom.Near G M x y) (l : k ≤ 3) : Blossom.WalkShort G M x y k ↔ Blossom.Short G M x y k
+Blossom.walkFourCore {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {p : List V} [Fintype V]
+  (h : Blossom.Near G M x y) (w : Blossom.WalkAug G M x y p) (l : p.length ≤ 6) (v : V) : v ∈ p → v ∈ Blossom.core G y
+Blossom.walkTransfer {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {x y : V} {p : List V}
+  (h : Blossom.Near G M x y) (u : Blossom.Near G N x y) (w : Blossom.WalkAug G M x y p)
+  (same : ∀ i ∈ p, ∀ j ∈ p, M i j → N i j) : Blossom.WalkAug G N x y p
+Blossom.longCore {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {k : ℕ} [Fintype V]
+  (h : Blossom.Near G M x y) (pm : ∃ P, Blossom.PM G Set.univ P) (no : ¬Blossom.Short G M x y k) :
+  2 * (k + 1) ≤ (Blossom.core G y).toFinset.card
+Blossom.walkErrorLower {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {x y : V} {k : ℕ} [Fintype V]
+  (h : Blossom.Near G M x y) (pm : ∃ P, Blossom.PM G Set.univ P) (yes : Blossom.WalkShort G M x y k)
+  (no : ¬Blossom.Short G M x y k) : 4 ≤ k ∧ 10 ≤ Fintype.card V
+Blossom.changedPair {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {x y : V} [Fintype V] {a b : V}
+  (h : Blossom.Near G M x y) (u : Blossom.Near G N x y) (e : M a b) (diff : ¬N a b) (ha : a ∈ Blossom.C G y) :
+  4 ≤ (Blossom.C G y).toFinset.card
+Blossom.switchLower {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {x y : V} {k : ℕ} [Fintype V]
+  (h : Blossom.Near G M x y) (u : Blossom.Near G N x y) (pm : ∃ P, Blossom.PM G Set.univ P)
+  (eq : Blossom.restrict M (Blossom.core G y) = Blossom.restrict N (Blossom.core G y))
+  (yes : Blossom.WalkShort G M x y k) (no : ¬Blossom.WalkShort G N x y k) : 5 ≤ k ∧ 16 ≤ Fintype.card V
+Blossom.Examples.pairs {n : ℕ} (m : Fin n → Fin n) : Blossom.Reln (Fin n)
+Blossom.Examples.matching {n : ℕ} {G : SimpleGraph (Fin n)} {m : Fin n → Fin n} {x y : Fin n} (ne : x ≠ y)
+  (inv : ∀ (i : Fin n), m (m i) = i) (fixed : ∀ (i : Fin n), m i = i ↔ i = x ∨ i = y)
+  (edge : ∀ (i : Fin n), m i ≠ i → G.Adj i (m i)) : Blossom.Near G (Blossom.Examples.pairs m) x y
+Blossom.Examples.walks {n : ℕ} (E : Fin n → Fin n → Bool) (m : Fin n → Fin n) (y : Fin n) :
+  ℕ → Fin n → List (List (Fin n))
+Blossom.Examples.enumerate {n : ℕ} {G : SimpleGraph (Fin n)} {m : Fin n → Fin n} {x y : Fin n}
+  {E : Fin n → Fin n → Bool} {k : ℕ} {p : List (Fin n)} (adj : ∀ (a b : Fin n), G.Adj a b ↔ E a b = true)
+  (h : Blossom.Valid G (Blossom.Examples.pairs m)) :
+  p ∈ Blossom.Examples.walks E m y k x ↔ Blossom.WalkAug G (Blossom.Examples.pairs m) x y p ∧ p.length + 1 ≤ 2 * k - 1
+Blossom.Examples.edge10 (a b : Fin 10) : Bool
+Blossom.Examples.ten : SimpleGraph (Fin 10)
+Blossom.Examples.stem (i : Fin 10) : Fin 10
+Blossom.Examples.stemNear : Blossom.Near Blossom.Examples.ten (Blossom.Examples.pairs Blossom.Examples.stem) 0 9
+Blossom.Examples.tenWalks :
+  Blossom.Examples.walks Blossom.Examples.edge10 Blossom.Examples.stem 9 4 0 = [[1, 2, 3, 4, 2, 1], [1, 2, 4, 3, 2, 1]]
+Blossom.Examples.certify {n : ℕ} {G : SimpleGraph (Fin n)} {m : Fin n → Fin n} {x y : Fin n} {E : Fin n → Fin n → Bool}
+  {k : ℕ} {p : List (Fin n)} (adj : ∀ (a b : Fin n), G.Adj a b ↔ E a b = true)
+  (h : Blossom.Near G (Blossom.Examples.pairs m) x y)
+  (neg : ∀ q ∈ Blossom.Examples.walks E m y k x, ¬(x :: (q ++ [y])).Nodup)
+  (wit : p ∈ Blossom.Examples.walks E m y (k + 1) x) (nodup : (x :: (p ++ [y])).Nodup) :
+  Blossom.ell G (Blossom.Examples.pairs m) x y = ↑(k + 1) ∧ ∃ P, Blossom.PM G Set.univ P
+Blossom.Examples.firstError :
+  Blossom.WalkShort Blossom.Examples.ten (Blossom.Examples.pairs Blossom.Examples.stem) 0 9 4 ∧
+    Blossom.ell Blossom.Examples.ten (Blossom.Examples.pairs Blossom.Examples.stem) 0 9 = 5 ∧
+      ∃ P, Blossom.PM Blossom.Examples.ten Set.univ P
+Blossom.Examples.edge16 (a b : Fin 16) : Bool
+Blossom.Examples.sixteen : SimpleGraph (Fin 16)
+Blossom.Examples.cycleA (i : Fin 16) : Fin 16
+Blossom.Examples.cycleB (i : Fin 16) : Fin 16
+Blossom.Examples.nearA : Blossom.Near Blossom.Examples.sixteen (Blossom.Examples.pairs Blossom.Examples.cycleA) 0 11
+Blossom.Examples.nearB : Blossom.Near Blossom.Examples.sixteen (Blossom.Examples.pairs Blossom.Examples.cycleB) 0 11
+Blossom.Examples.cycleWalks :
+  Blossom.Examples.walks Blossom.Examples.edge16 Blossom.Examples.cycleA 11 5 0 =
+      [[1, 2, 3, 4, 2, 1, 13, 12], [1, 2, 4, 3, 2, 1, 13, 12]] ∧
+    Blossom.Examples.walks Blossom.Examples.edge16 Blossom.Examples.cycleB 11 5 0 = []
+Blossom.Examples.exposable {v : Fin 16} (d : v ∈ Blossom.D Blossom.Examples.sixteen 11) : ↑v < 12 ∧ v ≠ 1
+Blossom.Examples.coreBound {v : Fin 16} (s : v ∈ Blossom.core Blossom.Examples.sixteen 11) : ↑v < 12
+Blossom.Examples.sameCore :
+  Blossom.restrict (Blossom.Examples.pairs Blossom.Examples.cycleA) (Blossom.core Blossom.Examples.sixteen 11) =
+    Blossom.restrict (Blossom.Examples.pairs Blossom.Examples.cycleB) (Blossom.core Blossom.Examples.sixteen 11)
+Blossom.Examples.switchExample :
+  Blossom.WalkShort Blossom.Examples.sixteen (Blossom.Examples.pairs Blossom.Examples.cycleA) 0 11 5 ∧
+    ¬Blossom.WalkShort Blossom.Examples.sixteen (Blossom.Examples.pairs Blossom.Examples.cycleB) 0 11 5 ∧
+      Blossom.ell Blossom.Examples.sixteen (Blossom.Examples.pairs Blossom.Examples.cycleA) 0 11 = 6 ∧
+        Blossom.ell Blossom.Examples.sixteen (Blossom.Examples.pairs Blossom.Examples.cycleB) 0 11 = 6 ∧
+          ∃ P, Blossom.PM Blossom.Examples.sixteen Set.univ P
+Blossom.EveryEdge {V : Type} (G : SimpleGraph V) : Prop
+Blossom.edgeBound {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} {n : ℕ} [Fintype V]
+  (h : Blossom.Near G M x y) (ext : Blossom.EveryEdge G) (order : Fintype.card V = 2 * n) (large : 2 ≤ n) :
+  Blossom.ell G M x y ≤ ↑(n - 1)
+Blossom.smallerOrders {V : Type} {G : SimpleGraph V} {x y : V} {M : Blossom.Reln V} {n : ℕ} [Fintype V]
+  (h : Blossom.Near G M x y) (ext : Blossom.EveryEdge G) (order : Fintype.card V = 2 * n) (large : 2 ≤ n)
+  (small : n < 4) : Blossom.ell G M x y ≤ ↑((n + 1) / 2)
+Blossom.Examples.first (i : Fin 8) : Fin 8
+Blossom.Examples.second (i : Fin 8) : Fin 8
+Blossom.Examples.third (i : Fin 8) : Fin 8
+Blossom.Examples.holes (i : Fin 8) : Fin 8
+Blossom.Examples.edge8 (a b : Fin 8) : Bool
+Blossom.Examples.eight : SimpleGraph (Fin 8)
+Blossom.Examples.pmEight (m : Fin 8 → Fin 8) (inv : ∀ (i : Fin 8), m (m i) = i)
+  (e : ∀ (i : Fin 8), Blossom.Examples.edge8 i (m i) = true) :
+  Blossom.PM Blossom.Examples.eight Set.univ (Blossom.Examples.pairs m)
+Blossom.Examples.extendEight : Blossom.EveryEdge Blossom.Examples.eight
+Blossom.Examples.eightConnected : Blossom.Examples.eight.Connected
+Blossom.Examples.counterexample :
+  Blossom.Examples.eight.Connected ∧
+    Blossom.EveryEdge Blossom.Examples.eight ∧
+      Blossom.Near Blossom.Examples.eight (Blossom.Examples.pairs Blossom.Examples.holes) 6 7 ∧
+        Blossom.ell Blossom.Examples.eight (Blossom.Examples.pairs Blossom.Examples.holes) 6 7 = 3 ∧
+          ∀ (x y : Fin 8) (M : Blossom.Reln (Fin 8)),
+            Blossom.Near Blossom.Examples.eight M x y → Blossom.ell Blossom.Examples.eight M x y ≤ 3
+Blossom.SizeMatching {V : Type} (G : SimpleGraph V) (r : ℕ) (M : Blossom.Reln V) : Prop
+Blossom.Extendable {V : Type} (G : SimpleGraph V) (r : ℕ) : Prop
+Blossom.ofSubgraph {V : Type} {G : SimpleGraph V} {U : Set V} (q : ∃ H, H.verts = U ∧ H.IsMatching) :
+  ∃ M, Blossom.PM G U M
+Blossom.pairSets {V : Type} {G : SimpleGraph V} {A B : Finset V} (dj : Disjoint A B) (sz : A.card = B.card)
+  (adj : ∀ a ∈ A, ∀ b ∈ B, G.Adj a b) : ∃ M, Blossom.PM G (↑(A ∪ B)) M
+Blossom.family {V : Type} (T : Finset V) (x y : V) : SimpleGraph V
+Blossom.independent {V : Type} {x y : V} {T : Finset V} {a b : V} (e : (Blossom.family T x y).Adj a b) (t : a ∈ T) :
+  b ∉ T
+Blossom.freeCount {V : Type} {x y : V} {M : Blossom.Reln V} {r : ℕ} {T W : Finset V} (size : T.card = r + 2)
+  (card : W.card = 2 * r) (h : Blossom.PM (Blossom.family T x y) (↑W) M) : 2 ≤ (T \ W).card
+Blossom.fill {V : Type} {x y : V} {T W : Finset V} (hx : x ∉ T) (hy : y ∉ T) (even : Even W.card)
+  (enough : 2 ≤ (W ∩ T).card) (room : 2 * (W ∩ T).card ≤ W.card) : ∃ M, Blossom.PM (Blossom.family T x y) (↑W) M
+Blossom.allExtend {V : Type} {x y : V} {M : Blossom.Reln V} {r : ℕ} {T : Finset V} [Fintype V] (hx : x ∉ T) (hy : y ∉ T)
+  (size : T.card = r + 2) (order : Fintype.card V = 4 * r + 4) (q : Blossom.SizeMatching (Blossom.family T x y) r M) :
+  ∃ P, Blossom.PM (Blossom.family T x y) Set.univ P ∧ ∀ ⦃a b : V⦄, M a b → P a b
+Blossom.familyExtendable {V : Type} {x y : V} {r : ℕ} {T : Finset V} [Fintype V] (hx : x ∉ T) (hy : y ∉ T)
+  (size : T.card = r + 2) (order : Fintype.card V = 4 * r + 4) : Blossom.Extendable (Blossom.family T x y) r
+Blossom.familyWitness {V : Type} {x y : V} {r : ℕ} {T : Finset V} [Fintype V] (pos : 0 < r) (ne : x ≠ y) (hx : x ∉ T)
+  (hy : y ∉ T) (size : T.card = r + 2) (order : Fintype.card V = 4 * r + 4) :
+  (∃ P, Blossom.PM (Blossom.family T x y) Set.univ P) ∧
+    ∃ M, Blossom.Near (Blossom.family T x y) M x y ∧ Blossom.ell (Blossom.family T x y) M x y = 3
+Blossom.allParameters (r : ℕ) (pos : 0 < r) :
+  ∃ G,
+    Blossom.Extendable G r ∧
+      (∃ P, Blossom.PM G Set.univ P) ∧
+        ∃ x y M, Blossom.Near G M x y ∧ Blossom.ell G M x y = 3 ∧ ↑((2 * r + 2 + r) / (r + 1)) < Blossom.ell G M x y
+'Blossom.Path' does not depend on any axioms
+'Blossom.Path.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Path.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Path.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Path.first' depends on axioms: [propext]
+'Blossom.Path.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Reln' does not depend on any axioms
+'Blossom.Valid' does not depend on any axioms
+'Blossom.supp' does not depend on any axioms
+'Blossom.PM' does not depend on any axioms
+'Blossom.except' does not depend on any axioms
+'Blossom.Near' does not depend on any axioms
+'Blossom.D' does not depend on any axioms
+'Blossom.A' does not depend on any axioms
+'Blossom.core' does not depend on any axioms
+'Blossom.C' does not depend on any axioms
+'Blossom.PM.ends' does not depend on any axioms
+'Blossom.Near.free' does not depend on any axioms
+'Blossom.Near.exposed' does not depend on any axioms
+'Blossom.nextCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.restrict' does not depend on any axioms
+'Blossom.join' does not depend on any axioms
+'Blossom.Valid.restrictTo' does not depend on any axioms
+'Blossom.PM.piece' does not depend on any axioms
+'Blossom.PM.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.slide' does not depend on any axioms
+'Blossom.Near.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.keepEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.coreClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.outsidePM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Steps' does not depend on any axioms
+'Blossom.Aug' does not depend on any axioms
+'Blossom.Alternates' does not depend on any axioms
+'Blossom.Path.tail' depends on axioms: [propext]
+'Blossom.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Steps.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Layers' does not depend on any axioms
+'Blossom.evenPrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.noLeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.inside' does not depend on any axioms
+'Blossom.chainInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.pathInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.liftPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.samePaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Short' does not depend on any axioms
+'Blossom.ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.ell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.equalCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Branch' does not depend on any axioms
+'Blossom.Touch' does not depend on any axioms
+'Blossom.Triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Minor33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.singleBranch' depends on axioms: [propext, Quot.sound]
+'Blossom.interior' does not depend on any axioms
+'Blossom.chainConst' depends on axioms: [propext, Quot.sound]
+'Blossom.interiorBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Route' does not depend on any axioms
+'Blossom.Marked' does not depend on any axioms
+'Blossom.Attached' does not depend on any axioms
+'Blossom.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.threePaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Route.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Route.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.F' does not depend on any axioms
+'Blossom.F_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.turnContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.pairContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.reduceContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.contactBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.apexContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.shortCore' does not depend on any axioms
+'Blossom.ports' does not depend on any axioms
+'Blossom.wholeRoute' does not depend on any axioms
+'Blossom.Within' does not depend on any axioms
+'Blossom.shortRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.exteriorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Steps.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.shortPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.shortTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Partition' does not depend on any axioms
+'Blossom.piece' does not depend on any axioms
+'Blossom.Table' does not depend on any axioms
+'Blossom.Allocation' does not depend on any axioms
+'Blossom.slot' does not depend on any axioms
+'Blossom.block' does not depend on any axioms
+'Blossom.outside' does not depend on any axioms
+'Blossom.internalBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.externalBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Feasible' does not depend on any axioms
+'Blossom.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.flat' does not depend on any axioms
+'Blossom.classOfVertex' does not depend on any axioms
+'Blossom.Index' does not depend on any axioms
+'Blossom.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.componentBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.boundedTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.IncidenceBags' depends on axioms: [propext, Quot.sound]
+'Blossom.TableBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.replaceNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.expandBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.inExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.runningIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.replaceBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.pathCoreBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.two' does not depend on any axioms
+'Blossom.conflict' does not depend on any axioms
+'Blossom.direct' depends on axioms: [propext]
+'Blossom.twoSteps' depends on axioms: [propext]
+'Blossom.threeSteps' depends on axioms: [propext]
+'Blossom.oneTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.twoTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.prune' does not depend on any axioms
+'Blossom.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Within.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.freshEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.slidePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.closePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.flipBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.commonAvoid' does not depend on any axioms
+'Blossom.freshSmaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.costIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.minimumCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.branchConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.TreeBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.active' does not depend on any axioms
+'Blossom.link' does not depend on any axioms
+'Blossom.incidence' does not depend on any axioms
+'Blossom.leftRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.incidenceRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.incidenceBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.torso' does not depend on any axioms
+'Blossom.torsoBags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.prescribedReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.WalkAug' does not depend on any axioms
+'Blossom.WalkShort' does not depend on any axioms
+'Blossom.Short.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.shortWalkSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.walkThroughThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.walkFourCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.walkTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.longCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.walkErrorLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.changedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.switchLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.pairs' does not depend on any axioms
+'Blossom.Examples.matching' depends on axioms: [propext, Quot.sound]
+'Blossom.Examples.walks' does not depend on any axioms
+'Blossom.Examples.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.edge10' depends on axioms: [propext]
+'Blossom.Examples.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.stem' depends on axioms: [propext]
+'Blossom.Examples.stemNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.tenWalks' depends on axioms: [propext]
+'Blossom.Examples.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.firstError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.edge16' depends on axioms: [propext]
+'Blossom.Examples.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.cycleA' depends on axioms: [propext]
+'Blossom.Examples.cycleB' depends on axioms: [propext]
+'Blossom.Examples.nearA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.nearB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.cycleWalks' depends on axioms: [propext]
+'Blossom.Examples.exposable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.coreBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.sameCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.switchExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.EveryEdge' does not depend on any axioms
+'Blossom.edgeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.smallerOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.first' depends on axioms: [propext]
+'Blossom.Examples.second' depends on axioms: [propext]
+'Blossom.Examples.third' depends on axioms: [propext]
+'Blossom.Examples.holes' depends on axioms: [propext]
+'Blossom.Examples.edge8' depends on axioms: [propext]
+'Blossom.Examples.eight' depends on axioms: [propext]
+'Blossom.Examples.pmEight' depends on axioms: [propext]
+'Blossom.Examples.extendEight' depends on axioms: [propext]
+'Blossom.Examples.eightConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Examples.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.SizeMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Extendable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.ofSubgraph' does not depend on any axioms
+'Blossom.pairSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.freeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.allExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.familyExtendable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.familyWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.allParameters' depends on axioms: [propext, Classical.choice, Quot.sound]

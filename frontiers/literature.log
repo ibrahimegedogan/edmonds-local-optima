@@ -1,0 +1,67 @@
+OpenAlex ('"matching gap"', '"bounded degree"', '"maximal matching"')
+reported 2 returned 2
+https://openalex.org/W7252607991 2026 Class Symmetry in Multidimensional Matching: Complexity and Approximability https://doi.org/10.48550/arxiv.2612.24779
+https://openalex.org/W2554720811 2016 A new Mathematical Programming Model for the Green Vehicle Routing Problem https://doi.org/10.1016/j.endm.2016.10.023
+OpenAlex ('"matching gap"', '"equimatchable"', '"parameterized"')
+reported 1 returned 1
+https://openalex.org/W2754758920 2017 On two extensions of equimatchable graphs https://doi.org/10.1016/j.disopt.2017.08.002
+OpenAlex ('"k-maximal matchings"', '"planar"')
+reported 3 returned 3
+https://openalex.org/W1533301948 2002 Exponential Speedup of Fixed-Parameter Algorithms on K 3,3-Minor-Free or K 5-Minor-Free Graphs https://doi.org/10.1007/3-540-36136-7_24
+https://openalex.org/W7241607568 2026 Edge Dominating Set is NP-complete on Chordal Graphs https://doi.org/10.48550/arxiv.2611.37170
+https://openalex.org/W787096304 2012 Studying Network Optimization in the Context of Self-Stabilization https://doi.org/10.7936/k7ht2mjj
+OpenAlex ('"k-maximal matchings"', '"treewidth"')
+reported 2 returned 2
+https://openalex.org/W1533301948 2002 Exponential Speedup of Fixed-Parameter Algorithms on K 3,3-Minor-Free or K 5-Minor-Free Graphs https://doi.org/10.1007/3-540-36136-7_24
+https://openalex.org/W3119389798 2021 Refined notions of parameterized enumeration kernels with applications to matching cut enumeration https://doi.org/10.1016/j.jcss.2021.07.005
+OpenAlex ('"k-maximal matching"', '"perfect matching"', '"bipartite"')
+reported 1 returned 1
+https://openalex.org/W1973053550 2014 On vertex independence number of uniform hypergraphs https://doi.org/10.2478/ausi-2014-0022
+OpenAlex ('"shortest augmenting path"', '"extendable bipartite"')
+HTTP 429 {"error":"Rate limit exceeded","message":"Anonymous search is temporarily rate-limited while the search cluster is under elevated load. Please retry in 14s, or 
+OpenAlex ('"shortest augmenting path"', '"matching gap"')
+reported 0 returned 0
+OpenAlex ('"k-maximal matchings"',)
+reported 14 returned 14
+https://openalex.org/W2103599375 2010 Matchability and k -maximal matchings https://doi.org/10.1016/j.dam.2010.09.006
+https://openalex.org/W7138909063 2026 Finding One Local Optimum Is Easy—but What About Two? https://doi.org/10.1609/aaai.v40i43.41029
+https://openalex.org/W7159583225 2026 Extremal graphs for average size of maximal matchings in bicyclic graphs https://doi.org/10.48550/arxiv.2604.28033
+https://openalex.org/W2026622138 2007 Bilateral matching with Latin squares https://doi.org/10.1016/j.jmateco.2006.10.001
+https://openalex.org/W7241607568 2026 Edge Dominating Set is NP-complete on Chordal Graphs https://doi.org/10.48550/arxiv.2611.37170
+https://openalex.org/W4413452259 2025 Maximal matchings in multiple ring networks with shared link https://doi.org/10.5592/co/ccd.2024.11
+https://openalex.org/W1973053550 2014 On vertex independence number of uniform hypergraphs https://doi.org/10.2478/ausi-2014-0022
+https://openalex.org/W7252632223 2026 Analogical Reasoning Between Concept Lattices for Safety-Critical Knowledge Transfer https://doi.org/10.48550/arxiv.2612.25564
+https://openalex.org/W2009996267 2011 Link scheduling in multi-transmit-receive wireless networks https://doi.org/10.1109/lcn.2011.6115187
+https://openalex.org/W4229001186 2022 Differentially Private Simple Linear Regression https://doi.org/10.2478/popets-2022-0041
+https://openalex.org/W1533301948 2002 Exponential Speedup of Fixed-Parameter Algorithms on K 3,3-Minor-Free or K 5-Minor-Free Graphs https://doi.org/10.1007/3-540-36136-7_24
+https://openalex.org/W4323050894 2023 Properties of Concurrent Algorithms that Allow Asynchrony https://doi.org/10.48550/arxiv.2302.14834
+https://openalex.org/W787096304 2012 Studying Network Optimization in the Context of Self-Stabilization https://doi.org/10.7936/k7ht2mjj
+https://openalex.org/W3119389798 2021 Refined notions of parameterized enumeration kernels with applications to matching cut enumeration https://doi.org/10.1016/j.jcss.2021.07.005
+OpenAlex ('"matching gap"', '"equimatchable"')
+reported 4 returned 4
+https://openalex.org/W2754758920 2017 On two extensions of equimatchable graphs https://doi.org/10.1016/j.disopt.2017.08.002
+https://openalex.org/W2804464688 2018 On Almost Well-Covered Graphs of Girth at Least 6 https://doi.org/10.23638/dmtcs-20-2-17
+https://openalex.org/W2554720811 2016 A new Mathematical Programming Model for the Green Vehicle Routing Problem https://doi.org/10.1016/j.endm.2016.10.023
+https://openalex.org/W7253035769 2026 When Unit and Relation Scores Require Different Alignments in Argument Mining https://doi.org/10.5281/zenodo.25425940
+zbMATH ('"matching gap"', '"bounded degree"', '"maximal matching"')
+HTTP 404 {"result":null,"status":{"execution":"Entry not found!...","execution_bool":false,"internal_code":"successful access. No results found.","last_id":null,"nr_tota
+zbMATH ('"matching gap"', '"equimatchable"', '"parameterized"')
+reported 1 returned 1
+6872151 2017 On two extensions of equimatchable graphs 
+zbMATH ('"k-maximal matchings"', '"planar"')
+HTTP 404 {"result":null,"status":{"execution":"Entry not found!...","execution_bool":false,"internal_code":"successful access. No results found.","last_id":null,"nr_tota
+zbMATH ('"k-maximal matchings"', '"treewidth"')
+HTTP 404 {"result":null,"status":{"execution":"Entry not found!...","execution_bool":false,"internal_code":"successful access. No results found.","last_id":null,"nr_tota
+zbMATH ('"k-maximal matching"', '"perfect matching"', '"bipartite"')
+HTTP 404 {"result":null,"status":{"execution":"Entry not found!...","execution_bool":false,"internal_code":"successful access. No results found.","last_id":null,"nr_tota
+zbMATH ('"shortest augmenting path"', '"extendable bipartite"')
+HTTP 404 {"result":null,"status":{"execution":"Entry not found!...","execution_bool":false,"internal_code":"successful access. No results found.","last_id":null,"nr_tota
+zbMATH ('"shortest augmenting path"', '"matching gap"')
+HTTP 404 {"result":null,"status":{"execution":"Entry not found!...","execution_bool":false,"internal_code":"successful access. No results found.","last_id":null,"nr_tota
+zbMATH ('"k-maximal matchings"',)
+reported 1 returned 1
+5836565 2011 Matchability and \(k\)-maximal matchings 
+zbMATH ('"matching gap"', '"equimatchable"')
+reported 2 returned 2
+6872151 2017 On two extensions of equimatchable graphs 
+6684468 2016 On three extensions of equimatchable graphs 

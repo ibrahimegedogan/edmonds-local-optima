@@ -1,0 +1,1712 @@
+ℹ [2186/2189] Replayed Verify
+info: Verify.lean:20:0: Matching.mem_rows {L R : Type} {M : Matching.Edges L R} {x : L} : x ∈ Matching.rows M ↔ ∃ y, (x, y) ∈ M
+info: Verify.lean:21:0: Matching.mem_cols {L R : Type} {M : Matching.Edges L R} {y : R} : y ∈ Matching.cols M ↔ ∃ x, (x, y) ∈ M
+info: Verify.lean:22:0: Matching.row {L R : Type} {M : Matching.Edges L R} {x : L} {y : R} (h : (x, y) ∈ M) : x ∈ Matching.rows M
+info: Verify.lean:23:0: Matching.col {L R : Type} {M : Matching.Edges L R} {x : L} {y : R} (h : (x, y) ∈ M) : y ∈ Matching.cols M
+info: Verify.lean:24:0: Matching.empty_valid {L R : Type} (G : Matching.Graph L R) : Matching.Valid G ∅
+info: Verify.lean:25:0: Matching.Valid.sub {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} (h : Matching.Valid G M)
+  (u : N ⊆ M) : Matching.Valid G N
+info: Verify.lean:26:0: Matching.Valid.nr {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} (h : Matching.Valid G M) :
+  (Matching.rows M).card = Finset.card M
+info: Verify.lean:27:0: Matching.Valid.nc {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} (h : Matching.Valid G M) :
+  (Matching.cols M).card = Finset.card M
+info: Verify.lean:28:0: Matching.Valid.join {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} (h : Matching.Valid G M)
+  (v : Matching.Valid G N) (l : ∀ i ∈ Matching.rows M, i ∉ Matching.rows N)
+  (r : ∀ j ∈ Matching.cols M, j ∉ Matching.cols N) : Matching.Valid G (M ∪ N)
+info: Verify.lean:29:0: Matching.one {L R : Type} {G : Matching.Graph L R} {x : L} {y : R} (e : G x y) : Matching.Valid G {(x, y)}
+info: Verify.lean:30:0: Matching.Valid.add {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R}
+  (v : Matching.Valid G M) (e : G x y) (l : x ∉ Matching.rows M) (r : y ∉ Matching.cols M) :
+  Matching.Valid G (insert (x, y) M)
+info: Verify.lean:31:0: Matching.Walk.start {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) : x ∈ Matching.rows P
+info: Verify.lean:32:0: Matching.Walk.suffix {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x z : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (hz : z ∈ Matching.rows P) : ∃ m Q, m ≤ d ∧ Matching.Walk G M z y m Q
+info: Verify.lean:33:0: Matching.Walk.next {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y b : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (hb : b ∈ Matching.cols P) (ne : b ≠ y) : ∃ i ∈ Matching.rows P, (i, b) ∈ M
+info: Verify.lean:34:0: Matching.Walk.prev {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x z : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (hz : z ∈ Matching.rows P) (ne : z ≠ x) : ∃ j ∈ Matching.cols P, (z, j) ∈ M
+info: Verify.lean:35:0: Matching.Walk.minimal {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (v : Matching.Valid G M) (fy : y ∉ Matching.cols M) (best : Matching.Best G M x y d) :
+  Matching.Simple G M x y d P ∧ ∀ (b : R), (x, b) ∈ M → b ∉ Matching.cols P
+info: Verify.lean:36:0: Matching.short_walk {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {k d : ℕ}
+  (v : Matching.Valid G M) (fx : x ∉ Matching.rows M) (fy : y ∉ Matching.cols M) (w : Matching.Walk G M x y d P)
+  (le : d ≤ k) : Matching.Short G M k
+info: Verify.lean:37:0: Matching.flip_spec {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {d : ℕ}
+  (v : Matching.Valid G M) (a : Matching.Aug G M x y d P) :
+  Matching.Valid G (Matching.flip M P) ∧ (Matching.flip M P).card = Finset.card M + 1 ∧ Matching.flip M P \ M = P
+info: Verify.lean:38:0: Matching.Reach.mono {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {k d : ℕ}
+  (h : Matching.Reach G M d x) (le : d ≤ k) : Matching.Reach G M k x
+info: Verify.lean:39:0: Matching.Reach.finish {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {k d : ℕ}
+  (h : Matching.Reach G M k x) (v : Matching.Valid G M) (w : Matching.Walk G M x y d P) (fy : y ∉ Matching.cols M) :
+  Matching.Short G M (k + d)
+info: Verify.lean:40:0: Matching.Reach.hit {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k : ℕ}
+  (h : Matching.Reach G M k x) (v : Matching.Valid G M) (e : G x y) (fy : y ∉ Matching.cols M) :
+  Matching.Short G M (k + 1)
+info: Verify.lean:41:0: Matching.Short.mono {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k d : ℕ} (h : Matching.Short G M d)
+  (le : d ≤ k) : Matching.Short G M k
+info: Verify.lean:42:0: Matching.short_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (v : Matching.Valid G M) :
+  Matching.Short G M (k + 1) ↔ ∃ x y, Matching.Reach G M k x ∧ G x y ∧ y ∉ Matching.cols M
+info: Verify.lean:43:0: Matching.no_zero {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) : ¬Matching.Short G M 0
+info: Verify.lean:44:0: Matching.Local.cover {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k d : ℕ}
+  (a : Matching.Local G M k) (r : Matching.Reach G M d x) (e : G x y) (lt : d < k) :
+  ∃ u, (u, y) ∈ M ∧ Matching.Reach G M (d + 1) u
+info: Verify.lean:45:0: Matching.Valid.fr {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] (v : Matching.Valid G M) :
+  (Matching.freeL M).card + Finset.card M = Fintype.card L
+info: Verify.lean:46:0: Matching.Valid.fc {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype R] (v : Matching.Valid G M) :
+  (Matching.freeR M).card + Finset.card M = Fintype.card R
+info: Verify.lean:47:0: Matching.Valid.cut {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} (v : Matching.Valid G M)
+  (u : Matching.Valid G N) (i : ℕ) : Finset.card N ≤ Finset.card M + (Matching.crossing G M N i).card
+info: Verify.lean:48:0: Matching.paid_step {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {k : ℕ} (a : Matching.Local G M k)
+  (i : ℕ) (lt : i < k) (u : Matching.Valid G N) :
+  (Matching.paid G M N i).card + (Matching.crossing G M N i).card ≤ (Matching.paid G M N (i + 1)).card
+info: Verify.lean:49:0: Matching.Local.charge {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {k : ℕ}
+  (a : Matching.Local G M k) (u : Matching.Valid G N) : (k + 1) * (Finset.card N - Finset.card M) ≤ Finset.card (N \ M)
+info: Verify.lean:50:0: Matching.replacement_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} :
+  Matching.Replace G M k ↔ Matching.Local G M k
+info: Verify.lean:51:0: Matching.diff_count {L R : Type} (M N : Matching.Edges L R) :
+  Finset.card (N \ M) + Finset.card M = Finset.card (M \ N) + Finset.card N
+info: Verify.lean:52:0: Matching.removal_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (hk : 1 ≤ k) :
+  Matching.Remove G M k ↔ Matching.Local G M k
+info: Verify.lean:53:0: Matching.ell_le {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} :
+  Matching.ell G M ≤ ↑k ↔ Matching.Short G M k
+info: Verify.lean:54:0: Matching.local_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} :
+  Matching.Local G M k ↔ Matching.Valid G M ∧ ↑k < Matching.ell G M
+info: Verify.lean:55:0: Matching.hasLocal {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  ∃ n M, Matching.Local G M k ∧ Finset.card M = n
+info: Verify.lean:56:0: Matching.mem_family {L R : Type} {M : Matching.Edges L R} [Fintype L] [Fintype R] {p : Matching.Edges L R → Prop} :
+  M ∈ Matching.family p ↔ p M
+info: Verify.lean:57:0: Matching.Valid.le {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] [Fintype R]
+  (v : Matching.Valid G M) : Finset.card M ≤ Matching.nu G
+info: Verify.lean:58:0: Matching.maximum {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  ∃ M, Matching.Valid G M ∧ Finset.card M = Matching.nu G
+info: Verify.lean:59:0: Matching.minimum {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  ∃ M, Matching.Local G M k ∧ Finset.card M = Matching.beta G k
+info: Verify.lean:60:0: Matching.Local.le {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} [Fintype L] [Fintype R]
+  (v : Matching.Local G M k) : Matching.beta G k ≤ Finset.card M
+info: Verify.lean:61:0: Matching.beta_le_nu {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  Matching.beta G k ≤ Matching.nu G
+info: Verify.lean:62:0: Matching.Valid.optimal {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] [Fintype R]
+  (v : Matching.Valid G M) (h : Finset.card M = Matching.nu G) (k : ℕ) : Matching.Local G M k
+info: Verify.lean:63:0: Matching.Valid.ell_top {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] [Fintype R]
+  (v : Matching.Valid G M) : Matching.ell G M = ⊤ ↔ Finset.card M = Matching.nu G
+info: Verify.lean:66:0: Matching.mem_pairs {L R : Type} [Fintype L] [Fintype R] {p : Matching.Graph L R} {x : L} {y : R} :
+  (x, y) ∈ Matching.pairs p ↔ p x y
+info: Verify.lean:67:0: Matching.local_intro {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (v : Matching.Valid G M)
+  (h : ∀ ⦃n : ℕ⦄ ⦃x : L⦄ ⦃y : R⦄, n < k → Matching.Reach G M n x → G x y → y ∈ Matching.cols M) : Matching.Local G M k
+info: Verify.lean:68:0: Matching.Valid.full {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (hl : Finset.card M = Fintype.card L) (hr : Finset.card M = Fintype.card R) :
+  Matching.Perfect M
+info: Verify.lean:69:0: Matching.Valid.sizes {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (p : Matching.Perfect M) : Finset.card M = Fintype.card L ∧ Finset.card M = Fintype.card R
+info: Verify.lean:70:0: Matching.PrivatePath.proj {L R : Type} [Fintype L] [Fintype R] {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)} {x : L} {y : R} :
+  (x, y) ∈ Matching.PrivatePath.project H ↔ ((x, 0), Sum.inl y) ∈ H
+info: Verify.lean:71:0: Matching.PrivatePath.project_valid {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) : Matching.Valid G (Matching.PrivatePath.project H)
+info: Verify.lean:72:0: Matching.PrivatePath.orig {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) (y : R) :
+  Sum.inl y ∈ Matching.cols H ↔ y ∈ Matching.cols (Matching.PrivatePath.project H)
+info: Verify.lean:73:0: Matching.PrivatePath.outward {L R : Type} {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) (x : L) (i : Fin (d + 1))
+  (ho : ∀ (y : R), ((x, i), Sum.inl y) ∉ H) (hp : ∀ (b : Fin d), ↑i = ↑b + 1 → ((x, i), Sum.inr (x, b)) ∉ H) :
+  Matching.Reach (Matching.PrivatePath.graph G d) H (d - ↑i) (x, i)
+info: Verify.lean:74:0: Matching.PrivatePath.covered {L R : Type} {G : Matching.Graph L R} {j d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (a : Matching.Local (Matching.PrivatePath.graph G d) H (j + d)) (x : L) (b : Fin d) : Sum.inr (x, b) ∈ Matching.cols H
+info: Verify.lean:75:0: Matching.PrivatePath.root_reach {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) {n : ℕ} {x : L}
+  (h : Matching.Reach G (Matching.PrivatePath.project H) n x) :
+  Matching.Reach (Matching.PrivatePath.graph G d) H (n + d) (x, 0)
+info: Verify.lean:76:0: Matching.PrivatePath.projection {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {j d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (a : Matching.Local (Matching.PrivatePath.graph G d) H (j + d)) : Matching.Local G (Matching.PrivatePath.project H) j
+info: Verify.lean:77:0: Matching.PrivatePath.size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H)
+  (c : ∀ (x : L) (b : Fin d), Sum.inr (x, b) ∈ Matching.cols H) :
+  Finset.card H = d * Fintype.card L + Finset.card (Matching.PrivatePath.project H)
+info: Verify.lean:78:0: Matching.PrivatePath.lift_old {L R : Type} [Fintype L] [Fintype R] {M : Matching.Edges L R} {d : ℕ} {x : L}
+  {i : Fin (d + 1)} {y : R} : ((x, i), Sum.inl y) ∈ Matching.PrivatePath.lift M d ↔ i = 0 ∧ (x, y) ∈ M
+info: Verify.lean:79:0: Matching.PrivatePath.lift_new {L R : Type} [Fintype L] [Fintype R] {M : Matching.Edges L R} {d : ℕ} {x z : L}
+  {i : Fin (d + 1)} {b : Fin d} :
+  ((x, i), Sum.inr (z, b)) ∈ Matching.PrivatePath.lift M d ↔ x = z ∧ ↑i = ↑b + if z ∈ Matching.rows M then 1 else 0
+info: Verify.lean:80:0: Matching.PrivatePath.lift_valid {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {d : ℕ} (v : Matching.Valid G M) : Matching.Valid (Matching.PrivatePath.graph G d) (Matching.PrivatePath.lift M d)
+info: Verify.lean:81:0: Matching.PrivatePath.lift_private {L R : Type} [Fintype L] [Fintype R] {d : ℕ} (M : Matching.Edges L R) (x : L)
+  (b : Fin d) : Sum.inr (x, b) ∈ Matching.cols (Matching.PrivatePath.lift M d)
+info: Verify.lean:82:0: Matching.PrivatePath.project_lift {L R : Type} [Fintype L] [Fintype R] (M : Matching.Edges L R) (d : ℕ) :
+  Matching.PrivatePath.project (Matching.PrivatePath.lift M d) = M
+info: Verify.lean:83:0: Matching.PrivatePath.lift_size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (d : ℕ) : Finset.card (Matching.PrivatePath.lift M d) = d * Fintype.card L + Finset.card M
+info: Verify.lean:84:0: Matching.PrivatePath.free_tip {L R : Type} [Fintype L] [Fintype R] {M : Matching.Edges L R} {d : ℕ} {x : L}
+  {i : Fin (d + 1)} (f : (x, i) ∉ Matching.rows (Matching.PrivatePath.lift M d)) : x ∉ Matching.rows M ∧ ↑i = d
+info: Verify.lean:85:0: Matching.PrivatePath.lift_distance {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R}
+  {M : Matching.Edges L R} {d n : ℕ} {r : Matching.PrivatePath.Row L d}
+  (a : Matching.Reach (Matching.PrivatePath.graph G d) (Matching.PrivatePath.lift M d) n r) :
+  d ≤ n + ↑r.2 ∧ Matching.Reach G M (n + ↑r.2 - d) r.1
+info: Verify.lean:86:0: Matching.PrivatePath.lifting {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {j : ℕ} (v : Matching.Local G M j) (d : ℕ) :
+  Matching.Local (Matching.PrivatePath.graph G d) (Matching.PrivatePath.lift M d) (j + d)
+info: Verify.lean:87:0: Matching.PrivatePath.identity {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (j d : ℕ) :
+  Matching.beta (Matching.PrivatePath.graph G d) (j + d) = d * Fintype.card L + Matching.beta G j
+info: Verify.lean:88:0: Matching.PrivatePath.perfect {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (p : Matching.HasPerfect G)
+  (d : ℕ) : Matching.HasPerfect (Matching.PrivatePath.graph G d)
+info: Verify.lean:89:0: Matching.PrivatePath.gap {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (j d : ℕ) :
+  Fintype.card (Matching.PrivatePath.Row L d) - Matching.beta (Matching.PrivatePath.graph G d) (j + d) =
+    Fintype.card L - Matching.beta G j
+info: Verify.lean:92:0: Matching.Next.spec {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {n : ℕ} (v : Matching.Valid G M)
+  (t : Matching.Next G M N n) :
+  Matching.Valid G N ∧ Finset.card N = Finset.card M + 1 ∧ Finset.card (N \ M) = n ∧ Matching.ell G M = ↑n ∧ 0 < n
+info: Verify.lean:93:0: Matching.next_exists {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (h : Finset.card M < Matching.nu G) : ∃ N n, Matching.Next G M N n
+info: Verify.lean:94:0: Matching.two_steps {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {n m : ℕ} {T : Matching.Edges L R}
+  (v : Matching.Valid G M) (a : Matching.Next G M N n) (b : Matching.Next G N T m) :
+  2 * n ≤ Finset.card (T \ M) ∧ Finset.card (T \ M) ≤ n + m
+info: Verify.lean:95:0: Matching.monotone_step {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M N : Matching.Edges L R} {n : ℕ}
+  (v : Matching.Valid G M) (t : Matching.Next G M N n) : Matching.ell G M ≤ Matching.ell G N
+info: Verify.lean:96:0: Matching.interpolate {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {k n : ℕ} (h : Matching.beta G k ≤ n)
+  (l : n ≤ Matching.nu G) : ∃ M, Matching.Local G M k ∧ Finset.card M = n
+info: Verify.lean:97:0: Matching.exact_size {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k a : ℕ) :
+  Matching.beta G k ≤ Matching.nu G - a ↔ ∃ M, Matching.Local G M k ∧ Finset.card M = Matching.nu G - a
+info: Verify.lean:98:0: Matching.HasPerfect.size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (h : Matching.HasPerfect G) :
+  Matching.nu G = Fintype.card L ∧ Fintype.card L = Fintype.card R
+info: Verify.lean:99:0: Matching.worst_gt {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  ↑k < Matching.worst G ↔ ∃ M, Matching.Local G M k ∧ Finset.card M + 1 = Fintype.card L
+info: Verify.lean:100:0: Matching.threshold {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (h : Matching.HasPerfect G) (k : ℕ) :
+  Matching.beta G k < Fintype.card L ↔ ↑k < Matching.worst G
+info: Verify.lean:101:0: Matching.reach_zero {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} :
+  Matching.Reach G M 0 x ↔ x ∉ Matching.rows M
+info: Verify.lean:102:0: Matching.reach_succ {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {n : ℕ} {x : L} :
+  Matching.Reach G M (n + 1) x ↔ x ∉ Matching.rows M ∨ ∃ z y, Matching.Reach G M n z ∧ G z y ∧ (x, y) ∈ M
+info: Verify.lean:103:0: Matching.free_l {L R : Type} [Fintype L] {M : Matching.Edges L R} {x : L} : x ∈ Matching.freeL M ↔ x ∉ Matching.rows M
+info: Verify.lean:104:0: Matching.free_r {L R : Type} [Fintype R] {M : Matching.Edges L R} {y : R} : y ∈ Matching.freeR M ↔ y ∉ Matching.cols M
+info: Verify.lean:105:0: Matching.small {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ}
+  (hk : k = 1 ∨ k = 2) :
+  Matching.Local G M k ↔
+    Matching.Clear G (Matching.freeL M) (Matching.freeR M) ∧
+      Matching.Valid (Matching.Allowed G (Matching.freeL M) (Matching.freeR M) k) M
+info: Verify.lean:106:0: Matching.exposed {L R : Type} [Fintype L] [Fintype R] {k a : ℕ} (G : Matching.Graph L R) (hk : k = 1 ∨ k = 2)
+  (ha : a ≤ Matching.nu G) :
+  Matching.beta G k ≤ Matching.nu G - a ↔
+    ∃ X Y,
+      X.card = Fintype.card L - Matching.nu G + a ∧ Y.card = Fintype.card R - Matching.nu G + a ∧ Matching.Test G k X Y
+info: Verify.lean:107:0: Matching.rectangle {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) {x : L} {y : R} (fx : Matching.freeL M = {x}) (fy : Matching.freeR M = {y}) (xy : ¬G x y) :
+  3 < Matching.ell G M ↔ Matching.Clear G (Matching.T G M x) (Matching.U G M y)
+info: Verify.lean:108:0: Matching.nb {L R : Type} [Fintype R] {G : Matching.Graph L R} {X : Finset L} {y : R} :
+  y ∈ Matching.neighbors G X ↔ ∃ x ∈ X, G x y
+info: Verify.lean:109:0: Matching.hall {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} [DecidableEq R] {X : Finset L}
+  {Y : Finset R} (eq : X.card = Y.card) (h : ∀ S ⊆ X, S.card ≤ (Matching.neighbors G S ∩ Y).card) :
+  ∃ M, Matching.Block G M X Y
+info: Verify.lean:110:0: Matching.box {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {X : Finset L} {Y : Finset R}
+  (eq : X.card = Y.card) (h : ∀ i ∈ X, ∀ j ∈ Y, G i j) : ∃ M, Matching.Block G M X Y
+info: Verify.lean:111:0: Matching.Surplus.extend {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ} (s : Matching.Surplus G r)
+  (bal : Fintype.card L = Fintype.card R) : Matching.ExtendsThrough G r
+info: Verify.lean:112:0: Matching.Surplus.perfect {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ}
+  (s : Matching.Surplus G r) (bal : Fintype.card L = Fintype.card R) : Matching.HasPerfect G
+info: Verify.lean:113:0: Matching.in_reached {L R : Type} [Fintype L] {G : Matching.Graph L R} {M : Matching.Edges L R} {n : ℕ} {x : L} :
+  x ∈ Matching.reached G M n ↔ Matching.Reach G M n x
+info: Verify.lean:114:0: Matching.Local.growth {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R} {k n : ℕ}
+  (v : Matching.Local G M k) (lt : n < k) :
+  (Matching.freeL M).card + (Matching.neighbors G (Matching.reached G M n)).card ≤ (Matching.reached G M (n + 1)).card ∧
+    (Matching.neighbors G (Matching.reached G M n)).card ≤ Finset.card M
+info: Verify.lean:115:0: Matching.Local.expand {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R} {k n r : ℕ}
+  (v : Matching.Local G M k) (s : Matching.Surplus G r) (f : Finset.card M < Fintype.card L) (l : n ≤ k) :
+  1 + n * (r + 1) ≤ (Matching.reached G M n).card
+info: Verify.lean:116:0: Matching.Surplus.bound {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ}
+  (s : Matching.Surplus G r) : Matching.worst G ≤ ↑((Fintype.card L + r) / (r + 1))
+info: Verify.lean:117:0: Matching.in_first {k n : ℕ} {i : Fin n} : i ∈ Matching.first n k ↔ ↑i < k
+info: Verify.lean:118:0: Matching.first_card (n t : ℕ) : (Matching.first n t).card = min n t
+info: Verify.lean:119:0: Matching.stair_surplus (n r : ℕ) : Matching.Surplus (Matching.stair n r) r
+info: Verify.lean:120:0: Matching.succ_le_enat {i : ℕ} {u : ℕ∞} (h : ↑i < u) : ↑(i + 1) ≤ u
+info: Verify.lean:121:0: Matching.stair_tight {n r : ℕ} (hr : r < n) : Matching.worst (Matching.stair n r) = ↑((n + r) / (r + 1))
+info: Verify.lean:124:0: Matching.Layers.Csize {d : ℕ} {O : Type} {s i : ℕ} : (Matching.Layers.C O d s i).card = min d i * s
+info: Verify.lean:125:0: Matching.Layers.Xsize {d : ℕ} {O : Type} {s i : ℕ} : (Matching.Layers.X O d s i).card = 1 + min d i * s
+info: Verify.lean:126:0: Matching.Layers.inC {d : ℕ} {O : Type} {s i : ℕ} {z : Matching.Layers.Key d s} :
+  Sum.inl z ∈ Matching.Layers.C O d s i ↔ ↑z.1 < i
+info: Verify.lean:127:0: Matching.Layers.notC {d : ℕ} {O : Type} {s i : ℕ} {b : Unit ⊕ O} : Sum.inr b ∉ Matching.Layers.C O d s i
+info: Verify.lean:128:0: Matching.Layers.inX {d : ℕ} {O : Type} {s i : ℕ} {z : Matching.Layers.Special d s} :
+  Sum.inl z ∈ Matching.Layers.X O d s i ↔ Matching.Layers.level z ≤ i
+info: Verify.lean:129:0: Matching.Layers.notX {d : ℕ} {O : Type} {s i : ℕ} {z : O} : Sum.inr z ∉ Matching.Layers.X O d s i
+info: Verify.lean:130:0: Matching.Layers.level_le {d s : ℕ} (z : Matching.Layers.Special d s) : Matching.Layers.level z ≤ d
+info: Verify.lean:131:0: Matching.Layers.level_zero {d s : ℕ} {z : Matching.Layers.Special d s} : Matching.Layers.level z = 0 → z = Sum.inl ()
+info: Verify.lean:132:0: Matching.Layers.count_rows (O : Type) [Fintype O] (d s : ℕ) :
+  Fintype.card (Matching.Layers.Row O d s) = 1 + d * s + Fintype.card O
+info: Verify.lean:133:0: Matching.Layers.balanced (O : Type) [Fintype O] (d s : ℕ) :
+  Fintype.card (Matching.Layers.Row O d s) = Fintype.card (Matching.Layers.Col O d s)
+info: Verify.lean:134:0: Matching.Layers.Frame.high_mem {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) {i : O} :
+  i ∈ F.high ↔ i ∉ F.low
+info: Verify.lean:135:0: Matching.Layers.Frame.high_size {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) :
+  F.high.card = F.low.card + s + 1
+info: Verify.lean:136:0: Matching.Layers.Frame.ph {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) {i : O} (b : i ∈ F.P) :
+  i ∈ F.high
+info: Verify.lean:137:0: Matching.Layers.Frame.existsP {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) : F.P.Nonempty
+info: Verify.lean:138:0: Matching.Layers.Frame.packSize {d : ℕ} {O : Type} {s : ℕ} (A : Finset O) :
+  (Matching.Layers.Frame.packCols d A).card = d * s + A.card
+info: Verify.lean:139:0: Matching.Layers.Frame.surplus {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  Matching.Surplus (F.graph d) (s - 1)
+info: Verify.lean:140:0: Matching.Layers.Frame.extendable {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  Matching.HasPerfect (F.graph d) ∧ Matching.ExtendsThrough (F.graph d) (s - 1)
+info: Verify.lean:141:0: Matching.Layers.Frame.access {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (b : Matching.Layers.Key d s) :
+  ∃ u, Matching.Reach (F.graph d) M (↑b.1) u ∧ F.graph d u (Sum.inl b)
+info: Verify.lean:142:0: Matching.Layers.Frame.c_cover {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) : Matching.Layers.C O d s d ⊆ Matching.cols M
+info: Verify.lean:143:0: Matching.Layers.Frame.c_mate {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) {u : Matching.Layers.Row O d s} {b : Matching.Layers.Key d s}
+  (m : (u, Sum.inl b) ∈ M) : Matching.Reach (F.graph d) M (↑b.1 + 1) u
+info: Verify.lean:144:0: Matching.Layers.Frame.far_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (f : Matching.Layers.Frame.Near M)
+  (v : Matching.Valid (F.graph d) M) : (Matching.freeR M).Nonempty
+info: Verify.lean:145:0: Matching.Layers.Frame.cold_fill {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) :
+  Finset.card M + 1 = Fintype.card (Matching.Layers.Row O d s) ∧
+    Matching.freeL M ∪ Matching.pre M (Matching.Layers.C O d s d) = Matching.Layers.X O d s d
+info: Verify.lean:146:0: Matching.Layers.Frame.cold_special {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) (u : Matching.Layers.Special d s) :
+  Matching.Reach (F.graph d) M d (Sum.inl u) ∧ ∀ (j : Unit ⊕ O), (Sum.inl u, Sum.inr j) ∉ M
+info: Verify.lean:147:0: Matching.Layers.Frame.last_size {d : ℕ} {O : Type} [Fintype O] {s : ℕ} (w : 2 ≤ s) :
+  (Matching.Layers.Frame.lastRows O d s).card ≤ s
+info: Verify.lean:148:0: Matching.Layers.Frame.high_reach {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  {i : O} (a : Matching.Reach (F.graph d) M n (Sum.inr i)) (l : n < k) :
+  ∃ z ∈ F.high, Matching.Reach (F.graph d) M (n + 1) (Sum.inr z)
+info: Verify.lean:149:0: Matching.Layers.Frame.high_free {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) {i : O} (b : i ∈ F.high)
+  (a : Matching.Reach (F.graph d) M n (Sum.inr i)) (lt : n < k) : Matching.freeR M = {Matching.Layers.y O d s}
+info: Verify.lean:150:0: Matching.Layers.Frame.high_impossible {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d < k) {i : O} (b : i ∈ F.high)
+  (a : Matching.Reach (F.graph d) M n (Sum.inr i)) (lt : n + 1 < k) : False
+info: Verify.lean:151:0: Matching.Layers.Frame.one_ordinary {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M)
+  (f : Matching.Layers.Frame.Near M) (a : ∃ i, Matching.Reach (F.graph d) M d (Sum.inr i)) :
+  Matching.Short (F.graph d) M (d + 3) ∧
+    ((∃ j, Sum.inr (Sum.inr j) ∉ Matching.cols M) → Matching.Short (F.graph d) M (d + 2))
+info: Verify.lean:152:0: Matching.Layers.Frame.deficiency_two {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M)
+  (b : Finset.card M + 2 ≤ Fintype.card (Matching.Layers.Row O d s)) : Matching.Short (F.graph d) M (d + 2)
+info: Verify.lean:153:0: Matching.Layers.Frame.cold_of_long {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) : F.Cold M
+info: Verify.lean:154:0: Matching.Layers.Frame.top_exists {s : ℕ} (d : ℕ) (hs : 2 ≤ s) : ∃ z, Matching.Layers.level z = d
+info: Verify.lean:155:0: Matching.Layers.Frame.top_exit {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) {z : Matching.Layers.Special d s}
+  (e : Matching.Layers.level z = d) (r : Matching.Reach (F.graph d) M n (Sum.inl z)) (lt : n < k) :
+  ∃ i, Matching.Reach (F.graph d) M (n + 1) (Sum.inr i)
+info: Verify.lean:156:0: Matching.Layers.Frame.y_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  Matching.freeR M = {Matching.Layers.y O d s}
+info: Verify.lean:157:0: Matching.Layers.Frame.universal_bound {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M)
+  (f : Matching.Layers.Frame.Near M) : Matching.Short (F.graph d) M (d + 4)
+info: Verify.lean:158:0: Matching.Layers.Frame.upper {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  Matching.worst (F.graph d) ≤ ↑(d + 4)
+info: Verify.lean:159:0: Matching.Layers.Frame.rise {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) {u : Matching.Layers.Special d s}
+  (a : Matching.Reach (F.graph d) M n (Sum.inl u)) (l : n < d) (h : Matching.Layers.level u < d) :
+  ∃ z, Matching.Layers.level u < Matching.Layers.level z ∧ Matching.Reach (F.graph d) M (n + 1) (Sum.inl z)
+info: Verify.lean:160:0: Matching.Layers.Frame.slow {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {n : ℕ}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) {u : Matching.Layers.Special d s}
+  (r : Matching.Reach (F.graph d) M n (Sum.inl u)) : Matching.Layers.level u ≤ n
+info: Verify.lean:161:0: Matching.Layers.Frame.x_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  Matching.freeL M = {Matching.Layers.x O d s}
+info: Verify.lean:162:0: Matching.Layers.Frame.prefix_fill {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) (i : ℕ) :
+  insert (Matching.Layers.x O d s) (Matching.pre M (Matching.Layers.C O d s i)) = Matching.Layers.X O d s i
+info: Verify.lean:163:0: Matching.Layers.Frame.forcing {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  Matching.freeL M = {Matching.Layers.x O d s} ∧
+    Matching.freeR M = {Matching.Layers.y O d s} ∧ Matching.Layers.Frame.Aligned M
+info: Verify.lean:166:0: Matching.Layers.Frame.in_trim {d : ℕ} {O : Type} [Fintype O] {s : ℕ}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {i : O}
+  {j : Matching.Layers.Frame.Base O} : (Sum.inr i, j) ∈ Matching.Layers.Frame.trim M ↔ (Sum.inr i, Sum.inr j) ∈ M
+info: Verify.lean:167:0: Matching.Layers.Frame.trim_none {d : ℕ} {O : Type} [Fintype O] {s : ℕ}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {u : Unit}
+  {j : Matching.Layers.Frame.Base O} : (Sum.inl u, j) ∉ Matching.Layers.Frame.trim M
+info: Verify.lean:168:0: Matching.Layers.Frame.trim_valid {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M) :
+  Matching.Valid F.reduced (Matching.Layers.Frame.trim M)
+info: Verify.lean:169:0: Matching.Layers.Frame.trim_edge {d : ℕ} {O : Type} [Fintype O] {s : ℕ}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {u : Matching.Layers.Special d s}
+  {i j : Matching.Layers.Frame.Base O} (m : (i, j) ∈ Matching.Layers.Frame.trim M) :
+  (Matching.Layers.Frame.entry u i, Sum.inr j) ∈ M
+info: Verify.lean:170:0: Matching.Layers.Frame.entry_edge {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {u : Matching.Layers.Special d s} {i j : Matching.Layers.Frame.Base O} (l : Matching.Layers.level u = d)
+  (e : F.reduced i j) : F.graph d (Matching.Layers.Frame.entry u i) (Sum.inr j)
+info: Verify.lean:171:0: Matching.Layers.Frame.cold_trim {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) :
+  Matching.freeL (Matching.Layers.Frame.trim M) = {Matching.Layers.Frame.root O} ∧
+    ∀ (j : Matching.Layers.Frame.Base O),
+      j ∈ Matching.freeR (Matching.Layers.Frame.trim M) ↔ Sum.inr j ∈ Matching.freeR M
+info: Verify.lean:172:0: Matching.Layers.Frame.map_reach {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {u : Matching.Layers.Special d s}
+  {z : Matching.Layers.Frame.Base O} (e : Matching.Layers.level u = d) (h : Matching.Reach (F.graph d) M d (Sum.inl u))
+  (free : Matching.freeL (Matching.Layers.Frame.trim M) = {Matching.Layers.Frame.root O})
+  (r : Matching.Reach F.reduced (Matching.Layers.Frame.trim M) n z) :
+  Matching.Reach (F.graph d) M (n + d) (Matching.Layers.Frame.entry u z)
+info: Verify.lean:173:0: Matching.Layers.Frame.lift_short {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M)
+  (h : Matching.Short F.reduced (Matching.Layers.Frame.trim M) n) : Matching.Short (F.graph d) M (n + d)
+info: Verify.lean:174:0: Matching.Layers.Frame.in_T {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {u x : L} : u ∈ Matching.T G M x ↔ ∃ b, G x b ∧ (u, b) ∈ M
+info: Verify.lean:175:0: Matching.Layers.Frame.in_U {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {b y : R} : b ∈ Matching.U G M y ↔ ∃ i, G i y ∧ (i, b) ∈ M
+info: Verify.lean:176:0: Matching.Layers.Frame.extract {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  ∃ I J, F.Hole I J ∧ ∀ i ∈ I, ∀ j ∈ J, F.miss i j
+info: Verify.lean:179:0: Matching.Layers.Frame.make_design {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  (h : F.Hole I J) : ∃ W, F.Design I J W
+info: Verify.lean:180:0: Matching.Layers.Frame.w_valid {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) :
+  Matching.Valid (F.graph d) (Matching.Layers.Frame.witness W d s)
+info: Verify.lean:181:0: Matching.Layers.Frame.w_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {W : Matching.Edges O O} (p : Matching.Perfect W) :
+  Matching.freeL (Matching.Layers.Frame.witness W d s) = {Matching.Layers.x O d s} ∧
+    Matching.freeR (Matching.Layers.Frame.witness W d s) = {Matching.Layers.y O d s}
+info: Verify.lean:182:0: Matching.Layers.Frame.w_near {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) :
+  Finset.card (Matching.Layers.Frame.witness W d s) + 1 = Fintype.card (Matching.Layers.Row O d s)
+info: Verify.lean:183:0: Matching.Layers.Frame.walk_lower {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (p : Matching.Perfect W) {u : Matching.Layers.Row O d s}
+  (a : Matching.Reach (F.graph d) (Matching.Layers.Frame.witness W d s) n u) :
+  match u, a with
+  | Sum.inl z, a => Matching.Layers.level z ≤ n
+  | Sum.inr i, a =>
+    d < n ∧
+      Matching.Reach F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) (n - d) (Sum.inr i)
+info: Verify.lean:184:0: Matching.Layers.Frame.lower {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W)
+  (h : Matching.Short (F.graph d) (Matching.Layers.Frame.witness W d s) n) :
+  d < n ∧ Matching.Short F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) (n - d)
+info: Verify.lean:185:0: Matching.Layers.Frame.w_run {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) :
+  Matching.Local (F.graph d) (Matching.Layers.Frame.witness W d s) d ∧
+    Matching.Layers.Frame.Near (Matching.Layers.Frame.witness W d s) ∧ F.Cold (Matching.Layers.Frame.witness W d s)
+info: Verify.lean:186:0: Matching.Layers.Frame.exact_cost {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {W : Matching.Edges O O}
+  (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) (d : ℕ) :
+  Matching.ell (F.graph d) (Matching.Layers.Frame.witness W d s) =
+    ↑d + Matching.ell F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s))
+info: Verify.lean:187:0: Matching.Layers.Frame.trim_free {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {W : Matching.Edges O O}
+  (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) (d : ℕ) :
+  Matching.freeL (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) = {Matching.Layers.Frame.root O} ∧
+    Matching.freeR (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) = {Matching.Layers.Frame.root O}
+info: Verify.lean:188:0: Matching.Layers.Frame.target_sets {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  {W : Matching.Edges O O} (a : F.Design I J W) (d : ℕ) :
+  Matching.T F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s))
+        (Matching.Layers.Frame.root O) =
+      Matching.embedR Unit I ∧
+    Matching.U F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s))
+        (Matching.Layers.Frame.root O) =
+      Matching.embedR Unit J
+info: Verify.lean:189:0: Matching.Layers.Frame.w_base {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  {W : Matching.Edges O O} (a : F.Design I J W) (h : F.Hole I J) (d : ℕ) :
+  Matching.Local (F.graph d) (Matching.Layers.Frame.witness W d s) (d + 2)
+info: Verify.lean:190:0: Matching.Layers.Frame.w_iff {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  {W : Matching.Edges O O} (a : F.Design I J W) (d : ℕ) :
+  Matching.Local (F.graph d) (Matching.Layers.Frame.witness W d s) (d + 3) ↔ ∀ i ∈ I, ∀ j ∈ J, F.miss i j
+info: Verify.lean:191:0: Matching.Layers.Frame.base_worst {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  ↑(d + 3) ≤ Matching.worst (F.graph d)
+info: Verify.lean:192:0: Matching.Layers.Frame.local_sizes {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) :
+  Finset.card M + 1 = Fintype.card (Matching.Layers.Row O d s) ∨
+    Finset.card M = Fintype.card (Matching.Layers.Row O d s)
+info: Verify.lean:193:0: Matching.Layers.Frame.hardness {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  ↑(d + 3) < Matching.worst (F.graph d) ↔ F.contains
+info: Verify.lean:194:0: Matching.Layers.Frame.dichotomy {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  (F.contains →
+      Matching.worst (F.graph d) = ↑(d + 4) ∧
+        Matching.beta (F.graph d) (d + 3) + 1 = Fintype.card (Matching.Layers.Row O d s)) ∧
+    (¬F.contains →
+      Matching.worst (F.graph d) = ↑(d + 3) ∧
+        Matching.beta (F.graph d) (d + 3) = Fintype.card (Matching.Layers.Row O d s))
+info: Verify.lean:197:0: Matching.Main.pad_witness {h p s : ℕ} {A : Matching.Board h} (hs : 2 ≤ s) {I J : Finset (Fin h)} (a : I.card = p)
+  (b : J.card = p) (e : ∀ i ∈ I, ∀ j ∈ J, A i j) :
+  (Matching.Main.pad s I).card = Matching.Main.q p s ∧
+    (Matching.Main.pad s J).card = Matching.Main.q p s ∧
+      ∀ i ∈ Matching.Main.pad s I, ∀ j ∈ Matching.Main.pad s J, Matching.Main.padded A s i j
+info: Verify.lean:198:0: Matching.Main.padding {h s : ℕ} (A : Matching.Board h) (p : ℕ) (hs : 2 ≤ s) :
+  Matching.Square (Matching.Main.padded A s) (Matching.Main.q p s) ↔ Matching.Square A p
+info: Verify.lean:199:0: Matching.Main.low_size {s : ℕ} (h : ℕ) (hs : 2 ≤ s) : (Matching.Main.low h s).card = Matching.Main.t h s
+info: Verify.lean:200:0: Matching.Main.chosen_size {h p : ℕ} (b : p ≤ h) (s : ℕ) : (Matching.Main.chosen h p s).card = Matching.Main.q p s
+info: Verify.lean:201:0: Matching.Main.holes {h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hs : 2 ≤ s) :
+  (Matching.Main.frame A hp ph hs).contains ↔ Matching.Square A p
+info: Verify.lean:202:0: Matching.Main.order {k s : ℕ} (h : ℕ) (hk : 3 ≤ k) (hs : 2 ≤ s) :
+  Fintype.card (Matching.Main.Rows h k s) = 2 * h + k * s ∧ Fintype.card (Matching.Main.Columns h k s) = 2 * h + k * s
+info: Verify.lean:203:0: Matching.Main.expansion {h p s : ℕ} (A : Matching.Board h) (k : ℕ) (hp : 1 ≤ p) (ph : p ≤ h) (hs : 2 ≤ s) :
+  have G := Matching.Main.graph A k hp ph hs;
+  Matching.Surplus G (s - 1) ∧ Matching.HasPerfect G ∧ Matching.ExtendsThrough G (s - 1)
+info: Verify.lean:204:0: Matching.Main.main {k h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k) (hs : 2 ≤ s) :
+  have G := Matching.Main.graph A k hp ph hs;
+  (¬Matching.Square A p → Matching.worst G = ↑k ∧ Matching.beta G k = 2 * h + k * s) ∧
+    (Matching.Square A p → Matching.worst G = ↑(k + 1) ∧ Matching.beta G k = 2 * h + k * s - 1) ∧
+      (↑k < Matching.worst G ↔ Matching.Square A p) ∧
+        ∀ (M : Matching.Edges (Matching.Main.Rows h k s) (Matching.Main.Columns h k s)),
+          Matching.Local G M k → Finset.card M + 1 = 2 * h + k * s ∨ Finset.card M = 2 * h + k * s
+info: Verify.lean:205:0: Matching.Main.parameter_reduction {k h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k)
+  (hs : 2 ≤ s) : Matching.beta (Matching.Main.graph A k hp ph hs) k ≤ 2 * h + k * s - 1 ↔ Matching.Square A p
+info: Verify.lean:208:0: Matching.Square.down {L R : Type} {G : Matching.Graph L R} {p q : ℕ} (s : Matching.Square G p) (l : q ≤ p) :
+  Matching.Square G q
+info: Verify.lean:209:0: Matching.square_zero {L R : Type} (G : Matching.Graph L R) : Matching.Square G 0
+info: Verify.lean:210:0: Matching.square_iff {h : ℕ} (A : Matching.Board h) (p : ℕ) : Matching.Square A p ↔ p ≤ Matching.maxBicliqueOrder A
+info: Verify.lean:211:0: Matching.el_size {A : Type} (B : Type) (X : Finset A) : (Matching.embedL B X).card = X.card
+info: Verify.lean:212:0: Matching.er_size {B : Type} (A : Type) (Y : Finset B) : (Matching.embedR A Y).card = Y.card
+info: Verify.lean:213:0: Matching.in_lefts {A B : Type} [Fintype A] {X : Finset (A ⊕ B)} {i : A} : i ∈ Matching.lefts X ↔ Sum.inl i ∈ X
+info: Verify.lean:214:0: Matching.in_rights {A B : Type} [Fintype B] {X : Finset (A ⊕ B)} {b : B} : b ∈ Matching.rights X ↔ Sum.inr b ∈ X
+info: Verify.lean:215:0: Matching.el_mem {A B : Type} {i : A} {S : Finset A} : Sum.inl i ∈ Matching.embedL B S ↔ i ∈ S
+info: Verify.lean:216:0: Matching.er_mem {A B : Type} {b : B} {S : Finset B} : Sum.inr b ∈ Matching.embedR A S ↔ b ∈ S
+info: Verify.lean:217:0: Matching.el_no {A B : Type} {b : B} {S : Finset A} : Sum.inr b ∉ Matching.embedL B S
+info: Verify.lean:218:0: Matching.er_no {A B : Type} {i : A} {S : Finset B} : Sum.inl i ∉ Matching.embedR A S
+info: Verify.lean:219:0: Matching.split_card {A B : Type} [Fintype A] [Fintype B] (X : Finset (A ⊕ B)) :
+  X.card = (Matching.lefts X).card + (Matching.rights X).card
+info: Verify.lean:220:0: Matching.restrict_left {A B : Type} [Fintype A] [Fintype B] {X : Finset (A ⊕ B)} (h : ∀ (b : B), Sum.inr b ∉ X) :
+  (Matching.lefts X).card = X.card
+info: Verify.lean:221:0: Matching.Block.merge {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {X Z : Finset L} {Y W : Finset R}
+  (b : Matching.Block G M X Y) (c : Matching.Block G N Z W) (l : Disjoint X Z) (r : Disjoint Y W) :
+  Matching.Block G (M ∪ N) (X ∪ Z) (Y ∪ W)
+info: Verify.lean:222:0: Matching.full_block {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} [DecidableEq L] [DecidableEq R]
+  {X : Finset L} {Y : Finset R} {P : Finset L} {Q : Finset R} (eq : X.card = Y.card) (le : (X \ P).card ≤ (Y ∩ Q).card)
+  (u : ∀ x ∈ X, ∀ y ∈ Y, x ∈ P ∨ y ∈ Q → G x y) : ∃ M, Matching.Block G M X Y
+info: Verify.lean:223:0: Matching.Varying.witness {h p : ℕ} {A : Matching.Board h} (s : Matching.Square A p) :
+  ∃ M, Matching.Local (Matching.Varying.graph A) M 1 ∧ Finset.card M + p = 2 * h
+info: Verify.lean:224:0: Matching.Varying.perfect {h : ℕ} (A : Matching.Board h) : Matching.HasPerfect (Matching.Varying.graph A)
+info: Verify.lean:225:0: Matching.Varying.extract {h : ℕ} {A : Matching.Board h} {M : Matching.Edges (Fin h ⊕ Fin h) (Fin h ⊕ Fin h)}
+  (v : Matching.Local (Matching.Varying.graph A) M 1) : Matching.Square A (2 * h - Finset.card M)
+info: Verify.lean:226:0: Matching.Varying.identity {h : ℕ} (A : Matching.Board h) :
+  2 * h - Matching.beta (Matching.Varying.graph A) 1 = Matching.maxBicliqueOrder A
+info: Verify.lean:227:0: Matching.Varying.varying_gap {k h : ℕ} (A : Matching.Board h) (hk : 1 ≤ k) :
+  Matching.HasPerfect (Matching.Varying.enlarged A k) ∧
+    Fintype.card (Matching.PrivatePath.Row (Fin h ⊕ Fin h) (k - 1)) - Matching.beta (Matching.Varying.enlarged A k) k =
+      Matching.maxBicliqueOrder A
+info: Verify.lean:228:0: Matching.Varying.preserved {k h : ℕ} (A : Matching.Board h) (hk : 1 ≤ k) (p : ℕ) :
+  p ≤ Matching.nu (Matching.Varying.enlarged A k) - Matching.beta (Matching.Varying.enlarged A k) k ↔
+    Matching.Square A p
+info: Verify.lean:231:0: Matching.extend_maximal {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) : ∃ N, Matching.Local G N 1 ∧ M ⊆ N
+info: Verify.lean:232:0: Matching.SimpleInput.hood_mem {E V : Type} [Fintype V] (F : Matching.SimpleInput E V) {i j : V} :
+  j ∈ F.hood i ↔ j = i ∨ F.adj i j
+info: Verify.lean:233:0: Matching.SimpleInput.endpoints {E V : Type} (F : Matching.SimpleInput E V) {i j : V} {e : E} (ne : i ≠ j)
+  (a : F.incidence e i) (b : F.incidence e j) : F.ends e = {i, j}
+info: Verify.lean:234:0: Matching.SimpleInput.other {E V : Type} (F : Matching.SimpleInput E V) {i : V} {e : E} (_a : F.incidence e i) :
+  ∃ j, i ≠ j ∧ F.incidence e j
+info: Verify.lean:235:0: Matching.SimpleInput.forced {E V : Type} (F : Matching.SimpleInput E V) {M : Matching.Edges E V}
+  (v : Matching.Local F.incidence M 1) {i j : V} {e : E} (f : i ∉ Matching.cols M) (ne : i ≠ j) (a : F.incidence e i)
+  (b : F.incidence e j) : (e, j) ∈ M
+info: Verify.lean:236:0: Matching.SimpleInput.packing_free {E V : Type} [Fintype V] (F : Matching.SimpleInput E V) {M : Matching.Edges E V}
+  (v : Matching.Local F.incidence M 1) : F.packing (Matching.freeR M)
+info: Verify.lean:237:0: Matching.SimpleInput.avoid {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) {S : Finset V}
+  (a : F.packing S) : ∃ M, Matching.Local F.incidence M 1 ∧ S ⊆ Matching.freeR M
+info: Verify.lean:238:0: Matching.SimpleInput.max_pack {E V : Type} [Fintype V] (F : Matching.SimpleInput E V) :
+  ∃ S, F.packing S ∧ S.card = F.rho
+info: Verify.lean:239:0: Matching.SimpleInput.subdivision {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) :
+  Matching.beta F.incidence 1 = Fintype.card V - F.rho
+info: Verify.lean:240:0: Matching.SimpleInput.hood_four {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (i : V) : (F.hood i).card = 4
+info: Verify.lean:241:0: Matching.SimpleInput.count_hoods {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (S : Finset V) (a : F.packing S) : (S.biUnion F.hood).card = 4 * S.card
+info: Verify.lean:242:0: Matching.SimpleInput.perfect_code {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic) :
+  F.code ↔ Fintype.card V ≤ 4 * F.rho
+info: Verify.lean:243:0: Matching.SimpleInput.reduction {k : ℕ} {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V)
+  (cu : F.cubic) (hk : 1 ≤ k) :
+  Matching.beta (Matching.PrivatePath.graph F.incidence (k - 1)) k ≤ (k - 1) * Fintype.card E + 3 * Fintype.card V / 4 ↔
+    F.code
+info: Verify.lean:244:0: Matching.SimpleInput.nondivisible {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (nd : ¬4 ∣ Fintype.card V) : ¬F.code
+info: Verify.lean:245:0: Matching.NoFour.complement {L R : Type} {G : Matching.Graph L R} (g : Matching.NoFour G) : ¬Matching.TwoEdges G
+info: Verify.lean:246:0: Matching.NoFour.attach {L R : Type} {G : Matching.Graph L R} (g : Matching.NoFour G) (d : ℕ) :
+  Matching.NoFour (Matching.PrivatePath.graph G d)
+info: Verify.lean:247:0: Matching.SimpleInput.no_four {E V : Type} (F : Matching.SimpleInput E V) (d : ℕ) :
+  Matching.NoFour (Matching.PrivatePath.graph F.incidence d)
+info: Verify.lean:248:0: Matching.SimpleInput.degree {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic) (d : ℕ) :
+  Matching.Subcubic (Matching.PrivatePath.graph F.incidence d)
+info: Verify.lean:249:0: Matching.SimpleInput.supplied {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic) :
+  have G := Matching.PrivatePath.graph F.incidence 1;
+  have b := Fintype.card E + 3 * Fintype.card V / 4;
+  Matching.Subcubic G ∧
+    ¬Matching.TwoEdges G ∧
+      (Matching.Colors.total (Matching.PrivatePath.Row E 1) (Matching.PrivatePath.Col E V 1) - b ≤
+          Matching.Colors.chiB G ↔
+        F.code)
+info: Verify.lean:252:0: Matching.Colors.same {L R : Type} [Fintype L] [Fintype R] {C : Type} {f : L ⊕ R → C} {x : L} {y : R} :
+  (x, y) ∈ Matching.Colors.shared f ↔ f (Sum.inl x) = f (Sum.inr y)
+info: Verify.lean:253:0: Matching.Colors.Proper.l {L R : Type} {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Function.Injective fun i => f (Sum.inl i)
+info: Verify.lean:254:0: Matching.Colors.Proper.r {L R : Type} {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Function.Injective fun j => f (Sum.inr j)
+info: Verify.lean:255:0: Matching.Colors.Proper.valid {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Matching.Valid G (Matching.Colors.shared f)
+info: Verify.lean:256:0: Matching.Colors.Proper.size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) :
+  Matching.Colors.count f + Finset.card (Matching.Colors.shared f) = Fintype.card L + Fintype.card R
+info: Verify.lean:257:0: Matching.Colors.Proper.repL {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  {x : L} (p : Matching.Colors.Proper G f) :
+  Matching.Colors.Rep G f (Sum.inl x) ↔ ∀ j ∈ Matching.freeR (Matching.Colors.shared f), ¬G x j
+info: Verify.lean:258:0: Matching.Colors.Proper.repR {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  {y : R} (p : Matching.Colors.Proper G f) :
+  Matching.Colors.Rep G f (Sum.inr y) ↔ ∀ i ∈ Matching.freeL (Matching.Colors.shared f), ¬G i y
+info: Verify.lean:259:0: Matching.Colors.bonomo {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Matching.Colors.BColor G f ↔ Matching.Local G (Matching.Colors.shared f) 2
+info: Verify.lean:260:0: Matching.Colors.paint_same {L R : Type} [Fintype L] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) {i : L} {j : R} :
+  Matching.Colors.paint M (Sum.inl i) = Matching.Colors.paint M (Sum.inr j) ↔ (i, j) ∈ M
+info: Verify.lean:261:0: Matching.Colors.paint_ok {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) :
+  Matching.Colors.Proper G (Matching.Colors.paint M) ∧ Matching.Colors.shared (Matching.Colors.paint M) = M
+info: Verify.lean:262:0: Matching.Colors.has_proper {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  ∃ n f, Matching.Colors.Proper G f ∧ Matching.Colors.count f = n
+info: Verify.lean:263:0: Matching.Colors.chromatic {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  Matching.Colors.chi G = Matching.Colors.total L R - Matching.nu G
+info: Verify.lean:264:0: Matching.Colors.b_chromatic {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  Matching.Colors.chiB G = Matching.Colors.total L R - Matching.beta G 2
+info: Verify.lean:265:0: Matching.Colors.gap {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  Matching.Colors.chiB G - Matching.Colors.chi G = Matching.nu G - Matching.beta G 2
+info: Verify.lean:266:0: Matching.Colors.above {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (a : ℕ) (h : a ≤ Matching.nu G) :
+  Matching.Colors.chi G + a ≤ Matching.Colors.chiB G ↔ Matching.beta G 2 ≤ Matching.nu G - a
+info: Verify.lean:267:0: Matching.Colors.test_gap {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (a : ℕ) (h : a ≤ Matching.nu G) :
+  Matching.Colors.chi G + a ≤ Matching.Colors.chiB G ↔
+    ∃ X Y,
+      X.card = Fintype.card L - Matching.nu G + a ∧
+        Y.card = Fintype.card R - Matching.nu G + a ∧
+          X.card + Y.card = Matching.Colors.delta G + 2 * a ∧ Matching.Test G 2 X Y
+info: Verify.lean:270:0: Matching.mem_pre {L R : Type} {M : Matching.Edges L R} {Y : Finset R} {x : L} :
+  x ∈ Matching.pre M Y ↔ ∃ j ∈ Y, (x, j) ∈ M
+info: Verify.lean:271:0: Matching.mem_post {L R : Type} {M : Matching.Edges L R} {X : Finset L} {y : R} :
+  y ∈ Matching.post M X ↔ ∃ i ∈ X, (i, y) ∈ M
+info: Verify.lean:272:0: Matching.pre_matched {L R : Type} {M : Matching.Edges L R} {Y : Finset R} : Matching.pre M Y ⊆ Matching.rows M
+info: Verify.lean:273:0: Matching.post_matched {L R : Type} {M : Matching.Edges L R} {X : Finset L} : Matching.post M X ⊆ Matching.cols M
+info: Verify.lean:274:0: Matching.Valid.pre_size {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {Y : Finset R}
+  (v : Matching.Valid G M) (s : Y ⊆ Matching.cols M) : (Matching.pre M Y).card = Y.card
+info: Verify.lean:275:0: Matching.Valid.post_size {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {X : Finset L}
+  (v : Matching.Valid G M) (s : X ⊆ Matching.rows M) : (Matching.post M X).card = X.card
+info: Verify.lean:276:0: Matching.Block.combine {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {X Z : Finset L}
+  {Y W : Finset R} (b : Matching.Block G M X Y) (c : Matching.Block G N Z W) (l : Disjoint X Z) (r : Disjoint Y W) :
+  ∃ H, Matching.Block G H (X ∪ Z) (Y ∪ W) ∧ M ⊆ H ∧ N ⊆ H
+info: Verify.lean:277:0: Matching.Equality.left_size (h : ℕ) : Fintype.card (Matching.Equality.Left h) = 2 * h + 1
+info: Verify.lean:278:0: Matching.Equality.right_size (h p : ℕ) : Fintype.card (Matching.Equality.Right h p) = 2 * h + p
+info: Verify.lean:279:0: Matching.Equality.maximum_size {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  Matching.nu (Matching.Equality.graph A p) = 2 * h + 1
+info: Verify.lean:280:0: Matching.Equality.deficiency {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  Matching.Colors.delta (Matching.Equality.graph A p) = p - 1
+info: Verify.lean:281:0: Matching.Equality.reverse {h p : ℕ} {A : Matching.Board h}
+  {H : Matching.Edges (Matching.Equality.Left h) (Matching.Equality.Right h p)}
+  (v : Matching.Local (Matching.Equality.graph A p) H 2) (hp : 1 ≤ p) (lt : Finset.card H < 2 * h + 1) :
+  Finset.card H = 2 * h ∧ Matching.Square A p
+info: Verify.lean:282:0: Matching.Equality.forward {h p : ℕ} {A : Matching.Board h} (s : Matching.Square A p) :
+  ∃ H, Matching.Local (Matching.Equality.graph A p) H 2 ∧ Finset.card H = 2 * h
+info: Verify.lean:283:0: Matching.Equality.result {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  (Matching.beta (Matching.Equality.graph A p) 2 = 2 * h ↔ Matching.Square A p) ∧
+    (Matching.Colors.chiB (Matching.Equality.graph A p) = Matching.Colors.chi (Matching.Equality.graph A p) + 1 ↔
+        Matching.Square A p) ∧
+      (Matching.Colors.chiB (Matching.Equality.graph A p) = Matching.Colors.chi (Matching.Equality.graph A p) ↔
+          ¬Matching.Square A p) ∧
+        Matching.Colors.chiB (Matching.Equality.graph A p) ≤ Matching.Colors.chi (Matching.Equality.graph A p) + 1
+info: Verify.lean:284:0: Matching.Isolate.old {L R : Type} {M : Matching.Edges L R} {d : ℕ} {i : L} {y : R} :
+  (Sum.inl i, y) ∈ Matching.Isolate.extend M d ↔ (i, y) ∈ M
+info: Verify.lean:285:0: Matching.Isolate.new {L R : Type} {M : Matching.Edges L R} {d : ℕ} {i : Fin d} {y : R} :
+  (Sum.inr i, y) ∉ Matching.Isolate.extend M d
+info: Verify.lean:286:0: Matching.Isolate.size {L R : Type} (M : Matching.Edges L R) (d : ℕ) :
+  Finset.card (Matching.Isolate.extend M d) = Finset.card M
+info: Verify.lean:287:0: Matching.Isolate.valid {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {d : ℕ} :
+  Matching.Valid (Matching.Isolate.graph G d) (Matching.Isolate.extend M d) ↔ Matching.Valid G M
+info: Verify.lean:288:0: Matching.Isolate.back {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (L ⊕ Fin d) R} (u : Matching.Valid (Matching.Isolate.graph G d) H) :
+  ∃ M, H = Matching.Isolate.extend M d
+info: Verify.lean:289:0: Matching.Isolate.diff {L R : Type} (M N : Matching.Edges L R) (d : ℕ) :
+  Matching.exceptEdges (Matching.Isolate.extend M d) (Matching.Isolate.extend N d) =
+    Matching.Isolate.extend (Matching.exceptEdges M N) d
+info: Verify.lean:290:0: Matching.Isolate.preserve {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {k d : ℕ} : Matching.Local (Matching.Isolate.graph G d) (Matching.Isolate.extend M d) k ↔ Matching.Local G M k
+info: Verify.lean:291:0: Matching.Isolate.unchanged {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (d k : ℕ) :
+  Matching.nu (Matching.Isolate.graph G d) = Matching.nu G ∧
+    Matching.beta (Matching.Isolate.graph G d) k = Matching.beta G k
+info: Verify.lean:292:0: Matching.Isolate.balance {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  have G := Matching.Equality.graph A p;
+  Fintype.card (Matching.Equality.Left h ⊕ Fin (p - 1)) = Fintype.card (Matching.Equality.Right h p) ∧
+    Matching.nu (Matching.Isolate.graph G (p - 1)) = Matching.nu G ∧
+      Matching.beta (Matching.Isolate.graph G (p - 1)) 2 = Matching.beta G 2
+info: Verify.lean:293:0: Matching.color_transfer {h : ℕ} (A : Matching.Board h) (p : ℕ) :
+  have G := Matching.Varying.enlarged A 2;
+  Matching.Colors.delta G = 0 ∧ (p ≤ Matching.Colors.chiB G - Matching.Colors.chi G ↔ Matching.Square A p)
+info: Verify.lean:296:0: Matching.diff_disjoint_parts {L R : Type} (M N : Matching.Edges L R) :
+  Finset.card (Matching.symDiff M N) = Finset.card (M \ N) + Finset.card (N \ M)
+info: Verify.lean:297:0: Matching.walk_distance {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (v : Matching.Valid G M) :
+  Matching.ell G M ≤ ↑k ↔ ∃ x y d P, d ≤ k ∧ x ∉ Matching.rows M ∧ y ∉ Matching.cols M ∧ Matching.Walk G M x y d P
+info: Verify.lean:298:0: Matching.private_bound {L R : Type} [Fintype L] [Fintype R] {k : ℕ} (G : Matching.Graph L R) (b : ℕ) (hk : 1 ≤ k) :
+  Matching.beta (Matching.PrivatePath.graph G (k - 1)) k ≤ b + (k - 1) * Fintype.card L ↔ Matching.beta G 1 ≤ b
+info: Verify.lean:299:0: Matching.test_count (L R : Type) [Fintype L] [Fintype R] (a b : ℕ) :
+  (Matching.tests L R a b).card ≤ Fintype.card L ^ a * Fintype.card R ^ b
+info: Verify.lean:300:0: Matching.balanced_count {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (h : Matching.HasPerfect G)
+  (a : ℕ) : (Matching.tests L R a a).card ≤ Fintype.card L ^ (2 * a)
+info: Verify.lean:301:0: Matching.general_count {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (a : ℕ) :
+  (Matching.tests L R (Fintype.card L - Matching.nu G + a) (Fintype.card R - Matching.nu G + a)).card ≤
+    Matching.Colors.total L R ^ (Matching.Colors.delta G + 2 * a)
+info: Verify.lean:302:0: Matching.cutoff {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {k r : ℕ} (v : Matching.Surplus G r)
+  (hk : 0 < k) (h : Fintype.card L / k ≤ r) : Matching.worst G ≤ ↑k
+info: Verify.lean:303:0: Matching.Main.constant_exists {k : ℕ} {α : ℝ} (hk : 3 ≤ k) (_a : 0 < α) (b : α < 1 / ↑k) :
+  ∃ c, 2 ≤ c ∧ ↑c * (1 - α * ↑k) ≥ 2 * α + 1
+info: Verify.lean:304:0: Matching.Main.scaling {k h c : ℕ} {α : ℝ} (hh : 1 ≤ h) (hc : 2 ≤ c) (choice : ↑c * (1 - α * ↑k) ≥ 2 * α + 1) :
+  α * ↑(2 * h + k * (c * h)) ≤ ↑(c * h - 1)
+info: Verify.lean:305:0: Matching.Main.scaled_extension {k h p c : ℕ} (A : Matching.Board h) {α : ℝ} (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k)
+  (hc : 2 ≤ c) (choice : ↑c * (1 - α * ↑k) ≥ 2 * α + 1) :
+  have hs := ⋯;
+  have G := Matching.Main.graph A k hp ph hs;
+  Matching.ExtendsThrough G ⌊α * ↑(Fintype.card (Matching.Main.Rows h k (c * h)))⌋₊
+info: Verify.lean:306:0: Matching.Main.every_edge {h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hs : 2 ≤ s) (k : ℕ)
+  (i : Matching.Main.Rows h k s) (j : Matching.Main.Columns h k s) (e : Matching.Main.graph A k hp ph hs i j) :
+  ∃ M, Matching.Valid (Matching.Main.graph A k hp ph hs) M ∧ Matching.Perfect M ∧ (i, j) ∈ M
+info: Verify.lean:309:0: Matching.Surplus.connected {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ}
+  (s : Matching.Surplus G r) (hr : 1 ≤ r) (n : 0 < Fintype.card L) (bal : Fintype.card L = Fintype.card R) :
+  Matching.Connected G
+info: Verify.lean:310:0: Matching.SimpleInput.cubic_sizes {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (d : ℕ) :
+  Fintype.card (Matching.PrivatePath.Row E d) = Fintype.card (Matching.PrivatePath.Col E V d) + Fintype.card V / 2
+info: Verify.lean:311:0: Matching.Layers.Frame.exact_layers {d : ℕ} {O : Type} [Fintype O] {s i : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) (l : i ≤ d) :
+  Matching.reached (F.graph d) (Matching.Layers.Frame.witness W d s) i = Matching.Layers.X O d s i
+info: Verify.lean:312:0: Matching.Layers.Frame.reduced_cost {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} {I J : Finset O} (w : F.Design I J W) (d : ℕ) :
+  have M := Matching.Layers.Frame.witness W d s;
+  (∀ i ∈ I, ∀ j ∈ J, F.miss i j) →
+    Matching.ell F.reduced (Matching.Layers.Frame.trim M) = 4 ∧ Matching.ell (F.graph d) M = ↑(d + 4)
+info: Verify.lean:313:0: Matching.Main.connected {k h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k) (hs : 2 ≤ s) :
+  Matching.Connected (Matching.Main.graph A k hp ph hs)
+info: Verify.lean:314:0: Matching.Main.yes_witness {k h p s : ℕ} {A : Matching.Board h} (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k) (hs : 2 ≤ s)
+  {I J : Finset (Fin h)} (a : I.card = p) (b : J.card = p) (e : ∀ i ∈ I, ∀ j ∈ J, A i j) :
+  have F := Matching.Main.frame A hp ph hs;
+  ∃ W,
+    F.Design (Matching.embedL (Fin (Matching.Main.t h s + s + 1)) (Matching.Main.pad s I))
+        (Matching.embedL (Fin (Matching.Main.t h s + s + 1)) (Matching.Main.pad s J)) W ∧
+      have M := Matching.Layers.Frame.witness W (k - 3) s;
+      Matching.Local (Matching.Main.graph A k hp ph hs) M k ∧
+        Finset.card M + 1 = 2 * h + k * s ∧ Matching.ell (Matching.Main.graph A k hp ph hs) M = ↑(k + 1)
+info: Verify.lean:317:0: 'Matching.mem_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:318:0: 'Matching.mem_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:319:0: 'Matching.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:320:0: 'Matching.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:321:0: 'Matching.empty_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:322:0: 'Matching.Valid.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:323:0: 'Matching.Valid.nr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:324:0: 'Matching.Valid.nc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:325:0: 'Matching.Valid.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:326:0: 'Matching.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:327:0: 'Matching.Valid.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:328:0: 'Matching.Walk.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:329:0: 'Matching.Walk.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:330:0: 'Matching.Walk.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:331:0: 'Matching.Walk.prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:332:0: 'Matching.Walk.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:333:0: 'Matching.short_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:334:0: 'Matching.flip_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:335:0: 'Matching.Reach.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:336:0: 'Matching.Reach.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:337:0: 'Matching.Reach.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:338:0: 'Matching.Short.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:339:0: 'Matching.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:340:0: 'Matching.no_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:341:0: 'Matching.Local.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:342:0: 'Matching.Valid.fr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:343:0: 'Matching.Valid.fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:344:0: 'Matching.Valid.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:345:0: 'Matching.paid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:346:0: 'Matching.Local.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:347:0: 'Matching.replacement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:348:0: 'Matching.diff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:349:0: 'Matching.removal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:350:0: 'Matching.ell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:351:0: 'Matching.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:352:0: 'Matching.hasLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:353:0: 'Matching.mem_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:354:0: 'Matching.Valid.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:355:0: 'Matching.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:356:0: 'Matching.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:357:0: 'Matching.Local.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:358:0: 'Matching.beta_le_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:359:0: 'Matching.Valid.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:360:0: 'Matching.Valid.ell_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:361:0: 'Matching.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:362:0: 'Matching.local_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:363:0: 'Matching.Valid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:364:0: 'Matching.Valid.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:365:0: 'Matching.PrivatePath.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:366:0: 'Matching.PrivatePath.project_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:367:0: 'Matching.PrivatePath.orig' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:368:0: 'Matching.PrivatePath.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:369:0: 'Matching.PrivatePath.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:370:0: 'Matching.PrivatePath.root_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:371:0: 'Matching.PrivatePath.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:372:0: 'Matching.PrivatePath.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:373:0: 'Matching.PrivatePath.lift_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:374:0: 'Matching.PrivatePath.lift_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:375:0: 'Matching.PrivatePath.lift_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:376:0: 'Matching.PrivatePath.lift_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:377:0: 'Matching.PrivatePath.project_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:378:0: 'Matching.PrivatePath.lift_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:379:0: 'Matching.PrivatePath.free_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:380:0: 'Matching.PrivatePath.lift_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:381:0: 'Matching.PrivatePath.lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:382:0: 'Matching.PrivatePath.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:383:0: 'Matching.PrivatePath.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:384:0: 'Matching.PrivatePath.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:385:0: 'Matching.Next.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:386:0: 'Matching.next_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:387:0: 'Matching.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:388:0: 'Matching.monotone_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:389:0: 'Matching.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:390:0: 'Matching.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:391:0: 'Matching.HasPerfect.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:392:0: 'Matching.worst_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:393:0: 'Matching.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:394:0: 'Matching.reach_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:395:0: 'Matching.reach_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:396:0: 'Matching.free_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:397:0: 'Matching.free_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:398:0: 'Matching.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:399:0: 'Matching.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:400:0: 'Matching.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:401:0: 'Matching.nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:402:0: 'Matching.hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:403:0: 'Matching.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:404:0: 'Matching.Surplus.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:405:0: 'Matching.Surplus.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:406:0: 'Matching.in_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:407:0: 'Matching.Local.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:408:0: 'Matching.Local.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:409:0: 'Matching.Surplus.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:410:0: 'Matching.in_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:411:0: 'Matching.first_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:412:0: 'Matching.stair_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:413:0: 'Matching.succ_le_enat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:414:0: 'Matching.stair_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:415:0: 'Matching.Layers.Csize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:416:0: 'Matching.Layers.Xsize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:417:0: 'Matching.Layers.inC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:418:0: 'Matching.Layers.notC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:419:0: 'Matching.Layers.inX' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:420:0: 'Matching.Layers.notX' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:421:0: 'Matching.Layers.level_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:422:0: 'Matching.Layers.level_zero' depends on axioms: [propext]
+info: Verify.lean:423:0: 'Matching.Layers.count_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:424:0: 'Matching.Layers.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:425:0: 'Matching.Layers.Frame.high_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:426:0: 'Matching.Layers.Frame.high_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:427:0: 'Matching.Layers.Frame.ph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:428:0: 'Matching.Layers.Frame.existsP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:429:0: 'Matching.Layers.Frame.packSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:430:0: 'Matching.Layers.Frame.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:431:0: 'Matching.Layers.Frame.extendable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:432:0: 'Matching.Layers.Frame.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:433:0: 'Matching.Layers.Frame.c_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:434:0: 'Matching.Layers.Frame.c_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:435:0: 'Matching.Layers.Frame.far_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:436:0: 'Matching.Layers.Frame.cold_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:437:0: 'Matching.Layers.Frame.cold_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:438:0: 'Matching.Layers.Frame.last_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:439:0: 'Matching.Layers.Frame.high_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:440:0: 'Matching.Layers.Frame.high_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:441:0: 'Matching.Layers.Frame.high_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:442:0: 'Matching.Layers.Frame.one_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:443:0: 'Matching.Layers.Frame.deficiency_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:444:0: 'Matching.Layers.Frame.cold_of_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:445:0: 'Matching.Layers.Frame.top_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:446:0: 'Matching.Layers.Frame.top_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:447:0: 'Matching.Layers.Frame.y_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:448:0: 'Matching.Layers.Frame.universal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:449:0: 'Matching.Layers.Frame.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:450:0: 'Matching.Layers.Frame.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:451:0: 'Matching.Layers.Frame.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:452:0: 'Matching.Layers.Frame.x_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:453:0: 'Matching.Layers.Frame.prefix_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:454:0: 'Matching.Layers.Frame.forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:455:0: 'Matching.Layers.Frame.in_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:456:0: 'Matching.Layers.Frame.trim_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:457:0: 'Matching.Layers.Frame.trim_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:458:0: 'Matching.Layers.Frame.trim_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:459:0: 'Matching.Layers.Frame.entry_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:460:0: 'Matching.Layers.Frame.cold_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:461:0: 'Matching.Layers.Frame.map_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:462:0: 'Matching.Layers.Frame.lift_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:463:0: 'Matching.Layers.Frame.in_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:464:0: 'Matching.Layers.Frame.in_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:465:0: 'Matching.Layers.Frame.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:466:0: 'Matching.Layers.Frame.make_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:467:0: 'Matching.Layers.Frame.w_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:468:0: 'Matching.Layers.Frame.w_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:469:0: 'Matching.Layers.Frame.w_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:470:0: 'Matching.Layers.Frame.walk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:471:0: 'Matching.Layers.Frame.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:472:0: 'Matching.Layers.Frame.w_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:473:0: 'Matching.Layers.Frame.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:474:0: 'Matching.Layers.Frame.trim_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:475:0: 'Matching.Layers.Frame.target_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:476:0: 'Matching.Layers.Frame.w_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:477:0: 'Matching.Layers.Frame.w_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:478:0: 'Matching.Layers.Frame.base_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:479:0: 'Matching.Layers.Frame.local_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:480:0: 'Matching.Layers.Frame.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:481:0: 'Matching.Layers.Frame.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:482:0: 'Matching.Main.pad_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:483:0: 'Matching.Main.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:484:0: 'Matching.Main.low_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:485:0: 'Matching.Main.chosen_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:486:0: 'Matching.Main.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:487:0: 'Matching.Main.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:488:0: 'Matching.Main.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:489:0: 'Matching.Main.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:490:0: 'Matching.Main.parameter_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:491:0: 'Matching.Square.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:492:0: 'Matching.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:493:0: 'Matching.square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:494:0: 'Matching.el_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:495:0: 'Matching.er_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:496:0: 'Matching.in_lefts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:497:0: 'Matching.in_rights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:498:0: 'Matching.el_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:499:0: 'Matching.er_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:500:0: 'Matching.el_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:501:0: 'Matching.er_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:502:0: 'Matching.split_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:503:0: 'Matching.restrict_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:504:0: 'Matching.Block.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:505:0: 'Matching.full_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:506:0: 'Matching.Varying.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:507:0: 'Matching.Varying.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:508:0: 'Matching.Varying.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:509:0: 'Matching.Varying.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:510:0: 'Matching.Varying.varying_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:511:0: 'Matching.Varying.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:512:0: 'Matching.extend_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:513:0: 'Matching.SimpleInput.hood_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:514:0: 'Matching.SimpleInput.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:515:0: 'Matching.SimpleInput.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:516:0: 'Matching.SimpleInput.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:517:0: 'Matching.SimpleInput.packing_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:518:0: 'Matching.SimpleInput.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:519:0: 'Matching.SimpleInput.max_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:520:0: 'Matching.SimpleInput.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:521:0: 'Matching.SimpleInput.hood_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:522:0: 'Matching.SimpleInput.count_hoods' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:523:0: 'Matching.SimpleInput.perfect_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:524:0: 'Matching.SimpleInput.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:525:0: 'Matching.SimpleInput.nondivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:526:0: 'Matching.NoFour.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:527:0: 'Matching.NoFour.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:528:0: 'Matching.SimpleInput.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:529:0: 'Matching.SimpleInput.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:530:0: 'Matching.SimpleInput.supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:531:0: 'Matching.Colors.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:532:0: 'Matching.Colors.Proper.l' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:533:0: 'Matching.Colors.Proper.r' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:534:0: 'Matching.Colors.Proper.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:535:0: 'Matching.Colors.Proper.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:536:0: 'Matching.Colors.Proper.repL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:537:0: 'Matching.Colors.Proper.repR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:538:0: 'Matching.Colors.bonomo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:539:0: 'Matching.Colors.paint_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:540:0: 'Matching.Colors.paint_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:541:0: 'Matching.Colors.has_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:542:0: 'Matching.Colors.chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:543:0: 'Matching.Colors.b_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:544:0: 'Matching.Colors.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:545:0: 'Matching.Colors.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:546:0: 'Matching.Colors.test_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:547:0: 'Matching.mem_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:548:0: 'Matching.mem_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:549:0: 'Matching.pre_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:550:0: 'Matching.post_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:551:0: 'Matching.Valid.pre_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:552:0: 'Matching.Valid.post_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:553:0: 'Matching.Block.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:554:0: 'Matching.Equality.left_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:555:0: 'Matching.Equality.right_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:556:0: 'Matching.Equality.maximum_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:557:0: 'Matching.Equality.deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:558:0: 'Matching.Equality.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:559:0: 'Matching.Equality.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:560:0: 'Matching.Equality.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:561:0: 'Matching.Isolate.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:562:0: 'Matching.Isolate.new' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:563:0: 'Matching.Isolate.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:564:0: 'Matching.Isolate.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:565:0: 'Matching.Isolate.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:566:0: 'Matching.Isolate.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:567:0: 'Matching.Isolate.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:568:0: 'Matching.Isolate.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:569:0: 'Matching.Isolate.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:570:0: 'Matching.color_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:571:0: 'Matching.diff_disjoint_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:572:0: 'Matching.walk_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:573:0: 'Matching.private_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:574:0: 'Matching.test_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:575:0: 'Matching.balanced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:576:0: 'Matching.general_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:577:0: 'Matching.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:578:0: 'Matching.Main.constant_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:579:0: 'Matching.Main.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:580:0: 'Matching.Main.scaled_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:581:0: 'Matching.Main.every_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:582:0: 'Matching.Surplus.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:583:0: 'Matching.SimpleInput.cubic_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:584:0: 'Matching.Layers.Frame.exact_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:585:0: 'Matching.Layers.Frame.reduced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:586:0: 'Matching.Main.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:587:0: 'Matching.Main.yes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2487/2489] Replayed VerifyFrontiers
+info: Frontiers/.lake/VerifyFrontiers.lean:17:0: Matching.Wall.reserve {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R} {s k i : ℕ}
+  (v : Matching.Local G M k) (a : Matching.Surplus G (s - 1)) (f : Finset.card M < Fintype.card L) (hi : i ≤ k) :
+  (Matching.reached G M i).card + k * s ≤ (Matching.reached G M k).card + i * s
+info: Frontiers/.lake/VerifyFrontiers.lean:18:0: Matching.Wall.layers {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {s e k i : ℕ} (v : Matching.Local G M k) (a : Matching.Surplus G (s - 1)) (w : 0 < s)
+  (f : Finset.card M < Fintype.card L) (n : Fintype.card L = k * s + 1 + e) (hi : i ≤ k) :
+  1 + i * s ≤ (Matching.reached G M i).card ∧ (Matching.reached G M i).card ≤ 1 + i * s + e
+info: Frontiers/.lake/VerifyFrontiers.lean:19:0: Matching.Wall.fronts {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {s e k i : ℕ} (v : Matching.Local G M k) (a : Matching.Surplus G (s - 1)) (w : 0 < s)
+  (f : Finset.card M < Fintype.card L) (n : Fintype.card L = k * s + 1 + e) (hi : i < k) :
+  (i + 1) * s ≤ (Matching.neighbors G (Matching.reached G M i)).card ∧
+    (Matching.neighbors G (Matching.reached G M i)).card ≤ (i + 1) * s + e
+info: Frontiers/.lake/VerifyFrontiers.lean:20:0: Matching.Wall.rowBound {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {s e k : ℕ} (v : Matching.Local G M k) (a : Matching.Surplus G (s - 1)) (w : 0 < s)
+  (n : Fintype.card L = k * s + 1 + e) (hk : 0 < k) {x : L} (h : x ∉ Matching.rows M) :
+  (Matching.neighbors G {x}).card ≤ s + e
+info: Frontiers/.lake/VerifyFrontiers.lean:21:0: Matching.Wall.colBound {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {s e k : ℕ} (v : Matching.Local G M k) (a : Matching.Surplus G (s - 1)) (w : 0 < s)
+  (f : Finset.card M < Fintype.card L) (n : Fintype.card L = k * s + 1 + e) (hk : 0 < k) {y : R}
+  (h : y ∉ Matching.cols M) : {u | G u y}.card ≤ s + e
+info: Frontiers/.lake/VerifyFrontiers.lean:22:0: Matching.Wall.deficit (k s d j : ℕ) (hj : j < k) (w : 0 < s) :
+  have n := k * s + 1 + (k * d + j);
+  (n - 1) / k - 1 = s - 1 + d ∧ n % k = (1 + j) % k
+info: Frontiers/.lake/VerifyFrontiers.lean:25:0: Matching.Wall.Data : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:26:0: Matching.Wall.Data.b (a : Matching.Wall.Data) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:27:0: Matching.Wall.Data.w (a : Matching.Wall.Data) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:28:0: Matching.Wall.Data.s (a : Matching.Wall.Data) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:29:0: Matching.Wall.Data.t (a : Matching.Wall.Data) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:30:0: Matching.Wall.Data.z (a : Matching.Wall.Data) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:31:0: Matching.Wall.Data.widths (a : Matching.Wall.Data) : a.s = a.t + a.z * a.b
+info: Frontiers/.lake/VerifyFrontiers.lean:32:0: Matching.Wall.Data.wide (a : Matching.Wall.Data) : a.e < a.t ∧ a.e < a.s - a.t ∧ a.e + 1 < a.s
+info: Frontiers/.lake/VerifyFrontiers.lean:33:0: Matching.Wall.Data.U (a : Matching.Wall.Data) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:34:0: Matching.Wall.Data.Z (a : Matching.Wall.Data) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:35:0: Matching.Wall.Data.Base (a : Matching.Wall.Data) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:36:0: Matching.Wall.Data.V (a : Matching.Wall.Data) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:37:0: Matching.Wall.Data.D (a : Matching.Wall.Data) : Finset a.V
+info: Frontiers/.lake/VerifyFrontiers.lean:38:0: Matching.Wall.Data.H (a : Matching.Wall.Data) : Finset a.V
+info: Frontiers/.lake/VerifyFrontiers.lean:39:0: Matching.Wall.Data.baseSize (a : Matching.Wall.Data) : Fintype.card a.Base = a.s
+info: Frontiers/.lake/VerifyFrontiers.lean:40:0: Matching.Wall.Data.size (a : Matching.Wall.Data) : Fintype.card a.V = 2 * a.s + a.e
+info: Frontiers/.lake/VerifyFrontiers.lean:41:0: Matching.Wall.Data.dSize (a : Matching.Wall.Data) : a.D.card = a.s - a.t
+info: Frontiers/.lake/VerifyFrontiers.lean:42:0: Matching.Wall.Data.hSize (a : Matching.Wall.Data) : a.H.card = a.t + a.e
+info: Frontiers/.lake/VerifyFrontiers.lean:43:0: Matching.Wall.Data.apart (a : Matching.Wall.Data) : Disjoint a.D a.H
+info: Frontiers/.lake/VerifyFrontiers.lean:44:0: Matching.Wall.Data.F (a : Matching.Wall.Data) : Matching.Graph a.V a.V
+info: Frontiers/.lake/VerifyFrontiers.lean:45:0: Matching.Wall.Data.diag (a : Matching.Wall.Data) (v : a.V) : a.F v v
+info: Frontiers/.lake/VerifyFrontiers.lean:46:0: Matching.Wall.Data.toD (a : Matching.Wall.Data) (v : a.V) {u : a.V} (h : u ∈ a.D) : a.F v u
+info: Frontiers/.lake/VerifyFrontiers.lean:47:0: Matching.Wall.Data.fromH (a : Matching.Wall.Data) {u : a.V} (h : u ∈ a.H) (v : a.V) : a.F u v
+info: Frontiers/.lake/VerifyFrontiers.lean:48:0: Matching.Wall.Data.group (a : Matching.Wall.Data) (I K : Finset (Fin a.h)) : Finset a.V
+info: Frontiers/.lake/VerifyFrontiers.lean:49:0: Matching.Wall.Data.groupSize (a : Matching.Wall.Data) (I K : Finset (Fin a.h)) :
+  (a.group I K).card = (I.card * a.w + K.card) * a.b + (a.s - a.t)
+info: Frontiers/.lake/VerifyFrontiers.lean:50:0: Matching.Wall.Data.selection (a : Matching.Wall.Data) (I J : Finset (Fin a.h)) : Finset a.V
+info: Frontiers/.lake/VerifyFrontiers.lean:51:0: Matching.Wall.Data.selectionSize (a : Matching.Wall.Data) {I J : Finset (Fin a.h)} (i : I.card = a.p)
+  (j : J.card = a.p) : (a.selection I J).card = a.s
+info: Frontiers/.lake/VerifyFrontiers.lean:52:0: Matching.Wall.Data.shut (a : Matching.Wall.Data) {I J : Finset (Fin a.h)} (h : ∀ i ∈ I, ∀ j ∈ J, a.A i j) :
+  Matching.neighbors a.F (a.selection I J) ⊆ a.selection I J
+info: Frontiers/.lake/VerifyFrontiers.lean:53:0: Matching.Wall.Data.digits (a : Matching.Wall.Data) {u v : ℕ} (bound : v ≤ a.h)
+  (eq : u * a.w + v = a.p * a.w + (a.h - a.p)) : u = a.p ∧ v = a.h - a.p
+info: Frontiers/.lake/VerifyFrontiers.lean:54:0: Matching.Wall.Data.imageGroups (a : Matching.Wall.Data) {T : Finset a.V} (ne : T.Nonempty)
+  (small : (Matching.neighbors a.F T).card ≤ a.s + a.e) : ∃ I K, Matching.neighbors a.F T = a.group I K
+info: Frontiers/.lake/VerifyFrontiers.lean:55:0: Matching.Wall.Data.closure (a : Matching.Wall.Data) {T : Finset a.V} (c : T.card = a.s) :
+  (Matching.neighbors a.F T).card ≤ a.s + a.e ↔
+    ∃ I J, I.card = a.p ∧ J.card = a.p ∧ (∀ i ∈ I, ∀ j ∈ J, a.A i j) ∧ T = a.selection I J
+info: Frontiers/.lake/VerifyFrontiers.lean:58:0: Matching.Wall.Data.O (a : Matching.Wall.Data) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:59:0: Matching.Wall.Data.L (a : Matching.Wall.Data) (d : ℕ) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:60:0: Matching.Wall.Data.R (a : Matching.Wall.Data) (d : ℕ) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:61:0: Matching.Wall.Data.E (a : Matching.Wall.Data) (d : ℕ) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:62:0: Matching.Wall.Data.graph (a : Matching.Wall.Data) (d : ℕ) : Matching.Graph (a.L d) (a.R d)
+info: Frontiers/.lake/VerifyFrontiers.lean:63:0: Matching.Wall.Data.order (a : Matching.Wall.Data) (d : ℕ) : Fintype.card (a.L d) = (d + 3) * a.s + 1 + a.e
+info: Frontiers/.lake/VerifyFrontiers.lean:64:0: Matching.Wall.Data.pack (a : Matching.Wall.Data) (d : ℕ) (T : Finset a.V) : Finset (a.R d)
+info: Frontiers/.lake/VerifyFrontiers.lean:65:0: Matching.Wall.Data.packCard (a : Matching.Wall.Data) (d : ℕ) (T : Finset a.V) :
+  (a.pack d T).card = (d + 1) * a.s + T.card
+info: Frontiers/.lake/VerifyFrontiers.lean:66:0: Matching.Wall.Data.core (a : Matching.Wall.Data) (d : ℕ) (S : Finset (a.L d)) : Finset a.V
+info: Frontiers/.lake/VerifyFrontiers.lean:67:0: Matching.Wall.Data.capacity (a : Matching.Wall.Data) (d : ℕ) {S : Finset (a.L d)}
+  (no : ∀ (i : Fin a.s), Sum.inr (Sum.inl i) ∉ S) : S.card ≤ 1 + d * a.s + (a.core d S).card
+info: Frontiers/.lake/VerifyFrontiers.lean:68:0: Matching.Wall.Data.packed (a : Matching.Wall.Data) (d : ℕ) {S : Finset (a.L d)} {T : Finset a.V} (ne : T.Nonempty)
+  (sub : T ⊆ a.core d S) : a.pack d (Matching.neighbors a.F T) ⊆ Matching.neighbors (a.graph d) S
+info: Frontiers/.lake/VerifyFrontiers.lean:69:0: Matching.Wall.Data.surplus (a : Matching.Wall.Data) (d : ℕ) : Matching.Surplus (a.graph d) (a.s - 1)
+info: Frontiers/.lake/VerifyFrontiers.lean:70:0: Matching.Wall.Data.perfect (a : Matching.Wall.Data) (d : ℕ) : Matching.HasPerfect (a.graph d)
+info: Frontiers/.lake/VerifyFrontiers.lean:71:0: Matching.Wall.Data.connected (a : Matching.Wall.Data) (d : ℕ) : Matching.Connected (a.graph d)
+info: Frontiers/.lake/VerifyFrontiers.lean:72:0: Matching.Wall.Data.exactDegree (a : Matching.Wall.Data) (d : ℕ) :
+  (Matching.neighbors (a.graph d) {Matching.Layers.x a.O d a.s}).card = a.s
+info: Frontiers/.lake/VerifyFrontiers.lean:73:0: Matching.Wall.Data.tight (a : Matching.Wall.Data) (d : ℕ) : ¬Matching.Surplus (a.graph d) a.s
+info: Frontiers/.lake/VerifyFrontiers.lean:74:0: Matching.Wall.Data.forced {a : Matching.Wall.Data} {d : ℕ} {M : a.E d} (v : Matching.Local (a.graph d) M (d + 3))
+  (f : Finset.card M < Fintype.card (a.L d)) :
+  Matching.freeL M = {Matching.Layers.x a.O d a.s} ∧
+    Matching.freeR M = {Matching.Layers.y a.O d a.s} ∧ Finset.card M + 1 = Fintype.card (a.L d)
+info: Frontiers/.lake/VerifyFrontiers.lean:75:0: Matching.Wall.Data.extract {a : Matching.Wall.Data} {d : ℕ} {M : a.E d} (v : Matching.Local (a.graph d) M (d + 3))
+  (f : Finset.card M < Fintype.card (a.L d)) : Matching.Square a.A a.p
+info: Frontiers/.lake/VerifyFrontiers.lean:76:0: Matching.Wall.Data.route (a : Matching.Wall.Data) (T : Finset a.V) : Matching.Graph a.O a.O
+info: Frontiers/.lake/VerifyFrontiers.lean:77:0: Matching.Wall.Data.routed {a : Matching.Wall.Data} {T : Finset a.V} (sz : T.card = a.s) (inc : a.D ⊆ T)
+  (out : Disjoint T a.H) : Matching.HasPerfect (a.route T)
+info: Frontiers/.lake/VerifyFrontiers.lean:78:0: Matching.Wall.Data.liftValid {a : Matching.Wall.Data} {T : Finset a.V} {W : Matching.Edges a.O a.O}
+  (v : Matching.Valid (a.route T) W) (d : ℕ) : Matching.Valid (a.graph d) (Matching.Layers.Frame.witness W d a.s)
+info: Frontiers/.lake/VerifyFrontiers.lean:79:0: Matching.Wall.Data.height (a : Matching.Wall.Data) (d : ℕ) (T : Finset a.V) (c : ℕ) : a.L d → ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:80:0: Matching.Wall.Data.late {a : Matching.Wall.Data} {d : ℕ} {T : Finset a.V} {W : Matching.Edges a.O a.O} {c : ℕ}
+  (hc : c ≤ 1) (closed : c = 1 → Matching.neighbors a.F T ⊆ T) (v : Matching.Valid (a.route T) W)
+  (p : Matching.Perfect W) {n : ℕ} {u : a.L d}
+  (r : Matching.Reach (a.graph d) (Matching.Layers.Frame.witness W d a.s) n u) : a.height d T c u ≤ n
+info: Frontiers/.lake/VerifyFrontiers.lean:81:0: Matching.Wall.Data.liftCost (a : Matching.Wall.Data) (d : ℕ) {I J : Finset (Fin a.h)} {c : ℕ} (i : I.card = a.p)
+  (j : J.card = a.p) (hc : c ≤ 1) (ok : c = 1 → ∀ u ∈ I, ∀ v ∈ J, a.A u v) : ↑(d + 2 + c) < Matching.worst (a.graph d)
+info: Frontiers/.lake/VerifyFrontiers.lean:82:0: Matching.Wall.Data.hardness (a : Matching.Wall.Data) (d : ℕ) :
+  ↑(d + 3) < Matching.worst (a.graph d) ↔ Matching.Square a.A a.p
+info: Frontiers/.lake/VerifyFrontiers.lean:83:0: Matching.Wall.Data.dichotomy (a : Matching.Wall.Data) (d : ℕ) :
+  (Matching.Square a.A a.p →
+      Matching.worst (a.graph d) = ↑(d + 4) ∧ Matching.beta (a.graph d) (d + 3) + 1 = Fintype.card (a.L d)) ∧
+    (¬Matching.Square a.A a.p →
+      Matching.worst (a.graph d) = ↑(d + 3) ∧ Matching.beta (a.graph d) (d + 3) = Fintype.card (a.L d))
+info: Frontiers/.lake/VerifyFrontiers.lean:84:0: Matching.Wall.Data.everyResidue (a : Matching.Wall.Data) (d δ ρ : ℕ) (hr : ρ < d + 3) :
+  ∃ e,
+    let u := { h := a.h, p := a.p, e := e, pos := ⋯, fit := ⋯, A := a.A };
+    have n := Fintype.card (u.L d);
+    n % (d + 3) = ρ ∧
+      (n - 1) / (d + 3) - 1 = u.s - 1 + δ ∧
+        Matching.Surplus (u.graph d) (u.s - 1) ∧
+          ¬Matching.Surplus (u.graph d) u.s ∧ (↑(d + 3) < Matching.worst (u.graph d) ↔ Matching.Square a.A a.p)
+info: Frontiers/.lake/VerifyFrontiers.lean:87:0: Matching.Ball {L R : Type} (G : Matching.Graph L R) (x : L ⊕ R) : ℕ → L ⊕ R → Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:88:0: Matching.Ball.mono {L R : Type} {G : Matching.Graph L R} {x y : L ⊕ R} {n m : ℕ} (b : Matching.Ball G x n y)
+  (l : n ≤ m) : Matching.Ball G x m y
+info: Frontiers/.lake/VerifyFrontiers.lean:89:0: Matching.Ports.Diagonal {V : Type} (G : Matching.Graph V V) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:90:0: Matching.Ports.Closed {V : Type} (G : Matching.Graph V V) (C : Finset V) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:91:0: Matching.Ports.Arc {V : Type} (G : Matching.Graph V V) (j : V) : V → Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:92:0: Matching.Ports.region {V : Type} [Fintype V] (G : Matching.Graph V V) (j : V) : Finset V
+info: Frontiers/.lake/VerifyFrontiers.lean:93:0: Matching.Ports.inside {V : Type} {G : Matching.Graph V V} {i j : V} [Fintype V] :
+  i ∈ Matching.Ports.region G j ↔ Matching.Ports.Arc G j i
+info: Frontiers/.lake/VerifyFrontiers.lean:94:0: Matching.Ports.closed {V : Type} [Fintype V] (G : Matching.Graph V V) (j : V) :
+  Matching.Ports.Closed G (Matching.Ports.region G j)
+info: Frontiers/.lake/VerifyFrontiers.lean:95:0: Matching.Ports.Defect {V : Type} (G : Matching.Graph V V) (M : Matching.Edges V V) (C : Finset V) (i j : V) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:96:0: Matching.Ports.Defect.rowAt {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j u : V} {C : Finset V}
+  (h : Matching.Ports.Defect G M C i j) : u ∈ Matching.rows M ↔ u ≠ i ∧ u ∈ C
+info: Frontiers/.lake/VerifyFrontiers.lean:97:0: Matching.Ports.Defect.colAt {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j v : V} {C : Finset V}
+  (h : Matching.Ports.Defect G M C i j) : v ∈ Matching.cols M ↔ v ≠ j ∧ v ∈ C
+info: Frontiers/.lake/VerifyFrontiers.lean:98:0: Matching.Ports.mates {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C S : Finset V}
+  (h : Matching.Ports.Defect G M S i j) (sub : C ⊆ S) (cl : Matching.Ports.Closed G C) :
+  Matching.post M (C.erase i) ⊆ C.erase j ∧ (Matching.post M (C.erase i)).card = (C.erase i).card
+info: Frontiers/.lake/VerifyFrontiers.lean:99:0: Matching.Ports.noCross {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j u v : V} {C S : Finset V}
+  (h : Matching.Ports.Defect G M S i j) (sub : C ⊆ S) (cl : Matching.Ports.Closed G C) (both : i ∈ C ↔ j ∈ C)
+  (e : (u, v) ∈ M) : u ∈ C ↔ v ∈ C
+info: Frontiers/.lake/VerifyFrontiers.lean:100:0: Matching.Ports.restrict {V : Type} (M : Matching.Edges V V) (C : Finset V) : Finset (V × V)
+info: Frontiers/.lake/VerifyFrontiers.lean:101:0: Matching.Ports.restricted {V : Type} {M : Matching.Edges V V} {u v : V} {C : Finset V} :
+  (u, v) ∈ Matching.Ports.restrict M C ↔ (u, v) ∈ M ∧ u ∈ C ∧ v ∈ C
+info: Frontiers/.lake/VerifyFrontiers.lean:102:0: Matching.Ports.pieces {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C S : Finset V}
+  (h : Matching.Ports.Defect G M S i j) (sub : C ⊆ S) (cross : ∀ ⦃u v : V⦄, (u, v) ∈ M → (u ∈ C ↔ v ∈ C)) :
+  Matching.Block G (Matching.Ports.restrict M C) (C.erase i) (C.erase j)
+info: Frontiers/.lake/VerifyFrontiers.lean:103:0: Matching.Ports.trip {V : Type} (G : Matching.Graph V V) (M : Matching.Edges V V) (i j : V) (n : ℕ) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:104:0: Matching.Ports.cost {V : Type} (G : Matching.Graph V V) (M : Matching.Edges V V) (i j : V) : ℕ∞
+info: Frontiers/.lake/VerifyFrontiers.lean:105:0: Matching.Ports.upper {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {n : ℕ}
+  (t : Matching.Ports.trip G M i j n) : Matching.Ports.cost G M i j ≤ ↑n
+info: Frontiers/.lake/VerifyFrontiers.lean:106:0: Matching.Ports.lower {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {b : ℕ∞}
+  (l : ∀ (n : ℕ), Matching.Ports.trip G M i j n → b ≤ ↑n) : b ≤ Matching.Ports.cost G M i j
+info: Frontiers/.lake/VerifyFrontiers.lean:107:0: Matching.Ports.subTrip {V : Type} {G : Matching.Graph V V} {M N : Matching.Edges V V} {i j : V} {n : ℕ} (sub : M ⊆ N)
+  (t : Matching.Ports.trip G M i j n) : Matching.Ports.trip G N i j n
+info: Frontiers/.lake/VerifyFrontiers.lean:108:0: Matching.Ports.preserve {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C : Finset V}
+  (cl : Matching.Ports.Closed G C) (hi : i ∈ C) (cross : ∀ ⦃u v : V⦄, (u, v) ∈ M → (u ∈ C ↔ v ∈ C)) :
+  Matching.Ports.cost G M i j = Matching.Ports.cost G (Matching.Ports.restrict M C) i j
+info: Frontiers/.lake/VerifyFrontiers.lean:109:0: Matching.Ports.Defect.exposed {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} [Fintype V]
+  (h : Matching.Ports.Defect G M Finset.univ i j) :
+  (∀ (u : V), u ∉ Matching.rows M ↔ u = i) ∧ ∀ (v : V), v ∉ Matching.cols M ↔ v = j
+info: Frontiers/.lake/VerifyFrontiers.lean:110:0: Matching.Ports.Defect.globalCost {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} [Fintype V]
+  (h : Matching.Ports.Defect G M Finset.univ i j) : Matching.ell G M = Matching.Ports.cost G M i j
+info: Frontiers/.lake/VerifyFrontiers.lean:111:0: Matching.Ports.induced {V : Type} (G : Matching.Graph V V) (C : Finset V) : Matching.Graph ↥C ↥C
+info: Frontiers/.lake/VerifyFrontiers.lean:112:0: Matching.Ports.internal {V : Type} (M : Matching.Edges V V) (C : Finset V) : Matching.Edges ↥C ↥C
+info: Frontiers/.lake/VerifyFrontiers.lean:113:0: Matching.Ports.internalMem {V : Type} {M : Matching.Edges V V} {C : Finset V} {u v : ↥C} :
+  (u, v) ∈ Matching.Ports.internal M C ↔ (↑u, ↑v) ∈ M
+info: Frontiers/.lake/VerifyFrontiers.lean:114:0: Matching.Ports.Defect.internalTrip {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C : Finset V}
+  {n : ℕ} (h : Matching.Ports.Defect G M C i j) {a b : V} (ha : a ∈ C) (hb : b ∈ C)
+  (t : Matching.Ports.trip G M a b n) :
+  Matching.Ports.trip (Matching.Ports.induced G C) (Matching.Ports.internal M C) ⟨a, ha⟩ ⟨b, hb⟩ n
+info: Frontiers/.lake/VerifyFrontiers.lean:115:0: Matching.Ports.Defect.inducedBlock {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C : Finset V}
+  (h : Matching.Ports.Defect G M C i j) :
+  Matching.Ports.Defect (Matching.Ports.induced G C) (Matching.Ports.internal M C) Finset.univ ⟨i, ⋯⟩ ⟨j, ⋯⟩
+info: Frontiers/.lake/VerifyFrontiers.lean:116:0: Matching.Ports.Defect.inducedCost {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C : Finset V}
+  (h : Matching.Ports.Defect G M C i j) :
+  Matching.Ports.cost G M i j = Matching.ell (Matching.Ports.induced G C) (Matching.Ports.internal M C)
+info: Frontiers/.lake/VerifyFrontiers.lean:117:0: Matching.Ports.feasible {V : Type} {G : Matching.Graph V V} {i j : V} [Fintype V] (pm : Matching.Ports.Diagonal G) :
+  (∃ M, Matching.Ports.Defect G M Finset.univ i j) ↔ i ∈ Matching.Ports.region G j
+info: Frontiers/.lake/VerifyFrontiers.lean:118:0: Matching.Ports.localization {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C : Finset V}
+  [Fintype V] (h : Matching.Ports.Defect G M Finset.univ i j) (cl : Matching.Ports.Closed G C) (hi : i ∈ C)
+  (hj : j ∈ C) :
+  Matching.Ports.Defect G (Matching.Ports.restrict M C) C i j ∧
+    Matching.ell G M = Matching.Ports.cost G (Matching.Ports.restrict M C) i j
+info: Frontiers/.lake/VerifyFrontiers.lean:119:0: Matching.Ports.fill {V : Type} {G : Matching.Graph V V} {N : Matching.Edges V V} {i j : V} {C S : Finset V}
+  (pm : Matching.Ports.Diagonal G) (sub : C ⊆ S) (h : Matching.Ports.Defect G N C i j) :
+  ∃ M, Matching.Ports.Defect G M S i j ∧ Matching.Ports.restrict M C = N
+info: Frontiers/.lake/VerifyFrontiers.lean:120:0: Matching.Ports.extend {V : Type} {G : Matching.Graph V V} {N : Matching.Edges V V} {i j : V} {C : Finset V} [Fintype V]
+  (pm : Matching.Ports.Diagonal G) (cl : Matching.Ports.Closed G C) (h : Matching.Ports.Defect G N C i j) :
+  ∃ M,
+    Matching.Ports.Defect G M Finset.univ i j ∧
+      Matching.Ports.restrict M C = N ∧ Matching.ell G M = Matching.Ports.cost G N i j
+info: Frontiers/.lake/VerifyFrontiers.lean:121:0: Matching.Ports.sameCosts {V : Type} {G : Matching.Graph V V} {i j : V} {C : Finset V} [Fintype V]
+  (pm : Matching.Ports.Diagonal G) (cl : Matching.Ports.Closed G C) (hi : i ∈ C) (hj : j ∈ C) (z : ℕ∞) :
+  (∃ M, Matching.Ports.Defect G M Finset.univ i j ∧ Matching.ell G M = z) ↔
+    ∃ N, Matching.Ports.Defect G N C i j ∧ Matching.ell (Matching.Ports.induced G C) (Matching.Ports.internal N C) = z
+info: Frontiers/.lake/VerifyFrontiers.lean:122:0: Matching.Ports.distance {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {n : ℕ}
+  {P : Matching.Edges V V} (m : Matching.Valid G M) (w : Matching.Walk G M i j n P) :
+  Matching.Ball G (Sum.inr j) (2 * n - 1) (Sum.inl i)
+info: Frontiers/.lake/VerifyFrontiers.lean:123:0: Matching.Ports.alternative {V : Type} {G : Matching.Graph V V} [Fintype V] (pm : Matching.Ports.Diagonal G) (j : V)
+  (k : ℕ) (hk : 0 < k) :
+  (∃ i ∈ Matching.Ports.region G j,
+      ¬Matching.Ball G (Sum.inr j) (2 * k - 1) (Sum.inl i) ∧
+        ∃ M, Matching.Ports.Defect G M Finset.univ i j ∧ ↑k < Matching.ell G M) ∨
+    ∀ i ∈ Matching.Ports.region G j,
+      Matching.Ball G (Sum.inr j) (2 * k) (Sum.inl i) ∧ Matching.Ball G (Sum.inr j) (2 * k) (Sum.inr i)
+info: Frontiers/.lake/VerifyFrontiers.lean:126:0: Matching.Repair.Labels {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:127:0: Matching.Repair.Labels.sound {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ}
+  (b : Matching.Repair.Labels G M k) (v : Matching.Valid G M) : Matching.Local G M k
+info: Frontiers/.lake/VerifyFrontiers.lean:128:0: Matching.Repair.capped {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) (i : L) :
+  ∃ n, n = k ∨ Matching.Reach G M n i
+info: Frontiers/.lake/VerifyFrontiers.lean:129:0: Matching.Repair.dist {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) (i : L) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:130:0: Matching.Repair.complete {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (hk : 0 < k)
+  (v : Matching.Local G M k) : Nonempty (Matching.Repair.Labels G M k)
+info: Frontiers/.lake/VerifyFrontiers.lean:131:0: Matching.Repair.characterization {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (hk : 0 < k)
+  (v : Matching.Valid G M) : ↑k < Matching.ell G M ↔ Nonempty (Matching.Repair.Labels G M k)
+info: Frontiers/.lake/VerifyFrontiers.lean:132:0: Matching.Repair.uniqueRow {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] [Fintype R]
+  (v : Matching.Valid G M) (bal : Fintype.card L = Fintype.card R) {j : R} (h : Matching.freeR M = {j}) :
+  ∃! i, i ∉ Matching.rows M
+info: Frontiers/.lake/VerifyFrontiers.lean:135:0: Matching.Ports.concatTrip {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j a b : V} {n m : ℕ}
+  (t : Matching.Ports.trip G M i b n) (p : (a, b) ∈ M) (u : Matching.Ports.trip G M a j m) :
+  Matching.Ports.trip G M i j (n + m)
+info: Frontiers/.lake/VerifyFrontiers.lean:136:0: Matching.Ports.crossUpper {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j a b : V} {C H : Finset V}
+  (p : (a, b) ∈ M) :
+  Matching.Ports.cost G M i j ≤
+    Matching.Ports.cost G (Matching.Ports.restrict M H) i b + Matching.Ports.cost G (Matching.Ports.restrict M C) a j
+info: Frontiers/.lake/VerifyFrontiers.lean:137:0: Matching.Ports.splitTrip {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j a b : V} {C H : Finset V}
+  {n : ℕ} (cl : Matching.Ports.Closed G H) (lo : j ∉ H) (same : ∀ ⦃u v : V⦄, (u, v) ∈ M → u ∉ H → v ∈ H → u = a ∧ v = b)
+  (low : ∀ ⦃u v : V⦄, (u, v) ∈ M → v ∉ H → (u, v) ∈ Matching.Ports.restrict M C) (t : Matching.Ports.trip G M i j n) :
+  (i ∈ H →
+      ∃ r s,
+        Matching.Ports.trip G (Matching.Ports.restrict M H) i b r ∧
+          Matching.Ports.trip G (Matching.Ports.restrict M C) a j s ∧ r + s ≤ n) ∧
+    (i ∉ H →
+      ∃ s,
+        (Matching.Ports.trip G (Matching.Ports.restrict M C) i j s ∨
+            Matching.Ports.trip G (Matching.Ports.restrict M C) a j s) ∧
+          s ≤ n)
+info: Frontiers/.lake/VerifyFrontiers.lean:138:0: Matching.Ports.cutCost {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j a b : V} {C H : Finset V}
+  (cl : Matching.Ports.Closed G H) (hi : i ∈ H) (lo : j ∉ H) (p : (a, b) ∈ M)
+  (same : ∀ ⦃u v : V⦄, (u, v) ∈ M → u ∉ H → v ∈ H → u = a ∧ v = b)
+  (low : ∀ ⦃u v : V⦄, (u, v) ∈ M → v ∉ H → (u, v) ∈ Matching.Ports.restrict M C) :
+  Matching.Ports.cost G M i j =
+    Matching.Ports.cost G (Matching.Ports.restrict M H) i b + Matching.Ports.cost G (Matching.Ports.restrict M C) a j
+info: Frontiers/.lake/VerifyFrontiers.lean:139:0: Matching.Ports.lowCost {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C H : Finset V}
+  (cl : Matching.Ports.Closed G H) (lo : j ∉ H) (cross : ∀ ⦃u v : V⦄, (u, v) ∈ M → (u ∈ H ↔ v ∈ H))
+  (low : ∀ ⦃u v : V⦄, (u, v) ∈ M → v ∉ H → (u, v) ∈ Matching.Ports.restrict M C) :
+  Matching.Ports.cost G M i j = Matching.Ports.cost G (Matching.Ports.restrict M C) i j
+info: Frontiers/.lake/VerifyFrontiers.lean:140:0: Matching.Ports.crossing {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {H S : Finset V}
+  (h : Matching.Ports.Defect G M S i j) (sub : H ⊆ S) (cl : Matching.Ports.Closed G H) (hi : i ∈ H) (hj : j ∉ H) :
+  ∃ a b, a ∈ S \ H ∧ b ∈ H ∧ (a, b) ∈ M ∧ ∀ ⦃u v : V⦄, (u, v) ∈ M → u ∉ H → v ∈ H → u = a ∧ v = b
+info: Frontiers/.lake/VerifyFrontiers.lean:141:0: Matching.Ports.crossPieces {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j a b : V} {H S : Finset V}
+  (h : Matching.Ports.Defect G M S i j) (sub : H ⊆ S) (cl : Matching.Ports.Closed G H) (hi : i ∈ H) (hj : j ∉ H)
+  (ha : a ∈ S \ H) (hb : b ∈ H) (p : (a, b) ∈ M) (same : ∀ ⦃u v : V⦄, (u, v) ∈ M → u ∉ H → v ∈ H → u = a ∧ v = b) :
+  Matching.Ports.Defect G (Matching.Ports.restrict M H) H i b ∧
+    Matching.Ports.Defect G (Matching.Ports.restrict M (S \ H)) (S \ H) a j
+info: Frontiers/.lake/VerifyFrontiers.lean:142:0: Matching.Ports.Ranking {V : Type} (G : Matching.Graph V V) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:143:0: Matching.Ports.hasRanking {V : Type} [Fintype V] (G : Matching.Graph V V) : Nonempty (Matching.Ports.Ranking G)
+info: Frontiers/.lake/VerifyFrontiers.lean:144:0: Matching.Ports.Ranking.Suffix {V : Type} {G : Matching.Graph V V} (r : Matching.Ports.Ranking G) (S : Finset V) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:145:0: Matching.Ports.Ranking.Class {V : Type} {G : Matching.Graph V V} (r : Matching.Ports.Ranking G) (C : Finset V) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:146:0: Matching.Ports.Ranking.Chain {V : Type} {G : Matching.Graph V V} (r : Matching.Ports.Ranking G) :
+  Finset V → Matching.Edges V V → V → V → ℕ∞ → Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:147:0: Matching.Ports.Ranking.stationary {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j x y : V}
+  {S : Finset V} (r : Matching.Ports.Ranking G) (h : Matching.Ports.Defect G M S i j) (s : r.Suffix S)
+  (eq : r.rank i = r.rank j) (p : (x, y) ∈ M) : r.rank x = r.rank y
+info: Frontiers/.lake/VerifyFrontiers.lean:148:0: Matching.Ports.Ranking.internalFeasible {V : Type} {G : Matching.Graph V V} {i j : V} {C : Finset V}
+  (r : Matching.Ports.Ranking G) [Fintype V] (pm : Matching.Ports.Diagonal G) (cls : r.Class C) (hi : i ∈ C)
+  (hj : j ∈ C) : ∃ M, Matching.Ports.Defect G M C i j
+info: Frontiers/.lake/VerifyFrontiers.lean:149:0: Matching.Ports.Ranking.decompose {V : Type} {G : Matching.Graph V V} (r : Matching.Ports.Ranking G) {S : Finset V}
+  {M : Matching.Edges V V} {i j : V} (h : Matching.Ports.Defect G M S i j) (s : r.Suffix S) :
+  r.Chain S M i j (Matching.Ports.cost G M i j)
+info: Frontiers/.lake/VerifyFrontiers.lean:150:0: Matching.Ports.Ranking.transfer {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V}
+  (r : Matching.Ports.Ranking G) [Fintype V] (h : Matching.Ports.Defect G M Finset.univ i j) :
+  r.Chain Finset.univ M i j (Matching.ell G M)
+info: Frontiers/.lake/VerifyFrontiers.lean:151:0: Matching.Ports.Ranking.Route {V : Type} {G : Matching.Graph V V} (r : Matching.Ports.Ranking G) :
+  Finset V → V → V → ℕ∞ → Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:152:0: Matching.Ports.Ranking.route {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {S : Finset V}
+  (r : Matching.Ports.Ranking G) {z : ℕ∞} (h : r.Chain S M i j z) : r.Route S i j z
+info: Frontiers/.lake/VerifyFrontiers.lean:153:0: Matching.Ports.Ranking.pad {V : Type} {G : Matching.Graph V V} {M : Matching.Edges V V} {i j : V} {C S : Finset V}
+  (pm : Matching.Ports.Diagonal G) (h : Matching.Ports.Defect G M C i j) (sub : C ⊆ S)
+  (cl : Matching.Ports.Closed G C ∨ Matching.Ports.Closed G (S \ C)) :
+  ∃ N, Matching.Ports.Defect G N S i j ∧ Matching.Ports.cost G N i j = Matching.Ports.cost G M i j
+info: Frontiers/.lake/VerifyFrontiers.lean:154:0: Matching.Ports.Ranking.joinAcross {V : Type} {G : Matching.Graph V V} {M N : Matching.Edges V V} {i j a b : V}
+  {H S : Finset V} (sub : H ⊆ S) (cl : Matching.Ports.Closed G H) (l : Matching.Ports.Defect G M (S \ H) a j)
+  (u : Matching.Ports.Defect G N H i b) (g : G a b) :
+  ∃ T,
+    Matching.Ports.Defect G T S i j ∧
+      Matching.Ports.cost G T i j = Matching.Ports.cost G N i b + Matching.Ports.cost G M a j
+info: Frontiers/.lake/VerifyFrontiers.lean:155:0: Matching.Ports.Ranking.realize {V : Type} {G : Matching.Graph V V} {i j : V} {S : Finset V}
+  (r : Matching.Ports.Ranking G) (pm : Matching.Ports.Diagonal G) {z : ℕ∞} (p : r.Route S i j z) :
+  ∃ M, Matching.Ports.Defect G M S i j ∧ Matching.Ports.cost G M i j = z
+info: Frontiers/.lake/VerifyFrontiers.lean:156:0: Matching.Ports.Ranking.attainable {V : Type} {G : Matching.Graph V V} (r : Matching.Ports.Ranking G) [Fintype V]
+  (pm : Matching.Ports.Diagonal G) (i j : V) (z : ℕ∞) :
+  (∃ M, Matching.Ports.Defect G M Finset.univ i j ∧ Matching.ell G M = z) ↔ r.Route Finset.univ i j z
+info: Frontiers/.lake/VerifyFrontiers.lean:159:0: Matching.Guard.Formula : Type 1
+info: Frontiers/.lake/VerifyFrontiers.lean:160:0: Matching.Guard.Formula.Sat (f : Matching.Guard.Formula) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:161:0: Matching.Guard.Formula.Three (f : Matching.Guard.Formula) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:162:0: Matching.Guard.Formula.Distinct (f : Matching.Guard.Formula) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:163:0: Matching.Guard.Formula.conflicts (f : Matching.Guard.Formula) (i : f.X) (b : Bool) : Finset f.O
+info: Frontiers/.lake/VerifyFrontiers.lean:164:0: Matching.Guard.Formula.Bounded (f : Matching.Guard.Formula) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:165:0: Matching.Guard.Formula.fillersL (f : Matching.Guard.Formula) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:166:0: Matching.Guard.Formula.fillersR (f : Matching.Guard.Formula) : ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:167:0: Matching.Guard.Formula.D (f : Matching.Guard.Formula) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:168:0: Matching.Guard.Formula.Z (f : Matching.Guard.Formula) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:169:0: Matching.Guard.Formula.Key (f : Matching.Guard.Formula) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:170:0: Matching.Guard.Formula.L (f : Matching.Guard.Formula) (t : ℕ) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:171:0: Matching.Guard.Formula.R (f : Matching.Guard.Formula) (t : ℕ) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:172:0: Matching.Guard.Formula.E (f : Matching.Guard.Formula) (t : ℕ) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:173:0: Matching.Guard.Formula.direct (f : Matching.Guard.Formula) : f.D → f.Z → Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:174:0: Matching.Guard.Formula.graph (f : Matching.Guard.Formula) (t : ℕ) : Matching.Graph (f.L t) (f.R t)
+info: Frontiers/.lake/VerifyFrontiers.lean:175:0: Matching.Guard.Formula.balance (f : Matching.Guard.Formula) (t : ℕ) : Fintype.card (f.L t) = Fintype.card (f.R t)
+info: Frontiers/.lake/VerifyFrontiers.lean:176:0: Matching.Guard.Formula.Near (f : Matching.Guard.Formula) (t : ℕ) (M : f.E t) (src : f.L t) (dst : f.R t) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:177:0: Matching.Guard.Formula.holes {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} (v : Matching.Valid (f.graph t) M)
+  (n : Finset.card M + 1 = Fintype.card (f.L t)) : ∃ src dst, f.Near t M src dst
+info: Frontiers/.lake/VerifyFrontiers.lean:178:0: Matching.Guard.Formula.Near.size {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {dst : f.R t}
+  (h : f.Near t M src dst) : Finset.card M + 1 = Fintype.card (f.L t)
+info: Frontiers/.lake/VerifyFrontiers.lean:179:0: Matching.Guard.Formula.Near.rowMate {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {dst : f.R t}
+  (h : f.Near t M src dst) {u : f.L t} (n : u ≠ src) : ∃ w, (u, w) ∈ M
+info: Frontiers/.lake/VerifyFrontiers.lean:180:0: Matching.Guard.Formula.Near.colMate {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {dst : f.R t}
+  (h : f.Near t M src dst) {w : f.R t} (n : w ≠ dst) : ∃ u, (u, w) ∈ M
+info: Frontiers/.lake/VerifyFrontiers.lean:181:0: Matching.Guard.Formula.See {f : Matching.Guard.Formula} {t : ℕ} (M : f.E t) (n : ℕ) (w : f.R t) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:182:0: Matching.Guard.Formula.hit {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {dst : f.R t} {n : ℕ}
+  (h : f.Near t M src dst) {u : f.L t} (r : Matching.Reach (f.graph t) M n u) (e : f.graph t u dst) :
+  Matching.Short (f.graph t) M (n + 1)
+info: Frontiers/.lake/VerifyFrontiers.lean:183:0: Matching.Guard.Formula.routes {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {n : ℕ}
+  (v : Matching.Valid (f.graph t) M) {u : f.L t} (r : Matching.Reach (f.graph t) M n u) (i : f.D)
+  (e : ∀ (w : f.Z) (c : Bool), f.graph t u (Matching.Guard.Formula.R.alpha (i, w, c))) (w : f.Z) :
+  Matching.Guard.Formula.See M (n + 1) (Matching.Guard.Formula.R.main w)
+info: Frontiers/.lake/VerifyFrontiers.lean:184:0: Matching.Guard.Formula.mainRoutes {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {n : ℕ}
+  (v : Matching.Valid (f.graph t) M) {i : f.D} (r : Matching.Reach (f.graph t) M n (Matching.Guard.Formula.L.main i))
+  (w : f.Z) : Matching.Guard.Formula.See M (n + 1) (Matching.Guard.Formula.R.main w)
+info: Frontiers/.lake/VerifyFrontiers.lean:185:0: Matching.Guard.Formula.gRoutes {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {n : ℕ}
+  (v : Matching.Valid (f.graph t) M) (r : Matching.Reach (f.graph t) M n Matching.Guard.Formula.L.g) (w : f.Z) :
+  Matching.Guard.Formula.See M (n + 1) (Matching.Guard.Formula.R.main w)
+info: Frontiers/.lake/VerifyFrontiers.lean:186:0: Matching.Guard.Formula.viaMain {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {dst : f.R t} {n : ℕ}
+  (h : f.Near t M src dst) (b : ∀ (w : f.Z), Matching.Guard.Formula.See M n (Matching.Guard.Formula.R.main w))
+  (nt : ∀ (i : Fin t), dst ≠ Matching.Guard.Formula.R.tail i) : Matching.Short (f.graph t) M (n + 2)
+info: Frontiers/.lake/VerifyFrontiers.lean:187:0: Matching.Guard.Formula.go {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {n : ℕ} {u v : f.L t} {w : f.R t}
+  (r : Matching.Reach (f.graph t) M n u) (m : (v, w) ∈ M) (e : f.graph t u w) : Matching.Reach (f.graph t) M (n + 1) v
+info: Frontiers/.lake/VerifyFrontiers.lean:188:0: Matching.Guard.Formula.xRoute {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {dst : f.R t} {n : ℕ}
+  (h : f.Near t M src dst) (r : Matching.Reach (f.graph t) M n Matching.Guard.Formula.L.x)
+  (freeQ : (Matching.Guard.Formula.L.x, Matching.Guard.Formula.R.q) ∉ M) :
+  Matching.Short (f.graph t) M (n + 3) ∨ dst = Matching.Guard.Formula.R.y ∧ Matching.Short (f.graph t) M (n + 4)
+info: Frontiers/.lake/VerifyFrontiers.lean:189:0: Matching.Guard.Formula.shortTail {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {i : Fin t}
+  (h : f.Near t M src (Matching.Guard.Formula.R.tail i)) : Matching.Short (f.graph t) M 1
+info: Frontiers/.lake/VerifyFrontiers.lean:190:0: Matching.Guard.Formula.uniform {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {dst : f.R t}
+  (h : f.Near t M src dst) (base : ∀ (i : Fin t), src ≠ Matching.Guard.Formula.L.tip i) : Matching.Short (f.graph t) M 4
+info: Frontiers/.lake/VerifyFrontiers.lean:191:0: Matching.Guard.Formula.prescribedBound {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {dst : f.R t}
+  (h : f.Near t M Matching.Guard.Formula.L.x dst) (ne : dst ≠ Matching.Guard.Formula.R.y) :
+  Matching.Short (f.graph t) M 3
+info: Frontiers/.lake/VerifyFrontiers.lean:192:0: Matching.Guard.Formula.guard4 (f : Matching.Guard.Formula) : Matching.Graph (f.L 1) (f.R 1)
+info: Frontiers/.lake/VerifyFrontiers.lean:193:0: Matching.Guard.Formula.tipRoute {f : Matching.Guard.Formula} {M : f.E 1} {dst : f.R 1}
+  (h : f.Near 1 M (Matching.Guard.Formula.L.tip 0) dst) (v : Matching.Local f.guard4 M 4) :
+  dst = Matching.Guard.Formula.R.y ∧
+    (Matching.Guard.Formula.L.x, Matching.Guard.Formula.R.tail 0) ∈ M ∧ Matching.Short f.guard4 M 5
+info: Frontiers/.lake/VerifyFrontiers.lean:194:0: Matching.Guard.Formula.endpoints {f : Matching.Guard.Formula} {M : f.E 1} {src : f.L 1} {dst : f.R 1}
+  (h : f.Near 1 M src dst) (v : Matching.Local f.guard4 M 4) :
+  src = Matching.Guard.Formula.L.tip 0 ∧ dst = Matching.Guard.Formula.R.y ∧ Matching.Short f.guard4 M 5
+info: Frontiers/.lake/VerifyFrontiers.lean:195:0: Matching.Guard.Formula.decode {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {n : ℕ}
+  (h : f.Near t M src Matching.Guard.Formula.R.y) (v : Matching.Local (f.graph t) M (n + 3))
+  (rx : Matching.Reach (f.graph t) M n Matching.Guard.Formula.L.x)
+  (atX : src = Matching.Guard.Formula.L.x ∨ ∃ i, src = Matching.Guard.Formula.L.tip i)
+  (used : ∀ (w : f.R t), (Matching.Guard.Formula.L.x, w) ∈ M → ∃ i, w = Matching.Guard.Formula.R.tail i) : f.Sat
+info: Frontiers/.lake/VerifyFrontiers.lean:196:0: Matching.Guard.Formula.sound {f : Matching.Guard.Formula} {M : f.E 1} {src : f.L 1} {dst : f.R 1}
+  (h : f.Near 1 M src dst) (v : Matching.Local f.guard4 M 4) : f.Sat
+info: Frontiers/.lake/VerifyFrontiers.lean:197:0: Matching.Guard.Formula.Choice (f : Matching.Guard.Formula) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:198:0: Matching.Guard.Formula.Mark {f : Matching.Guard.Formula} (c : f.Choice) (t : ℕ) : f.L t → f.R t → Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:199:0: Matching.Guard.Formula.middle {f : Matching.Guard.Formula} (t : ℕ) : Matching.Graph (f.L t) (f.R t)
+info: Frontiers/.lake/VerifyFrontiers.lean:200:0: Matching.Guard.Formula.marked {f : Matching.Guard.Formula} {t : ℕ} (c : f.Choice) (ht : t ≤ 1) :
+  Matching.Valid (f.graph t) (Matching.pairs (Matching.Guard.Formula.Mark c t))
+info: Frontiers/.lake/VerifyFrontiers.lean:201:0: Matching.Guard.Formula.Source {f : Matching.Guard.Formula} {t : ℕ} (src : f.L t) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:202:0: Matching.Guard.Formula.Keep {f : Matching.Guard.Formula} {t : ℕ} (c : f.Choice) (M : f.E t) (src : f.L t) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:203:0: Matching.Guard.Formula.initial {f : Matching.Guard.Formula} {t : ℕ} {src : f.L t} (c : f.Choice) (ht : t ≤ 1)
+  (s : Matching.Guard.Formula.Source src) : ∃ M, Matching.Guard.Formula.Keep c M src
+info: Frontiers/.lake/VerifyFrontiers.lean:204:0: Matching.Guard.Formula.complete {f : Matching.Guard.Formula} {t : ℕ} {src : f.L t} (ht : t ≤ 1)
+  (s : Matching.Guard.Formula.Source src) (c : f.Choice) :
+  ∃ M, f.Near t M src Matching.Guard.Formula.R.y ∧ Matching.Guard.Formula.Keep c M src
+info: Frontiers/.lake/VerifyFrontiers.lean:207:0: Matching.Guard.Formula.rotate {n : ℕ} (i : Fin n) : Fin n
+info: Frontiers/.lake/VerifyFrontiers.lean:208:0: Matching.Guard.Formula.rotInj {n : ℕ} : Function.Injective Matching.Guard.Formula.rotate
+info: Frontiers/.lake/VerifyFrontiers.lean:209:0: Matching.Guard.Formula.around {n : ℕ} (P : Fin n → Prop) (h : ∀ (i : Fin n), P i → P (Matching.Guard.Formula.rotate i))
+  (i j : Fin n) (p : P i) : P j
+info: Frontiers/.lake/VerifyFrontiers.lean:210:0: Matching.Guard.Formula.Fiber (f : Matching.Guard.Formula) (i : f.X) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:211:0: Matching.Guard.Formula.numbering (f : Matching.Guard.Formula) (i : f.X) : f.Fiber i ≃ Fin (Fintype.card (f.Fiber i))
+info: Frontiers/.lake/VerifyFrontiers.lean:212:0: Matching.Guard.Formula.turn (f : Matching.Guard.Formula) (i : f.X) (o : f.Fiber i) : f.Fiber i
+info: Frontiers/.lake/VerifyFrontiers.lean:213:0: Matching.Guard.Formula.next (f : Matching.Guard.Formula) (o : f.O) : f.O
+info: Frontiers/.lake/VerifyFrontiers.lean:214:0: Matching.Guard.Formula.nextVar (f : Matching.Guard.Formula) (o : f.O) : f.var (f.next o) = f.var o
+info: Frontiers/.lake/VerifyFrontiers.lean:215:0: Matching.Guard.Formula.nextAt (f : Matching.Guard.Formula) {i : f.X} (o : f.Fiber i) : f.next ↑o = ↑(f.turn i o)
+info: Frontiers/.lake/VerifyFrontiers.lean:216:0: Matching.Guard.Formula.nextInj (f : Matching.Guard.Formula) : Function.Injective f.next
+info: Frontiers/.lake/VerifyFrontiers.lean:217:0: Matching.Guard.Formula.propagate (f : Matching.Guard.Formula) (P : f.O → Prop) (h : ∀ (o : f.O), P o → P (f.next o))
+  {o p : f.O} (eq : f.var p = f.var o) (l : P o) : P p
+info: Frontiers/.lake/VerifyFrontiers.lean:218:0: Matching.Guard.Formula.Link (f : Matching.Guard.Formula) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:219:0: Matching.Guard.Formula.clone (f : Matching.Guard.Formula) : Matching.Guard.Formula
+info: Frontiers/.lake/VerifyFrontiers.lean:220:0: Matching.Guard.Formula.cloneSat (f : Matching.Guard.Formula) : f.clone.Sat ↔ f.Sat
+info: Frontiers/.lake/VerifyFrontiers.lean:221:0: Matching.Guard.Formula.cloneDistinct (f : Matching.Guard.Formula) : f.clone.Distinct
+info: Frontiers/.lake/VerifyFrontiers.lean:222:0: Matching.Guard.Formula.cloneThree (f : Matching.Guard.Formula) (h : f.Three) : f.clone.Three
+info: Frontiers/.lake/VerifyFrontiers.lean:223:0: Matching.Guard.Formula.cloneBounded (f : Matching.Guard.Formula) : f.clone.Bounded
+info: Frontiers/.lake/VerifyFrontiers.lean:226:0: Matching.Guard.Order {A B : Type} (G : Matching.Graph A B) : Type
+info: Frontiers/.lake/VerifyFrontiers.lean:227:0: Matching.Guard.Order.noK33 {A B : Type} {G : Matching.Graph A B} (o : Matching.Guard.Order G) (U : Finset A)
+  (W : Finset B) (u : 3 ≤ U.card) (w : 3 ≤ W.card) (e : ∀ i ∈ U, ∀ j ∈ W, G i j) : False
+info: Frontiers/.lake/VerifyFrontiers.lean:228:0: Matching.Guard.Formula.rankL {f : Matching.Guard.Formula} {t : ℕ} (b : f.X → Bool) : f.L t → ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:229:0: Matching.Guard.Formula.rankR {f : Matching.Guard.Formula} {t : ℕ} : f.R t → ℕ
+info: Frontiers/.lake/VerifyFrontiers.lean:230:0: Matching.Guard.Formula.elimination {f : Matching.Guard.Formula} (h : f.Bounded) (t : ℕ) :
+  Matching.Guard.Order (f.graph t)
+info: Frontiers/.lake/VerifyFrontiers.lean:231:0: Matching.Guard.Formula.connected (f : Matching.Guard.Formula) (t : ℕ) : Matching.Connected (f.graph t)
+info: Frontiers/.lake/VerifyFrontiers.lean:234:0: Matching.Guard.Formula.firstReach {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {c : f.Choice}
+  (h : f.Near t M src Matching.Guard.Formula.R.y) (s : Matching.Guard.Formula.Source src)
+  (k : Matching.Guard.Formula.Keep c M src) (ht : t ≤ 1) {u : f.L t} (r : Matching.Reach (f.graph t) M t u) :
+  u = Matching.Guard.Formula.L.x ∨ ∃ i, u = Matching.Guard.Formula.L.tip i
+info: Frontiers/.lake/VerifyFrontiers.lean:235:0: Matching.Guard.Formula.early {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {c : f.Choice}
+  (h : f.Near t M src Matching.Guard.Formula.R.y) (s : Matching.Guard.Formula.Source src)
+  (k : Matching.Guard.Formula.Keep c M src) (ht : t ≤ 1) {u : f.L t} (r : Matching.Reach (f.graph t) M (t + 1) u) :
+  u = Matching.Guard.Formula.L.x ∨
+    (∃ i, u = Matching.Guard.Formula.L.tip i) ∨
+      u = Matching.Guard.Formula.L.g ∨
+        ∃ i, u = Matching.Guard.Formula.L.main (Matching.Guard.Formula.D.truth (i, c.val i))
+info: Frontiers/.lake/VerifyFrontiers.lean:236:0: Matching.Guard.Formula.Choice.Good {f : Matching.Guard.Formula} (c : f.Choice) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:237:0: Matching.Guard.Formula.slow {f : Matching.Guard.Formula} {t : ℕ} {M : f.E t} {src : f.L t} {c : f.Choice}
+  (h : f.Near t M src Matching.Guard.Formula.R.y) (s : Matching.Guard.Formula.Source src)
+  (k : Matching.Guard.Formula.Keep c M src) (ht : t ≤ 1) :
+  Matching.Local (f.graph t) M (t + 2) ∧ (c.Good → Matching.Local (f.graph t) M (t + 3))
+info: Frontiers/.lake/VerifyFrontiers.lean:238:0: Matching.Guard.Formula.choices (f : Matching.Guard.Formula) : ∃ c, f.Sat → c.Good
+info: Frontiers/.lake/VerifyFrontiers.lean:239:0: Matching.Guard.Formula.prescribed (f : Matching.Guard.Formula) :
+  (∃ M, f.Near 0 M Matching.Guard.Formula.L.x Matching.Guard.Formula.R.y ∧ 3 < Matching.ell (f.graph 0) M) ↔ f.Sat
+info: Frontiers/.lake/VerifyFrontiers.lean:240:0: Matching.Guard.Formula.hardness (f : Matching.Guard.Formula) : 4 < Matching.worst f.guard4 ↔ f.Sat
+info: Frontiers/.lake/VerifyFrontiers.lean:241:0: Matching.Guard.Formula.exactWorst (f : Matching.Guard.Formula) :
+  (f.Sat → Matching.worst f.guard4 = 5) ∧ (¬f.Sat → Matching.worst f.guard4 = 4)
+info: Frontiers/.lake/VerifyFrontiers.lean:242:0: Matching.Guard.Formula.perfect {t : ℕ} (ht : t ≤ 1) (f : Matching.Guard.Formula) : Matching.HasPerfect (f.graph t)
+info: Frontiers/.lake/VerifyFrontiers.lean:243:0: Matching.Guard.Formula.baseCosts {f : Matching.Guard.Formula} {M : f.E 0} {u : f.L 0} {w : f.R 0} (h : f.Near 0 M u w) :
+  Matching.ell (f.graph 0) M ≤ 4 ∧
+    (u = Matching.Guard.Formula.L.x → w ≠ Matching.Guard.Formula.R.y → Matching.ell (f.graph 0) M ≤ 3)
+info: Frontiers/.lake/VerifyFrontiers.lean:244:0: Matching.Guard.Formula.costFive {f : Matching.Guard.Formula} {M : f.E 1} (v : Matching.Valid f.guard4 M)
+  (n : Finset.card M + 1 = Fintype.card (f.L 1)) (l : 4 < Matching.ell f.guard4 M) :
+  f.Near 1 M (Matching.Guard.Formula.L.tip 0) Matching.Guard.Formula.R.y ∧ Matching.ell f.guard4 M = 5
+info: Frontiers/.lake/VerifyFrontiers.lean:245:0: Matching.Guard.Formula.reduction (f : Matching.Guard.Formula) (t : f.Three) :
+  f.clone.Three ∧
+    f.clone.Distinct ∧
+      f.clone.Bounded ∧
+        Nonempty (Matching.Guard.Order f.clone.guard4) ∧
+          Matching.Connected f.clone.guard4 ∧
+            Matching.HasPerfect f.clone.guard4 ∧
+              (4 < Matching.worst f.clone.guard4 ↔ f.Sat) ∧
+                (f.Sat → Matching.worst f.clone.guard4 = 5) ∧ (¬f.Sat → Matching.worst f.clone.guard4 = 4)
+info: Frontiers/.lake/VerifyFrontiers.lean:248:0: Matching.Sparse.radius {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {n : ℕ} {x : L}
+  (v : Matching.Valid G M) (r : Matching.Reach G M n x) :
+  ∃ u ∉ Matching.rows M, Matching.Ball G (Sum.inl u) (2 * n) (Sum.inl x)
+info: Frontiers/.lake/VerifyFrontiers.lean:249:0: Matching.Sparse.window {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) :
+  Finset (L × R)
+info: Frontiers/.lake/VerifyFrontiers.lean:250:0: Matching.Sparse.sameReach {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {n k : ℕ} {x : L} [Fintype L]
+  [Fintype R] (v : Matching.Valid G M) (l : Matching.freeL M = Matching.freeL N)
+  (eq : Matching.Sparse.window G M k = Matching.Sparse.window G N k) (r : Matching.Reach G M n x) (b : n < k) :
+  Matching.Reach G N n x
+info: Frontiers/.lake/VerifyFrontiers.lean:251:0: Matching.Sparse.completion {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {k : ℕ} [Fintype L]
+  [Fintype R] (v : Matching.Valid G M) (w : Matching.Valid G N) (l : Matching.freeL M = Matching.freeL N)
+  (r : Matching.freeR M = Matching.freeR N) (eq : Matching.Sparse.window G M k = Matching.Sparse.window G N k) :
+  Matching.Local G M k → Matching.Local G N k
+info: Frontiers/.lake/VerifyFrontiers.lean:252:0: Matching.Sparse.LocalCompletion {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {k : ℕ} [Fintype L]
+  [Fintype R] (v : Matching.Valid G M) (w : Matching.Valid G N) (l : Matching.freeL M = Matching.freeL N)
+  (r : Matching.freeR M = Matching.freeR N) (eq : Matching.Sparse.window G M k = Matching.Sparse.window G N k) :
+  Matching.Local G M k ↔ Matching.Local G N k
+info: Frontiers/.lake/VerifyFrontiers.lean:253:0: Matching.Sparse.overlap {L R : Type} {G : Matching.Graph L R} [Fintype R] (g : Matching.NoFour G) (S : Finset L) (a : L)
+  (h : a ∉ S) : (Finset.filter (G a) Finset.univ ∩ Matching.neighbors G S).card ≤ S.card
+info: Frontiers/.lake/VerifyFrontiers.lean:254:0: Matching.Sparse.expansion {L R : Type} {G : Matching.Graph L R} {d : ℕ} [Fintype R] (g : Matching.NoFour G)
+  (deg : ∀ (i : L), d ≤ (Finset.filter (G i) Finset.univ).card) (S : Finset L) :
+  2 * (S.card * d) + S.card ≤ 2 * (Matching.neighbors G S).card + S.card * S.card
+info: Frontiers/.lake/VerifyFrontiers.lean:255:0: Matching.Sparse.dense {L R : Type} {G : Matching.Graph L R} {d : ℕ} [Fintype R] (g : Matching.NoFour G)
+  (deg : ∀ (i : L), d ≤ (Finset.filter (G i) Finset.univ).card) {S : Finset L} (h : d ≤ S.card) :
+  d * (d + 1) ≤ 2 * (Matching.neighbors G S).card
+info: Frontiers/.lake/VerifyFrontiers.lean:256:0: Matching.Sparse.C4FreeUpper {L R : Type} {G : Matching.Graph L R} {d : ℕ} [Fintype L] [Fintype R]
+  (g : Matching.NoFour G) (pm : Matching.HasPerfect G) (dl : ∀ (i : L), d ≤ (Finset.filter (G i) Finset.univ).card)
+  (dr : ∀ (j : R), d ≤ {i | G i j}.card) (small : Fintype.card L ≤ d * (d + 1)) : Matching.worst G ≤ 4
+info: Frontiers/.lake/VerifyFrontiers.lean:257:0: Matching.Sparse.underlying {L R : Type} (G : Matching.Graph L R) : SimpleGraph (L ⊕ R)
+info: Frontiers/.lake/VerifyFrontiers.lean:258:0: Matching.Sparse.HighGirth {L R : Type} (G : Matching.Graph L R) (k : ℕ) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:259:0: Matching.Sparse.HighGirthUnique {L R : Type} {G : Matching.Graph L R} {k : ℕ} (g : Matching.Sparse.HighGirth G k)
+  {u v : L ⊕ R} {p q : (Matching.Sparse.underlying G).Walk u v} (hp : p.IsPath) (hq : q.IsPath)
+  (a : p.length ≤ 2 * k - 1) (b : q.length ≤ 2 * k - 1) : p = q
+info: Frontiers/.lake/VerifyFrontiers.lean:260:0: Matching.Sparse.reverseEdge {L R : Type} (M : Matching.Edges L R) : L ⊕ R → L ⊕ R → Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:261:0: Matching.Sparse.EvenMatched {L R : Type} {G : Matching.Graph L R} {x : L} {y : R} (M : Matching.Edges L R)
+  (p : (Matching.Sparse.underlying G).Walk (Sum.inl x) (Sum.inr y)) : Prop
+info: Frontiers/.lake/VerifyFrontiers.lean:262:0: Matching.Sparse.twoMore {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {i : L} {j : R}
+  (a : (Matching.Sparse.underlying G).Adj (Sum.inl x) (Sum.inr j))
+  (b : (Matching.Sparse.underlying G).Adj (Sum.inr j) (Sum.inl i))
+  (p : (Matching.Sparse.underlying G).Walk (Sum.inl i) (Sum.inr y)) :
+  Matching.Sparse.EvenMatched M (SimpleGraph.Walk.cons a (SimpleGraph.Walk.cons b p)) ↔
+    (i, j) ∈ M ∧ Matching.Sparse.EvenMatched M p
+info: Frontiers/.lake/VerifyFrontiers.lean:263:0: Matching.Sparse.supportBound {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {d : ℕ} {x : L} {y : R}
+  (w : Matching.Walk G M x y d P) : Finset.card P ≤ d
+info: Frontiers/.lake/VerifyFrontiers.lean:264:0: Matching.Sparse.toPath {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {d : ℕ} {x : L} {y : R}
+  (v : Matching.Valid G M) (w : Matching.Walk G M x y d P) (s : Matching.Valid G P) (c : Finset.card P = d) :
+  ∃ p,
+    p.IsPath ∧
+      p.length + 1 = 2 * d ∧
+        Matching.Sparse.EvenMatched M p ∧
+          (∀ (u : L), Sum.inl u ∈ p.support → u ∈ Matching.rows P) ∧
+            ∀ (j : R), Sum.inr j ∈ p.support → j ∈ Matching.cols P
+info: Frontiers/.lake/VerifyFrontiers.lean:265:0: Matching.Sparse.fromPath {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} {x : L} {y : R}
+  (p : (Matching.Sparse.underlying G).Walk (Sum.inl x) (Sum.inr y)) (l : p.length + 1 ≤ 2 * k)
+  (m : Matching.Sparse.EvenMatched M p) : ∃ d P, d ≤ k ∧ Matching.Walk G M x y d P
+info: Frontiers/.lake/VerifyFrontiers.lean:266:0: Matching.Sparse.pathCriterion {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} {x : L} {y : R}
+  (v : Matching.Valid G M) (fx : ∀ (u : L), u ∉ Matching.rows M ↔ u = x) (fy : ∀ (j : R), j ∉ Matching.cols M ↔ j = y) :
+  Matching.ell G M ≤ ↑k ↔ ∃ p, p.IsPath ∧ p.length ≤ 2 * k - 1 ∧ Matching.Sparse.EvenMatched M p
+info: Frontiers/.lake/VerifyFrontiers.lean:267:0: Matching.Sparse.missingEven {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} {x : L} {y : R}
+  (g : Matching.Sparse.HighGirth G k) (v : Matching.Valid G M) (fx : ∀ (u : L), u ∉ Matching.rows M ↔ u = x)
+  (fy : ∀ (j : R), j ∉ Matching.cols M ↔ j = y) (p : (Matching.Sparse.underlying G).Walk (Sum.inl x) (Sum.inr y))
+  (hp : p.IsPath) (l : p.length ≤ 2 * k - 1) :
+  ↑k < Matching.ell G M ↔
+    ∃ t, 2 * t + 2 ≤ p.length ∧ ¬Matching.Sparse.reverseEdge M (p.getVert (2 * t + 1)) (p.getVert (2 * t + 2))
+info: Frontiers/.lake/VerifyFrontiers.lean:268:0: Matching.Sparse.noShortPath {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} {x : L} {y : R}
+  (v : Matching.Valid G M) (fx : ∀ (u : L), u ∉ Matching.rows M ↔ u = x) (fy : ∀ (j : R), j ∉ Matching.cols M ↔ j = y)
+  (h : ∀ (p : (Matching.Sparse.underlying G).Walk (Sum.inl x) (Sum.inr y)), p.IsPath → 2 * k - 1 < p.length) :
+  ↑k < Matching.ell G M
+info: Frontiers/.lake/VerifyFrontiers.lean:271:0: 'Matching.Wall.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:272:0: 'Matching.Wall.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:273:0: 'Matching.Wall.fronts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:274:0: 'Matching.Wall.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:275:0: 'Matching.Wall.colBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:276:0: 'Matching.Wall.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:277:0: 'Matching.Wall.Data' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:278:0: 'Matching.Wall.Data.b' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:279:0: 'Matching.Wall.Data.w' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:280:0: 'Matching.Wall.Data.s' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:281:0: 'Matching.Wall.Data.t' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:282:0: 'Matching.Wall.Data.z' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:283:0: 'Matching.Wall.Data.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:284:0: 'Matching.Wall.Data.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:285:0: 'Matching.Wall.Data.U' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:286:0: 'Matching.Wall.Data.Z' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:287:0: 'Matching.Wall.Data.Base' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:288:0: 'Matching.Wall.Data.V' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:289:0: 'Matching.Wall.Data.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:290:0: 'Matching.Wall.Data.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:291:0: 'Matching.Wall.Data.baseSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:292:0: 'Matching.Wall.Data.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:293:0: 'Matching.Wall.Data.dSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:294:0: 'Matching.Wall.Data.hSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:295:0: 'Matching.Wall.Data.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:296:0: 'Matching.Wall.Data.F' depends on axioms: [propext, Classical.choice]
+info: Frontiers/.lake/VerifyFrontiers.lean:297:0: 'Matching.Wall.Data.diag' depends on axioms: [propext, Classical.choice]
+info: Frontiers/.lake/VerifyFrontiers.lean:298:0: 'Matching.Wall.Data.toD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:299:0: 'Matching.Wall.Data.fromH' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:300:0: 'Matching.Wall.Data.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:301:0: 'Matching.Wall.Data.groupSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:302:0: 'Matching.Wall.Data.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:303:0: 'Matching.Wall.Data.selectionSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:304:0: 'Matching.Wall.Data.shut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:305:0: 'Matching.Wall.Data.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:306:0: 'Matching.Wall.Data.imageGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:307:0: 'Matching.Wall.Data.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:308:0: 'Matching.Wall.Data.O' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:309:0: 'Matching.Wall.Data.L' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:310:0: 'Matching.Wall.Data.R' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:311:0: 'Matching.Wall.Data.E' depends on axioms: [propext, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:312:0: 'Matching.Wall.Data.graph' depends on axioms: [propext, Classical.choice]
+info: Frontiers/.lake/VerifyFrontiers.lean:313:0: 'Matching.Wall.Data.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:314:0: 'Matching.Wall.Data.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:315:0: 'Matching.Wall.Data.packCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:316:0: 'Matching.Wall.Data.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:317:0: 'Matching.Wall.Data.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:318:0: 'Matching.Wall.Data.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:319:0: 'Matching.Wall.Data.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:320:0: 'Matching.Wall.Data.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:321:0: 'Matching.Wall.Data.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:322:0: 'Matching.Wall.Data.exactDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:323:0: 'Matching.Wall.Data.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:324:0: 'Matching.Wall.Data.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:325:0: 'Matching.Wall.Data.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:326:0: 'Matching.Wall.Data.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:327:0: 'Matching.Wall.Data.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:328:0: 'Matching.Wall.Data.liftValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:329:0: 'Matching.Wall.Data.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:330:0: 'Matching.Wall.Data.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:331:0: 'Matching.Wall.Data.liftCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:332:0: 'Matching.Wall.Data.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:333:0: 'Matching.Wall.Data.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:334:0: 'Matching.Wall.Data.everyResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:335:0: 'Matching.Ball' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:336:0: 'Matching.Ball.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:337:0: 'Matching.Ports.Diagonal' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:338:0: 'Matching.Ports.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:339:0: 'Matching.Ports.Arc' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:340:0: 'Matching.Ports.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:341:0: 'Matching.Ports.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:342:0: 'Matching.Ports.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:343:0: 'Matching.Ports.Defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:344:0: 'Matching.Ports.Defect.rowAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:345:0: 'Matching.Ports.Defect.colAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:346:0: 'Matching.Ports.mates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:347:0: 'Matching.Ports.noCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:348:0: 'Matching.Ports.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:349:0: 'Matching.Ports.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:350:0: 'Matching.Ports.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:351:0: 'Matching.Ports.trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:352:0: 'Matching.Ports.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:353:0: 'Matching.Ports.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:354:0: 'Matching.Ports.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:355:0: 'Matching.Ports.subTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:356:0: 'Matching.Ports.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:357:0: 'Matching.Ports.Defect.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:358:0: 'Matching.Ports.Defect.globalCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:359:0: 'Matching.Ports.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:360:0: 'Matching.Ports.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:361:0: 'Matching.Ports.internalMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:362:0: 'Matching.Ports.Defect.internalTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:363:0: 'Matching.Ports.Defect.inducedBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:364:0: 'Matching.Ports.Defect.inducedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:365:0: 'Matching.Ports.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:366:0: 'Matching.Ports.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:367:0: 'Matching.Ports.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:368:0: 'Matching.Ports.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:369:0: 'Matching.Ports.sameCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:370:0: 'Matching.Ports.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:371:0: 'Matching.Ports.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:372:0: 'Matching.Repair.Labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:373:0: 'Matching.Repair.Labels.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:374:0: 'Matching.Repair.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:375:0: 'Matching.Repair.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:376:0: 'Matching.Repair.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:377:0: 'Matching.Repair.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:378:0: 'Matching.Repair.uniqueRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:379:0: 'Matching.Ports.concatTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:380:0: 'Matching.Ports.crossUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:381:0: 'Matching.Ports.splitTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:382:0: 'Matching.Ports.cutCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:383:0: 'Matching.Ports.lowCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:384:0: 'Matching.Ports.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:385:0: 'Matching.Ports.crossPieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:386:0: 'Matching.Ports.Ranking' does not depend on any axioms
+info: Frontiers/.lake/VerifyFrontiers.lean:387:0: 'Matching.Ports.hasRanking' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:388:0: 'Matching.Ports.Ranking.Suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:389:0: 'Matching.Ports.Ranking.Class' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:390:0: 'Matching.Ports.Ranking.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:391:0: 'Matching.Ports.Ranking.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:392:0: 'Matching.Ports.Ranking.internalFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:393:0: 'Matching.Ports.Ranking.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:394:0: 'Matching.Ports.Ranking.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:395:0: 'Matching.Ports.Ranking.Route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:396:0: 'Matching.Ports.Ranking.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:397:0: 'Matching.Ports.Ranking.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:398:0: 'Matching.Ports.Ranking.joinAcross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:399:0: 'Matching.Ports.Ranking.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:400:0: 'Matching.Ports.Ranking.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:401:0: 'Matching.Guard.Formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:402:0: 'Matching.Guard.Formula.Sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:403:0: 'Matching.Guard.Formula.Three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:404:0: 'Matching.Guard.Formula.Distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:405:0: 'Matching.Guard.Formula.conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:406:0: 'Matching.Guard.Formula.Bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:407:0: 'Matching.Guard.Formula.fillersL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:408:0: 'Matching.Guard.Formula.fillersR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:409:0: 'Matching.Guard.Formula.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:410:0: 'Matching.Guard.Formula.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:411:0: 'Matching.Guard.Formula.Key' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:412:0: 'Matching.Guard.Formula.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:413:0: 'Matching.Guard.Formula.R' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:414:0: 'Matching.Guard.Formula.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:415:0: 'Matching.Guard.Formula.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:416:0: 'Matching.Guard.Formula.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:417:0: 'Matching.Guard.Formula.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:418:0: 'Matching.Guard.Formula.Near' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:419:0: 'Matching.Guard.Formula.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:420:0: 'Matching.Guard.Formula.Near.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:421:0: 'Matching.Guard.Formula.Near.rowMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:422:0: 'Matching.Guard.Formula.Near.colMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:423:0: 'Matching.Guard.Formula.See' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:424:0: 'Matching.Guard.Formula.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:425:0: 'Matching.Guard.Formula.routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:426:0: 'Matching.Guard.Formula.mainRoutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:427:0: 'Matching.Guard.Formula.gRoutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:428:0: 'Matching.Guard.Formula.viaMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:429:0: 'Matching.Guard.Formula.go' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:430:0: 'Matching.Guard.Formula.xRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:431:0: 'Matching.Guard.Formula.shortTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:432:0: 'Matching.Guard.Formula.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:433:0: 'Matching.Guard.Formula.prescribedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:434:0: 'Matching.Guard.Formula.guard4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:435:0: 'Matching.Guard.Formula.tipRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:436:0: 'Matching.Guard.Formula.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:437:0: 'Matching.Guard.Formula.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:438:0: 'Matching.Guard.Formula.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:439:0: 'Matching.Guard.Formula.Choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:440:0: 'Matching.Guard.Formula.Mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:441:0: 'Matching.Guard.Formula.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:442:0: 'Matching.Guard.Formula.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:443:0: 'Matching.Guard.Formula.Source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:444:0: 'Matching.Guard.Formula.Keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:445:0: 'Matching.Guard.Formula.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:446:0: 'Matching.Guard.Formula.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:447:0: 'Matching.Guard.Formula.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:448:0: 'Matching.Guard.Formula.rotInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:449:0: 'Matching.Guard.Formula.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:450:0: 'Matching.Guard.Formula.Fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:451:0: 'Matching.Guard.Formula.numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:452:0: 'Matching.Guard.Formula.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:453:0: 'Matching.Guard.Formula.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:454:0: 'Matching.Guard.Formula.nextVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:455:0: 'Matching.Guard.Formula.nextAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:456:0: 'Matching.Guard.Formula.nextInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:457:0: 'Matching.Guard.Formula.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:458:0: 'Matching.Guard.Formula.Link' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:459:0: 'Matching.Guard.Formula.clone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:460:0: 'Matching.Guard.Formula.cloneSat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:461:0: 'Matching.Guard.Formula.cloneDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:462:0: 'Matching.Guard.Formula.cloneThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:463:0: 'Matching.Guard.Formula.cloneBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:464:0: 'Matching.Guard.Order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:465:0: 'Matching.Guard.Order.noK33' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:466:0: 'Matching.Guard.Formula.rankL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:467:0: 'Matching.Guard.Formula.rankR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:468:0: 'Matching.Guard.Formula.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:469:0: 'Matching.Guard.Formula.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:470:0: 'Matching.Guard.Formula.firstReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:471:0: 'Matching.Guard.Formula.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:472:0: 'Matching.Guard.Formula.Choice.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:473:0: 'Matching.Guard.Formula.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:474:0: 'Matching.Guard.Formula.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:475:0: 'Matching.Guard.Formula.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:476:0: 'Matching.Guard.Formula.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:477:0: 'Matching.Guard.Formula.exactWorst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:478:0: 'Matching.Guard.Formula.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:479:0: 'Matching.Guard.Formula.baseCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:480:0: 'Matching.Guard.Formula.costFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:481:0: 'Matching.Guard.Formula.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:482:0: 'Matching.Sparse.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:483:0: 'Matching.Sparse.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:484:0: 'Matching.Sparse.sameReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:485:0: 'Matching.Sparse.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:486:0: 'Matching.Sparse.LocalCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:487:0: 'Matching.Sparse.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:488:0: 'Matching.Sparse.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:489:0: 'Matching.Sparse.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:490:0: 'Matching.Sparse.C4FreeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:491:0: 'Matching.Sparse.underlying' depends on axioms: [propext, Classical.choice]
+info: Frontiers/.lake/VerifyFrontiers.lean:492:0: 'Matching.Sparse.HighGirth' depends on axioms: [propext, Classical.choice]
+info: Frontiers/.lake/VerifyFrontiers.lean:493:0: 'Matching.Sparse.HighGirthUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:494:0: 'Matching.Sparse.reverseEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:495:0: 'Matching.Sparse.EvenMatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:496:0: 'Matching.Sparse.twoMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:497:0: 'Matching.Sparse.supportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:498:0: 'Matching.Sparse.toPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:499:0: 'Matching.Sparse.fromPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:500:0: 'Matching.Sparse.pathCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:501:0: 'Matching.Sparse.missingEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Frontiers/.lake/VerifyFrontiers.lean:502:0: 'Matching.Sparse.noShortPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2489 jobs).

@@ -1,0 +1,877 @@
+TopEnd.Edges (V : Type) : Type
+TopEnd.verts {V : Type} (M : TopEnd.Edges V) : Finset V
+TopEnd.memV {V : Type} {M : TopEnd.Edges V} {x : V} : x ∈ TopEnd.verts M ↔ ∃ e ∈ M, x ∈ e
+TopEnd.vmono {V : Type} {M F : TopEnd.Edges V} (h : M ⊆ F) : TopEnd.verts M ⊆ TopEnd.verts F
+TopEnd.Match {V : Type} (G M : TopEnd.Edges V) : Prop
+TopEnd.blank {V : Type} (G : TopEnd.Edges V) : TopEnd.Match G ∅
+TopEnd.Match.part {V : Type} {G M A : TopEnd.Edges V} (h : TopEnd.Match G M) (l : A ⊆ M) : TopEnd.Match G A
+TopEnd.Match.mono {V : Type} {G M F : TopEnd.Edges V} (h : TopEnd.Match G M) (l : G ⊆ F) : TopEnd.Match F M
+TopEnd.Match.count {V : Type} {G M : TopEnd.Edges V} (h : TopEnd.Match G M) : (TopEnd.verts M).card = 2 * Finset.card M
+TopEnd.Match.merge {V : Type} {G M F : TopEnd.Edges V} (u : TopEnd.Match G M) (v : TopEnd.Match G F)
+  (d : Disjoint (TopEnd.verts M) (TopEnd.verts F)) : TopEnd.Match G (M ∪ F)
+TopEnd.Match.separate {V : Type} {G M A B : TopEnd.Edges V} (h : TopEnd.Match G M) (p : A ⊆ M) (q : B ⊆ M)
+  (d : Disjoint A B) : Disjoint (TopEnd.verts A) (TopEnd.verts B)
+TopEnd.hit {V : Type} (M A : TopEnd.Edges V) : Finset (Finset V)
+TopEnd.hitSub {V : Type} (M A : TopEnd.Edges V) : TopEnd.hit M A ⊆ M
+TopEnd.hitMono {V : Type} {M A B : TopEnd.Edges V} (u : A ⊆ B) : TopEnd.hit M A ⊆ TopEnd.hit M B
+TopEnd.hitSelf {V : Type} {G M A : TopEnd.Edges V} {e : Finset V} (m : TopEnd.Match G M) (p : e ∈ M) (q : e ∈ A) :
+  e ∈ TopEnd.hit M A
+TopEnd.matchings {V : Type} (G : TopEnd.Edges V) : Finset (TopEnd.Edges V)
+TopEnd.memM {V : Type} {G M : TopEnd.Edges V} : M ∈ TopEnd.matchings G ↔ TopEnd.Match G M
+TopEnd.nu {V : Type} (G : TopEnd.Edges V) : ℕ
+TopEnd.Match.le {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) : Finset.card M ≤ TopEnd.nu G
+TopEnd.MaxM {V : Type} (G F : TopEnd.Edges V) : Prop
+TopEnd.maximum {V : Type} (G : TopEnd.Edges V) : ∃ F, TopEnd.MaxM G F
+TopEnd.Allowed {V : Type} (G : TopEnd.Edges V) (e : Finset V) : Prop
+TopEnd.Forced {V : Type} (G : TopEnd.Edges V) (e : Finset V) : Prop
+TopEnd.degreeOne {V : Type} (G : TopEnd.Edges V) (e : Finset V) : Prop
+TopEnd.forcedIff {V : Type} {G F : TopEnd.Edges V} {e : Finset V} (h : TopEnd.MaxM G F) (p : e ∈ F) :
+  TopEnd.Forced G e ↔ TopEnd.degreeOne G e
+TopEnd.Aug {V : Type} (G M A : TopEnd.Edges V) : Prop
+TopEnd.extract {V : Type} {G M F : TopEnd.Edges V} (h : TopEnd.Match G F) (p : (TopEnd.hit M F).card < Finset.card F) :
+  ∃ A ⊆ F, TopEnd.Aug G M A
+TopEnd.Aug.balance {V : Type} {G M A : TopEnd.Edges V} (p : TopEnd.Aug G M A) :
+  Finset.card A = (TopEnd.hit M A).card + 1
+TopEnd.Aug.both {V : Type} {G M A : TopEnd.Edges V} {e : Finset V} (p : TopEnd.Aug G M A) (m : TopEnd.Match G M)
+  (h : e ∈ TopEnd.hit M A) : ∃ a ∈ A, ∃ b ∈ A, a ≠ b ∧ ∃ x ∈ a, ∃ y ∈ b, e = {x, y}
+TopEnd.Aug.closed {V : Type} {G M A : TopEnd.Edges V} (p : TopEnd.Aug G M A) (m : TopEnd.Match G M) :
+  TopEnd.verts (TopEnd.hit M A) ⊆ TopEnd.verts A
+TopEnd.Aug.newEdges {V : Type} {G M A : TopEnd.Edges V} (p : TopEnd.Aug G M A) (m : TopEnd.Match G M) : Disjoint A M
+TopEnd.Aug.ends {V : Type} {G M A : TopEnd.Edges V} (p : TopEnd.Aug G M A) (m : TopEnd.Match G M) :
+  (TopEnd.verts A \ TopEnd.verts M).card = 2
+TopEnd.Aug.connected {V : Type} {G M A B : TopEnd.Edges V} (p : TopEnd.Aug G M A) (u : B ⊂ A) (v : Finset.Nonempty B) :
+  ∃ e ∈ TopEnd.hit M B, e ∈ TopEnd.hit M (A \ B)
+TopEnd.Aug.flip {V : Type} {G M A : TopEnd.Edges V} (p : TopEnd.Aug G M A) (m : TopEnd.Match G M) :
+  ∃ F, TopEnd.Match G F ∧ Finset.card F = Finset.card M + 1 ∧ Finset.card (F \ M) = Finset.card A
+TopEnd.more {V : Type} {G M F : TopEnd.Edges V} (h : TopEnd.Match G F) (_m : TopEnd.Match G M)
+  (gt : Finset.card M < Finset.card F) : ∃ A ⊆ F, TopEnd.Aug G M A
+TopEnd.chargeAux {V : Type} {G : TopEnd.Edges V} {r : ℕ} {M F : TopEnd.Edges V} (m : TopEnd.Match G M)
+  (u : TopEnd.Match G F) (lo : ∀ A ⊆ F, TopEnd.Aug G M A → r ≤ Finset.card A) :
+  (Finset.card F - Finset.card M) * r ≤ Finset.card (F \ M)
+TopEnd.ell {V : Type} (G M : TopEnd.Edges V) : ℕ
+TopEnd.Aug.bound {V : Type} {G M A : TopEnd.Edges V} (p : TopEnd.Aug G M A) : TopEnd.ell G M ≤ Finset.card A
+TopEnd.shortest {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (l : Finset.card M < TopEnd.nu G) :
+  ∃ A, TopEnd.Aug G M A ∧ Finset.card A = TopEnd.ell G M
+TopEnd.charge {V : Type} {G M F : TopEnd.Edges V} (m : TopEnd.Match G M) (u : TopEnd.Match G F) :
+  (Finset.card F - Finset.card M) * TopEnd.ell G M ≤ Finset.card (F \ M)
+TopEnd.charging {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) :
+  (TopEnd.nu G - Finset.card M) * TopEnd.ell G M ≤ TopEnd.nu G
+TopEnd.Local {V : Type} (G : TopEnd.Edges V) (r : ℕ) (M : TopEnd.Edges V) : Prop
+TopEnd.localIff {V : Type} {G M : TopEnd.Edges V} {r : ℕ} (m : TopEnd.Match G M) (l : Finset.card M < TopEnd.nu G) :
+  TopEnd.Local G r M ↔ r < TopEnd.ell G M
+TopEnd.MaxM.localAt {V : Type} {G M : TopEnd.Edges V} (u : TopEnd.MaxM G M) (r : ℕ) : TopEnd.Local G r M
+TopEnd.forcedSize {V : Type} {G M : TopEnd.Edges V} {c : ℕ} (m : TopEnd.Local G (TopEnd.nu G - c) M)
+  (l : 2 * c - 1 ≤ TopEnd.nu G) : TopEnd.nu G - Finset.card M ≤ 1
+TopEnd.best {V : Type} (G : TopEnd.Edges V) (s : ℕ) (M : TopEnd.Edges V) : ℕ
+TopEnd.bestLe {V : Type} {G M : TopEnd.Edges V} {n r : ℕ}
+  (bound : ∀ (F : TopEnd.Edges V), TopEnd.Match G F → Finset.card F = n → Finset.card (F ∩ M) ≤ r) :
+  TopEnd.best G n M ≤ r
+TopEnd.bestGe {V : Type} {G F : TopEnd.Edges V} {n : ℕ} (h : TopEnd.Match G F) (s : Finset.card F = n)
+  (M : TopEnd.Edges V) : Finset.card (F ∩ M) ≤ TopEnd.best G n M
+TopEnd.Step {V : Type} (G M F : TopEnd.Edges V) : Prop
+TopEnd.stepExists {V : Type} {G M : TopEnd.Edges V} (h : TopEnd.Match G M) (s : Finset.card M < TopEnd.nu G) :
+  ∃ F, TopEnd.Step G M F
+TopEnd.overlapSum {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (l : Finset.card M < TopEnd.nu G) :
+  TopEnd.ell G M + TopEnd.best G (Finset.card M + 1) M = Finset.card M + 1
+TopEnd.overlap {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (l : Finset.card M < TopEnd.nu G) :
+  TopEnd.ell G M = Finset.card M + 1 - TopEnd.best G (Finset.card M + 1) M
+TopEnd.test {V : Type} {G M : TopEnd.Edges V} {c : ℕ} (m : TopEnd.Match G M) (s : Finset.card M + 1 = TopEnd.nu G)
+  (cp : 0 < c) (cn : c ≤ TopEnd.nu G) : TopEnd.nu G - c < TopEnd.ell G M ↔ TopEnd.best G (TopEnd.nu G) M ≤ c - 1
+TopEnd.twoStep {V : Type} {G M F B : TopEnd.Edges V} (m : TopEnd.Match G M) (u : TopEnd.Step G M F)
+  (v : TopEnd.Step G F B) :
+  2 * TopEnd.ell G M ≤ Finset.card (B \ M) ∧ Finset.card (B \ M) ≤ TopEnd.ell G M + TopEnd.ell G F
+TopEnd.R {V : Type} (G : TopEnd.Edges V) : ℕ
+TopEnd.Riff {V : Type} {G : TopEnd.Edges V} {r : ℕ} :
+  r < TopEnd.R G ↔ ∃ M, TopEnd.Match G M ∧ Finset.card M + 1 = TopEnd.nu G ∧ r < TopEnd.ell G M
+TopEnd.Rle {V : Type} (G : TopEnd.Edges V) : TopEnd.R G ≤ TopEnd.nu G
+TopEnd.beta {V : Type} (G : TopEnd.Edges V) (r : ℕ) : ℕ
+TopEnd.attain {V : Type} (G : TopEnd.Edges V) (r : ℕ) : ∃ M, TopEnd.Local G r M ∧ Finset.card M = TopEnd.beta G r
+TopEnd.betaLe {V : Type} {G M : TopEnd.Edges V} {r : ℕ} (h : TopEnd.Local G r M) : TopEnd.beta G r ≤ Finset.card M
+TopEnd.liftDrop {V : Type} {G : TopEnd.Edges V} {r : ℕ} {M : TopEnd.Edges V} (h : TopEnd.Local G r M)
+  (s : Finset.card M < TopEnd.nu G) : r < TopEnd.R G
+TopEnd.strictDrop {V : Type} (G : TopEnd.Edges V) (r : ℕ) : TopEnd.beta G r < TopEnd.nu G ↔ r < TopEnd.R G
+TopEnd.forb {V : Type} (G : TopEnd.Edges V) : Finset (Finset V)
+TopEnd.forbLt {V : Type} {G : TopEnd.Edges V} (pos : 0 < TopEnd.nu G) : TopEnd.nu (TopEnd.forb G) < TopEnd.nu G
+TopEnd.avoid {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) :
+  TopEnd.best G (TopEnd.nu G) M = 0 ↔ M ⊆ TopEnd.forb G
+TopEnd.generalOne {V : Type} {G : TopEnd.Edges V} (pos : 0 < TopEnd.nu G) :
+  TopEnd.R G = TopEnd.nu G ↔ TopEnd.nu (TopEnd.forb G) = TopEnd.nu G - 1
+TopEnd.active {V : Type} (G : TopEnd.Edges V) : Finset (Finset V)
+TopEnd.fixed {V : Type} (G : TopEnd.Edges V) : Finset (Finset V)
+TopEnd.maximumOverlap {V : Type} (G M : TopEnd.Edges V) :
+  ∃ F, TopEnd.MaxM G F ∧ Finset.card (F ∩ M) = TopEnd.best G (TopEnd.nu G) M
+TopEnd.addPoint {V : Type} {G F A U : TopEnd.Edges V} (k : TopEnd.MaxM G F) (j : A ⊆ TopEnd.active G)
+  (l : U ⊆ TopEnd.fixed G ∪ TopEnd.forb G) :
+  Finset.card (F ∩ (A ∪ U)) = Finset.card (F ∩ A) + Finset.card (U ∩ TopEnd.fixed G)
+TopEnd.additivity {V : Type} {G A U : TopEnd.Edges V} (j : A ⊆ TopEnd.active G)
+  (l : U ⊆ TopEnd.fixed G ∪ TopEnd.forb G) :
+  TopEnd.best G (TopEnd.nu G) (A ∪ U) = TopEnd.best G (TopEnd.nu G) A + Finset.card (U ∩ TopEnd.fixed G)
+TopEnd.meetsCore {V : Type} {G F : TopEnd.Edges V} {e : Finset V} (k : TopEnd.MaxM G F) (h : e ∈ TopEnd.active G) :
+  ∃ x ∈ e, x ∈ TopEnd.verts (F \ TopEnd.fixed G)
+TopEnd.freeNeighbor {V : Type} {G F : TopEnd.Edges V} {x y : V} (k : TopEnd.MaxM G F) (hx : x ∉ TopEnd.verts F)
+  (h : {x, y} ∈ G) (ne : x ≠ y) : y ∈ TopEnd.verts (F \ TopEnd.fixed G)
+TopEnd.relabel {V : Type} (p : Equiv.Perm V) (G : TopEnd.Edges V) : Finset (Finset V)
+TopEnd.relCard {V : Type} (p : Equiv.Perm V) (G : TopEnd.Edges V) : (TopEnd.relabel p G).card = Finset.card G
+TopEnd.relV {V : Type} (p : Equiv.Perm V) (M : TopEnd.Edges V) :
+  TopEnd.verts (TopEnd.relabel p M) = Finset.image (⇑p) (TopEnd.verts M)
+TopEnd.Match.move {V : Type} {G M : TopEnd.Edges V} {p : Equiv.Perm V} (m : TopEnd.Match G M)
+  (u : TopEnd.relabel p G = G) : TopEnd.Match G (TopEnd.relabel p M)
+TopEnd.relInv {V : Type} (p : Equiv.Perm V) (G : TopEnd.Edges V) :
+  TopEnd.relabel (Equiv.symm p) (TopEnd.relabel p G) = G
+TopEnd.relBest {V : Type} {G : TopEnd.Edges V} {p : Equiv.Perm V} (u : TopEnd.relabel p G = G) (M : TopEnd.Edges V)
+  (s : ℕ) : TopEnd.best G s (TopEnd.relabel p M) = TopEnd.best G s M
+TopEnd.Independent {V : Type} (G : TopEnd.Edges V) (P : Finset V) : Prop
+TopEnd.useBound {V : Type} {G M : TopEnd.Edges V} {P : Finset V} (m : TopEnd.Match G M) (h : TopEnd.Independent G P) :
+  (TopEnd.verts M ∩ P).card ≤ Finset.card M
+TopEnd.adj {V : Type} (G : TopEnd.Edges V) (x y : V) : Prop
+TopEnd.Simple {V : Type} (G : TopEnd.Edges V) : Prop
+TopEnd.twins {V : Type} {G : TopEnd.Edges V} {x y : V} (s : TopEnd.Simple G)
+  (same : ∀ (z : V), TopEnd.adj G x z ↔ TopEnd.adj G y z) : TopEnd.relabel (Equiv.swap x y) G = G
+TopEnd.Keep {V : Type} (G : TopEnd.Edges V) (P K : Finset V) (t : ℕ) : Prop
+TopEnd.pack {V : Type} {G : TopEnd.Edges V} {n : ℕ} {P K T : Finset V} (k : TopEnd.Keep G P K n)
+  (b : (T ∩ P).card ≤ n) :
+  ∃ p, TopEnd.relabel p G = G ∧ Disjoint (Finset.image (⇑p) T) (P \ K) ∧ ∀ x ∈ T, x ∉ P \ K → p x = x
+TopEnd.trim {V : Type} (G : TopEnd.Edges V) (P K : Finset V) : Finset (Finset V)
+TopEnd.trimmed {V : Type} {G M : TopEnd.Edges V} {P K : Finset V} (m : TopEnd.Match G M)
+  (d : Disjoint (TopEnd.verts M) (P \ K)) : TopEnd.Match (TopEnd.trim G P K) M
+TopEnd.stays {V : Type} {G M : TopEnd.Edges V} {P K : Finset V} (m : TopEnd.Match (TopEnd.trim G P K) M) :
+  Disjoint (TopEnd.verts M) (P \ K)
+TopEnd.relCost {V : Type} {G M : TopEnd.Edges V} {p : Equiv.Perm V} (m : TopEnd.Match G M)
+  (u : TopEnd.relabel p G = G) : TopEnd.ell G (TopEnd.relabel p M) = TopEnd.ell G M
+TopEnd.kernelNu {V : Type} {G : TopEnd.Edges V} {P K : Finset V} (h : TopEnd.Independent G P)
+  (k : TopEnd.Keep G P K (TopEnd.nu G + 2)) : TopEnd.nu (TopEnd.trim G P K) = TopEnd.nu G
+TopEnd.kernelCost {V : Type} {G M : TopEnd.Edges V} {P K : Finset V} (h : TopEnd.Independent G P)
+  (k : TopEnd.Keep G P K (TopEnd.nu G + 2)) (m : TopEnd.Match (TopEnd.trim G P K) M) :
+  TopEnd.ell (TopEnd.trim G P K) M = TopEnd.ell G M
+TopEnd.twinKernel {V : Type} {G : TopEnd.Edges V} {P K : Finset V} (h : TopEnd.Independent G P)
+  (k : TopEnd.Keep G P K (TopEnd.nu G + 2)) (s t : ℕ) :
+  (∃ M, TopEnd.Match G M ∧ Finset.card M = s ∧ TopEnd.ell G M = t) ↔
+    ∃ M, TopEnd.Match (TopEnd.trim G P K) M ∧ Finset.card M = s ∧ TopEnd.ell (TopEnd.trim G P K) M = t
+TopEnd.coreUse {V : Type} {G M F : TopEnd.Edges V} {P : Finset V} (s : TopEnd.Simple G) (f : TopEnd.MaxM G F)
+  (free : ∀ x ∈ P, x ∉ TopEnd.verts F) (m : TopEnd.Match G M) :
+  (TopEnd.verts M ∩ P).card ≤ (TopEnd.verts (F \ TopEnd.fixed G)).card
+TopEnd.coreRepresentatives {V : Type} {G F : TopEnd.Edges V} {P K : Finset V} (f : TopEnd.MaxM G F)
+  (free : ∀ x ∈ P, x ∉ TopEnd.verts F) (k : TopEnd.Keep G P K (TopEnd.verts (F \ TopEnd.fixed G)).card) (h : ℕ) :
+  (∃ M, TopEnd.Match G M ∧ Finset.card M + 1 = TopEnd.nu G ∧ TopEnd.best G (TopEnd.nu G) M ≤ h) ↔
+    ∃ M,
+      TopEnd.Match G M ∧
+        Finset.card M + 1 = TopEnd.nu G ∧ TopEnd.best G (TopEnd.nu G) M ≤ h ∧ Disjoint (TopEnd.verts M) (P \ K)
+TopBip.lev {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) (x : L) : ℕ
+TopBip.colLev {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) (y : R) : ℕ
+TopBip.cap {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) (x : L) : TopBip.lev G M k x ≤ k
+TopBip.atMost {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {i k : ℕ} :
+  TopBip.lev G M k x ≤ i ↔ Matching.Reach G M i x ∨ k ≤ i
+TopBip.freeRow {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {k : ℕ}
+  (f : x ∉ Matching.rows M) : TopBip.lev G M k x = 0
+TopBip.freeCol {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {y : R} {k : ℕ}
+  (f : y ∉ Matching.cols M) : TopBip.colLev G M k y = k
+TopBip.matched {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k : ℕ}
+  (m : Matching.Valid G M) (e : (x, y) ∈ M) : TopBip.colLev G M k y = TopBip.lev G M k x - 1
+TopBip.rise {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k : ℕ}
+  (m : Matching.Valid G M) (pos : 0 < k) (e : (x, y) ∈ M) : TopBip.lev G M k x = TopBip.colLev G M k y + 1
+TopBip.downward {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k : ℕ}
+  (m : Matching.Local G M k) (e : G x y) : TopBip.colLev G M k y ≤ TopBip.lev G M k x
+TopBip.cross {L R : Type} (F : Matching.Edges L R) (l : L → ℕ) (b : R → ℕ) (i : ℕ) : Finset (L × R)
+TopBip.filtered {L R : Type} {G : Matching.Graph L R} {F : Matching.Edges L R} (f : Matching.Valid G F) (l : L → ℕ)
+  (b : R → ℕ) (down : ∀ (x : L) (y : R), G x y → b y ≤ l x) (i : ℕ) :
+  {x ∈ Matching.rows F | l x ≤ i}.card + (TopBip.cross F l b i).card = {y ∈ Matching.cols F | b y ≤ i}.card
+TopBip.accounting {L R : Type} {G : Matching.Graph L R} {F : Matching.Edges L R} [Fintype L] [Fintype R]
+  (f : Matching.Valid G F) (l : L → ℕ) (b : R → ℕ) (down : ∀ (x : L) (y : R), G x y → b y ≤ l x) (i : ℕ) :
+  {x | l x ≤ i}.card + (TopBip.cross F l b i).card + {y ∈ Matching.freeR F | b y ≤ i}.card +
+      {x ∈ Matching.freeL F | i < l x}.card =
+    {y | b y ≤ i}.card + (Matching.freeL F).card
+TopBip.equation {L R : Type} {G : Matching.Graph L R} {M F : Matching.Edges L R} {i k : ℕ} [Fintype L] [Fintype R]
+  (m : Matching.Local G M k) (f : Matching.Valid G F) (s : Finset.card F = Finset.card M + 1) (lt : i < k) :
+  have l := TopBip.lev G M k;
+  have b := TopBip.colLev G M k;
+  (TopBip.cross F l b i).card + {y ∈ Matching.freeR F | b y ≤ i}.card + {x ∈ Matching.freeL F | i < l x}.card + 1 =
+    {e ∈ M | l e.1 = i + 1}.card
+TopBip.Forced {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (e : L × R) : Prop
+TopBip.layer {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k i : ℕ) : Finset (L × R)
+TopBip.closedCut {L R : Type} {G : Matching.Graph L R} {M F : Matching.Edges L R} {i k : ℕ} [Fintype L] [Fintype R]
+  (m : Matching.Local G M k) (f : Matching.Valid G F) (s : Finset.card F = Finset.card M + 1) (lt : i < k)
+  (a : (TopBip.layer G M k i).card = 1) {x : L} (l : i < TopBip.lev G M k x) :
+  ∃ y, (x, y) ∈ F ∧ i < TopBip.colLev G M k y
+TopBip.forcedLevel {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {i k : ℕ} [Fintype L] [Fintype R]
+  (m : Matching.Local G M k) (s : Finset.card M + 1 = Matching.nu G) (lt : i + 1 < k)
+  (a : (TopBip.layer G M k i).card = 1) (b : (TopBip.layer G M k (i + 1)).card = 1) :
+  ∃ e, TopBip.Forced G e ∧ TopBip.lev G M k e.1 = i + 1
+TopBip.flexible {L R : Type} {G : Matching.Graph L R} {M F : Matching.Edges L R} {k : ℕ} [Fintype L] [Fintype R]
+  (m : Matching.Local G M k) (s : Finset.card M + 1 = Matching.nu G) (f : Matching.Valid G F)
+  (t : Finset.card F = Matching.nu G) : {e ∈ F | ¬TopBip.Forced G e}.card ≤ 3 * (Matching.nu G - (k + 1)) + 2
+TopBip.forcedBound {L R : Type} {G : Matching.Graph L R} {M F : Matching.Edges L R} {k : ℕ} [Fintype L] [Fintype R]
+  (m : Matching.Valid G M) (s : Finset.card M + 1 = Matching.nu G) (d : Matching.ell G M = ↑(k + 1))
+  (f : Matching.Valid G F) (t : Finset.card F = Matching.nu G) :
+  Matching.nu G - 3 * (Matching.nu G - (k + 1)) - 2 ≤ (Finset.filter (TopBip.Forced G) F).card
+TopBip.Chain {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) (k : ℕ) (a : ℕ → L) (b : ℕ → R) : Prop
+TopBip.orderWalk {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {k n : ℕ}
+  (w : Matching.Walk G M x y n P) (h : n = k + 1) :
+  ∃ a b, a 0 = x ∧ b k = y ∧ (∀ i ≤ k, G (a i) (b i)) ∧ ∀ i < k, (a (i + 1), b i) ∈ M
+TopBip.Chain.level {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} {a : ℕ → L} {b : ℕ → R}
+  (p : TopBip.Chain G M k a b) (m : Matching.Local G M k) (i : ℕ) (l : i ≤ k) :
+  TopBip.lev G M k (a i) = i ∧ TopBip.colLev G M k (b i) = i
+TopBip.Live {L : Type} (a : ℕ → L) (i k : ℕ) (x : L) : Prop
+TopBip.Leaf {L R : Type} (G : Matching.Graph L R) (a : ℕ → L) (b : ℕ → R) (i k : ℕ) (x : L) (y : R) : Prop
+TopBip.peel {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {i k : ℕ} {a : ℕ → L}
+  {b : ℕ → R} (p : TopBip.Chain G M k a b) (m : Matching.Local G M k) (l : i ≤ k) :
+  TopBip.Leaf G a b i k x y ↔ x = a i ∧ y = b i
+TopBip.outside {L R : Type} (M : Matching.Edges L R) (a : ℕ → L) (k : ℕ) : Finset (L × R)
+TopBip.reconstruct {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} {a : ℕ → L} {b : ℕ → R}
+  (p : TopBip.Chain G M k a b) (m : Matching.Local G M k) :
+  M = TopBip.outside M a k ∪ Finset.image (fun i => (a (i + 1), b i)) (Finset.range k)
+TopBip.survives {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k : ℕ} {a : ℕ → L}
+  {b : ℕ → R} (p : TopBip.Chain G M k a b) (m : Matching.Local G M k) :
+  (x ∉ Matching.rows (TopBip.outside M a k) ↔ TopBip.Live a 0 k x ∨ x ∉ Matching.rows M) ∧
+    (y ∉ Matching.cols (TopBip.outside M a k) ↔ TopBip.Live b 0 k y ∨ y ∉ Matching.cols M)
+TopBip.initialTwins {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k : ℕ} {a : ℕ → L}
+  {b : ℕ → R} (p : TopBip.Chain G M k a b) (m : Matching.Local G M k) (pos : 0 < k) (e : G x y)
+  (l : x ∉ Matching.rows (TopBip.outside M a k)) (z : y ∉ Matching.cols (TopBip.outside M a k)) :
+  (x ∉ Matching.rows M → y = b 0) ∧ (y ∉ Matching.cols M → x = a k)
+TopBip.singleStar {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} [Fintype L] [Fintype R]
+  (m : Matching.Valid G M) (s : Finset.card M + 1 = Matching.nu G) (fx : x ∉ Matching.rows M) (fy : y ∉ Matching.cols M)
+  (e : G x y) {u : L} {v : R} (a : u ∉ Matching.rows M) (b : v ∉ Matching.cols M) (g : G u v) : u = x ∨ v = y
+TopBip.fromCost {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (m : Matching.Valid G M)
+  (d : Matching.ell G M = ↑(k + 1)) : Matching.Local G M k ∧ ∃ a b, TopBip.Chain G M k a b
+TopEnd.Line.graph (n : ℕ) (D : ℕ → ℕ → Prop) : TopEnd.Edges ℕ
+TopEnd.Line.graphMem {n : ℕ} {D : ℕ → ℕ → Prop} {e : Finset ℕ} :
+  e ∈ TopEnd.Line.graph n D ↔ ∃ x y, x < y ∧ y < n ∧ D x y ∧ e = {x, y}
+TopEnd.Line.pairMem {n x y : ℕ} {D : ℕ → ℕ → Prop} (l : x < y) (r : y < n) : {x, y} ∈ TopEnd.Line.graph n D ↔ D x y
+TopEnd.Line.graphBound (n : ℕ) (D : ℕ → ℕ → Prop) : TopEnd.verts (TopEnd.Line.graph n D) ⊆ Finset.range n
+TopEnd.Line.bound {M : TopEnd.Edges ℕ} {n : ℕ} {D : ℕ → ℕ → Prop} (m : TopEnd.Match (TopEnd.Line.graph n D) M) :
+  2 * Finset.card M ≤ n
+TopEnd.Line.span {M : TopEnd.Edges ℕ} {n : ℕ} {D : ℕ → ℕ → Prop} (m : TopEnd.Match (TopEnd.Line.graph n D) M)
+  (h : 2 * Finset.card M = n) : TopEnd.verts M = Finset.range n
+TopEnd.Line.graphSub {n : ℕ} {D E : ℕ → ℕ → Prop} (h : ∀ (a b : ℕ), a < b → b < n → D a b → E a b) :
+  TopEnd.Line.graph n D ⊆ TopEnd.Line.graph n E
+TopEnd.Line.graphMatch {n : ℕ} {D E : ℕ → ℕ → Prop} (h : ∀ (a b : ℕ), a < b → b < n → D a b → E a b)
+  (d : ∀ (a b c f : ℕ), a < b → b < n → D a b → c < f → f < n → D c f → a = c ∨ a = f ∨ b = c ∨ b = f → a = c ∧ b = f) :
+  TopEnd.Match (TopEnd.Line.graph n E) (TopEnd.Line.graph n D)
+TopEnd.Line.graphMax {n : ℕ} {D E : ℕ → ℕ → Prop}
+  (m : TopEnd.Match (TopEnd.Line.graph (2 * n) D) (TopEnd.Line.graph (2 * n) E))
+  (total : ∀ x < 2 * n, ∃ a b, a < b ∧ b < 2 * n ∧ E a b ∧ (x = a ∨ x = b)) :
+  TopEnd.MaxM (TopEnd.Line.graph (2 * n) D) (TopEnd.Line.graph (2 * n) E) ∧ TopEnd.nu (TopEnd.Line.graph (2 * n) D) = n
+TopEnd.Line.incident {M : TopEnd.Edges ℕ} {n x : ℕ} {D : ℕ → ℕ → Prop} (m : TopEnd.Match (TopEnd.Line.graph n D) M)
+  (h : 2 * Finset.card M = n) (l : x < n) : ∃ a b, a < b ∧ b < n ∧ D a b ∧ {a, b} ∈ M ∧ (x = a ∨ x = b)
+TopEnd.Line.clash {G M : TopEnd.Edges ℕ} (m : TopEnd.Match G M) {a b c d : ℕ} (v : {a, b} ∈ M) (w : {c, d} ∈ M)
+  (l : a < b) (r : c < d) (t : a = c ∨ a = d ∨ b = c ∨ b = d) : a = c ∧ b = d
+TopEnd.Line.line (x y : ℕ) : Prop
+TopEnd.Line.odd (x y : ℕ) : Prop
+TopEnd.Line.even (x y : ℕ) : Prop
+TopEnd.Line.diagonal {n : ℕ} {D : ℕ → ℕ → Prop} (h : ∀ (x y : ℕ), x < y → y < 2 * n → TopEnd.Line.even x y → D x y) :
+  TopEnd.MaxM (TopEnd.Line.graph (2 * n) D) (TopEnd.Line.graph (2 * n) TopEnd.Line.even) ∧
+    TopEnd.nu (TopEnd.Line.graph (2 * n) D) = n
+TopEnd.Line.oddCard {n : ℕ} (h : 0 < n) : Finset.card (TopEnd.Line.graph (2 * n) TopEnd.Line.odd) = n - 1
+TopEnd.Line.hole (F : TopEnd.Edges ℕ) (x : ℕ) : Prop
+TopEnd.Line.consecutive {G F : TopEnd.Edges ℕ} {x : ℕ} (m : TopEnd.Match G F) (p : {x, x + 1} ∈ F) :
+  ¬TopEnd.Line.hole F x ∧ ¬TopEnd.Line.hole F (x + 1)
+TopEnd.Line.runPairs {F : TopEnd.Edges ℕ} {n i k l : ℕ} {D : ℕ → ℕ → Prop} (m : TopEnd.Match (TopEnd.Line.graph n D) F)
+  (h : 2 * Finset.card F = n) (z : k = 0 ∨ TopEnd.Line.hole F (k - 1)) (r : l ≤ n)
+  (free : ∀ (x : ℕ), k ≤ x → x < l → ¬TopEnd.Line.hole F x) (a : k ≤ i) (b : i < l) (e : i % 2 = k % 2) : {i, i + 1} ∈ F
+TopEnd.Line.gapParity {F : TopEnd.Edges ℕ} {n k l : ℕ} {D : ℕ → ℕ → Prop} (m : TopEnd.Match (TopEnd.Line.graph n D) F)
+  (h : 2 * Finset.card F = n) (a : k ≤ l) (z : k = 0 ∨ TopEnd.Line.hole F (k - 1)) (r : l ≤ n)
+  (w : l = n ∨ TopEnd.Line.hole F l) (free : ∀ (x : ℕ), k ≤ x → x < l → ¬TopEnd.Line.hole F x) : k % 2 = l % 2
+TopEnd.Line.rigid {F : TopEnd.Edges ℕ} {n : ℕ} {D : ℕ → ℕ → Prop} (m : TopEnd.MaxM (TopEnd.Line.graph (2 * n) D) F)
+  (h : TopEnd.nu (TopEnd.Line.graph (2 * n) D) = n) (free : ∀ (x : ℕ), ¬TopEnd.Line.hole F x) :
+  F = TopEnd.Line.graph (2 * n) TopEnd.Line.even
+TopEnd.Line.disjointShifts (n : ℕ) :
+  Disjoint (TopEnd.Line.graph n TopEnd.Line.even) (TopEnd.Line.graph n TopEnd.Line.odd)
+TopEnd.Line.lineMaximum (G M : TopEnd.Edges ℕ) :
+  ∃ F, TopEnd.MaxM G F ∧ Finset.card (F ∩ M) = TopEnd.best G (TopEnd.nu G) M
+TopEnd.Line.lineLower {G F : TopEnd.Edges ℕ} (m : TopEnd.MaxM G F) (M : TopEnd.Edges ℕ) :
+  Finset.card (F ∩ M) ≤ TopEnd.best G (TopEnd.nu G) M
+TopEnd.Line.chords (i j k l x y : ℕ) : Prop
+TopEnd.Line.ordered (i j k l : ℕ) : Prop
+TopEnd.Line.saving (i j k l : ℕ) : ℕ
+TopEnd.Line.pathBase {t : ℕ} {D : ℕ → ℕ → Prop} (p : ∀ (a b : ℕ), a < b → b < 2 * t → TopEnd.Line.line a b → D a b) :
+  TopEnd.MaxM (TopEnd.Line.graph (2 * t) D) (TopEnd.Line.graph (2 * t) TopEnd.Line.even) ∧
+    TopEnd.nu (TopEnd.Line.graph (2 * t) D) = t ∧
+      TopEnd.Match (TopEnd.Line.graph (2 * t) D) (TopEnd.Line.graph (2 * t) TopEnd.Line.odd)
+TopEnd.Line.pathSum {t : ℕ} {D : ℕ → ℕ → Prop} (pos : 0 < t)
+  (p : ∀ (a b : ℕ), a < b → b < 2 * t → TopEnd.Line.line a b → D a b) :
+  TopEnd.ell (TopEnd.Line.graph (2 * t) D) (TopEnd.Line.graph (2 * t) TopEnd.Line.odd) +
+      TopEnd.best (TopEnd.Line.graph (2 * t) D) (TopEnd.nu (TopEnd.Line.graph (2 * t) D))
+        (TopEnd.Line.graph (2 * t) TopEnd.Line.odd) =
+    t
+TopEnd.Line.uniqueRuns {F M : TopEnd.Edges ℕ} {t : ℕ} {D : ℕ → ℕ → Prop}
+  (f : TopEnd.MaxM (TopEnd.Line.graph (2 * t) D) F) (m : TopEnd.MaxM (TopEnd.Line.graph (2 * t) D) M)
+  (h : TopEnd.nu (TopEnd.Line.graph (2 * t) D) = t)
+  (same : ∀ (a b : ℕ), a + 1 < b → b < 2 * t → ({a, b} ∈ F ↔ {a, b} ∈ M)) : F = M
+TopEnd.Line.chordBase (t i j k l : ℕ) :
+  TopEnd.MaxM (TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l)) (TopEnd.Line.graph (2 * t) TopEnd.Line.even) ∧
+    TopEnd.nu (TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l)) = t
+TopEnd.Line.chordOrder {F : TopEnd.Edges ℕ} {t i j k l : ℕ} (ij : i < j) (jt : j < t) (kl : k < l) (lt : l < t)
+  (m : TopEnd.MaxM (TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l)) F) :
+  F = TopEnd.Line.graph (2 * t) TopEnd.Line.even ∨
+    TopEnd.Line.ordered i j k l ∧ {2 * i, 2 * j} ∈ F ∧ {2 * k + 1, 2 * l + 1} ∈ F
+TopEnd.Line.splice (i j k l x y : ℕ) : Prop
+TopEnd.Line.spliceMax {t i j k l : ℕ} (o : TopEnd.Line.ordered i j k l) (lt : l < t) :
+  TopEnd.MaxM (TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l))
+    (TopEnd.Line.graph (2 * t) (TopEnd.Line.splice i j k l))
+TopEnd.Line.chordEnumeration {F : TopEnd.Edges ℕ} {t i j k l : ℕ} (ij : i < j) (jt : j < t) (kl : k < l) (lt : l < t) :
+  TopEnd.MaxM (TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l)) F ↔
+    F = TopEnd.Line.graph (2 * t) TopEnd.Line.even ∨
+      TopEnd.Line.ordered i j k l ∧ F = TopEnd.Line.graph (2 * t) (TopEnd.Line.splice i j k l)
+TopEnd.Line.spliceOverlap {t i j k l : ℕ} (o : TopEnd.Line.ordered i j k l) (lt : l < t) :
+  Finset.card (TopEnd.Line.graph (2 * t) (TopEnd.Line.splice i j k l) ∩ TopEnd.Line.graph (2 * t) TopEnd.Line.odd) =
+    k - i + (l - j)
+TopEnd.Line.chordSaving {t i j k l : ℕ} (ij : i < j) (jt : j < t) (kl : k < l) (lt : l < t) :
+  TopEnd.best (TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l)) t (TopEnd.Line.graph (2 * t) TopEnd.Line.odd) =
+    TopEnd.Line.saving i j k l
+TopEnd.Line.chordCost {t i j k l : ℕ} (ij : i < j) (jt : j < t) (kl : k < l) (lt : l < t) :
+  TopEnd.ell (TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l)) (TopEnd.Line.graph (2 * t) TopEnd.Line.odd) =
+    t - if i ≤ k ∧ k < j ∧ j ≤ l then k - i + (l - j) else 0
+TopEnd.Line.repairMono {G F M : TopEnd.Edges ℕ} (m : TopEnd.Match G M) (small : Finset.card M < TopEnd.nu G)
+  (sub : G ⊆ F) : TopEnd.ell F M ≤ TopEnd.ell G M
+TopEnd.Line.chordObstruction {G : TopEnd.Edges ℕ} {t i j k l : ℕ} (ij : i < j) (jt : j < t) (kl : k < l) (lt : l < t)
+  (sub : TopEnd.Line.graph (2 * t) (TopEnd.Line.chords i j k l) ⊆ G) :
+  TopEnd.ell G (TopEnd.Line.graph (2 * t) TopEnd.Line.odd) ≤ t - TopEnd.Line.saving i j k l
+TopEnd.Line.singleChord {t i j : ℕ} (ij : i < j) (jt : j < t) (p : ℕ) (hp : p ≤ 1) :
+  TopEnd.ell (TopEnd.Line.graph (2 * t) fun x y => TopEnd.Line.line x y ∨ x = 2 * i + p ∧ y = 2 * j + p)
+      (TopEnd.Line.graph (2 * t) TopEnd.Line.odd) =
+    t
+TopEnd.Line.bridge (i j x y : ℕ) : Prop
+TopEnd.Line.forwardJump {t i j : ℕ} {D : ℕ → ℕ → Prop} (ij : i < j) (jt : j < t)
+  (p : ∀ (a b : ℕ), a < b → b < 2 * t → TopEnd.Line.line a b → D a b) (edge : D (2 * i) (2 * j + 1)) :
+  TopEnd.ell (TopEnd.Line.graph (2 * t) D) (TopEnd.Line.graph (2 * t) TopEnd.Line.odd) < t
+TopEnd.Line.leaflessFour :
+  have H := TopEnd.Line.graph 4 (TopEnd.Line.chords 0 1 0 1);
+  TopEnd.nu H = 2 ∧
+    TopEnd.MaxM H (TopEnd.Line.graph 4 TopEnd.Line.even) ∧
+      (∀ x < 4, ∃ y z, y ≠ z ∧ {x, y} ∈ H ∧ {x, z} ∈ H) ∧
+        ¬TopEnd.Allowed H {1, 2} ∧ TopEnd.ell H {{1, 2}} = 2 ∧ TopEnd.R H = 2
+TopEnd.Line.multi (x y : ℕ) : Prop
+TopEnd.Line.multiPM (x y : ℕ) : Prop
+TopEnd.Line.multiMax : TopEnd.MaxM (TopEnd.Line.graph 8 TopEnd.Line.multi) (TopEnd.Line.graph 8 TopEnd.Line.multiPM)
+TopEnd.Line.multiBound {F : TopEnd.Edges ℕ} (f : TopEnd.MaxM (TopEnd.Line.graph 8 TopEnd.Line.multi) F) :
+  Finset.card (F ∩ TopEnd.Line.graph 8 TopEnd.Line.odd) ≤ 1
+TopEnd.Line.multiEight :
+  have M := {{1, 2}, {3, 4}, {5, 6}};
+  TopEnd.nu (TopEnd.Line.graph 8 TopEnd.Line.multi) = 4 ∧
+    TopEnd.Match (TopEnd.Line.graph 8 TopEnd.Line.multi) M ∧
+      (∀ (x y : ℕ), x % 2 = 0 → y % 2 = 1 → TopEnd.Line.multi x y → y = x + 1) ∧
+        TopEnd.ell (TopEnd.Line.graph 8 (TopEnd.Line.chords 0 1 1 3)) M = 4 ∧
+          TopEnd.ell (TopEnd.Line.graph 8 TopEnd.Line.multi) M = 3
+TopEnd.Line.wires (t x y : ℕ) : Prop
+TopEnd.Line.fan (t : ℕ) : TopEnd.Edges ℕ
+TopEnd.Line.old (t x y : ℕ) : Prop
+TopEnd.Line.witness (t : ℕ) : TopEnd.Edges ℕ
+TopEnd.Line.choice (t s : ℕ) : Prop
+TopEnd.Line.tile (t s x y : ℕ) : Prop
+TopEnd.Line.baseline (t : ℕ) :
+  TopEnd.MaxM (TopEnd.Line.fan t) (TopEnd.Line.graph (2 * (t + 1)) TopEnd.Line.even) ∧
+    TopEnd.nu (TopEnd.Line.fan t) = t + 1
+TopEnd.Line.witnessSize {t : ℕ} (pos : 3 ≤ t) :
+  TopEnd.Match (TopEnd.Line.fan t) (TopEnd.Line.witness t) ∧ Finset.card (TopEnd.Line.witness t) = t
+TopEnd.Line.tiling {s t : ℕ} (c : TopEnd.Line.choice t s) :
+  TopEnd.MaxM (TopEnd.Line.fan t) (TopEnd.Line.graph (2 * (t + 1)) (TopEnd.Line.tile t s))
+TopEnd.Line.allAllowed {t : ℕ} (pos : 3 ≤ t) (e : Finset ℕ) (h : e ∈ TopEnd.Line.fan t) :
+  TopEnd.Allowed (TopEnd.Line.fan t) e
+TopEnd.Line.noForced {t : ℕ} (pos : 3 ≤ t) : TopEnd.fixed (TopEnd.Line.fan t) = ∅
+TopEnd.Line.adj5 (G : TopEnd.Edges ℕ) (x y : ℕ) : Prop
+TopEnd.Line.cycle {t : ℕ} (pos : 3 ≤ t) :
+  TopEnd.Line.adj5 (TopEnd.Line.fan t) 0 1 ∧
+    TopEnd.Line.adj5 (TopEnd.Line.fan t) 1 2 ∧
+      TopEnd.Line.adj5 (TopEnd.Line.fan t) 2 3 ∧
+        TopEnd.Line.adj5 (TopEnd.Line.fan t) 3 4 ∧ TopEnd.Line.adj5 (TopEnd.Line.fan t) 0 4
+TopEnd.Line.firstJump {F : TopEnd.Edges ℕ} {s t : ℕ} (m : TopEnd.MaxM (TopEnd.Line.fan t) F) (p : s % 2 = 0)
+  (r : s < 2 * (t + 1)) (before : ∀ z < s, z % 2 = 0 → {z, z + 1} ∈ F) (miss : {s, s + 1} ∉ F) :
+  TopEnd.Line.choice t s ∧ ∃ b, (s + 4 = 2 * t ∧ b = 2 * t + 1 ∨ s + 6 ≤ 2 * t ∧ b = s + 4) ∧ {s, b} ∈ F
+TopEnd.Line.afterJump {F : TopEnd.Edges ℕ} {s t x y j : ℕ} (m : TopEnd.MaxM (TopEnd.Line.fan t) F)
+  (c : TopEnd.Line.choice t s) (jump : s + 4 = 2 * t ∧ j = 2 * t + 1 ∨ s + 6 ≤ 2 * t ∧ j = s + 4) (hj : {s, j} ∈ F)
+  (l : x < y) (r : y < 2 * (t + 1)) (d : TopEnd.Line.tile t s x y) (gt : s < x) : {x, y} ∈ F
+TopEnd.Line.fanEnumeration {F : TopEnd.Edges ℕ} {t : ℕ} :
+  TopEnd.MaxM (TopEnd.Line.fan t) F ↔
+    F = TopEnd.Line.graph (2 * (t + 1)) TopEnd.Line.even ∨
+      ∃ s, TopEnd.Line.choice t s ∧ F = TopEnd.Line.graph (2 * (t + 1)) (TopEnd.Line.tile t s)
+TopEnd.Line.fanOverlap {F : TopEnd.Edges ℕ} {t : ℕ} (m : TopEnd.MaxM (TopEnd.Line.fan t) F) :
+  Finset.card (F ∩ TopEnd.Line.witness t) = 1
+TopEnd.Line.witnessAllowed {t : ℕ} (pos : 3 ≤ t) (e : Finset ℕ) (h : e ∈ TopEnd.Line.witness t) :
+  TopEnd.Allowed (TopEnd.Line.fan t) e
+TopEnd.Line.fanCost {t : ℕ} (pos : 3 ≤ t) :
+  TopEnd.ell (TopEnd.Line.fan t) (TopEnd.Line.witness t) = t ∧ t = TopEnd.nu (TopEnd.Line.fan t) - 1
+TopEnd.Line.fanR {t : ℕ} (pos : 3 ≤ t) : TopEnd.R (TopEnd.Line.fan t) = t ∧ t = TopEnd.nu (TopEnd.Line.fan t) - 1
+TopEnd.Line.fanOverlapLe {F : TopEnd.Edges ℕ} {t : ℕ} (m : TopEnd.MaxM (TopEnd.Line.fan t) F) :
+  Finset.card (F ∩ TopEnd.Line.witness t) ≤ 1
+TopEnd.Line.fanCount {t : ℕ} (pos : 3 ≤ t) :
+  (Finset.filter (TopEnd.MaxM (TopEnd.Line.fan t)) (TopEnd.matchings (TopEnd.Line.fan t))).card = t
+TopIS.nb {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (S : Finset L) : Finset R
+TopIS.nbSub {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (S : Finset L) : TopIS.nb G Y S ⊆ Y
+TopIS.nbMono {L R : Type} {G : Matching.Graph L R} {S T : Finset L} {Y : Finset R} (h : S ⊆ T) :
+  TopIS.nb G Y S ⊆ TopIS.nb G Y T
+TopIS.nbUnion {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (S T : Finset L) :
+  TopIS.nb G Y (S ∪ T) = TopIS.nb G Y S ∪ TopIS.nb G Y T
+TopIS.score {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (S : Finset L) : ℤ
+TopIS.supermod {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (S T : Finset L) :
+  TopIS.score G Y S + TopIS.score G Y T ≤ TopIS.score G Y (S ∩ T) + TopIS.score G Y (S ∪ T)
+TopIS.rev {L R : Type} (G : Matching.Graph L R) : Matching.Graph R L
+TopIS.Indep {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) (A : Finset L) (B : Finset R) : Prop
+TopIS.Indep.turn {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} (i : TopIS.Indep G X Y A B) :
+  TopIS.Indep (TopIS.rev G) Y X B A
+TopIS.Stable {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) (r : ℕ) (A : Finset L) (B : Finset R) :
+  Prop
+TopIS.turn {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Stable G X Y r A B) : TopIS.Stable (TopIS.rev G) Y X r B A
+TopIS.family {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) : Finset (Finset L × Finset R)
+TopIS.memFamily {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} :
+  (A, B) ∈ TopIS.family G X Y ↔ TopIS.Indep G X Y A B
+TopIS.alpha {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) : ℕ
+TopIS.Indep.le {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} (h : TopIS.Indep G X Y A B) :
+  A.card + B.card ≤ TopIS.alpha G X Y
+TopIS.maxPair {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) :
+  ∃ A B, TopIS.Indep G X Y A B ∧ A.card + B.card = TopIS.alpha G X Y
+TopIS.alphaTurn {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) :
+  TopIS.alpha (TopIS.rev G) Y X = TopIS.alpha G X Y
+TopIS.shore {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) : X.card ≤ TopIS.alpha G X Y
+TopIS.has {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) (r : ℕ) :
+  ∃ n A B, TopIS.Stable G X Y r A B ∧ A.card + B.card = n
+TopIS.gamma {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) (r : ℕ) : ℕ
+TopIS.gammaIff {L R : Type} {G : Matching.Graph L R} {X : Finset L} {Y : Finset R} {r n : ℕ} :
+  TopIS.gamma G X Y r ≤ n ↔ ∃ A B, TopIS.Stable G X Y r A B ∧ A.card + B.card ≤ n
+TopIS.Hall {L R : Type} (G : Matching.Graph L R) (P : Finset L) (Q : Finset R) (r : ℕ) : Prop
+TopIS.stableHall {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Stable G X Y r A B) : TopIS.Hall G (X \ A) B r
+TopIS.hallSide {L R : Type} {G : Matching.Graph L R} {X S A : Finset L} {Y B Q : Finset R} {r : ℕ}
+  (h : TopIS.Hall G (X \ A) B r) (i : TopIS.Indep G X Y S Q) (l : (S \ A).card ≤ r) : (S \ A).card ≤ (B \ Q).card
+TopIS.hallIff {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Indep G X Y A B) :
+  TopIS.Stable G X Y r A B ↔ TopIS.Hall G (X \ A) B r ∧ TopIS.Hall (TopIS.rev G) (Y \ B) A r
+TopIS.rest {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (S : Finset L) : Finset R
+TopIS.complete {L R : Type} {X S : Finset L} (G : Matching.Graph L R) (Y : Finset R) (h : S ⊆ X) :
+  TopIS.Indep G X Y S (TopIS.rest G Y S)
+TopIS.Indep.contained {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R}
+  (i : TopIS.Indep G X Y A B) : B ⊆ TopIS.rest G Y A
+TopIS.completeSize {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (A : Finset L) :
+  ↑A.card + ↑(TopIS.rest G Y A).card = ↑Y.card + TopIS.score G Y A
+TopIS.isRest {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Stable G X Y r A B) (p : 0 < r) : B = TopIS.rest G Y A
+TopIS.longSide {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Stable G X Y r A B) (l : A.card + B.card < TopIS.alpha G X Y) : r < (X \ A).card ∨ r < (Y \ B).card
+TopIS.subScore {L R : Type} {G : Matching.Graph L R} {X A T : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Stable G X Y r A B) (sm : A.card < r) (t : T ⊆ A) : TopIS.score G Y T ≤ TopIS.score G Y A
+TopIS.eqThree {L R : Type} {G : Matching.Graph L R} {X A W : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Stable G X Y r A B) (sm : A.card < r) (w : W ⊆ X) (l : (W \ A).card ≤ r) :
+  TopIS.score G Y W ≤ TopIS.score G Y A
+TopIS.Least {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (P T : Finset L) : Prop
+TopIS.leastExists {L R : Type} (G : Matching.Graph L R) (Y : Finset R) (P : Finset L) : ∃! T, TopIS.Least G Y P T
+TopIS.compressed {L R : Type} {G : Matching.Graph L R} {X A T P : Finset L} {Y B : Finset R} {r : ℕ}
+  (h : TopIS.Stable G X Y r A B) (sm : A.card < r) (s : A ⊆ P) (p : P ⊆ X) (t : P.card ≤ r) (u : TopIS.Least G Y P T) :
+  T ⊆ A ∧ TopIS.Stable G X Y r T (TopIS.rest G Y T) ∧ T.card + (TopIS.rest G Y T).card = A.card + B.card
+TopIS.Blocks {L : Type} (X : Finset L) (c r : ℕ) (Z : Finset (Finset L)) : Prop
+TopIS.blockPool {L : Type} (X : Finset L) (c r : ℕ) (l : X.card ≤ r + c) (cr : c ≤ r) : ∃ Z, TopIS.Blocks X c r Z
+TopIS.Listed {L R : Type} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R) (c r n : ℕ) (Z : Finset (Finset L)) :
+  Prop
+TopIS.onSide {L R : Type} {G : Matching.Graph L R} {X A : Finset L} {Y B : Finset R} {c r : ℕ} {Z : Finset (Finset L)}
+  (h : TopIS.Stable G X Y r A B) (z : TopIS.Blocks X c r Z) (a : X.card ≤ r + c) (u : c ≤ r) (v : r < (X \ A).card) :
+  TopIS.Listed G X Y c r (A.card + B.card) Z
+TopIS.candidates {L R : Type} {c r : ℕ} (G : Matching.Graph L R) (X : Finset L) (Y : Finset R)
+  (eq : TopIS.alpha G X Y = r + c) (l : c ≤ r) :
+  ∃ Z D,
+    TopIS.Blocks X c r Z ∧
+      TopIS.Blocks Y c r D ∧
+        ∀ (A : Finset L) (B : Finset R),
+          TopIS.Stable G X Y r A B →
+            A.card + B.card < TopIS.alpha G X Y →
+              TopIS.Listed G X Y c r (A.card + B.card) Z ∨ TopIS.Listed (TopIS.rev G) Y X c r (A.card + B.card) D
+TopIS.System (L : Type) : Type
+TopIS.bd {L : Type} (D : TopIS.System L) (B : Finset L) : Finset L
+TopIS.cost {L : Type} (D : TopIS.System L) (B : Finset L) : ℕ
+TopIS.boundarySub {L : Type} (D : TopIS.System L) (A B : Finset L) :
+  TopIS.cost D (A ∩ B) + TopIS.cost D (A ∪ B) ≤ TopIS.cost D A + TopIS.cost D B
+TopIS.Largest {L : Type} (D : TopIS.System L) (U A B : Finset L) : Prop
+TopIS.largest {L : Type} {A U : Finset L} (D : TopIS.System L) (h : A ⊆ U) : ∃! B, TopIS.Largest D U A B
+TopIS.strictBranch {L : Type} {A T : Finset L} {D : TopIS.System L} {U B₀ : Finset L} {x : L}
+  (l : TopIS.Largest D U A B₀) (h : x ∈ TopIS.bd D B₀) (p : D.paid x) (n : TopIS.Largest D U (B₀ ∪ D.dep x) T) :
+  TopIS.cost D B₀ < TopIS.cost D T
+TopIS.Piece {L : Type} (D : TopIS.System L) (U : Finset L) (k : ℕ) : Finset L → Prop
+TopIS.pieceSpec {L : Type} {k : ℕ} {D : TopIS.System L} {U B₀ : Finset L} (b : TopIS.Piece D U k B₀) :
+  B₀ ⊆ U ∧ TopIS.cost D B₀ ≤ k
+TopIS.insideBest {L : Type} {A : Finset L} {k : ℕ} {D : TopIS.System L} {U H B₀ : Finset L} (sub : H ⊆ U)
+  (low : TopIS.cost D H ≤ k) (maxi : ∀ (T : Finset L), H ⊆ T → T ⊆ U → TopIS.cost D T ≤ k → T ⊆ H)
+  (l : TopIS.Largest D U A B₀) (a : A ⊆ H) : B₀ ⊆ H
+TopIS.growInside {L : Type} {k : ℕ} {D : TopIS.System L} {U H : Finset L} {x : L} {A B : Finset L} (sub : H ⊆ U)
+  (low : TopIS.cost D H ≤ k) (maxi : ∀ (T : Finset L), H ⊆ T → T ⊆ U → TopIS.cost D T ≤ k → T ⊆ H)
+  (l : TopIS.Largest D U A B) (a : A ⊆ H) (z : x ∈ B) (p : TopIS.Piece D U k B) :
+  ∃ C, TopIS.Piece D U k C ∧ x ∈ C ∧ TopIS.bd D C ⊆ TopIS.bd D H
+TopIS.boundaryUnion {L : Type} (D : TopIS.System L) (C : Finset (Finset L)) :
+  TopIS.bd D (C.biUnion id) ⊆ C.biUnion (TopIS.bd D)
+TopIS.unionIff {L : Type} (D : TopIS.System L) (U : Finset L) (q k : ℕ) :
+  (∃ H ⊆ U, q ≤ H.card ∧ TopIS.cost D H ≤ k) ↔
+    ∃ C, (∀ B ∈ C, TopIS.Piece D U k B) ∧ C.card ≤ q ∧ q ≤ (C.biUnion id).card ∧ (C.biUnion (TopIS.bd D)).card ≤ k
+TopIS.closure {L R : Type} [Fintype L] (G : Matching.Graph L R) (F : Matching.Edges L R) : Finset L
+TopIS.systemOf {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (F : Matching.Edges L R) : TopIS.System L
+TopIS.inU {L R : Type} {G : Matching.Graph L R} [Fintype L] {F : Matching.Edges L R} {x : L} :
+  x ∈ TopIS.closure G F ↔ ∃ i, Matching.Reach G F i x
+TopIS.reachedRow {L R : Type} {G : Matching.Graph L R} [Fintype L] {F : Matching.Edges L R} {x : L}
+  (h : x ∉ TopIS.closure G F) : x ∈ Matching.rows F
+TopIS.reachedCol {L R : Type} {G : Matching.Graph L R} [Fintype L] [Fintype R] {F : Matching.Edges L R} {y : R}
+  (f : Matching.Valid G F) (s : Finset.card F = Matching.nu G) (h : y ∈ TopIS.nb G Finset.univ (TopIS.closure G F)) :
+  ∃ x ∈ TopIS.closure G F, (x, y) ∈ F
+TopIS.restrictCount {L R : Type} {G : Matching.Graph L R} [Fintype L] [Fintype R] {F : Matching.Edges L R}
+  (f : Matching.Valid G F) (s : Finset.card F = Matching.nu G) (W : Finset L) :
+  (W \ TopIS.closure G F).card ≤ (TopIS.nb G Finset.univ W \ TopIS.nb G Finset.univ (TopIS.closure G F)).card
+TopIS.restrictIff {L R : Type} {G : Matching.Graph L R} [Fintype L] [Fintype R] {F : Matching.Edges L R}
+  (f : Matching.Valid G F) (s : Finset.card F = Matching.nu G) (r : ℕ) :
+  ¬TopIS.Hall G Finset.univ Finset.univ r ↔
+    ∃ W ⊆ TopIS.closure G F, W.card ≤ r ∧ (TopIS.nb G Finset.univ W).card < W.card
+TopIS.deficiency {L R : Type} {G : Matching.Graph L R} [Fintype L] [Fintype R] {F : Matching.Edges L R}
+  (f : Matching.Valid G F) (s : Finset.card F = Matching.nu G) :
+  (TopIS.nb G Finset.univ (TopIS.closure G F)).card + (Fintype.card L - Finset.card F) = (TopIS.closure G F).card
+TopIS.loss {L R : Type} {G : Matching.Graph L R} {A : Finset L} [Fintype L] [Fintype R] {F : Matching.Edges L R}
+  (f : Matching.Valid G F) (s : Finset.card F = Matching.nu G) (b : A ⊆ TopIS.closure G F) :
+  have U := TopIS.closure G F;
+  (TopIS.nb G Finset.univ U \ TopIS.nb G Finset.univ (U \ A)).card + TopIS.cost (TopIS.systemOf G F) A = A.card
+TopIS.boundaryIff {L R : Type} {G : Matching.Graph L R} {A : Finset L} [Fintype L] [Fintype R] {F : Matching.Edges L R}
+  (f : Matching.Valid G F) (s : Finset.card F = Matching.nu G) (d : Finset.card F < Fintype.card L)
+  (b : A ⊆ TopIS.closure G F) (r : ℕ) :
+  have U := TopIS.closure G F;
+  (U \ A).card ≤ r ∧ (TopIS.nb G Finset.univ (U \ A)).card < (U \ A).card ↔
+    U.card - r ≤ A.card ∧ TopIS.cost (TopIS.systemOf G F) A ≤ Fintype.card L - Finset.card F - 1
+TopIS.hallCertificates {L R : Type} {G : Matching.Graph L R} [Fintype L] [Fintype R] {F : Matching.Edges L R}
+  (f : Matching.Valid G F) (s : Finset.card F = Matching.nu G) (d : Finset.card F < Fintype.card L) (r : ℕ) :
+  have U := TopIS.closure G F;
+  have D := TopIS.systemOf G F;
+  have q := U.card - r;
+  have k := Fintype.card L - Finset.card F - 1;
+  ¬TopIS.Hall G Finset.univ Finset.univ r ↔
+    ∃ C, (∀ B ∈ C, TopIS.Piece D U k B) ∧ C.card ≤ q ∧ q ≤ (C.biUnion id).card ∧ (C.biUnion (TopIS.bd D)).card ≤ k
+TopIS.Reduction.Left (V : Type) : Type
+TopIS.Reduction.Right (V : Type) : Type
+TopIS.Reduction.co (k : ℕ) : ℕ
+TopIS.Reduction.pad {V : Type} (S : Finset V) (k : ℕ) : ℕ
+TopIS.Reduction.v {V : Type} (S : Finset V) (k : ℕ) : ℕ
+TopIS.Reduction.a {V : Type} (S : Finset V) (H : Finset (Finset V)) (k : ℕ) : ℕ
+TopIS.Reduction.left {V : Type} (S : Finset V) (H : Finset (Finset V)) (k : ℕ) : Finset (TopIS.Reduction.Left V)
+TopIS.Reduction.right {V : Type} (S : Finset V) (H : Finset (Finset V)) (k : ℕ) : Finset (TopIS.Reduction.Right V)
+TopIS.Reduction.label {V : Type} (x : V) : TopIS.Reduction.Left V
+TopIS.Reduction.graph {V : Type} : Matching.Graph (TopIS.Reduction.Left V) (TopIS.Reduction.Right V)
+TopIS.Reduction.Clique {V : Type} (S : Finset V) (H : Finset (Finset V)) (k : ℕ) : Prop
+TopIS.Reduction.formula (k : ℕ) : TopIS.Reduction.co k = k + k * (k - 1) / 2
+TopIS.Reduction.big {V : Type} (S : Finset V) (k : ℕ) : 2 * TopIS.Reduction.co k + (k + 1) + 1 ≤ TopIS.Reduction.v S k
+TopIS.Reduction.sizes {V : Type} (S : Finset V) (H : Finset (Finset V)) (k : ℕ) :
+  (TopIS.Reduction.left S H k).card = TopIS.Reduction.a S H k ∧
+    (TopIS.Reduction.right S H k).card = TopIS.Reduction.a S H k - (k + 1)
+TopIS.Reduction.privateOnly {V : Type} {H : Finset (Finset V)} {S : Finset V} {k : ℕ}
+  {A : Finset (TopIS.Reduction.Left V)} {B : Finset (TopIS.Reduction.Right V)}
+  (i : TopIS.Indep TopIS.Reduction.graph (TopIS.Reduction.left S H k) (TopIS.Reduction.right S H k) A B)
+  (h : A.Nonempty) : B.card ≤ H.card ∧ B.card ≤ (TopIS.Reduction.left S H k \ A).card
+TopIS.Reduction.independence {V : Type} (S : Finset V) (H : Finset (Finset V)) (k : ℕ) :
+  TopIS.alpha TopIS.Reduction.graph (TopIS.Reduction.left S H k) (TopIS.Reduction.right S H k) = TopIS.Reduction.a S H k
+TopIS.Reduction.sole {V : Type} {H : Finset (Finset V)} {S : Finset V} {k : ℕ} {A : Finset (TopIS.Reduction.Left V)}
+  {B : Finset (TopIS.Reduction.Right V)} (pos : 3 ≤ k)
+  (h :
+    TopIS.Stable TopIS.Reduction.graph (TopIS.Reduction.left S H k) (TopIS.Reduction.right S H k)
+      (TopIS.Reduction.a S H k - TopIS.Reduction.co k) A B)
+  (l : A.card + B.card ≤ TopIS.Reduction.a S H k - (k + 1)) : A = ∅ ∧ B = TopIS.Reduction.right S H k
+TopIS.Reduction.lost {V : Type} (H : Finset (Finset V)) (Z : Finset (TopIS.Reduction.Left V)) : Finset (Finset V)
+TopIS.Reduction.lostCount {V : Type} {H : Finset (Finset V)} {S : Finset V} {k : ℕ}
+  {A : Finset (TopIS.Reduction.Left V)} (simple : H ⊆ Finset.powersetCard 2 S) (_sub : A ⊆ TopIS.Reduction.left S H k)
+  (ne : A.Nonempty) :
+  (TopIS.nb TopIS.Reduction.graph (TopIS.Reduction.right S H k) A).card +
+      (TopIS.Reduction.lost H (TopIS.Reduction.left S H k \ A)).card =
+    (TopIS.Reduction.right S H k).card
+TopIS.Reduction.tally {V : Type} {H : Finset (Finset V)} {S : Finset V} {k : ℕ} (pos : 3 ≤ k)
+  {Z : Finset (TopIS.Reduction.Left V)} (simple : H ⊆ Finset.powersetCard 2 S) (z : TopIS.Reduction.co k ≤ Z.card)
+  (low : Z.card ≤ k + (TopIS.Reduction.lost H Z).card) : TopIS.Reduction.Clique S H k
+TopIS.Reduction.makeOmission {V : Type} {H : Finset (Finset V)} {S : Finset V} {k : ℕ}
+  (h : TopIS.Reduction.Clique S H k) :
+  ∃ Z ⊆ TopIS.Reduction.left S H k, Z.card = TopIS.Reduction.co k ∧ k.choose 2 ≤ (TopIS.Reduction.lost H Z).card
+TopIS.Reduction.hallClique {V : Type} {H : Finset (Finset V)} {S : Finset V} {k : ℕ} (pos : 3 ≤ k)
+  (simple : H ⊆ Finset.powersetCard 2 S) :
+  TopIS.Hall TopIS.Reduction.graph (TopIS.Reduction.left S H k) (TopIS.Reduction.right S H k)
+      (TopIS.Reduction.a S H k - TopIS.Reduction.co k) ↔
+    ¬TopIS.Reduction.Clique S H k
+TopIS.Reduction.emptyStable {L R : Type} {X : Finset L} {Y : Finset R} {G : Matching.Graph L R} {r : ℕ} :
+  TopIS.Stable G X Y r ∅ Y ↔ TopIS.Hall G X Y r
+TopIS.Reduction.complementClique {V : Type} {H : Finset (Finset V)} {S : Finset V} {k : ℕ}
+  (simple : H ⊆ Finset.powersetCard 2 S) (pos : 3 ≤ k) (_cap : k ≤ S.card) :
+  have X := TopIS.Reduction.left S H k;
+  have Y := TopIS.Reduction.right S H k;
+  TopIS.gamma TopIS.Reduction.graph X Y (TopIS.alpha TopIS.Reduction.graph X Y - TopIS.Reduction.co k) ≤
+      TopIS.Reduction.a S H k - (k + 1) ↔
+    ¬TopIS.Reduction.Clique S H k
+'TopEnd.Edges' depends on axioms: [propext, Quot.sound]
+'TopEnd.verts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.memV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.vmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.hitSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.hitMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.hitSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.memM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.MaxM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.degreeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.forcedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.newEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.chargeAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Aug.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.charging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.localIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.MaxM.localAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.forcedSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.bestLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.bestGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.stepExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.overlapSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.twoStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Riff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Rle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.betaLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.liftDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.strictDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.forb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.forbLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.generalOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.maximumOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.addPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.additivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.meetsCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.freeNeighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.relCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.relV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Match.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.relInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.relBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.useBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.relCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.kernelNu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.kernelCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.twinKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.coreUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.coreRepresentatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.lev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.colLev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.freeRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.freeCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.cross' depends on axioms: [propext, Quot.sound]
+'TopBip.filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.Forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.closedCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.forcedLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.forcedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.orderWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.Chain.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.Live' does not depend on any axioms
+'TopBip.Leaf' does not depend on any axioms
+'TopBip.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.initialTwins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.singleStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopBip.fromCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.graphMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.pairMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.graphBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.graphSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.graphMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.graphMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.line' does not depend on any axioms
+'TopEnd.Line.odd' does not depend on any axioms
+'TopEnd.Line.even' does not depend on any axioms
+'TopEnd.Line.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.oddCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.runPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.gapParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.disjointShifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.lineMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.lineLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.chords' does not depend on any axioms
+'TopEnd.Line.ordered' does not depend on any axioms
+'TopEnd.Line.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.pathBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.pathSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.uniqueRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.chordBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.chordOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.splice' does not depend on any axioms
+'TopEnd.Line.spliceMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.chordEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.spliceOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.chordSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.chordCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.repairMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.chordObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.singleChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.bridge' does not depend on any axioms
+'TopEnd.Line.forwardJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.leaflessFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.multi' does not depend on any axioms
+'TopEnd.Line.multiPM' does not depend on any axioms
+'TopEnd.Line.multiMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.multiBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.multiEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.wires' does not depend on any axioms
+'TopEnd.Line.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.old' does not depend on any axioms
+'TopEnd.Line.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.choice' does not depend on any axioms
+'TopEnd.Line.tile' does not depend on any axioms
+'TopEnd.Line.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.witnessSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.allAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.noForced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.adj5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.firstJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.afterJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.fanEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.fanOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.witnessAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.fanCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.fanR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.fanOverlapLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopEnd.Line.fanCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.nbSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.nbMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.nbUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.supermod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.rev' does not depend on any axioms
+'TopIS.Indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Indep.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.memFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Indep.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.maxPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.alphaTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.shore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.has' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.gammaIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.stableHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.hallSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.hallIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Indep.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.completeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.isRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.longSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.subScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.eqThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.leastExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.blockPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.onSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.System' depends on axioms: [propext, Quot.sound]
+'TopIS.bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.boundarySub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.strictBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.pieceSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.insideBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.growInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.boundaryUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.unionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.systemOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.inU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.reachedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.reachedCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.restrictCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.restrictIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.boundaryIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.hallCertificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.Left' depends on axioms: [propext, Quot.sound]
+'TopIS.Reduction.Right' depends on axioms: [propext, Quot.sound]
+'TopIS.Reduction.co' does not depend on any axioms
+'TopIS.Reduction.pad' depends on axioms: [propext, Quot.sound]
+'TopIS.Reduction.v' depends on axioms: [propext, Quot.sound]
+'TopIS.Reduction.a' depends on axioms: [propext, Quot.sound]
+'TopIS.Reduction.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.label' depends on axioms: [propext, Quot.sound]
+'TopIS.Reduction.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.Clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.formula' depends on axioms: [propext]
+'TopIS.Reduction.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.privateOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.sole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.lostCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.makeOmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.hallClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.emptyStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopIS.Reduction.complementClique' depends on axioms: [propext, Classical.choice, Quot.sound]

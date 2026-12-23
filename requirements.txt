@@ -1,0 +1,3 @@
+networkx==3.7
+python-sat==1.9.dev27
+six==1.17.0

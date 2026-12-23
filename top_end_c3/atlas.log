@@ -1,0 +1,3 @@
+versions 3.12.14 3.7 1.9.dev27
+atlas {'graphs': 1253, 'matchings': 57978, 'tests': 3528, 'extra': 142} {'quick': 2360, 'decomposition': 2283, 'fast_nodes': 34527, 'plans': 826, 'chains': 208}
+PASS

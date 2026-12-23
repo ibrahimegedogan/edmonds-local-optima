@@ -1,0 +1,6 @@
+baseline OK: atlas 1253, extras 50, exposure 57580, probe 45, bricks 4 found / 4 exhausted / 2 limits
+cross-check OK: 531 tests per engine, both corrected solvers on 1253 atlas + 189 listed graphs
+structural audit OK: 8 slice/degree UNSAT, cone 25 raw LIMIT / strengthened UNSAT, 36 coupled negatives
+stress OK: 98 compositions and controls, 8 large ladder cases
+search record OK: expected DNS failures and 429 acknowledged, 27 saved metadata rows
+PASS

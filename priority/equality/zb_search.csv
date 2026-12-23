@@ -1,0 +1,29 @@
+id,query,total,returned,status
+1,"""b-chromatic number"" & ""co-bipartite""",2,2,ok
+2,"""b-coloring"" & ""co-bipartite""",4,4,ok
+3,"""b-colouring"" & ""co-bipartite""",0,0,ok
+4,"""b-chromatic number"" & ""complement"" & ""bipartite""",1,1,ok
+5,"""b-chromatic"" & ""strongly maximal""",0,0,ok
+6,"""strongly maximal matching""",1,1,ok
+7,"""strongly maximal matchings""",3,3,ok
+8,"""b-chromatic"" & ""augmenting""",3,3,ok
+9,"""b-chromatic number"" & ""equals"" & ""chromatic number""",2,2,ok
+10,"""b-coloring"" & ""coNP-complete""",0,0,ok
+11,"""b-chromatic number"" & ""NP-hard""",14,14,ok
+12,"""b-chromatic number"" & ""NP-complete""",14,14,ok
+13,"""b-perfect graphs""",6,6,ok
+14,"""b-coloring"" & ""tight""",14,14,ok
+15,"""b-chromatic"" & ""parameterized""",11,11,ok
+16,"""b-chromatic"" & ""lower bound"" & ""chromatic number""",11,11,ok
+17,"""b-chromatic number"" & ""matching""",7,7,ok
+18,"""matching gap"" & ""bipartite""",0,0,ok
+19,"""2-maximal matching""",1,1,ok
+20,"""2-maximal matchings""",0,0,ok
+21,"""2-maximal independent""",,,HTTP Error 502: Proxy Error
+22,"""maximal matching"" & ""biclique""",3,3,ok
+23,"""maximal matching"" & ""augmenting path""",6,6,ok
+24,"""b-coloring"" & ""chromatic number"" & ""complexity""",10,10,ok
+25,"""b-colouring"" & ""chromatic number"" & ""complexity""",,,The read operation timed out
+26,"""b-chromatic"" & ""biclique""",2,2,ok
+27,"""b-chromatic"" & ""perfect graphs""",11,11,ok
+28,"""b-chromatic number"" & ""equal to the chromatic number""",3,3,ok

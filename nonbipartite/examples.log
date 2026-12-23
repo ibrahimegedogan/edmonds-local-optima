@@ -1,0 +1,27 @@
+graph [(0, 1), (1, 2), (1, 9), (2, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)] D A C [0, 2, 3, 4, 6, 8] [1, 5, 7] []
+M ((1, 2), (3, 4), (5, 6), (7, 8)) simple (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) walk control (0, 1, 2, 3, 4, 2, 1, 9)
+feasible YES pairs by k {1: 17, 2: 12, 3: 7, 4: 3, 5: 0}
+solver calls / path clauses (470, 71)
+graph [(0, 1), (1, 2), (1, 13), (2, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10), (10, 11), (11, 12), (12, 13), (12, 15), (13, 14), (14, 15)] D A C [0, 2, 3, 4, 6, 8, 10] [1, 5, 7, 9] [12, 13, 14, 15]
+M ((1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (12, 13), (14, 15)) simple (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11) walk control (0, 1, 2, 3, 4, 2, 1, 13, 12, 11)
+M ((1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (12, 15), (13, 14)) simple (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11) walk control (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+feasible YES pairs by k {1: 40, 2: 31, 3: 23, 4: 16, 5: 10, 6: 4}
+solver calls / path clauses (1476, 251)
+remote two solvers 3 11 11 (8, 132)
+remote two solvers 3 11 12 (8, 132)
+remote k,q,decision on (4,5) 3 11 True False
+remote k,q,decision on (4,5) 3 64 False True
+remote two solvers 4 13 13 (8, 148)
+remote two solvers 4 13 14 (8, 148)
+remote k,q,decision on (4,5) 4 13 True False
+remote k,q,decision on (4,5) 4 64 False True
+grid m,k,N,ports,masks,valid 2 3 44 4 16 6
+grid m,k,N,ports,masks,valid 3 3 76 6 64 20
+grid m,k,N,ports,masks,valid 4 3 116 8 256 70
+grid m,k,N,ports,masks,valid 5 3 164 10 1024 252
+r 1 all extensions 18 SAT (12, 1164)
+r 2 all extensions 741 SAT (12, 63623)
+r 3 constructed cost 3
+r 5 constructed cost 3
+r 10 constructed cost 3
+PASS

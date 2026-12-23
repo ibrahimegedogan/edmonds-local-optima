@@ -1,0 +1,55 @@
+database,number,query,total,returned,status
+OpenAlex,1,"""co-extensible"" AND ""matching""",,,HTTP Error 429: Too Many Requests
+OpenAlex,2,"""matching covered"" AND ""2-extendable""",,,HTTP Error 429: Too Many Requests
+OpenAlex,3,"""matching covered"" AND ""mutually exclusive""",,,HTTP Error 429: Too Many Requests
+OpenAlex,4,"""matching with conflict pairs""",,,HTTP Error 429: Too Many Requests
+OpenAlex,5,"""perfect matching"" AND ""conflict graph""",,,HTTP Error 429: Too Many Requests
+OpenAlex,6,"""perfect matching"" AND ""maximum overlap""",,,HTTP Error 429: Too Many Requests
+OpenAlex,7,"""perfect matchings"" AND ""at most one edge"" AND ""matching covered""",,,HTTP Error 429: Too Many Requests
+OpenAlex,8,"""tight cuts"" AND ""bricks"" AND ""barriers""",,,HTTP Error 429: Too Many Requests
+OpenAlex,9,"""Kotzig"" AND ""canonical partition"" AND ""matching""",,,HTTP Error 429: Too Many Requests
+OpenAlex,10,"""local search"" AND ""shortest augmenting path""",,,HTTP Error 429: Too Many Requests
+OpenAlex,11,"""k-maximal matchings""",,,HTTP Error 429: Too Many Requests
+OpenAlex,12,"""Manlove"" AND ""maximal matchings"" AND ""hierarchy""",,,HTTP Error 429: Too Many Requests
+OpenAlex,13,"""Manlove"" AND ""beta"" AND ""maximal matchings""",,,HTTP Error 429: Too Many Requests
+OpenAlex,14,"""matching covered"" AND ""non-extendable matching""",,,HTTP Error 429: Too Many Requests
+OpenAlex,15,"""perfect matching"" AND ""exclusive edges""",,,HTTP Error 429: Too Many Requests
+OpenAlex,16,"""perfect matchings"" AND ""forcing number"" AND ""extendability""",,,HTTP Error 429: Too Many Requests
+OpenAlex,17,"""robust matching"" AND ""overlap""",,,HTTP Error 429: Too Many Requests
+OpenAlex,18,"""anti-Kekulé"" AND ""extendable""",,,HTTP Error 429: Too Many Requests
+zbMATH,1,"""co-extensible"" & ""matching""",0,0,ok
+zbMATH,2,"""matching covered"" & ""2-extendable""",2,2,ok
+zbMATH,3,"""matching covered"" & ""mutually exclusive""",0,0,ok
+zbMATH,4,"""matching with conflict pairs""",0,0,ok
+zbMATH,5,"""perfect matching"" & ""conflict graph""",2,2,ok
+zbMATH,6,"""perfect matching"" & ""maximum overlap""",1,1,ok
+zbMATH,7,"""perfect matchings"" & ""at most one edge"" & ""matching covered""",0,0,ok
+zbMATH,8,"""tight cuts"" & ""bricks"" & ""barriers""",3,3,ok
+zbMATH,9,"""Kotzig"" & ""canonical partition"" & ""matching""",2,2,ok
+zbMATH,10,"""local search"" & ""shortest augmenting path""",0,0,ok
+zbMATH,11,"""k-maximal matchings""",1,1,ok
+zbMATH,12,"""Manlove"" & ""maximal matchings"" & ""hierarchy""",0,0,ok
+zbMATH,13,"""Manlove"" & ""beta"" & ""maximal matchings""",0,0,ok
+zbMATH,14,"""matching covered"" & ""non-extendable matching""",0,0,ok
+zbMATH,15,"""perfect matching"" & ""exclusive edges""",0,0,ok
+zbMATH,16,"""perfect matchings"" & ""forcing number"" & ""extendability""",1,1,ok
+zbMATH,17,"""robust matching"" & ""overlap""",0,0,ok
+zbMATH,18,"""anti-Kekulé"" & ""extendable""",1,1,ok
+arXiv,1,"all:""co-extensible"" AND all:""matching""",0,0,ok
+arXiv,2,"all:""matching covered"" AND all:""2-extendable""",1,1,ok
+arXiv,3,"all:""matching covered"" AND all:""mutually exclusive""",0,0,ok
+arXiv,4,"all:""matching with conflict pairs""",0,0,ok
+arXiv,5,"all:""perfect matching"" AND all:""conflict graph""",0,0,ok
+arXiv,6,"all:""perfect matching"" AND all:""maximum overlap""",1,1,ok
+arXiv,7,"all:""perfect matchings"" AND all:""at most one edge"" AND all:""matching covered""",0,0,ok
+arXiv,8,"all:""tight cuts"" AND all:""bricks"" AND all:""barriers""",1,1,ok
+arXiv,9,"all:""Kotzig"" AND all:""canonical partition"" AND all:""matching""",2,2,ok
+arXiv,10,"all:""local search"" AND all:""shortest augmenting path""",0,0,ok
+arXiv,11,"all:""k-maximal matchings""",0,0,ok
+arXiv,12,"all:""Manlove"" AND all:""maximal matchings"" AND all:""hierarchy""",0,0,ok
+arXiv,13,"all:""Manlove"" AND all:""beta"" AND all:""maximal matchings""",0,0,ok
+arXiv,14,"all:""matching covered"" AND all:""non-extendable matching""",0,0,ok
+arXiv,15,"all:""perfect matching"" AND all:""exclusive edges""",0,0,ok
+arXiv,16,"all:""perfect matchings"" AND all:""forcing number"" AND all:""extendability""",4,4,ok
+arXiv,17,"all:""robust matching"" AND all:""overlap""",4,4,ok
+arXiv,18,"all:""anti-Kekulé"" AND all:""extendable""",1,1,ok

@@ -1,0 +1,6 @@
+python-sat 1.9.dev27
+Cadical195 unrestricted controls {'graphs': 1315, 'is_controls': 826, 'match_no': 2574, 'path_clauses': 119080, 'input_c_matching': 2335, 'match_yes': 1261, 'nonbip': 1179, 'r3_bound': 96}
+Cadical195 complement Clique reduction {'no_clique_yes': 72, 'outer_models': 115, 'clique_no': 43}
+Glucose4 unrestricted controls {'graphs': 1315, 'is_controls': 826, 'match_no': 2574, 'path_clauses': 119080, 'input_c_matching': 2335, 'match_yes': 1261, 'nonbip': 1179, 'r3_bound': 96}
+Glucose4 complement Clique reduction {'no_clique_yes': 72, 'outer_models': 115, 'clique_no': 43}
+PASS

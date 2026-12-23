@@ -1,0 +1,24 @@
+name = "topEnd"
+version = "0.1.0"
+defaultTargets = ["TopEnd"]
+packagesDir = "../../lean/.lake/packages"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Foundation"
+srcDir = "../../lean"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "TopEnd"
+roots = [
+  "Pairs", "Alternation", "Overlap", "GeneralTop", "Relabel", "TwinKernel",
+  "Levels", "BipartiteFPT", "Peeling",
+  "Intervals", "PathGaps", "ChordPairs", "FlexibleFamily",
+  "IndependentSets", "Candidates", "Pieces", "BipartiteIS", "CliqueGraph",
+  "ComplementClique", "VerifyTopEnd"
+]

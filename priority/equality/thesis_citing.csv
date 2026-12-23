@@ -1,0 +1,31 @@
+group,cites,id,title,year,url,pdf,terms
+1,W4412227027,W4400859408,Parameterized problems complete for nondeterministic FPT time and logarithmic space,2024,https://doi.org/10.1016/j.ic.2024.105195,,
+1,W413067559,W1957391398,Complexity of Grundy Coloring and Its Variants,2015,https://doi.org/10.1016/j.dam.2017.12.022,,
+1,W2531852766,W3009061045,b-Coloring Parameterized by Clique-Width,2023,https://doi.org/10.1007/s00224-023-10132-0,https://link.springer.com/content/pdf/10.1007/s00224-023-10132-0.pdf,b-Coloring
+1,W413067559,W1930585892,A characterization of b-chromatic and partial Grundy numbers by induced subgraphs,2016,https://doi.org/10.1016/j.disc.2016.03.011,https://www.sciencedirect.com/science/article/pii/S0012365X16300565/pdf,
+1,W2531852766,W4285587530,"Grundy Coloring and Friends, Half-Graphs, Bicliques",2022,https://doi.org/10.1007/s00453-022-01001-2,,
+1,W2257542862,W2904167247,Harmonious coloring: Parameterized algorithms and upper bounds,2018,https://doi.org/10.1016/j.tcs.2018.12.011,https://www.sciencedirect.com/science/article/pii/S0304397518307321/pdf,
+1,W4412227027,W4399062426,Finding Induced Subgraphs from Graphs with Small Mim-Width,2024,https://doi.org/10.4230/lipics.swat.2024.38,https://drops.dagstuhl.de/storage/00lipics/lipics-vol294-swat2024/LIPIcs.SWAT.2024.38/LIPIcs.SWAT.2024.38.pdf,
+1,W413067559,W4401656761,On b-greedy colourings and z-colourings,2024,https://doi.org/10.1016/j.dam.2024.08.001,,b-colouring b-chromatic
+1,W2257542862,W2531852766,On the parameterized complexity of b-chromatic number,2016,https://doi.org/10.1016/j.jcss.2016.09.012,https://www.sciencedirect.com/science/article/pii/S0022000016300927/pdf,
+1,W2531852766 W413067559,W2999237937,"Grundy Coloring & Friends, Half-Graphs, Bicliques",2020,https://doi.org/10.4230/lipics.stacs.2020.58,https://drops.dagstuhl.de/storage/00lipics/lipics-vol154-stacs2020/LIPIcs.STACS.2020.58/LIPIcs.STACS.2020.58.pdf,b-Chromatic
+1,W2257542862,W2571262586,Parameterized and Exact Algorithms for Class Domination Coloring,2017,https://doi.org/10.1007/978-3-319-51963-0_26,,
+1,W413067559,W4407124330,Fast FPT Algorithms for Grundy Number on Dense Graphs,2025,https://doi.org/10.1007/978-3-031-83438-7_14,https://arxiv.org/pdf/2412.10082,
+1,W4412227027,W4417468089,Finding $b$-colorings Using Feedback Edges,2025,https://doi.org/10.4230/lipics.mfcs.2026.36,https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/LIPIcs.MFCS.2026.36/LIPIcs.MFCS.2026.36.pdf,
+1,W2257542862,W4221158113,Parameterized and exact algorithms for class domination coloring,2020,https://doi.org/10.1016/j.dam.2020.12.015,https://www.sciencedirect.com/science/article/pii/S0166218X20305345/pdf,
+1,W2531852766,W4288422158,(Sub)Fall Coloring and B-Coloring Parameterized by Treewidth,2022,https://doi.org/10.5753/etc.2022.222982,https://sol.sbc.org.br/index.php/etc/article/download/20661/20488,b-coloring
+1,W413067559,W3039714353,Grundy coloring in some subclasses of bipartite graphs and their complements,2020,https://doi.org/10.1016/j.ipl.2020.105999,,
+1,W2257542862,W2525811450,Harmonious Coloring: Parameterized Algorithms and Upper Bounds,2016,https://doi.org/10.1007/978-3-662-53536-3_21,,
+1,W413067559,W7147387660,"Partitionnement, recouvrement et colorabilité dans les graphes",2014,https://doi.org/10.70675/6bdb7d85z1423z40f3za68ez288e8e394bbf,https://theses.hal.science/tel-01136691/document,
+1,W2531852766 W413067559,W2899544952,A complexity dichotomy for critical values of the b-chromatic number of graphs,2020,https://doi.org/10.1016/j.tcs.2020.02.007,https://www.sciencedirect.com/science/article/pii/S0304397520300918/pdf,b-coloring b-Coloring b-chromatic
+1,W4412227027,W4408482457,On Local Antimagic b-Coloring of Graphs: New Notion,2024,https://doi.org/10.19139/soic-2310-5070-2064,https://www.iapress.org/index.php/soic/article/download/2064/1225,
+1,W413067559,W3186438961,On the Complexity of Subfall Coloring of Graphs,2021,https://doi.org/10.5753/etc.2021.16383,https://sol.sbc.org.br/index.php/etc/article/download/16383/16224,
+1,W413067559,W3009035880,SR-MAC Um Protocolo Cross-Layer baseado em Coloração de Grafos para Melhoria da Eficiência de Redes de Sensores Sem Fio,2017,https://doi.org/10.5753/wperformance.2017.3356,https://sol.sbc.org.br/index.php/wperformance/article/download/3356/3318,
+1,W413067559,W4404314244,Parameterized Saga of First-Fit and Last-Fit Coloring,2024,https://doi.org/10.4230/lipics.stacs.2025.5,https://arxiv.org/pdf/2410.20629,
+1,W2531852766,W7120298191,(Sub)Fall coloring of graphs,2024,http://repositorio.ufc.br/handle/riufc/78243,http://repositorio.ufc.br/bitstream/riufc/78243/3/2024_dis_daiacono.pdf,b-chromatic
+1,W413067559,W7120431804,Structural and complexity studies in inversions and colouring heuristics of (oriented) graphs,2023,http://repositorio.ufc.br/handle/riufc/74507,http://repositorio.ufc.br/bitstream/riufc/74507/3/2023_tese_jcfsilva.pdf,b-colouring. b-colouring b-chromatic
+1,W2531852766 W4412227027 W7163869906,W7172482864,From b-Coloring to $b^*$-Coloring: Large Girth and Parameterized Complexity,2026,https://doi.org/10.48550/arxiv.2608.03819,https://arxiv.org/pdf/2608.03819,b-coloring b-colorings b-colorings.
+1,W7163869906,W7202404333,On ${\rm b}^{\ast}$-Coloring and $z$-Coloring of graphs with high girth,2026,https://doi.org/10.48550/arxiv.2608.12069,https://arxiv.org/pdf/2608.12069,
+1,W413067559,W7223089294,Faster FPT algorithms for Grundy number parameterized by distance to cluster with a bounded number of cliques,2026,https://doi.org/10.1016/j.tcs.2026.116288,,
+1,W4412227027,W7236698982,Structural parameterizations of b-coloring,2026,https://doi.org/10.1016/j.tcs.2026.116329,,
+1,W413067559 W4412227027,W7252725517,Algorithms for b-chromatic and total b-chromatic colourings in restricted graph classes,2026,https://doi.org/10.5525/gla.thesis.86443,https://theses.gla.ac.uk/86443/3/2026MendozaGranadaPhD.pdf,"b-chromatic B-CHROMATIC-NUM, B-CHROMATIC-NUM B-CHROMATIC-NUM: b-chromatic. TIGHT-B-CHROMATIC-NUMDEC"

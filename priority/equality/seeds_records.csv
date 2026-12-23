@@ -1,0 +1,108 @@
+queries,id,year,title,link,pdf,citations,abstract,terms
+1,W2170962268,2014,$$b$$ b -Coloring is NP-hard on Co-bipartite Graphs and Polytime Solvable on Tree-Cographs,https://doi.org/10.1007/s00453-014-9921-5,https://arxiv.org/pdf/1310.8313,12,False,
+1,W2104061284,2014,b-Coloring is NP-Hard on Co-Bipartite Graphs and Polytime Solvable on Tree-Cographs,https://doi.org/10.1007/978-3-319-09174-7_9,,1,False,
+1,W4240607823,2014,b-Coloring is NP-Hard on Co-Bipartite Graphs and Polytime Solvable on Tree-Cographs,https://doi.org/10.1007/978-3-319-14115-2_9,,0,False,
+2,W7167092877,2026,Optimal b-Colourings and Fall Colourings in $H$-Free Graphs,https://doi.org/10.4230/lipics.wg.2026.2,https://drops.dagstuhl.de/storage/00lipics/lipics-vol376-wg2026/LIPIcs.WG.2026.2/LIPIcs.WG.2026.2.pdf,3,True,b-chromatic
+3,W2179374792,2011,b -coloring of tight graphs,https://doi.org/10.1016/j.dam.2011.10.017,https://www.sciencedirect.com/science/article/pii/S0166218X11003921/pdf,53,False,
+3,W2189218832,2015,On the b-coloring of tight graphs,https://doi.org/10.1007/s10878-015-9946-y,,8,False,
+3,W2038387047,2009,b-coloring of m-tight graphs,https://doi.org/10.1016/j.endm.2009.11.035,,9,False,
+3,W2067839918,2012,b-coloring of tight bipartite graphs and the Erdős–Faber–Lovász conjecture,https://doi.org/10.1016/j.dam.2012.11.012,https://www.sciencedirect.com/science/article/pii/S0166218X12004416/pdf,12,False,
+4,W2760286125,2017,The b-chromatic number and related topics—A survey,https://doi.org/10.1016/j.dam.2017.08.008,https://www.sciencedirect.com/science/article/pii/S0166218X17303943/pdf,40,False,
+5,W1904355337,2011,A Characterization of b‐Perfect Graphs,https://doi.org/10.1002/jgt.20635,https://arxiv.org/pdf/1004.5306,22,True,b‐chromatic b‐coloring b‐perfect equal
+5,W2077781029,2011,A characterization of claw-free b -perfect graphs,https://doi.org/10.1016/j.disc.2011.09.029,https://www.sciencedirect.com/science/article/pii/S0012365X11004432/pdf,3,False,
+6,W2000838329,1999,The b-chromatic number of a graph,https://doi.org/10.1016/s0166-218x(98)00146-2,https://www.sciencedirect.com/science/article/pii/S0166218X98001462/pdf,313,False,
+6,W1492958383,2003,The b-chromatic number of power graphs,https://doi.org/10.46298/dmtcs.333,https://dmtcs.episciences.org/333/pdf,94,True,b-chromatic
+6,W2060147794,2002,Some bounds for the b-chromatic number of a graph,https://doi.org/10.1016/s0012-365x(01)00469-1,,133,False,
+6,W2044978782,2010,The b-Chromatic Number of Cubic Graphs,https://doi.org/10.1007/s00373-010-0898-9,,75,False,
+6,W2168539299,2011,On the b-chromatic number of regular graphs,https://doi.org/10.1016/j.dam.2011.04.028,,55,False,
+6,W2739797239,2012,The b-Chromatic Number of Corona Graphs,https://utilitasmathematica.com/index.php/Index/article/view/877,,27,True,b-chromatic b-coloring
+6,W2091676640,2009,On the b-chromatic number of Kneser graphs,https://doi.org/10.1016/j.dam.2009.09.023,,21,False,
+6,W2509738045,2014,The b-chromatic number of bistar graph,https://doi.org/10.12988/ams.2014.47529,https://www.m-hikari.com/ams/ams-2014/ams-113-116-2014/gellaAMS113-116-2014.pdf,8,True,b-chromatic b-coloring
+6,W2034589354,2005,The b-chromatic number of power graphs of complete caterpillars,https://doi.org/10.1080/09720529.2005.10698054,,38,True,b-chromatic
+6,W2049829275,2012,On the b-chromatic number of some graph products,https://doi.org/10.1556/sscmath.49.2012.2.1194,,21,True,b-chromatic b-coloring bipartite
+6,W1586924939,2015,The B-Chromatic Number of some Graphs,https://doi.org/10.26708/ijmsc.2015.1.5.18,,4,True,b-chromatic b-coloring
+6,W1508428315,2010,THE b-CHROMATIC NUMBER OF STAR GRAPH FAMILIES,https://doi.org/10.4418/2010.65.1.10,https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/771/737,17,True,b-chromatic
+6,W4417228461,2025,On the star b-chromatic number of a graph,https://doi.org/10.48550/arxiv.2504.00553,https://arxiv.org/pdf/2504.00553,2,True,b-chromatic
+6,W2752137813,2017,THE b-CHROMATIC NUMBER OF HELM GRAPH,https://doi.org/10.26483/ijarcs.v8i7.4529,https://ijarcs.info/index.php/Ijarcs/article/download/4529/4096,2,True,b-chromatic
+6,W2353563269,2010,On the complete b-chromatic number of a graph,https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=DLHS201004037,,0,True,"above b-chromatic b-coloring b-coloring(b-chromatic b-coloring,colorins b-coloring,each equal"
+6,W7252375220,2015,On the b-chromatic number of some graphs,https://zbmath.org/6749468,,0,False,
+6,W4377971885,2023,On b-chromatic number of crown graphs,https://doi.org/10.1063/5.0136991,,1,True,b-chromatic
+6,W7249302699,2017,The b-chromatic number of ladder graph,https://zbmath.org/6889575,,0,False,
+6,W3028426988,2020,On b-chromatic number of theta graph families,https://doi.org/10.37418/amsj.9.2.13,,2,True,
+6,W4416055779,2025,On the b-chromatic number of star graph operators,https://doi.org/10.48550/arxiv.2510.18265,https://arxiv.org/pdf/2510.18265,0,True,b-chromatic
+6,W4416437384,2025,On acyclic b-chromatic number of cubic graphs,https://doi.org/10.48550/arxiv.2511.01532,https://arxiv.org/pdf/2511.01532,0,True,b-chromatic
+6,W2992118740,2017,Study of b-Chromatic Number of Wheel Graph,https://doi.org/10.5281/zenodo.21596848,,0,True,b-chromatic b-colouring
+6,W7252386869,2018,On b-chromatic number of prism graph families,https://zbmath.org/6914593,,0,False,
+6,W7118781415,2026,b-Chromatic Number of Tree Graph Families,https://doi.org/10.18860/cauchy.v11i1.32328,https://ejournal.uin-malang.ac.id/index.php/Math/article/download/32328/pdf,0,True,b-chromatic b-coloring
+6,W2117149603,2012,On the b -chromatic number of regular graphs without 4-cycle,https://doi.org/10.1016/j.dam.2012.02.001,,23,False,
+6,W2185981630,2015,B-Chromatic Number Of Line Graph Of Wheel Graph,https://www.ijser.org/researchpaper/B-Chromatic-Number-Of-Line-Graph-Of-Wheel-Graph.pdf,,2,True,b-chromatic b-colouring
+6,W2259085568,2011,A note on b-chromatic number of star graph families,https://www.indianjournals.com/ijor.aspx?target=ijor:bpasms&volume=30e&issue=1&article=003,,2,True,b-chromatic b-coloring
+6,W7248784532,2021,Some properties on the b-chromatic number of special graphs,https://doi.org/10.3969/j.issn.1005-3085.2021.02.012,,0,False,
+6,W7220410147,2026,On the \(b\)-Chromatic Number of Power Graphs of Finite Groups,https://doi.org/10.28924/2291-8639-24-2026-320,https://etamaths.com/index.php/ijaa/article/download/4989/1922,0,True,
+6,W7215413666,2015,$b$-chromatic Number for the Graphs Obtained by Duplicating Edges,https://ijmaa.in/index.php/ijmaa/article/view/424,https://ijmaa.in/index.php/ijmaa/article/download/424/423,0,True,
+6,W2600141265,2017,The Achromatic and b-chromatic Number of Shadow Graph of some Graphs,https://doi.org/10.5958/2249-7315.2017.00210.6,,1,True,b-chromatic bipartite
+6,W7215332359,2016,The b-Chromatic Number of Central Graph of Some Special Graphs,https://ijmaa.in/index.php/ijmaa/article/view/1426,https://ijmaa.in/index.php/ijmaa/article/download/1426/1386,0,True,b-chromatic
+6,W1964234691,2013,The b -chromatic number of regular graphs via the edge-connectivity,https://doi.org/10.1016/j.disc.2013.08.001,,4,False,
+6,W2057583303,2013,Investigating the b -chromatic number of bipartite graphs by using the bicomplement,https://doi.org/10.1016/j.dam.2013.06.028,,2,False,
+6,W3002633734,2014,B-CHROMATIC NUMBER OF CENTRAL GRAPH OF LADDER GRAPH AND COMPLETE GRAPH,https://doi.org/10.26524/krj309,https://krjournal.com/index.php/krj/article/download/405/396,1,True,andb-chromatic b-colouring
+6,W7252364151,2018,A comparative study on achromatic and b-chromatic number of certain graphs,https://zbmath.org/6928965,,0,False,
+6,W1818012002,2002,On the b-Chromatic Number of Graphs,https://doi.org/10.1007/3-540-36379-3_27,,152,False,
+6,W1974300001,2006,Bounds for the b-chromatic number of some families of graphs,https://doi.org/10.1016/j.disc.2006.01.012,https://www.sciencedirect.com/science/article/pii/S0012365X0600046X/pdf,80,False,
+6,W2185096230,2013,The b-Chromatic Number of Graphs,https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.402.6295&rep=rep1&type=pdf,,4,True,b-chromatic
+6,W2002349586,2013,The b-Chromatic Number of Graphs,https://doi.org/10.5120/12817-0013,https://doi.org/10.5120/12817-0013,1,True,b-chromatic
+6,W4312143381,2022,On b-acyclic chromatic number of a graph,https://doi.org/10.1007/s40314-022-02156-y,https://link.springer.com/content/pdf/10.1007/s40314-022-02156-y.pdf,5,True,b-chromatic b-colorings
+6,W2003480521,2014,The b -chromatic number and f -chromatic vertex number of regular graphs,https://doi.org/10.1016/j.dam.2014.07.011,,6,False,
+6,W2137797000,2007,The b -chromatic number of the cartesian product of two graphs,https://doi.org/10.1556/sscmath.44.2007.1.5,,29,True,equal
+6,W300596656,2015,On the b -chromatic number of regular bounded graphs,https://doi.org/10.1016/j.dam.2015.04.017,https://www.sciencedirect.com/science/article/pii/S0166218X15001973/pdf,13,False,
+6,W2061182715,2014,On b-chromatic number of sun let graph and wheel graph families,https://doi.org/10.1016/j.joems.2014.05.011,https://www.sciencedirect.com/science/article/pii/S1110256X14000686/pdf,29,True,b-chromatic b-coloring
+6,W2551001094,2016,The b-chromatic number of Mycielskian of some graphs,https://doi.org/10.1504/ijconvc.2016.080395,,8,True,b-chromatic b-colouring bipartite
+6,W2272256555,2015,A Note on the b-Chromatic Number of Corona of Graphs,https://doi.org/10.1142/s0219265915500048,,5,True,b-chromatic b-coloring
+6,W1992184975,2014,On $$b$$ b -chromatic number with other types of chromatic numbers on double star graphs,https://doi.org/10.1007/s11587-014-0182-z,,7,False,
+6,W7110954911,2025,$b$-Local Irregular Chromatic Number of Graphs,https://doi.org/10.19139/soic-2310-5070-2759,https://www.iapress.org/index.php/soic/article/download/2759/1556,2,True,bipartite
+6,W1561566044,2014,B-Chromatic Number of some Cycle Related Graphs,https://doi.org/10.26708/ijmsc.2014.2.4.12,,14,True,b-chromatic b-coloring equal
+6,W2914322009,2019,The b-Chromatic Number of Some Standard Graphs,https://doi.org/10.1007/978-3-030-01123-9_57,,1,False,
+6,W4377971955,2023,On b-chromatic number of strong double graph of some graphs,https://doi.org/10.1063/5.0136992,,4,True,b-chromatic b-coloring
+6,W4385625696,2023,The b-chromatic Number of Amalgamation Product of Graphs,https://doi.org/10.1109/icaeca56562.2023.10201191,,1,True,b-chromatic
+6,W7252336342,2015,b-chromatic number of complement of some graphs,https://zbmath.org/6570533,,0,False,
+6,W4323854594,2023,On neighborhood b-pseudo chromatic number of graphs,https://doi.org/10.1142/s1793557123501346,,0,True,
+6,W2132475812,2015,$b$-Chromatic number of Some Splitting Graphs,http://www.rgnpublications.com/journals/index.php/jims/article/download/266/244,,0,True,
+6,W2774870483,2017,On the b-chromatic number of proper interval graphs,https://doi.org/10.18690/978-961-286-113-1.1,,0,True,b-coloring matchings
+6,W4393367158,2010,The b-chromatic number of some tree-like graphs,http://www.repositorio.ufc.br/handle/riufc/71148,,10,True,b-chromatic b-colouring
+6,W4376860137,2014,b-Chromatic number of some wheel related graphs,https://doi.org/10.26637/mjm204/015,https://www.malayajournal.org/index.php/mjm/article/download/440/201,8,True,inequality
+6,W1982370300,2013,b-Chromatic Number of Cartesian Product of Some Families of Graphs,https://doi.org/10.1007/s00373-013-1285-0,,19,False,
+6,W247164021,2010,On the b-edge chromatic number and b-edge continuity of graphs,https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=JHXY201004026,,0,True,b-chromatic
+6,W4376529246,2014,The b-chromatic number of some degree splitting graphs,https://doi.org/10.26637/mjm203/010,https://www.malayajournal.org/index.php/mjm/article/download/414/177,5,True,
+6,W2626090297,2010,The b-chromatic number of some tree-like graphs,https://tel.archives-ouvertes.fr/tel-00544757/,,4,True,b-chromatic b-colouring
+6,W2773900057,2017,The b-chromatic number of some special families of graphs,https://doi.org/10.1088/1757-899x/263/4/042113,https://iopscience.iop.org/article/10.1088/1757-899X/263/4/042113/pdf,3,True,
+6,W2897655950,2017,\(b\)-Chromatic Number of Triple Star Graph Families,https://www.rgnpublications.com/journals/index.php/jims/article/download/1014/759,,1,True,
+6,W2399172791,2015,Bounds for the b-chromatic number of the Mycielskian of some families of graphs.,http://dblp.uni-trier.de/db/journals/arscom/arscom122.html#BalakrishnanR15,,12,False,
+6,W7152000136,2026,On the b-chromatic number of 3-petal graph families,https://doi.org/10.47974/jdmsc-2345,https://tarupublications.com/journals/jdmsc/volume/29/issue/4/on-the-b-chromatic-number-of-3-petal-graph-families/pdf,1,True,b-chromatic b-coloring
+6,W3091829945,2020,b-chromatic number of extended corona of some graphs,https://doi.org/10.26524/krj.2020.30,https://krjournal.com/index.php/krj/article/download/458/522,0,True,b-chromatic b-coloring
+6,W2070594029,2015,Graphs of girth at least 7 have high b-chromatic number,https://doi.org/10.1016/j.ejc.2015.02.017,https://www.sciencedirect.com/science/article/pii/S0195669815000396/pdf,25,False,
+6,W7252324831,2021,b-chromatic number of lexicographic product of some graphs,https://zbmath.org/7512774,,0,False,
+6,W2931502871,2021,New bounds for the b-chromatic number of vertex deleted graphs,https://doi.org/10.1016/j.dam.2021.09.023,,9,False,
+6,W7249117048,2017,On the b-chromatic number and b-continuity of some special corona graphs,https://zbmath.org/6796342,,0,False,
+6,W2810579261,2019,Some results on the b-chromatic number in complementary prism graphs,https://doi.org/10.1051/ro/2018054,,8,True,b-chromatic b-coloring
+6,W3014768808,2020,A note concerning the Grundy and ${\rm b}$-chromatic number of graphs,https://doi.org/10.48550/arxiv.2003.14233,https://arxiv.org/pdf/2003.14233,4,True,
+6,W2074437080,2009,Bounds for the b-chromatic number of vertex-deleted subgraphs and the extremal graphs,https://doi.org/10.1016/j.endm.2009.07.058,,16,False,
+6,W3201934053,2021,Some comparative results concerning the Grundy and b-chromatic number of graphs,https://doi.org/10.1016/j.dam.2021.09.015,,17,False,
+6 7,W2899544952,2020,A complexity dichotomy for critical values of the b-chromatic number of graphs,https://doi.org/10.1016/j.tcs.2020.02.007,https://www.sciencedirect.com/science/article/pii/S0304397520300918/pdf,3,True,above b-chromatic b-coloring
+6,W2170020695,2012,A Note on b-chromatic number of the Transformation graph G++- and Corona Product of graphs,https://doi.org/10.14419/ijamr.v1i4.319,https://www.sciencepubco.com/index.php/ijamr/article/download/319/380,2,True,above b-chromatic
+6,W1974556663,2011,On lower bounds for the b-chromatic number of connected bipartite graphs,https://doi.org/10.1016/j.endm.2011.05.068,,3,False,
+6,W2519265196,2015,On the b-chromatic number of the Cartesian product of two complete graphs,https://doi.org/10.48550/arxiv.1504.01975,https://arxiv.org/pdf/1504.01975,2,True,b-chromatic b-coloring
+6,W2025962792,2011,Upper bounds on the b-chromatic number and results for restricted graph classes,https://doi.org/10.7151/dmgt.1575,,12,True,b-chromatic b-coloring independence
+6,W2571427183,2017,On b-Chromatic Number fora Certain Triangular Line graphs,https://doi.org/10.22147/jusps-a/290102,https://www.ultrascientist.org/752/download-research-paper,0,True,b-chromatic
+6,W4241276539,2019,A Research of Achromatic and B-Chromatic Number of Multistar-Related Graphs,https://doi.org/10.35940/ijeat.f1030.0886s19,https://www.ijeat.org/wp-content/uploads/papers/v8i6S/F10300886S19.pdf,1,True,b-chromatic
+6,W7249086719,2007,Some bounds for the b-chromatic number of a generalized Hamming graph,https://zbmath.org/5230534,,0,False,
+6,W4411208279,2025,A Study on b-chromatic number of comb product of cycle graph related graphs,https://doi.org/10.1109/icaeca63854.2025.11012329,,0,True,b-chromatic b-coloring
+6,W3102343513,2019,A Study on b Chromatic Number of Stable and Unstable Classes of Graphs,https://ietd.inflibnet.ac.in/jspui/handle/10603/306697,,0,False,
+6,W3114804054,2021,On Grundy and b-Chromatic Number of Some Families of Graphs: A Comparative Study,https://doi.org/10.1007/s00373-020-02268-4,https://arxiv.org/pdf/2012.10070,8,False,
+6,W7251705666,2017,The b-chromatic number and b-continuity of the two types of special corona graphs,https://doi.org/10.16163/j.cnki.22-1123/n.2017.03.008,,0,False,
+6,W3002451087,2015,b-CHROMATIC NUMBER OF CORONA PRODUCT OF CROWN GRAPH AND COMPLETE BIPARTITE GRAPH WITH PATH GRAPH,https://doi.org/10.26524/krj311,https://krjournal.com/index.php/krj/article/download/106/419,0,True,b-chromatic b-color b-coloring bipartite
+6,W7117310503,2026,b-chromatic number of cartesian product of Km with some particular graphs,https://doi.org/10.1142/s1793830925501939,,0,True,bipartite
+6,W4318241249,2023,"A Comparison of the Grundy and b-Chromatic Number of $$K_{2,t}$$ -Free Graphs",https://doi.org/10.1007/s00373-023-02613-3,,2,False,
+6,W7171793543,2026,"Correction to: A Comparison of the Grundy and b-Chromatic Number of $$K_{2,t}$$ -Free Graphs",https://doi.org/10.1007/s00373-026-03058-0,https://link.springer.com/content/pdf/10.1007/s00373-026-03058-0.pdf,0,False,
+6,W7249087571,2018,"The $b$-chromatic number and $b$-continuity of corona graphs ${P_n} \circ {S_m}$ and ${P_n} \circ {T_{m,2}}$",https://zbmath.org/7071890,,0,False,
+6,W7249045217,2017,"The b-chromatic number of the corona graphs P_n ∘ F_{1,m}, C_n ∘ C_m and C_n∘ F_{1,m}",https://zbmath.org/6831236,,0,False,
+6,W2992830912,2019,"The Locating-Chromatic Number for Certain Operation ofGeneralized Petersen Graphs (, )A Irawan1,2,a, Asmiati 3,b, Suharsono3,c, and K Muludi",http://repository.lppm.unila.ac.id/16235/,http://repository.lppm.unila.ac.id/16235/1/The_Locating-Chromatic_Number_for_Certain_Operatio%281%29.pdf,0,True,
+6,W4214504750,1995,"Edwin W. Miller. On a property of families of sets. English with Polish summary. Sprawozdania z posiedzeń Towarzystwa Naukowego Warszawskiego (Comptes rendus des séances de la Société des Sciences et des Lettres de Varsovie), Class III, vol. 30 (1937), pp. 31–38. - Ben Dushnik and Miller E. W.. Partially ordered sets. American journal of mathematics, vol. 63 (1941), pp. 600–610. - P. Erdős. Some set-theoretical properties of graphs. Revista, Universidad Nacional de Tucumán, Serie A, Matemáticas y física teórica, vol. 3 (1942), pp. 363–367. - G. Fodor. Proof of a conjecture of P. Erdős. Acta scientiarum mathematicarum, vol. 14 no. 4 (1952), pp. 219–227. - P. Erdős and Rado R.. A partition calculus in set theory. Bulletin of the American Mathematical Society, vol. 62 (1956), pp. 427–489. - P. Erdős and Rado R.. Intersection theorems for systems of sets. The journal of the London Mathematical Society, vol. 35 (1960), pp. 85–90. - A. Hajnal. Some results and problems on set theory. Acta mathematica Academiae Scientiarum Hungaricae, vol. 11 (1960), pp. 277–298. - P. Erdős and Hajnal A.. On a property of families of sets. Acta mathematica Academiae Scientiarum Hungaricae, vol. 12 (1961), pp. 87–123. - A. Hajnal. Proof of a conjecture of S. Ruziewicz. Fundamenta mathematicae, vol. 50 (1961), pp. 123–128. - P. Erdős, Hajnal A. and Rado R.. Partition relations for cardinal numbers. Acta mathematica Academiae Scientiarum Hungaricae, vol. 16 (1965), pp. 93–196. - P. Erdős and Hajnal A.. On a problem of B. Jónsson. Bulletin de l'Académie Polonaise des Sciences, Série des sciences mathématiques, astronomiques et physiques, vol. 14 (1966), pp. 19–23. - P. Erdős and Hajnal A.. On chromatic number of graphs and set-systems. Acta mathematica Academiae Scientiarum Hungaricae, vol. 17 (1966), pp. 61–99.",https://doi.org/10.2307/2275868,,0,False,

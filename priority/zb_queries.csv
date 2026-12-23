@@ -1,0 +1,23 @@
+query,result,returned
+"""k-maximal matching""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""k-maximal matchings""",1,1
+"""3-maximal matching""",1,1
+"""2-maximal matching""",1,1
+"""k-maximal independent""",8,8
+"""2-maximal independent""",4,4
+"""k-maximal independence""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""k-maximality"" & ""matching""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""strongly maximal matching""",1,1
+"""minimum maximal matching"" & ""augmenting paths""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""equimatchable"" & ""augmenting path""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""short augmenting paths"" & ""NP-complete""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""shortest augmenting path"" & ""nonmaximum""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""shortest augmenting path"" & ""non-maximum""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""non-maximum matching"" & ""augmenting path""",3,3
+"""minimal maximal matching"" & ""augmenting""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""bounded length augmenting paths""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""maximal independence"" & ""Manlove""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""minimum maximal matching"" & ""subdivision""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",
+"""maximal matchings"" & ""Manlove""",1,1
+"""minimum maximal matching"" & ""packing""",21,21
+"""maximal matching"" & ""shortest augmenting""","404 {""result"":null,""status"":{""execution"":""Entry not found!..."",""execution_bool"":false,""internal_code"":""successful access. No results found."",""last_id"":nul",

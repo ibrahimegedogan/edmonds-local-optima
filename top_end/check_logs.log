@@ -1,0 +1,6 @@
+Enumeration totals {'graphs': 139387, 'matchings': 4723629, 'PM': 63394, 'bipartite': 109819, 'disconnected': 57768, 'independent_tests': 396008, 'c1': 41065, 'peel_reconstructions': 1562796, 'fpt': 17715, 'matching_tests': 299075, 'weighted_checks': 22938, 'small_beta': 173}
+Saved CaDiCaL and Glucose summaries agree
+Public index queries 58 records 545
+report.md local links resolved, total links 26
+literature.md local links resolved, total links 26
+PASS

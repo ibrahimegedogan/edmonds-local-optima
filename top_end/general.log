@@ -1,0 +1,9 @@
+NetworkX 3.7 Python 3.12.13
+all labelled n=0 {'graphs': 1, 'matchings': 1, 'delta_max_seen': 0, 'PM': 1, 'bipartite': 1}
+all labelled n=1 {'graphs': 1, 'matchings': 1, 'delta_max_seen': 1, 'bipartite': 1}
+all labelled n=2 {'graphs': 2, 'matchings': 3, 'delta_max_seen': 2, 'disconnected': 1, 'bipartite': 2, 'independent_tests': 1, 'PM': 1, 'c1': 1, 'peel_reconstructions': 1}
+all labelled n=3 {'graphs': 8, 'matchings': 20, 'delta_max_seen': 3, 'disconnected': 4, 'bipartite': 7, 'independent_tests': 8, 'c1': 7, 'peel_reconstructions': 6}
+all labelled n=4 {'graphs': 64, 'matchings': 304, 'delta_max_seen': 4, 'disconnected': 26, 'bipartite': 41, 'independent_tests': 65, 'c1': 63, 'peel_reconstructions': 76, 'PM': 37, 'fpt': 18, 'matching_tests': 37, 'weighted_checks': 4}
+all labelled n=5 {'graphs': 1024, 'matchings': 9984, 'delta_max_seen': 5, 'disconnected': 296, 'bipartite': 376, 'independent_tests': 819, 'c1': 1023, 'peel_reconstructions': 1265, 'fpt': 310, 'matching_tests': 948, 'weighted_checks': 160}
+all labelled n=6 {'graphs': 32768, 'matchings': 708608, 'delta_max_seen': 6, 'disconnected': 6064, 'bipartite': 5177, 'independent_tests': 13504, 'c1': 32767, 'peel_reconstructions': 29286, 'fpt': 7205, 'matching_tests': 57399, 'weighted_checks': 15743, 'PM': 24823}
+PASS

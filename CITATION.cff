@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Matching Local Optima: Complexity Thresholds and Lean 4 Formalization (1,800 Theorems)"
+message: "If you use this Lean 4 formalization, graph-theory library components, or mathematical notes, please cite this repository."
+type: software
+authors:
+  - family-names: "Doğan"
+    given-names: "İbrahim Ege"
+    affiliation: "Koç University"
+license: Apache-2.0
+repository-code: "https://github.com/ibrahimegedogan/edmonds-local-optima"
+keywords:
+  - lean4
+  - mathlib
+  - graph-theory
+  - matching-theory
+  - edmonds-polytope
+  - gallai-edmonds
+  - k-maximal-matching
+  - combinatorial-optimization
+  - formal-verification
+abstract: >-
+  A self-contained research archive and 1,800-theorem Lean 4 formalization studying
+  minimum-size k-maximal matchings across both ends of Manlove's (1998) local-optima
+  hierarchy: the bottom-end P vs. NP-complete transition at k = 2 -> 3, sparse and
+  planar/non-bipartite regimes, and an unconditional polynomial-time (XP) classification
+  at the top end (radius nu(G) - c) for every fixed c >= 1 on arbitrary general graphs.
+  Includes standalone Lean 4 proofs of Edmonds' perfect-matching polytope integrality,
+  the Tutte-Berge / Gallai-Edmonds decomposition, and the Carvalho-Lucchesi-Murty
+  tight-cut exclusion theorem for bricks.

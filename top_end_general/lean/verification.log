@@ -1,0 +1,2209 @@
+General.good {V : Type} (G M : TopEnd.Edges V) : Prop
+General.zeroRadius {V : Type} (G : TopEnd.Edges V) : TopEnd.beta G 0 = 0
+General.radiusScore {V : Type} {G : TopEnd.Edges V} (n3 : 3 ≤ TopEnd.nu G) :
+  TopEnd.nu G - 1 ≤ TopEnd.R G ↔ ∃ M, General.good G M
+General.betaTwo {V : Type} {G : TopEnd.Edges V} (hn : 2 ≤ TopEnd.nu G) :
+  TopEnd.beta G (TopEnd.nu G - 2) =
+    if TopEnd.nu G = 2 then 0 else if TopEnd.nu G - 1 ≤ TopEnd.R G then TopEnd.nu G - 1 else TopEnd.nu G
+General.betaTwoDecision {V : Type} {G : TopEnd.Edges V} (hn : 2 ≤ TopEnd.nu G) (b : ℕ) :
+  TopEnd.beta G (TopEnd.nu G - 2) ≤ b ↔ TopEnd.nu G = 2 ∨ TopEnd.nu G ≤ b ∨ TopEnd.nu G - 1 ≤ b ∧ ∃ M, General.good G M
+General.pairScore {V : Type} (G W : TopEnd.Edges V) :
+  TopEnd.best G (TopEnd.nu G) W ≤ 1 ↔ ∀ (F : TopEnd.Edges V), TopEnd.MaxM G F → ∀ e ∈ W, ∀ f ∈ W, e ∈ F → f ∈ F → e = f
+General.nb {V : Type} (G : TopEnd.Edges V) (x : V) : Finset V
+General.fiber {V : Type} (G : TopEnd.Edges V) (X N : Finset V) : Finset V
+General.adjSym {V : Type} {G : TopEnd.Edges V} {x y : V} (h : TopEnd.adj G x y) : TopEnd.adj G y x
+General.memNb {V : Type} {G : TopEnd.Edges V} {x y : V} : y ∈ General.nb G x ↔ TopEnd.adj G x y
+General.memFiber {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x : V} :
+  x ∈ General.fiber G X U ↔ x ∈ X ∧ General.nb G x = U
+General.neighborClass {V : Type} {G : TopEnd.Edges V} {x y : V} (a : TopEnd.adj G x y) (X : Finset V) :
+  General.fiber G X (General.nb G x) ⊆ General.nb G y
+General.pairEq {V : Type} {G : TopEnd.Edges V} {e : Finset V} {x y : V} (s : TopEnd.Simple G) (l : e ∈ G) (u : x ∈ e)
+  (v : y ∈ e) (n : x ≠ y) : TopEnd.adj G x y
+General.independentIff {V : Type} {G : TopEnd.Edges V} {X : Finset V} (s : TopEnd.Simple G) :
+  TopEnd.Independent G X ↔ ∀ x ∈ X, ∀ y ∈ X, ¬TopEnd.adj G x y
+General.fiberIndep {V : Type} {G : TopEnd.Edges V} (s : TopEnd.Simple G) (X U : Finset V) :
+  TopEnd.Independent G (General.fiber G X U)
+General.fiberUse {V : Type} {G M : TopEnd.Edges V} (s : TopEnd.Simple G) (m : TopEnd.Match G M) (X N : Finset V) :
+  (TopEnd.verts M ∩ General.fiber G X N).card ≤ N.card
+General.quota {V : Type} (h : ℕ) (N : Finset V) (q : ℕ) : ℕ
+General.Capped {V : Type} (G : TopEnd.Edges V) (X K : Finset V) (h : ℕ) : Prop
+General.capExists {V : Type} (G : TopEnd.Edges V) (X : Finset V) (h : ℕ) : ∃ K, General.Capped G X K h
+General.removedQuota {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {x : V} {h : ℕ} (c : General.Capped G X K h)
+  (l : x ∈ X \ K) :
+  (General.nb G x).card ≤ 2 * h + 2 ∧
+    (General.fiber G K (General.nb G x)).card = (General.nb G x).card + 2 ∧
+      (General.nb G x).card + 2 < (General.fiber G X (General.nb G x)).card
+General.removedIndependent {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (s : TopEnd.Simple G)
+  (c : General.Capped G X K h) : TopEnd.Independent G (X \ K)
+General.repOf {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {x : V} {h : ℕ} (c : General.Capped G X K h)
+  (l : x ∈ X) : ∃ y ∈ K, General.nb G y = General.nb G x
+General.capAdj {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {x y : V} (p : x ∈ K) (q : y ∈ K) :
+  TopEnd.adj (TopEnd.trim G X K) x y ↔ TopEnd.adj G x y
+General.reducedNb {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {x : V} (all : TopEnd.verts G ⊆ X) (p : x ∈ K) :
+  General.nb (TopEnd.trim G X K) x = General.nb G x ∩ K
+General.unchangedClasses {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {x y : V} {h : ℕ} (c : General.Capped G X K h)
+  (all : TopEnd.verts G ⊆ X) (p : x ∈ K) (q : y ∈ K) :
+  General.nb (TopEnd.trim G X K) x = General.nb (TopEnd.trim G X K) y ↔ General.nb G x = General.nb G y
+General.survivingCap {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (c : General.Capped G X K h)
+  (all : TopEnd.verts G ⊆ X) (N : Finset V) (small : N.card ≤ 2 * h + 2) :
+  (General.fiber (TopEnd.trim G X K) K N).card ≤ N.card + 2
+General.Fits {V : Type} (G : TopEnd.Edges V) (T : Finset V) : Prop
+General.fitExtra {V : Type} {G M : TopEnd.Edges V} {U : Finset V} (s : TopEnd.Simple G) (m : TopEnd.Match G M)
+  (d : (U \ TopEnd.verts M).card ≤ 2) : General.Fits G (TopEnd.verts M ∪ U)
+General.packLocal {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {h : ℕ} {T : Finset V} (s : TopEnd.Simple G)
+  (c : General.Capped G X K h) (b : General.Fits G T) :
+  ∃ p, TopEnd.relabel p G = G ∧ Disjoint (Finset.image (⇑p) T) (X \ K) ∧ ∀ x ∈ T, x ∉ X \ K → p x = x
+General.capNu {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (s : TopEnd.Simple G)
+  (c : General.Capped G X K h) : TopEnd.nu (TopEnd.trim G X K) = TopEnd.nu G
+General.capCost {V : Type} {G M : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (hs : TopEnd.Simple G)
+  (c : General.Capped G X K h) (m : TopEnd.Match (TopEnd.trim G X K) M) :
+  TopEnd.ell (TopEnd.trim G X K) M = TopEnd.ell G M
+General.capSpectrum {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (hs : TopEnd.Simple G)
+  (c : General.Capped G X K h) (s t : ℕ) :
+  (∃ M, TopEnd.Match G M ∧ Finset.card M = s ∧ TopEnd.ell G M = t) ↔
+    ∃ M, TopEnd.Match (TopEnd.trim G X K) M ∧ Finset.card M = s ∧ TopEnd.ell (TopEnd.trim G X K) M = t
+General.singleEdge {V : Type} {G : TopEnd.Edges V} {x y : V} (l : TopEnd.adj G x y) : TopEnd.Match G {{x, y}}
+General.exposedNo {V : Type} {G M : TopEnd.Edges V} {x y : V} (len : 1 < TopEnd.ell G M) (a : x ∉ TopEnd.verts M)
+  (b : y ∉ TopEnd.verts M) : ¬TopEnd.adj G x y
+General.shortestSpur {V : Type} {G M A : TopEnd.Edges V} {e : Finset V} {x y z : V} (m : TopEnd.Match G M)
+  (a : TopEnd.Aug G M A) (len : Finset.card A = TopEnd.ell G M) (xp : x ∉ TopEnd.verts M) (xa : x ∉ TopEnd.verts A)
+  (l : TopEnd.adj G x y) (u : e ∈ A) (v : y ∈ e) (w : z ∈ e) (ne : z ≠ y) : z ∉ TopEnd.verts M
+General.tips {V : Type} (M A : TopEnd.Edges V) : Finset (Finset V)
+General.tipBound {V : Type} {G M A : TopEnd.Edges V} (m : TopEnd.Match G M) (a : TopEnd.Aug G M A) :
+  (TopEnd.verts (General.tips M A) ∩ TopEnd.verts M).card ≤ 2
+General.exposedSupport {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} (m : TopEnd.Match G M)
+  (l : Finset.card M + 1 = TopEnd.nu G) (b : TopEnd.best G (TopEnd.nu G) M ≤ h) (big : h + 2 ≤ TopEnd.nu G)
+  (all : TopEnd.verts G ⊆ X) :
+  ∃ D U, D ⊆ X ∧ D.card = X.card - 2 * TopEnd.nu G ∧ U.card ≤ 2 * h + 2 ∧ ∀ x ∈ D, General.nb G x ⊆ U
+General.maxSupport {V : Type} {G : TopEnd.Edges V} {X : Finset V} (all : TopEnd.verts G ⊆ X) :
+  ∃ D U, D ⊆ X ∧ D.card = X.card - 2 * TopEnd.nu G ∧ U.card = 2 * TopEnd.nu G ∧ ∀ x ∈ D, General.nb G x ⊆ U
+General.Limited {V : Type} (G : TopEnd.Edges V) (X : Finset V) (h : ℕ) : Prop
+General.typeCount {V : Type} {G : TopEnd.Edges V} {X U S : Finset V} {h : ℕ} (d : S ⊆ X) (small : U.card ≤ 2 * h + 2)
+  (r : ∀ x ∈ S, General.nb G x ⊆ U) (c : General.Limited G X h) : S.card ≤ ∑ N ∈ U.powerset, (N.card + 2)
+General.capacity {V : Type} (U : Finset V) : 2 * ∑ N ∈ U.powerset, (N.card + 2) = (U.card + 4) * 2 ^ U.card
+General.supportOf {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} (all : TopEnd.verts G ⊆ X)
+  (m : TopEnd.Match G M) (l : Finset.card M + 1 = TopEnd.nu G) (b : TopEnd.best G (TopEnd.nu G) M ≤ h) :
+  ∃ D U, D ⊆ X ∧ D.card = X.card - 2 * TopEnd.nu G ∧ U.card ≤ 2 * h + 2 ∧ ∀ x ∈ D, General.nb G x ⊆ U
+General.deficiency {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} (all : TopEnd.verts G ⊆ X)
+  (m : TopEnd.Match G M) (l : Finset.card M + 1 = TopEnd.nu G) (b : TopEnd.best G (TopEnd.nu G) M ≤ h)
+  (c : General.Limited G X h) : X.card - 2 * TopEnd.nu G ≤ (2 * h + 4) * 2 ^ (2 * h + 2)
+General.deficiency64 {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (all : TopEnd.verts G ⊆ X) (w : General.good G M)
+  (c : General.Limited G X 1) : X.card - 2 * TopEnd.nu G ≤ 64
+General.cappedDeficiency {V : Type} {G M : TopEnd.Edges V} {X K : Finset V} (c : General.Capped G X K 1)
+  (all : TopEnd.verts G ⊆ X) (w : General.good (TopEnd.trim G X K) M) :
+  K.card - 2 * TopEnd.nu (TopEnd.trim G X K) ≤ 64 ∧ K.card - 2 * TopEnd.nu (TopEnd.trim G X K) ≤ 96
+General.inside {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset (Finset V)
+General.PM {V : Type} (G : TopEnd.Edges V) (X : Finset V) (F : TopEnd.Edges V) : Prop
+General.HasPM {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+General.FC {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+General.Ex {V : Type} (G : TopEnd.Edges V) (x : V) : Prop
+General.Dset {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset V
+General.around {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset V
+General.Bset {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset V
+General.Cset {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset V
+General.insideIff {V : Type} {G M : TopEnd.Edges V} {X : Finset V} :
+  TopEnd.Match (General.inside G X) M ↔ TopEnd.Match G M ∧ TopEnd.verts M ⊆ X
+General.adjInside {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} :
+  TopEnd.adj (General.inside G X) x y ↔ TopEnd.adj G x y ∧ x ∈ X ∧ y ∈ X
+General.joinVerts {V : Type} (M F : TopEnd.Edges V) : TopEnd.verts (M ∪ F) = TopEnd.verts M ∪ TopEnd.verts F
+General.eraseVertex {V : Type} {G M : TopEnd.Edges V} {e : Finset V} {x : V} (m : TopEnd.Match G M) (i : e ∈ M)
+  (u : x ∈ e) : x ∉ TopEnd.verts (Finset.erase M e)
+General.plusEdge {V : Type} {G M : TopEnd.Edges V} {x y : V} (m : TopEnd.Match G M) (a : TopEnd.adj G x y)
+  (u : x ∉ TopEnd.verts M) (v : y ∉ TopEnd.verts M) :
+  TopEnd.Match G (insert {x, y} M) ∧
+    Finset.card (insert {x, y} M) = Finset.card M + 1 ∧
+      TopEnd.verts (insert {x, y} M) = insert x (insert y (TopEnd.verts M))
+General.exFree {V : Type} {G M : TopEnd.Edges V} {x y : V} (m : TopEnd.MaxM G M) (a : TopEnd.adj G x y)
+  (u : x ∉ TopEnd.verts M) : y ∈ TopEnd.verts M
+General.shiftHole {V : Type} {G M : TopEnd.Edges V} {e : Finset V} {x y z : V} (m : TopEnd.MaxM G M)
+  (a : TopEnd.adj G x y) (u : x ∉ TopEnd.verts M) (i : e ∈ M) (j : y ∈ e) (k : z ∈ e) (n : z ≠ y) :
+  TopEnd.MaxM G (insert {x, y} (Finset.erase M e)) ∧ z ∉ TopEnd.verts (insert {x, y} (Finset.erase M e))
+General.pmMax {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (p : General.PM G X M) :
+  TopEnd.MaxM (General.inside G X) M
+General.fcInternal {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (a : General.FC G X) (e : TopEnd.adj G x y)
+  (p : x ∈ X) (q : y ∈ X) : ∃ z ∈ X, ∃ F, General.PM G (X.erase z) F ∧ {x, y} ∈ F
+General.exchangeTwo {V : Type} {G M : TopEnd.Edges V} {x y z : V} (m : TopEnd.MaxM G M) (u : x ∉ TopEnd.verts M)
+  (v : y ∉ TopEnd.verts M) (yz : x ≠ y) (zex : General.Ex G z) :
+  ∃ F, TopEnd.MaxM G F ∧ z ∉ TopEnd.verts F ∧ (x ∉ TopEnd.verts F ∨ y ∉ TopEnd.verts F)
+General.eraseMatch {V : Type} {G M : TopEnd.Edges V} {X e : Finset V} {x : V} (m : TopEnd.MaxM (General.inside G X) M)
+  (i : e ∈ M) (j : x ∈ e) :
+  TopEnd.Match (General.inside G (X.erase x)) (Finset.erase M e) ∧
+    (Finset.erase M e).card + 1 = TopEnd.nu (General.inside G X)
+General.essential {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (p : x ∈ X) (b : x ∉ General.Dset G X) :
+  TopEnd.nu (General.inside G (X.erase x)) + 1 = TopEnd.nu (General.inside G X)
+General.exposeBack {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y z : V} (i : x ∈ X) (k : x ∉ General.Dset G X)
+  (yv : y ∈ X) (ne : y ≠ x) (l : TopEnd.adj G x z) (v : z ∈ X) (a : z ≠ y)
+  (m : TopEnd.MaxM (General.inside G (X.erase x)) M) (u : y ∉ TopEnd.verts M) (w : z ∉ TopEnd.verts M) :
+  y ∈ General.Dset G X
+General.deleteBoundary {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (b : x ∈ General.Bset G X) :
+  General.Dset G (X.erase x) = General.Dset G X
+General.stripRows {V : Type} (G : TopEnd.Edges V) (X : Finset V) :
+  General.Dset G (X \ General.Bset G X) = General.Dset G X ∧
+    TopEnd.nu (General.inside G (X \ General.Bset G X)) + (General.Bset G X).card = TopEnd.nu (General.inside G X)
+General.Closed {V : Type} (G : TopEnd.Edges V) (X U : Finset V) : Prop
+General.Connected {V : Type} (G : TopEnd.Edges V) (U : Finset V) : Prop
+General.Block {V : Type} (G : TopEnd.Edges V) (X U : Finset V) : Prop
+General.blocks {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset (Finset V)
+General.memBlocks {V : Type} {G : TopEnd.Edges V} {X U : Finset V} : U ∈ General.blocks G X ↔ General.Block G X U
+General.blockExists {V : Type} {X : Finset V} {x : V} (G : TopEnd.Edges V) (p : x ∈ X) : ∃ U ∈ General.blocks G X, x ∈ U
+General.blockEqual {V : Type} {G : TopEnd.Edges V} {X S T : Finset V} {x : V} (a : General.Block G X S)
+  (b : General.Block G X T) (xS : x ∈ S) (xT : x ∈ T) : S = T
+General.blockUnion {V : Type} (G : TopEnd.Edges V) (X : Finset V) : TopEnd.verts (General.blocks G X) = X
+General.restrictClosed {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} (m : TopEnd.Match (General.inside G X) M)
+  (c : General.Closed G X U) : ∃ F, TopEnd.Match G F ∧ TopEnd.verts F = TopEnd.verts M ∩ U
+General.blockSingle {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x : V} (c : General.Connected G U)
+  (d : U ⊆ General.Dset G X) (m : TopEnd.MaxM (General.inside G X) M) (p : x ∈ U) (q : x ∉ TopEnd.verts M) :
+  U.erase x ⊆ TopEnd.verts M
+General.closedD {V : Type} (G : TopEnd.Edges V) (X : Finset V) :
+  General.Closed G (X \ General.Bset G X) (General.Dset G X)
+General.closedTrans {V : Type} {G : TopEnd.Edges V} {X U S : Finset V} (a : General.Closed G X S)
+  (b : General.Closed G S U) : General.Closed G X U
+General.closedRest {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (a : General.Closed G X S) :
+  General.Closed G X (X \ S)
+General.gallaiFC {V : Type} {G : TopEnd.Edges V} {X U : Finset V} (b : General.Block G (General.Dset G X) U) :
+  General.FC G U
+General.gallaiC {V : Type} (G : TopEnd.Edges V) (X : Finset V) : General.HasPM G (General.Cset G X)
+General.oddBlocks {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset (Finset V)
+General.fcParity {V : Type} {G : TopEnd.Edges V} {U : Finset V} (a : General.FC G U) : U.card % 2 = 1
+General.meetsOdd {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} (m : TopEnd.Match (General.inside G X) M)
+  (c : General.Closed G X U) (odd : U.card % 2 = 1) : (U \ TopEnd.verts M).Nonempty
+General.oddHole {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (m : TopEnd.Match (General.inside G X) M) :
+  (General.oddBlocks G X).card ≤ (X \ TopEnd.verts M).card
+General.deletedLower {V : Type} (G : TopEnd.Edges V) (X S : Finset V) :
+  TopEnd.nu (General.inside G X) ≤ TopEnd.nu (General.inside G (X \ S)) + S.card
+General.tutteUpper {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (p : S ⊆ X) :
+  (General.oddBlocks G (X \ S)).card ≤ X.card - 2 * TopEnd.nu (General.inside G X) + S.card
+General.blocksAtB {V : Type} (G : TopEnd.Edges V) (X : Finset V) :
+  General.blocks G (General.Dset G X) ⊆ General.oddBlocks G (X \ General.Bset G X)
+General.Bsub {V : Type} (G : TopEnd.Edges V) (X : Finset V) : General.Bset G X ⊆ X
+General.gallaiCount {V : Type} (G : TopEnd.Edges V) (X : Finset V) :
+  (General.blocks G (General.Dset G X)).card = X.card - 2 * TopEnd.nu (General.inside G X) + (General.Bset G X).card
+General.tutteBerge {V : Type} (G : TopEnd.Edges V) (X : Finset V) :
+  (X.powerset.sup fun S => (General.oddBlocks G (X \ S)).card - S.card) = X.card - 2 * TopEnd.nu (General.inside G X)
+General.touches {V : Type} (G L : TopEnd.Edges V) (S : Finset V) : Finset (Finset V)
+General.exposedErase {V : Type} {G : TopEnd.Edges V} {X : Finset V} {z : V} (l : z ∈ General.Dset G X) :
+  TopEnd.nu (General.inside G (X.erase z)) = TopEnd.nu (General.inside G X)
+General.strictSurplus {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (p : S ⊆ General.Bset G X) (nz : S.Nonempty) :
+  S.card < (General.touches G (General.blocks G (General.Dset G X)) S).card
+General.Assignment {V : Type} (G : TopEnd.Edges V) (X : Finset V) (L : TopEnd.Edges V) (f : V → Finset V) : Prop
+General.rowHall {V : Type} {G : TopEnd.Edges V} {X : Finset V} (L : TopEnd.Edges V)
+  (w : ∀ S ⊆ X, S.card ≤ (General.touches G L S).card) : ∃ f, General.Assignment G X L f
+General.rowAvoid {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (sub : S ⊆ General.Bset G X) (U : Finset V) :
+  ∃ f, General.Assignment G S ((General.blocks G (General.Dset G X)).erase U) f
+General.rowForce {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x : V} (_p : x ∈ General.Bset G X)
+  (k : U ∈ General.blocks G (General.Dset G X)) (edge : ∃ y ∈ U, TopEnd.adj G x y) :
+  ∃ f, General.Assignment G (General.Bset G X) (General.blocks G (General.Dset G X)) f ∧ f x = U
+General.FreeAt {V : Type} (G : TopEnd.Edges V) (x : V) (A : TopEnd.Edges V) : Prop
+General.freeMono {V : Type} {G A B : TopEnd.Edges V} {x : V} (q : General.FreeAt G x A) (p : B ⊆ A) :
+  General.FreeAt G x B
+General.freeEx {V : Type} {G A : TopEnd.Edges V} {x : V} (q : General.FreeAt G x A) : General.Ex G x
+General.matePair {V : Type} {G M : TopEnd.Edges V} {x : V} (m : TopEnd.Match G M) (i : x ∈ TopEnd.verts M) :
+  ∃ y, TopEnd.adj G x y ∧ {x, y} ∈ M
+General.walkStep {V : Type} {G A : TopEnd.Edges V} {x y : V} (a : TopEnd.adj G x y) (q : General.FreeAt G x A)
+  (r : y ∉ TopEnd.verts A) : ∃ t, TopEnd.adj G y t ∧ General.FreeAt G t (insert {x, y} A)
+General.walkBack {V : Type} {G A : TopEnd.Edges V} {x y z : V} (a : TopEnd.adj G x y) (b : y ≠ z)
+  (q : General.FreeAt G x (insert {y, z} A)) : General.FreeAt G z A ∨ {y, z} ∈ A
+General.walkSwap {V : Type} {G A : TopEnd.Edges V} {x y z : V} (a : TopEnd.adj G x y) (b : y ≠ z)
+  (q : General.FreeAt G x A) (i : {y, z} ∈ A) : General.FreeAt G z (Finset.erase A {y, z})
+General.reachBoundary {V : Type} {G M : TopEnd.Edges V} {x : V} (m : TopEnd.Match G M) (ex : General.Ex G x)
+  (xv : x ∈ TopEnd.verts M) : ∃ u v, u ∉ TopEnd.verts M ∧ General.Ex G u ∧ v ∈ TopEnd.verts M ∧ TopEnd.adj G u v
+General.Ready {V : Type} (G R : TopEnd.Edges V) : Prop
+General.Distant {V : Type} (G M : TopEnd.Edges V) (T : Finset V) (h : ℕ) : Prop
+General.pairCharge {V : Type} {x y : V} (T : Finset V) (M : TopEnd.Edges V) (i : {x, y} ∈ M) {a b : ℕ}
+  (p : x ∈ T → 0 < a) (q : y ∈ T → 0 < b) :
+  (T ∩ TopEnd.verts M).card ≤ (T ∩ TopEnd.verts (Finset.erase M {x, y})).card + a + b
+General.earGrowth {V : Type} {G M : TopEnd.Edges V} {T : Finset V} {x y : V} {h : ℕ} {P R : TopEnd.Edges V}
+  (m : TopEnd.Match G M) (far : General.Distant G M T h) (cover : P ∪ R ⊆ M) (dis : Disjoint P R)
+  (r : General.Ready G (P ∪ R)) (a : TopEnd.adj G x y) (u : General.FreeAt G x R) (v : General.FreeAt G y P) :
+  ∃ C ⊆ R,
+    General.FreeAt G y (P ∪ C) ∧
+      (∀ t ∈ TopEnd.verts R, t ∉ TopEnd.verts C → General.FreeAt G t C) ∧
+        (T ∩ TopEnd.verts R).card + (h + 1 - Finset.card R) + (h + 1 - (Finset.card P + Finset.card R)) ≤
+          (T ∩ TopEnd.verts C).card + (h + 1 - Finset.card C) + (h + 1 - (Finset.card P + Finset.card C))
+General.farSlots {V : Type} {G M A : TopEnd.Edges V} {T : Finset V} {h : ℕ} (m : TopEnd.Match G M)
+  (far : General.Distant G M T h) (s : A ⊆ M) (r : General.Ready G A) :
+  (T ∩ TopEnd.verts A).card ≤ 2 * min (Finset.card A) (h + 1)
+General.exposureBound {V : Type} {G M : TopEnd.Edges V} {T : Finset V} {h : ℕ} (m : TopEnd.MaxM G M)
+  (far : General.Distant G M T h) (one : (T \ TopEnd.verts M).card ≤ 1) : T.card ≤ 2 * (h + 1)
+General.nearMax {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {z : V} (mz : General.PM G (X.erase z) M) (i : z ∈ X) :
+  TopEnd.MaxM (General.inside G X) M
+General.exposureLemma {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {z : V} (mz : General.PM G (X.erase z) M)
+  (i : z ∈ X) (h : ℕ) :
+  {x ∈ X |
+        General.HasPM G (X.erase x) ∧
+          ∀ (F : TopEnd.Edges V), General.PM G (X.erase x) F → Finset.card (F ∩ M) ≤ h}.card ≤
+    2 * (h + 1)
+General.nbrs {V : Type} (G : TopEnd.Edges V) (X S : Finset V) : Finset V
+General.inNbrs {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {y : V} :
+  y ∈ General.nbrs G X S ↔ y ∈ X ∧ ∃ x ∈ S, TopEnd.adj G x y
+General.nbrsMono {V : Type} {S T : Finset V} (G : TopEnd.Edges V) (X : Finset V) (s : S ⊆ T) :
+  General.nbrs G X S ⊆ General.nbrs G X T
+General.matesCount {V : Type} {G M : TopEnd.Edges V} {S : Finset V} (m : TopEnd.Match G M) (s : S ⊆ TopEnd.verts M) :
+  S.card ≤ (General.nbrs G (TopEnd.verts M) S).card
+General.fcSurplus {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (fc : General.FC G X) (p : S ⊆ X) (ne : S.Nonempty)
+  (ind : ∀ x ∈ S, ∀ y ∈ S, ¬TopEnd.adj G x y) (big : 1 < X.card) : S.card < (General.nbrs G X S).card
+General.Low {V : Type} (G M : TopEnd.Edges V) (X : Finset V) : Prop
+General.singleHole {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {z : V} (l : General.Low G M X) (zv : z ∈ X)
+  (m : General.PM G (X.erase z) M) : X.card ≤ 3
+General.fcDeleteTwo {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (fc : General.FC G X) (p : x ∈ X)
+  (q : y ∈ X) (d : x ≠ y) : (X \ {x, y}).card = 2 * TopEnd.nu (General.inside G (X \ {x, y})) + 1
+General.restorePair {V : Type} {G F : TopEnd.Edges V} {X : Finset V} {x y : V} (a : TopEnd.adj G x y) (p : x ∈ X)
+  (q : y ∈ X) (k : (X \ {x, y}).card = 2 * TopEnd.nu (General.inside G (X \ {x, y})) + 1)
+  (m : TopEnd.MaxM (General.inside G (X \ {x, y})) F) : ∃ z ∈ X, General.PM G (X.erase z) (insert {x, y} F)
+General.residualD {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (fc : General.FC G X)
+  (w : TopEnd.Match G M) (s : TopEnd.verts M ⊆ X) (l : General.Low G M X) (a : TopEnd.adj G x y) (i : {x, y} ∈ M) :
+  General.Dset G (X \ {x, y}) ⊆ X \ TopEnd.verts M
+General.countBlocks {V : Type} (G : TopEnd.Edges V) (X : Finset V) : (General.blocks G X).card ≤ X.card
+General.residualTight {V : Type} {G M : TopEnd.Edges V} {X e : Finset V} (fc : General.FC G X) (w : TopEnd.Match G M)
+  (s : TopEnd.verts M ⊆ X) (l : General.Low G M X)
+  (ind : ∀ t ∈ X \ TopEnd.verts M, ∀ v ∈ X \ TopEnd.verts M, ¬TopEnd.adj G t v)
+  (sur : ∀ U ⊆ X \ TopEnd.verts M, U.Nonempty → U.card < (General.nbrs G X U).card) (i : e ∈ M) :
+  ∃ S ⊆ X \ TopEnd.verts M, e ⊆ General.nbrs G X S ∧ (General.nbrs G X S).card ≤ S.card + 1
+General.tightCover {V : Type} {G M : TopEnd.Edges V} {X T : Finset V}
+  (sur : ∀ U ⊆ T, U.Nonempty → U.card < (General.nbrs G X U).card)
+  (can : ∀ e ∈ M, ∃ S ⊆ T, e ⊆ General.nbrs G X S ∧ (General.nbrs G X S).card ≤ S.card + 1) :
+  ∃ S ⊆ T, TopEnd.verts M ⊆ General.nbrs G X S ∧ (General.nbrs G X S).card ≤ 2 * S.card
+General.threeIndependent {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (m : TopEnd.Match G M)
+  (s : TopEnd.verts M ⊆ X) (l : General.Low G M X) (holes : (X \ TopEnd.verts M).card = 3) (big : 2 ≤ Finset.card M)
+  (x : V) : x ∈ X \ TopEnd.verts M → ∀ y ∈ X \ TopEnd.verts M, ¬TopEnd.adj G x y
+General.threeHoles {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (fc : General.FC G X) (m : TopEnd.Match G M)
+  (s : TopEnd.verts M ⊆ X) (l : General.Low G M X) (holes : (X \ TopEnd.verts M).card = 3) :
+  Finset.card M ≤ 3 ∧ X.card ≤ 9
+General.deficientRegionSize {V : Type} {A : TopEnd.Edges V} {b d k : ℕ} (dmax : d ≤ 96) (rows : b ≤ d + 5)
+  (cnt : k = b + d) (small : ∀ Q ∈ A, Q.card ≤ 23) (cols : Finset.card A = k) : b + (TopEnd.verts A).card ≤ 4632
+General.weakHall {V : Type} {G M A : TopEnd.Edges V} {X S T : Finset V} {k : ℕ} [DecidableEq V] (m : TopEnd.Match G M)
+  (s : S ⊆ X) (p : (X \ TopEnd.verts M).card ≤ k) (nb : ∀ x ∈ S, ∀ (y : V), TopEnd.adj G x y → y ∈ T) (a : A ⊆ M)
+  (r : Disjoint S (TopEnd.verts A)) : S.card ≤ (T \ TopEnd.verts A).card + k
+General.checkM (G M : TopEnd.Edges ℕ) : Bool
+General.readM {G M : TopEnd.Edges ℕ} (c : General.checkM G M = true) : TopEnd.Match G M
+General.checkHall (G : TopEnd.Edges ℕ) (S T : Finset ℕ) : Bool
+General.readHall {G : TopEnd.Edges ℕ} {S T : Finset ℕ} (c : General.checkHall G S T = true) (x : ℕ) :
+  x ∈ S → ∀ (y : ℕ), TopEnd.adj G x y → y ∈ T
+General.checkPairs (M : TopEnd.Edges ℕ) (C : Finset (Finset ℕ × Finset ℕ)) (d : ℕ) : Bool
+General.readPairs {k : ℕ} {G M F : TopEnd.Edges ℕ} {X : Finset ℕ} {C : Finset (Finset ℕ × Finset ℕ)}
+  (p : ∀ c ∈ C, c.1 ⊆ X ∧ General.checkHall G c.1 c.2 = true) (c : General.checkPairs M C k = true)
+  (m : TopEnd.Match G F) (b : (X \ TopEnd.verts F).card ≤ k) : Finset.card (F ∩ M) ≤ 1
+General.nine : TopEnd.Edges ℕ
+General.nineW : TopEnd.Edges ℕ
+General.nineTests : Finset (Finset ℕ × Finset ℕ)
+General.nodes (W : TopEnd.Edges ℕ) : Finset ℕ
+General.nodesEq (W : TopEnd.Edges ℕ) : TopEnd.verts W = General.nodes W
+General.pmMiss {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {z : V} (m : General.PM G (X.erase z) M) (x : V) :
+  x ∈ X → x ∉ TopEnd.verts M → x = z
+General.overlapLE {V : Type} (F M : TopEnd.Edges V) : Prop
+General.overlapIntro {V : Type} {F M : TopEnd.Edges V} (k : ∀ e ∈ F, ∀ f ∈ F, e ∈ M → f ∈ M → e = f) :
+  General.overlapLE F M
+General.lowBridge {V : Type} {F M : TopEnd.Edges V} [DecidableEq V] (h : Finset.card (F ∩ M) ≤ 1) :
+  General.overlapLE F M
+General.lowTest {X : Finset ℕ} {G M : TopEnd.Edges ℕ}
+  (t : ∀ (F : TopEnd.Edges ℕ), TopEnd.Match G F → (X \ TopEnd.verts F).card ≤ 1 → Finset.card (F ∩ M) ≤ 1) :
+  General.Low G M X
+General.nineScore : General.Low General.nine General.nineW (Finset.range 9)
+General.nineSize :
+  TopEnd.Match General.nine General.nineW ∧
+    Finset.card General.nineW = 3 ∧ (Finset.range 9 \ TopEnd.verts General.nineW).card = 3
+General.ninePM : ℕ → TopEnd.Edges ℕ
+General.readFC {X : Finset ℕ} {G : TopEnd.Edges ℕ} (q : ℕ → TopEnd.Edges ℕ) (ne : X.Nonempty)
+  (c : ∀ x ∈ X, General.checkM G (q x) = true ∧ General.nodes (q x) = X.erase x) : General.FC G X
+General.nineFC : General.FC General.nine (Finset.range 9)
+General.ports : TopEnd.Edges ℕ
+General.portW : TopEnd.Edges ℕ
+General.portTests : Finset (Finset ℕ × Finset ℕ)
+General.portPairs {F : TopEnd.Edges ℕ} (m : TopEnd.Match General.ports F) (v : TopEnd.verts F = Finset.range 12) :
+  Finset.card (F ∩ General.portW) ≤ 1
+General.maxOn {V : Type} {G F : TopEnd.Edges V} {X : Finset V} (sub : TopEnd.verts G ⊆ X) (p : General.PM G X F) :
+  TopEnd.nu G = Finset.card F ∧ ∀ (M : TopEnd.Edges V), TopEnd.MaxM G M ↔ General.PM G X M
+General.portsPM : TopEnd.Edges ℕ
+General.portMax :
+  TopEnd.nu General.ports = 6 ∧
+    ∀ (M : TopEnd.Edges ℕ), TopEnd.MaxM General.ports M ↔ General.PM General.ports (Finset.range 12) M
+General.portGood : General.good General.ports General.portW
+General.portContacts (i : ℕ) : i ∈ Finset.range 5 → {i, 10} ∈ General.ports ∧ {i, 11} ∈ General.ports
+General.portForbidden (i : ℕ) : i ∈ Finset.range 5 → ∀ j ∈ {10, 11}, ¬TopEnd.Allowed General.ports {i, j}
+General.Hgraph {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset (Finset V)
+General.Elementary {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+General.incompatible {V : Type} (G : TopEnd.Edges V) (X : Finset V) (x y : V) : Prop
+General.rows {V : Type} (G : TopEnd.Edges V) (X : Finset V) (x : V) : Finset V
+General.Barrier {V : Type} (G : TopEnd.Edges V) (X A : Finset V) : Prop
+General.insideDel {V : Type} (x : V) (X : Finset V) : X \ {x} = X.erase x
+General.maxPM {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (m : TopEnd.MaxM (General.inside G X) M)
+  (p : General.HasPM G X) : General.PM G X M
+General.pmEssential {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (p : General.HasPM G X) (v : x ∈ X) :
+  x ∉ General.Dset G X
+General.dropMate {V : Type} {G M : TopEnd.Edges V} {X e : Finset V} {x y : V} (m : TopEnd.MaxM (General.inside G X) M)
+  (i : e ∈ M) (p : x ∈ e) (q : y ∈ e) (d : y ≠ x) (s : x ∉ General.Dset G X) :
+  TopEnd.MaxM (General.inside G (X.erase x)) (Finset.erase M e) ∧ y ∈ General.Dset G (X.erase x)
+General.bMate {V : Type} {G M : TopEnd.Edges V} {X e : Finset V} {x y : V} (m : TopEnd.MaxM (General.inside G X) M)
+  (i : e ∈ M) (p : x ∈ e) (q : y ∈ e) (d : y ≠ x) (b : x ∈ General.Bset G X) : y ∈ General.Dset G X
+General.rowBarrier {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (p : General.HasPM G X) (v : x ∈ X) :
+  General.Barrier G X (General.rows G X x)
+General.barrierPair {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x y : V} (p : General.HasPM G X)
+  (b : General.Barrier G X U) (i : x ∈ U) (j : y ∈ U) : General.incompatible G X x y
+General.dIff {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (p : General.HasPM G X) (v : x ∈ X)
+  (w : y ∈ X.erase x) : y ∈ General.Dset G (X.erase x) ↔ General.HasPM G (X \ {x, y})
+General.allowedRow {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y z : V} (p : General.HasPM G X) (v : x ∈ X)
+  (b : y ∈ General.rows G X x) (a : TopEnd.adj (General.Hgraph G X) y z) : z ∈ General.Dset G (X.erase x)
+General.allowedClosed {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (p : General.HasPM G X) (v : x ∈ X) :
+  General.Closed (General.Hgraph G X) X (General.rows G X x ∪ General.Dset G (X.erase x))
+General.onComponent {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x y : V} (p : General.HasPM G X)
+  (c : General.Connected (General.Hgraph G X) U) (sub : U ⊆ X) (i : x ∈ U) (j : y ∈ U) :
+  General.incompatible G X x y ↔ y ∈ General.rows G X x
+General.incompatibleTrans {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x y z : V} (p : General.HasPM G X)
+  (c : General.Connected (General.Hgraph G X) U) (sub : U ⊆ X) (i : x ∈ U) (j : y ∈ U) (k : z ∈ U)
+  (a : General.incompatible G X x y) (b : General.incompatible G X y z) : General.incompatible G X x z
+General.barrierSaturate {V : Type} {G A : TopEnd.Edges V} {X U : Finset V} (p : General.HasPM G X)
+  (b : General.Barrier G X U) (a : ∀ e ∈ A, e ⊆ U ∧ e.card = 2) (F : TopEnd.Edges V) :
+  General.PM (G ∪ A) X F ↔ General.PM G X F
+General.elementaryColumns {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (p : General.Elementary G X)
+  (v : x ∈ X) :
+  X \ General.rows G X x = General.Dset G (X.erase x) ∧
+    (General.blocks G (X \ General.rows G X x)).card = (General.rows G X x).card ∧
+      ∀ S ∈ General.blocks G (X \ General.rows G X x), General.FC G S
+General.scalarFM {J : Type} (L : Finset J) (a b : J → ℚ) (h0 : ∀ i ∈ L, a i = 0 → 0 ≤ b i)
+  (hp : ∀ i ∈ L, ∀ j ∈ L, 0 < a i → a j < 0 → 0 ≤ a i * b j - a j * b i) : ∃ t, ∀ i ∈ L, 0 ≤ b i + t * a i
+General.lin {I : Type} [Fintype I] (u b : I → ℚ) : ℚ
+General.eliminate {I : Type} [Fintype I] (a : I → ℚ) (p : (I → ℚ) × (I → ℚ)) (i : I) : ℚ
+General.linEliminate {I : Type} [Fintype I] (a b u v : I → ℚ) :
+  General.lin (General.eliminate a (u, v)) b = General.lin u a * General.lin v b - General.lin v a * General.lin u b
+General.linStep {I : Type} [Fintype I] (u b a : I → ℚ) (t : ℚ) :
+  (General.lin u fun i => b i + t * a i) = General.lin u b + t * General.lin u a
+General.linSum {I J : Type} [Fintype I] (u b : I → ℚ) (s : Finset J) (a : J → I → ℚ) (x : J → ℚ) :
+  (General.lin u fun i => b i + ∑ j ∈ s, x j * a j i) = General.lin u b + ∑ j ∈ s, x j * General.lin u (a j)
+General.fmProjection {I J : Type} [Fintype I] (s : Finset J) (a : J → I → ℚ) :
+  ∃ L,
+    (∀ u ∈ L, (∀ (i : I), 0 ≤ u i) ∧ ∀ j ∈ s, General.lin u (a j) = 0) ∧
+      ∀ (b : I → ℚ), (∀ u ∈ L, 0 ≤ General.lin u b) → ∃ x, ∀ (i : I), 0 ≤ b i + ∑ j ∈ s, x j * a j i
+General.rationalFarkas {I J : Type} [Fintype I] (s : Finset J) (a : J → I → ℚ) (b : I → ℚ) :
+  (∃ x, ∀ (i : I), 0 ≤ b i + ∑ j ∈ s, x j * a j i) ↔
+    ∀ (u : I → ℚ), (∀ (i : I), 0 ≤ u i) → (∀ j ∈ s, General.lin u (a j) = 0) → 0 ≤ General.lin u b
+General.feasible {I J : Type} (s : Finset J) (a : J → I → ℚ) (b : I → ℚ) (x : J → ℚ) : Prop
+General.valLP {J : Type} (s : Finset J) (c x : J → ℚ) : ℚ
+General.weakDuality {I J : Type} [Fintype I] {s : Finset J} {a : J → I → ℚ} {b u : I → ℚ} {c x : J → ℚ}
+  (f : General.feasible s a b x) (n : ∀ (i : I), 0 ≤ u i) (e : ∀ j ∈ s, General.lin u (a j) + c j = 0) :
+  General.valLP s c x ≤ General.lin u b
+General.extendRow {I : Type} (t : ℚ) (b : I → ℚ) : Option I → ℚ
+General.tailRow {I : Type} (u : Option I → ℚ) : I → ℚ
+General.linExtend {I : Type} [Fintype I] (u : Option I → ℚ) (b : I → ℚ) (t : ℚ) :
+  General.lin u (General.extendRow t b) = u none * t + General.lin (General.tailRow u) b
+General.linDiv {I : Type} [Fintype I] (u b : I → ℚ) (t : ℚ) : General.lin (fun i => u i / t) b = General.lin u b / t
+General.rationalDuality {I J : Type} [Fintype I] (s : Finset J) (a : J → I → ℚ) (b : I → ℚ) (c : J → ℚ)
+  (nonempty : ∃ x, General.feasible s a b x)
+  (bounded : ∃ B, ∀ (x : J → ℚ), General.feasible s a b x → General.valLP s c x ≤ B) :
+  ∃ x u,
+    General.feasible s a b x ∧
+      (∀ (i : I), 0 ≤ u i) ∧ (∀ j ∈ s, General.lin u (a j) + c j = 0) ∧ General.valLP s c x = General.lin u b
+General.crosses {V : Type} (S e : Finset V) : Prop
+General.boundary {V : Type} (M : TopEnd.Edges V) (S : Finset V) : Finset (Finset V)
+General.pairCross {V : Type} {S : Finset V} {x y : V} (d : x ≠ y) :
+  General.crosses S {x, y} ↔ x ∈ S ∧ y ∉ S ∨ y ∈ S ∧ x ∉ S
+General.verticesSum {V : Type} {G M : TopEnd.Edges V} {R : Type} [AddCommMonoid R] (m : TopEnd.Match G M) (y : V → R) :
+  ∑ e ∈ M, ∑ i ∈ e, y i = ∑ i ∈ TopEnd.verts M, y i
+General.shoreCount {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (S : Finset V) :
+  (TopEnd.verts M ∩ S).card = 2 * (General.inside M S).card + (General.boundary M S).card
+General.oddBoundary {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} (m : General.PM G X M) (p : S ⊆ X)
+  (o : S.card % 2 = 1) : (General.boundary M S).card % 2 = 1
+General.Tight {V : Type} (G : TopEnd.Edges V) (X S : Finset V) : Prop
+General.Split {V : Type} (G W : TopEnd.Edges V) (X S : Finset V) : Prop
+General.loadCut {V : Type} (L : TopEnd.Edges V) (z : Finset V → ℚ) (e : Finset V) : ℚ
+General.slack {V : Type} (L : TopEnd.Edges V) (w : Finset V → ℚ) (y : V → ℚ) (z : Finset V → ℚ) (e : Finset V) : ℚ
+General.tau {V : Type} (X : Finset V) (L : TopEnd.Edges V) (y : V → ℚ) (z : Finset V → ℚ) : ℚ
+General.Dual {V : Type} (G : TopEnd.Edges V) (X : Finset V) (L : TopEnd.Edges V) (w : Finset V → ℚ) (y : V → ℚ)
+  (z : Finset V → ℚ) : Prop
+General.totalLoad {V : Type} (M L : TopEnd.Edges V) (zt : Finset V → ℚ) :
+  ∑ e ∈ M, General.loadCut L zt e = ∑ S ∈ L, zt S * ↑(General.boundary M S).card
+General.slackIdentity {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (L : TopEnd.Edges V)
+  (w zt : Finset V → ℚ) (pot : V → ℚ) :
+  General.tau (TopEnd.verts M) L pot zt - ∑ e ∈ M, w e =
+    ∑ e ∈ M, General.slack L w pot zt e + ∑ S ∈ L, zt S * (↑(General.boundary M S).card - 1)
+General.cutCharge {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) (p : General.PM G X M) (i : S ∈ L) :
+  zt S * (↑(General.boundary M S).card - 1) ≤ General.tau X L pot zt - ∑ e ∈ M, w e
+General.heavyTight {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) (i : S ∈ L) (val : General.tau X L pot zt ≤ 1) (big : 1 / 2 < zt S) :
+  General.Tight G X S
+General.optimumCross {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) (i : S ∈ L) (p : General.PM G X M)
+  (val : General.tau X L pot zt = ∑ e ∈ M, w e) (pos : 0 < zt S) : (General.boundary M S).card = 1
+General.loadTriangle {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) {b : V} (p : b ≠ x) (q : b ≠ y) (r : x ≠ y) :
+  General.loadCut L zt {x, y} ≤ General.loadCut L zt {b, x} + General.loadCut L zt {b, y}
+General.deleteMetric {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y)
+  (has : General.HasPM G (X \ {x, y})) : pot x + pot y ≤ General.tau X L pot zt + General.loadCut L zt {x, y}
+General.dualEdge {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) (a : TopEnd.adj G x y) :
+  w {x, y} + General.loadCut L zt {x, y} ≤ pot x + pot y
+General.twoNeighbors {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} {b : V} (d : General.Dual G X L w pot zt) (i : x ∈ X) (j : y ∈ X) (a : TopEnd.adj G b x)
+  (c : TopEnd.adj G b y) (r : x ≠ y) (has : General.HasPM G (X \ {x, y})) :
+  w {b, x} + w {b, y} - General.tau X L pot zt ≤ 2 * pot b
+General.Laminar {V : Type} (L : TopEnd.Edges V) : Prop
+General.Reduced {V : Type} (X : Finset V) (L : TopEnd.Edges V) (x : V) : Prop
+General.zeroCuts {V : Type} (L W : TopEnd.Edges V) : Finset (Finset V)
+General.Bicritical {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+General.splitSeparates {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} (m : General.PM G (X \ {x, y}) M)
+  (_i : x ∈ X) (_j : y ∈ X) (r : x ≠ y) (s : S ⊆ X) (odd : S.card % 2 = 1) (cl : General.boundary M S = ∅) :
+  General.crosses S {x, y}
+General.zeroChain {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V}
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y) (l : General.Reduced X L x)
+  (odd : ∀ S ∈ L, S ⊆ X ∧ S.card % 2 = 1) (S : Finset V) (p : S ∈ General.zeroCuts L M) : y ∈ S
+General.chainLength {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V}
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y) (l : General.Reduced X L x)
+  (odd : ∀ S ∈ L, S ⊆ X ∧ S.card % 2 = 1) : (General.zeroCuts L M).card ≤ Finset.card M - 1
+General.noSplitLoad {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) (val : General.tau X L pot zt ≤ 1) (l : General.Reduced X L x)
+  (ns : ∀ (S : Finset V), ¬General.Split G M X S) :
+  ∑ S ∈ L, zt S * (1 - ↑(General.boundary M S).card) ≤ ↑(General.zeroCuts L M).card * (1 / 2)
+General.selectedCost {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V}
+  {w zt : Finset V → ℚ} {pot : V → ℚ} (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y)
+  (d : General.Dual G X L w pot zt) (paid : ∀ e ∈ M, w e = 1) :
+  ↑(Finset.card M) ≤ General.tau X L pot zt - pot x - pot y + ∑ S ∈ L, zt S * (1 - ↑(General.boundary M S).card)
+General.ordinarySlice {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V}
+  {w zt : Finset V → ℚ} {pot : V → ℚ} (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y)
+  (d : General.Dual G X L w pot zt) (paid : ∀ e ∈ M, w e = 1) (val : General.tau X L pot zt ≤ 1) (u : -1 ≤ 2 * pot x)
+  (v : -1 ≤ 2 * pot y) (l : General.Reduced X L x) (ns : ∀ (S : Finset V), ¬General.Split G M X S) :
+  Finset.card M + 1 ≤ 4 ∧ X.card ≤ 8
+General.bicriticalPotential {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {L : TopEnd.Edges V}
+  {w zt : Finset V → ℚ} {pot : V → ℚ} (big : 4 ≤ X.card) (p : General.HasPM G X) (bc : General.Bicritical G X)
+  (d : General.Dual G X L w pot zt) (val : General.tau X L pot zt ≤ 1) (i : x ∈ X) : -1 ≤ 2 * pot x
+General.bicriticalSlice {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V}
+  {w zt : Finset V → ℚ} {pot : V → ℚ} (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y)
+  (p : General.HasPM G X) (bc : General.Bicritical G X) (d : General.Dual G X L w pot zt) (paid : ∀ e ∈ M, w e = 1)
+  (val : General.tau X L pot zt ≤ 1) (l : General.Reduced X L x) (ns : ∀ (S : Finset V), ¬General.Split G M X S) :
+  X.card ≤ 8
+General.markerThreeCharge {t : ℕ} {z : ℚ} (pos : 0 ≤ z) (odd : t % 2 = 1) (ex : 0 < z → t ≠ 1) : z * (1 - ↑t + 2) ≤ 0
+General.markerTwoCharge {t : ℕ} {z c : ℚ} (pos : 0 ≤ z) (nz : t ≠ 0) (ex : 0 < z → t = 1 → c = 0) (half : 2 * c ≤ ↑t) :
+  z * (1 - ↑t + c) ≤ 0
+General.markerBounds (m : ℕ) (cases : ↑m - 1 ≤ 3 ∨ ↑m - 1 ≤ 5 / 2 + (↑m - 3) / 2 ∨ ↑m - 1 ≤ 3 + (↑m - 4) / 2) : m ≤ 4
+General.Co {V : Type} (G : TopEnd.Edges V) (X e f : Finset V) : Prop
+General.ScoreOne {V : Type} (G : TopEnd.Edges V) (X : Finset V) (W : TopEnd.Edges V) : Prop
+General.tightIff {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (s : S ⊆ X) (o : S.card % 2 = 1) :
+  General.Tight G X S ↔ General.ScoreOne G X (General.boundary G S)
+General.complementVerts {V : Type} {G M A : TopEnd.Edges V} (m : TopEnd.Match G M) (sub : A ⊆ M) :
+  TopEnd.verts (M \ A) = TopEnd.verts M \ TopEnd.verts A
+General.extendPM {V : Type} {G : TopEnd.Edges V} {X : Finset V} (A : TopEnd.Edges V) :
+  (∃ M, General.PM G X M ∧ A ⊆ M) ↔ TopEnd.Match G A ∧ TopEnd.verts A ⊆ X ∧ General.HasPM G (X \ TopEnd.verts A)
+General.coQuery {V : Type} {G : TopEnd.Edges V} {X e f : Finset V} :
+  General.Co G X e f ↔ TopEnd.Match G {e, f} ∧ e ∪ f ⊆ X ∧ General.HasPM G (X \ (e ∪ f))
+General.crossOrInside {V : Type} {S e : Finset V} {x : V} (c : e.card = 2) (u : x ∈ e) (v : x ∈ S) :
+  e ⊆ S ∨ General.crosses S e
+General.crossesOutside {V : Type} {S e : Finset V} (c : e.card = 2) (k : General.crosses S e) : ¬e ⊆ S
+General.interiorVerts {V : Type} {G F : TopEnd.Edges V} {X S e : Finset V} (t : General.Tight G X S)
+  (p : General.PM G X F) (s : S ⊆ X) (a : e ∈ F) (c : General.crosses S e) : TopEnd.verts (General.inside F S) = S \ e
+General.splice {V : Type} {G M F : TopEnd.Edges V} {X S e : Finset V} (t : General.Tight G X S) (s : S ⊆ X)
+  (p : General.PM G X F) (q : General.PM G X M) (a : e ∈ F) (b : e ∈ M) (c : General.crosses S e) :
+  General.PM G X (M \ General.inside M S ∪ General.inside F S)
+General.marks {V : Type} (G : TopEnd.Edges V) (X S : Finset V) (A : TopEnd.Edges V) : Finset (Finset V)
+General.signals {V : Type} (G : TopEnd.Edges V) (X : Finset V) (A : TopEnd.Edges V) (e : Finset V) : Prop
+General.transfer {V : Type} {G A : TopEnd.Edges V} {X S e : Finset V} (t : General.Tight G X S) (s : S ⊆ X)
+  (r : TopEnd.verts A ⊆ S) (ext : ¬e ⊆ S) : General.signals G X A e ↔ General.signals G X (General.marks G X S A) e
+General.coSym {V : Type} {G : TopEnd.Edges V} {X e f : Finset V} (c : General.Co G X e f) : General.Co G X f e
+General.Accept {V : Type} (G : TopEnd.Edges V) (X : Finset V) (state B : TopEnd.Edges V) : Prop
+General.stepIff {V : Type} {G A B : TopEnd.Edges V} {X S : Finset V} (t : General.Tight G X S) (s : S ⊆ X)
+  (r : TopEnd.verts A ⊆ S) (ok : General.ScoreOne G X A) (out : ∀ e ∈ B, ¬e ⊆ S) :
+  General.ScoreOne G X (A ∪ B) ↔ General.Accept G X (General.marks G X S A) B
+General.unionMark {V : Type} {G A B : TopEnd.Edges V} {X S e : Finset V} :
+  e ∈ General.marks G X S (A ∪ B) ↔ e ∈ General.boundary G S ∧ (General.signals G X A e ∨ General.signals G X B e)
+General.propagate {V : Type} {G A : TopEnd.Edges V} {X S T : Finset V} (t : General.Tight G X S) (s : S ⊆ X)
+  (r : TopEnd.verts A ⊆ S) (u : S ⊆ T) (simple : TopEnd.Simple G) (B : TopEnd.Edges V) :
+  General.marks G X T (A ∪ B) = General.marks G X T (General.marks G X S A ∪ B)
+General.finalEmpty {V : Type} (G : TopEnd.Edges V) (X : Finset V) (W : TopEnd.Edges V) : General.marks G X X W = ∅
+General.gain {V : Type} (w : Finset V → ℕ) (A : TopEnd.Edges V) : ℕ
+General.retainBest {V : Type} {G A B : TopEnd.Edges V} {X S T : Finset V} {C : TopEnd.Edges V} {w : Finset V → ℕ}
+  (t : General.Tight G X S) (s : S ⊆ X) (u : S ⊆ T) (simple : TopEnd.Simple G) (ra : TopEnd.verts A ⊆ S)
+  (rc : TopEnd.verts C ⊆ S) (ok : General.ScoreOne G X C) (same : General.marks G X S A = General.marks G X S C)
+  (high : General.gain w A ≤ General.gain w C) (out : ∀ e ∈ B, ¬e ⊆ S) (valid : General.ScoreOne G X (A ∪ B)) :
+  General.ScoreOne G X (C ∪ B) ∧
+    General.marks G X T (A ∪ B) = General.marks G X T (C ∪ B) ∧ General.gain w (A ∪ B) ≤ General.gain w (C ∪ B)
+General.interfaceBound {V : Type} {G : TopEnd.Edges V} {U S T : Finset V} (simple : TopEnd.Simple G) (l : U.card ≤ 4)
+  (r : T.card ≤ 4) (touch : ∀ e ∈ General.boundary G S, ∃ a ∈ U, ∃ b ∈ T, a ∈ e ∧ b ∈ e ∧ a ≠ b) :
+  (General.boundary G S).card ≤ 16
+General.available {V : Type} (G : TopEnd.Edges V) (S : Finset V) : Finset (Finset V)
+General.availableIff {V : Type} {G M : TopEnd.Edges V} {S : Finset V} :
+  TopEnd.Match (General.available G S) M ↔ TopEnd.Match G M ∧ Disjoint (TopEnd.verts M) S
+General.disjointEdges {V : Type} {G M A : TopEnd.Edges V} (m : TopEnd.Match G M)
+  (d : Disjoint (TopEnd.verts M) (TopEnd.verts A)) : Disjoint M A
+General.Extendible {V : Type} (G A : TopEnd.Edges V) : Prop
+General.maxQuery {V : Type} {G A : TopEnd.Edges V} : General.Extendible G A ↔ ∃ M, TopEnd.MaxM G M ∧ A ⊆ M
+General.supported {V : Type} (G : TopEnd.Edges V) : Finset (Finset V)
+General.Trial {V : Type} (G A : TopEnd.Edges V) : Prop
+General.trialFrom {V : Type} {G M : TopEnd.Edges V} (w : General.good G M) :
+  General.Trial G (Finset.filter (TopEnd.Allowed G) M)
+General.trialTo {V : Type} {G A : TopEnd.Edges V} (t : General.Trial G A) : ∃ M, General.good G M
+General.trials {V : Type} (G : TopEnd.Edges V) : (∃ M, General.good G M) ↔ ∃ A, General.Trial G A
+General.capGood {V : Type} {G : TopEnd.Edges V} {X K : Finset V} (s : TopEnd.Simple G) (c : General.Capped G X K 1)
+  (l : 2 ≤ TopEnd.nu G) : (∃ M, General.good G M) ↔ ∃ M, General.good (TopEnd.trim G X K) M
+General.supportedMax {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.MaxM G M) : TopEnd.Match (General.supported G) M
+General.closedEdge {V : Type} {G M : TopEnd.Edges V} {X S e : Finset V} {x : V} (v : TopEnd.verts G ⊆ X)
+  (p : General.Closed G X S) (m : TopEnd.Match G M) (i : e ∈ M) (j : x ∈ e) (l : x ∈ S) : e ⊆ S
+General.canJoin {V : Type} {G M F : TopEnd.Edges V} {X S : Finset V} (v : TopEnd.verts G ⊆ X)
+  (p : General.Closed (General.supported G) X S) (m : TopEnd.MaxM G M) (f : TopEnd.MaxM G F) :
+  TopEnd.Match G (M \ General.inside M S ∪ General.inside F S) ∧
+    Finset.card (M \ General.inside M S ∪ General.inside F S) =
+      Finset.card M - (General.inside M S).card + (General.inside F S).card
+General.productMax {V : Type} {G M F : TopEnd.Edges V} {X S : Finset V} (v : TopEnd.verts G ⊆ X)
+  (p : General.Closed (General.supported G) X S) (m : TopEnd.MaxM G M) (f : TopEnd.MaxM G F) :
+  TopEnd.MaxM G (M \ General.inside M S ∪ General.inside F S)
+General.trialLocal {V : Type} {G A : TopEnd.Edges V} {X S : Finset V} {x : V} (v : TopEnd.verts G ⊆ X)
+  (p : General.Closed (General.supported G) X S) (a : General.Trial G A) (u : x ∈ TopEnd.verts A) (w : x ∈ S) :
+  TopEnd.verts A ⊆ S
+General.deficientClosed {V : Type} {G : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) :
+  General.Closed (General.supported G) X (General.Dset G X ∪ General.Bset G X)
+General.Regions {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+General.localize {V : Type} {G : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) :
+  (∃ M, General.good G M) ↔ General.Regions G X
+General.betaViaRegions {V : Type} {G : TopEnd.Edges V} {X K : Finset V} (s : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (c : General.Capped G X K 1) (l : 2 ≤ TopEnd.nu G) (b : ℕ) :
+  TopEnd.beta G (TopEnd.nu G - 2) ≤ b ↔
+    TopEnd.nu G = 2 ∨
+      TopEnd.nu G ≤ b ∨ TopEnd.nu G - 1 ≤ b ∧ K.card - 2 * TopEnd.nu G ≤ 64 ∧ General.Regions (TopEnd.trim G X K) K
+General.columns {I : Type} [Fintype I] (E : I → I → Prop) (T : Finset I) : Finset I
+General.surplus {I : Type} [Fintype I] (E : I → I → Prop) : Prop
+General.marksRare {I : Type} (E W : I → I → Prop) : Prop
+General.colMem {I : Type} [Fintype I] {E : I → I → Prop} {j : I} {R : Finset I} :
+  j ∈ General.columns E R ↔ ∃ i ∈ R, E i j
+General.twoForced {I : Type} [Fintype I] {E : I → I → Prop} {i j k l : I} (a : E i j) (b : E k l) (d : i ≠ k)
+  (r : j ≠ l) (hall : ∀ (S : Finset I), i ∉ S → k ∉ S → S.card ≤ (General.columns E S \ {j, l}).card) :
+  ∃ f, Function.Injective f ∧ (∀ (x : I), E x (f x)) ∧ f i = j ∧ f k = l
+General.obstruction {I : Type} [Fintype I] {E W : I → I → Prop} {i j k l : I} (diag : ∀ (x : I), E x x)
+  (s : General.surplus E) (sub : ∀ (x y : I), W x y → E x y) (rare : General.marksRare E W) (a : W i j) (b : W k l)
+  (d : i ≠ k) (r : j ≠ l) :
+  ∃ T v, i ∉ T ∧ k ∉ T ∧ j ∈ insert v T ∧ l ∈ insert v T ∧ ∀ x ∈ T, ∀ (y : I), E x y → y ∈ insert v T
+General.Safe {I : Type} (E : I → I → Prop) (o : I) (U : Finset I) : Prop
+General.cone {I : Type} [Fintype I] (E : I → I → Prop) (o j : I) : Finset I
+General.coneMem {I : Type} [Fintype I] {E : I → I → Prop} {o j x : I} :
+  x ∈ General.cone E o j ↔ ∀ (U : Finset I), General.Safe E o U → j ∈ insert o U → x ∈ U
+General.safeCone {I : Type} [Fintype I] (E : I → I → Prop) (o j : I) : General.Safe E o (General.cone E o j)
+General.coneStart {I : Type} [Fintype I] (E : I → I → Prop) (o j : I) : j ∈ insert o (General.cone E o j)
+General.noClosed {I : Type} [Fintype I] {E : I → I → Prop} {i j : I} (s : General.surplus E) {U : Finset I} (a : j ∈ U)
+  (b : i ∉ U) (cl : ∀ x ∈ U, ∀ (y : I), E x y → y ∈ U) : False
+General.noReturn {I : Type} [Fintype I] {E W : I → I → Prop} {o i j : I} (diag : ∀ (x : I), E x x)
+  (s : General.surplus E) (sub : ∀ (x y : I), W x y → E x y) (rare : General.marksRare E W) (root : W o o) (a : W i j) :
+  i ∉ General.cone E o j
+General.markedSeparation {I : Type} [Fintype I] {E W : I → I → Prop} {o i j k l : I} (diag : ∀ (x : I), E x x)
+  (s : General.surplus E) (sub : ∀ (x y : I), W x y → E x y) (rare : General.marksRare E W) (root : W o o) (a : W i j)
+  (b : W k l) : k ∉ General.cone E o j
+General.High {I : Type} [Fintype I] (E W : I → I → Prop) (R C : Finset I) : Prop
+General.assignmentCount {I : Type} [Fintype I] {E W : I → I → Prop} {o : I} (diag : ∀ (x : I), E x x)
+  (s : General.surplus E) (sub : ∀ (x y : I), W x y → E x y) (rare : General.marksRare E W) (root : W o o) :
+  ∃ R C, General.High E W R C
+General.noMarks {I : Type} [Fintype I] (E : I → I → Prop) (o : I) : ∃ R C, General.High E (fun x x_1 => False) R C
+General.portParity {I : Type} [Fintype I] {a e f : ℕ} (p : I → ℕ) (width : Fintype.card I = a)
+  (odd : ∀ (i : I), p i % 2 = 1) (sum : ∑ i, p i + 2 * (e + f) = a + 2) :
+  e + f ≤ 1 ∧ (∀ (i : I), p i = 1 ∨ p i = 3) ∧ ∀ (i j : I), p i = 3 → p j = 3 → i = j
+General.fiveRows {I : Type} [Fintype I] {E W : I → I → Prop} {R C : Finset I} (h : General.High E W R C)
+  (row : Fintype.card I ≤ R.card + 2) (col : Fintype.card I ≤ C.card + 2) : Fintype.card I ≤ 5
+General.deficientRows {I : Type} [Fintype I] {E W : I → I → Prop} {R C : Finset I} {b d : ℕ} (h : General.High E W R C)
+  (cnt : Fintype.card I = b + d) (row : b ≤ R.card + 2) (col : b ≤ C.card + 2) : b ≤ d + 5
+General.contacts {V : Type} (X D : Finset V) : TopEnd.Edges V
+General.completed {V : Type} (G : TopEnd.Edges V) (X D : Finset V) : TopEnd.Edges V
+General.contactMem {V : Type} {X e D : Finset V} : e ∈ General.contacts X D ↔ ∃ d ∈ D, ∃ x ∈ X, e = {d, x}
+General.pairOff {V : Type} {X S D : Finset V} (ds : Disjoint D X) (sub : S ⊆ X) (cnt : D.card = S.card) :
+  ∃ A, General.PM (General.contacts X D) (D ∪ S) A ∧ Finset.card A = D.card
+General.countDummy {V : Type} {A : TopEnd.Edges V} {X D : Finset V} (ds : Disjoint D X)
+  (m : TopEnd.Match (General.contacts X D) A) : (TopEnd.verts A ∩ D).card = Finset.card A
+General.dummyRestrict {V : Type} {G M : TopEnd.Edges V} {X D : Finset V} (v : TopEnd.verts G ⊆ X) (ds : Disjoint D X)
+  (m : TopEnd.Match (General.completed G X D) M) (all : D ⊆ TopEnd.verts M) :
+  TopEnd.Match G (M ∩ G) ∧ Finset.card M = Finset.card (M ∩ G) + D.card
+General.dummyExtend {V : Type} {G M : TopEnd.Edges V} {X D : Finset V} (v : TopEnd.verts G ⊆ X) (ds : Disjoint D X)
+  (m : TopEnd.Match G M) (fit : 2 * Finset.card M + D.card ≤ X.card) :
+  ∃ F,
+    TopEnd.Match (General.completed G X D) F ∧
+      D ⊆ TopEnd.verts F ∧ F ∩ G = M ∧ Finset.card F = Finset.card M + D.card ∧ TopEnd.verts F ⊆ X ∪ D
+General.completionPM {V : Type} {G M : TopEnd.Edges V} {X D : Finset V} (v : TopEnd.verts G ⊆ X) (ds : Disjoint D X)
+  (cnt : D.card + 2 * TopEnd.nu G = X.card) :
+  TopEnd.MaxM G M ↔ ∃ F, General.PM (General.completed G X D) (X ∪ D) F ∧ F ∩ G = M
+General.completionScore {V : Type} {G M : TopEnd.Edges V} {X D : Finset V} (v : TopEnd.verts G ⊆ X) (ds : Disjoint D X)
+  (cnt : D.card + 2 * TopEnd.nu G = X.card) (m : TopEnd.Match G M) :
+  TopEnd.best G (TopEnd.nu G) M ≤ 1 ↔ General.ScoreOne (General.completed G X D) (X ∪ D) M
+General.CompletedWitness {V : Type} (G : TopEnd.Edges V) (X D : Finset V) (F : TopEnd.Edges V) : Prop
+General.dummyEquivalence {V : Type} {G M : TopEnd.Edges V} {X D : Finset V} (v : TopEnd.verts G ⊆ X) (ds : Disjoint D X)
+  (cnt : D.card + 2 * TopEnd.nu G = X.card) : General.good G M ↔ ∃ F, General.CompletedWitness G X D F ∧ F ∩ G = M
+General.pmInsert {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (a : TopEnd.adj G x y) (i : x ∈ X)
+  (j : y ∈ X) (p : General.PM G (X \ {x, y}) M) : General.PM G X (insert {x, y} M)
+General.elementaryAllowed {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (p : General.Elementary G X)
+  (i : x ∈ X) (j : y ∈ X) (a : TopEnd.adj G x y) : TopEnd.adj (General.Hgraph G X) x y ↔ y ∉ General.rows G X x
+General.elementaryContact {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y z : V} (p : General.Elementary G X)
+  (i : x ∈ X) (u : y ∈ General.rows G X x) (v : z ∈ X \ General.rows G X x) (a : TopEnd.adj G y z) :
+  TopEnd.adj (General.Hgraph G X) y z
+General.scoreIff {V : Type} {G A : TopEnd.Edges V} {X : Finset V} :
+  General.ScoreOne G X A ↔ ∀ (F : TopEnd.Edges V), General.PM G X F → Finset.card (F ∩ A) ≤ 1
+General.degreeFour {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (has : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (d : x ≠ y) (low : General.ScoreOne G X M) :
+  (General.nb (General.Hgraph G X) x).card ≤ 4
+General.endsOn {V : Type} (G : TopEnd.Edges V) (S : Finset V) : Finset V
+General.witnessInterior {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} (m : General.PM G (X \ {x, y}) M)
+  (s : S ⊆ X) (l : y ∉ S) (h : General.boundary M S = ∅) : General.PM G (S.erase x) (General.inside M S)
+General.replaceInterior {V : Type} {G M F : TopEnd.Edges V} {X S e : Finset V} (t : General.Tight G X S) (s : S ⊆ X)
+  (p : General.PM G X F) (a : e ∈ F) (c : General.crosses S e) (q : General.PM G (S \ e) M) :
+  General.PM G X (F \ General.inside F S ∪ M)
+General.interfaceFour {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} (has : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (s : S ⊆ X) (i : x ∈ S) (j : y ∉ S) (t : General.Tight G X S)
+  (cl : General.boundary M S = ∅) (low : General.ScoreOne G X M) : (General.endsOn (General.Hgraph G X) S).card ≤ 4
+General.complementBoundary {V : Type} {G : TopEnd.Edges V} {X : Finset V} (c : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (S : Finset V) : General.boundary G (X \ S) = General.boundary G S
+General.splitSixteen {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} (has : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (d : x ≠ y) (split : General.Split G M X S)
+  (low : General.ScoreOne G X M) : (General.boundary (General.Hgraph G X) S).card ≤ 16
+General.Link {V : Type} (G : TopEnd.Edges V) (X S T : Finset V) : Prop
+General.Layout {V : Type} (G H : TopEnd.Edges V) (X Z : Finset V) : List (Finset V) → Finset V → TopEnd.Edges V → Prop
+General.Table {V : Type} (G H : TopEnd.Edges V) (X Z : Finset V) (w : Finset V → ℕ) :
+  List (Finset V) → Finset V → TopEnd.Edges V → ℕ → Prop
+General.layoutPM {V : Type} {G : TopEnd.Edges V} {X T : Finset V} {H W : TopEnd.Edges V} {Z : Finset V}
+  {L : List (Finset V)} (r : General.Layout G H X Z L T W) : General.PM H (T \ Z) W
+General.localOutside {V : Type} {G B : TopEnd.Edges V} {S : Finset V} (m : TopEnd.Match G B)
+  (d : Disjoint (TopEnd.verts B) S) (e : Finset V) : e ∈ B → ¬e ⊆ S
+General.stateStep {V : Type} {G A B : TopEnd.Edges V} {X S T : Finset V} {H : TopEnd.Edges V} {Z : Finset V}
+  {w : Finset V → ℕ} (simple : TopEnd.Simple G) (link : General.Link G X S T) (a : General.PM H (S \ Z) A)
+  (b : General.PM H ((T \ S) \ Z) B) (ok : General.ScoreOne G X A) :
+  (General.ScoreOne G X (A ∪ B) ↔ General.Accept G X (General.marks G X S A) B) ∧
+    General.marks G X T (A ∪ B) = General.marks G X T (General.marks G X S A ∪ B) ∧
+      General.gain w (A ∪ B) = General.gain w A + General.gain w B
+General.tableIff {V : Type} {G : TopEnd.Edges V} (simple : TopEnd.Simple G) (H : TopEnd.Edges V) (X Z : Finset V)
+  (w : Finset V → ℕ) (L : List (Finset V)) (T : Finset V) (U : TopEnd.Edges V) (n : ℕ) :
+  General.Table G H X Z w L T U n ↔
+    ∃ W, General.Layout G H X Z L T W ∧ General.ScoreOne G X W ∧ U = General.marks G X T W ∧ n ≤ General.gain w W
+General.terminalIff {V : Type} {G : TopEnd.Edges V} (simple : TopEnd.Simple G) (H : TopEnd.Edges V) (X Z : Finset V)
+  (w : Finset V → ℕ) (n : ℕ) :
+  (∃ L, General.Table G H X Z w L X ∅ n) ↔
+    ∃ L W, General.Layout G H X Z L X W ∧ General.PM H (X \ Z) W ∧ General.ScoreOne G X W ∧ n ≤ General.gain w W
+General.markBound {V : Type} {G : TopEnd.Edges V} {X : Finset V} (S : Finset V) (W : TopEnd.Edges V) :
+  General.marks G X S W ⊆ General.boundary (General.Hgraph G X) S
+General.stateBound {V : Type} {G : TopEnd.Edges V} {X S : Finset V}
+  (small : (General.boundary (General.Hgraph G X) S).card ≤ 16) :
+  (General.boundary (General.Hgraph G X) S).powerset.card ≤ 2 ^ 16 ∧
+    ∀ (W : TopEnd.Edges V), General.marks G X S W ∈ (General.boundary (General.Hgraph G X) S).powerset
+General.Determines {V : Type} (R : TopEnd.Edges V) (U : Finset V) (x : V) : Prop
+General.growBasis {V : Type} {G A : TopEnd.Edges V} {X U : Finset V} {x : V} (c : General.Connected G X) (_i : x ∈ X)
+  (s : U ⊆ X) (j : x ∈ U) (r : A ⊆ G) (b : Finset.card A < U.card) (p : General.Determines A U x) :
+  ∃ R ⊆ G, Finset.card R < X.card ∧ General.Determines R X x
+General.cutBasis {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (c : General.Connected G X) (i : x ∈ X) :
+  ∃ R ⊆ G, Finset.card R < X.card ∧ General.Determines R X x
+General.codes {V : Type} (R : TopEnd.Edges V) : Finset (Finset (Finset V))
+General.codeCount {V : Type} (R : TopEnd.Edges V) :
+  (General.codes R).card ≤ ∑ k ∈ Finset.range 17, (Finset.card R).choose k
+General.decodeUnique {V : Type} {A : TopEnd.Edges V} {X S T : Finset V} {x : V} (p : General.Determines A X x)
+  (s : S ⊆ X) (t : T ⊆ X) (i : x ∈ S) (j : x ∈ T) (eq : General.boundary A S = General.boundary A T) : S = T
+General.splitCode {V : Type} {G M A : TopEnd.Edges V} {X S : Finset V} {x y : V} (has : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (d : x ≠ y) (low : General.ScoreOne G X M)
+  (a : A ⊆ General.Hgraph G X) (sp : General.Split G M X S) :
+  General.boundary A S ∈ General.codes A ∧ General.ScoreOne G X (General.boundary G S)
+General.PMRow {V : Type} (G : TopEnd.Edges V) (X : Finset V) (L : TopEnd.Edges V) : Type
+General.rhsPM {V : Type} (G : TopEnd.Edges V) (X : Finset V) (L : TopEnd.Edges V) : General.PMRow G X L → ℚ
+General.colPM {V : Type} (G : TopEnd.Edges V) (X : Finset V) (L : TopEnd.Edges V) (e : Finset V) :
+  General.PMRow G X L → ℚ
+General.Fractional {V : Type} (G : TopEnd.Edges V) (X : Finset V) (L : TopEnd.Edges V) (t : Finset V → ℚ) : Prop
+General.pmFeasible {V : Type} {G : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V} {t : Finset V → ℚ} :
+  General.feasible G (General.colPM G X L) (General.rhsPM G X L) t ↔ General.Fractional G X L t
+General.pmVec {V : Type} (M : TopEnd.Edges V) (e : Finset V) : ℚ
+General.vecPM {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V} (p : General.PM G X M)
+  (odd : ∀ S ∈ L, S ⊆ X ∧ S.card % 2 = 1) : General.Fractional G X L (General.pmVec M)
+General.liftFin {I : Type} (s : Finset I) (u : ↥s → ℚ) (i : I) : ℚ
+General.liftSum {I : Type} (s : Finset I) (u : ↥s → ℚ) : ∑ i, u i = ∑ i ∈ s, General.liftFin s u i
+General.pmY {V : Type} {G : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V} (u : General.PMRow G X L → ℚ) (i : V) :
+  ℚ
+General.pmZ {V : Type} {G : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V} (u : General.PMRow G X L → ℚ)
+  (S : Finset V) : ℚ
+General.matchingObjective {V : Type} {G : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V}
+  (u : General.PMRow G X L → ℚ) : General.lin u (General.rhsPM G X L) = General.tau X L (General.pmY u) (General.pmZ u)
+General.matchingColumn {V : Type} {G : TopEnd.Edges V} {X e : Finset V} {L : TopEnd.Edges V}
+  (u : General.PMRow G X L → ℚ) (n : ∀ (i : General.PMRow G X L), 0 ≤ u i) (sub : e ⊆ X) :
+  -∑ x ∈ e, General.pmY u x + General.loadCut L (General.pmZ u) e ≤ General.lin u (General.colPM G X L e)
+General.matchingDuality {V : Type} {G : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V} {w : Finset V → ℚ}
+  (p : General.HasPM G X) (all : TopEnd.verts G ⊆ X) (odd : ∀ S ∈ L, S ⊆ X ∧ S.card % 2 = 1) (nn : ∀ e ∈ G, 0 ≤ w e)
+  {B : ℚ} (bound : ∀ (t : Finset V → ℚ), General.Fractional G X L t → General.valLP G w t ≤ B) :
+  ∃ y z t,
+    General.Dual G X L w y z ∧
+      General.Fractional G X L t ∧ General.valLP G w t = General.tau X L y z ∧ General.tau X L y z ≤ B
+General.spread {V : Type} (X S : Finset V) : ℚ
+General.ZRow {V : Type} (G L : TopEnd.Edges V) : Type
+General.zCol {V : Type} (G L : TopEnd.Edges V) (S : Finset V) : General.ZRow G L → ℚ
+General.zRhs {V : Type} (G L : TopEnd.Edges V) (w : Finset V → ℚ) (pot : V → ℚ) (c : ℚ) : General.ZRow G L → ℚ
+General.zFeasible {V : Type} {G L : TopEnd.Edges V} {w zt : Finset V → ℚ} {pot : V → ℚ} {c : ℚ} :
+  General.feasible L (General.zCol G L) (General.zRhs G L w pot c) zt ↔
+    ∑ S ∈ L, zt S = c ∧ (∀ S ∈ L, 0 ≤ zt S) ∧ ∀ e ∈ G, 0 ≤ General.slack L w pot zt e
+General.costZ {V : Type} (X : Finset V) (L : TopEnd.Edges V) (z : Finset V → ℚ) : ℚ
+General.minSpread {V : Type} {G : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) :
+  ∃ u,
+    General.Dual G X L w pot u ∧
+      General.tau X L pot u = General.tau X L pot zt ∧
+        ∀ (v : Finset V → ℚ),
+          General.Dual G X L w pot v →
+            General.tau X L pot v = General.tau X L pot u → General.costZ X L u ≤ General.costZ X L v
+General.oddFamily {V : Type} (X : Finset V) (x : V) : Finset (Finset V)
+General.oddMem {V : Type} {X S : Finset V} {x : V} : S ∈ General.oddFamily X x ↔ S ⊆ X ∧ x ∉ S ∧ S.card % 2 = 1
+General.mu {V : Type} (e S : Finset V) : ℚ
+General.uncrossIndicators {V : Type} {e : Finset V} (p : e.card = 2) (S T : Finset V) :
+  General.mu e (S ∩ T) + General.mu e (S ∪ T) ≤ General.mu e S + General.mu e T ∧
+    General.mu e (S \ T) + General.mu e (T \ S) ≤ General.mu e S + General.mu e T
+General.spreadEq {V : Type} {X S : Finset V} (s : S ⊆ X) : General.spread X S = ↑S.card * (↑X.card - ↑S.card)
+General.uncross {V : Type} {X S T : Finset V} {x : V} (i : x ∈ X) (s : S ∈ General.oddFamily X x)
+  (t : T ∈ General.oddFamily X x) (u : ¬S ⊆ T) (v : ¬T ⊆ S) (d : ¬Disjoint S T) :
+  ∃ A ∈ General.oddFamily X x,
+    ∃ B ∈ General.oddFamily X x,
+      General.spread X A + General.spread X B < General.spread X S + General.spread X T ∧
+        ∀ (e : Finset V), e.card = 2 → General.mu e A + General.mu e B ≤ General.mu e S + General.mu e T
+General.shiftMass {V : Type} (v : Finset V → ℚ) (r : ℚ) (S T A B U : Finset V) : ℚ
+General.shiftLin {V : Type} {S T : Finset V} {L : TopEnd.Edges V} {U₁ U₂ : Finset V} (s : S ∈ L) (t : T ∈ L)
+  (a : U₁ ∈ L) (b : U₂ ∈ L) (v f : Finset V → ℚ) (r : ℚ) :
+  ∑ U ∈ L, General.shiftMass v r S T U₁ U₂ U * f U = ∑ U ∈ L, v U * f U + r * (f U₁ + f U₂ - (f S + f T))
+General.loadAsSum {V : Type} (L : TopEnd.Edges V) (v : Finset V → ℚ) (e : Finset V) :
+  General.loadCut L v e = ∑ U ∈ L, v U * General.mu e U
+General.swapDual {V : Type} {G : TopEnd.Edges V} {X S T : Finset V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} {U₁ U₂ : Finset V} (g : TopEnd.Simple G) (d : General.Dual G X L w pot zt) (s : S ∈ L) (t : T ∈ L)
+  (a : U₁ ∈ L) (b : U₂ ∈ L) (ne : S ≠ T) (pos : 0 < zt S) (pos' : 0 < zt T)
+  (cuts : ∀ (e : Finset V), e.card = 2 → General.mu e U₁ + General.mu e U₂ ≤ General.mu e S + General.mu e T)
+  (down : General.spread X U₁ + General.spread X U₂ < General.spread X S + General.spread X T) :
+  ∃ u,
+    General.Dual G X L w pot u ∧
+      General.tau X L pot u = General.tau X L pot zt ∧ General.costZ X L u < General.costZ X L zt
+General.laminarSupport {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (g : TopEnd.Simple G) (i : x ∈ X) (d : General.Dual G X (General.oddFamily X x) w pot zt) :
+  ∃ L u,
+    General.Dual G X L w pot u ∧
+      General.tau X L pot u = General.tau X (General.oddFamily X x) pot zt ∧ General.Laminar L ∧ ∀ S ∈ L, x ∉ S
+General.lower {V : Type} (pot : V → ℚ) (x : V) (r : ℚ) (y : V) : ℚ
+General.lowerSum {V : Type} (pot : V → ℚ) (S : Finset V) (x : V) (r : ℚ) :
+  ∑ y ∈ S, General.lower pot x r y = ∑ y ∈ S, pot y - if x ∈ S then r else 0
+General.singletonCross {V : Type} {e : Finset V} {x : V} (a : e.card = 2) : General.crosses {x} e ↔ x ∈ e
+General.absorb {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (i : S ∈ L) (j : x ∈ X) (d : General.Dual G X L w pot zt) (q : ∀ e ∈ G, General.crosses S e ↔ x ∈ e) :
+  General.Dual G X (Finset.erase L S) w (General.lower pot x (zt S)) zt ∧
+    General.tau X (Finset.erase L S) (General.lower pot x (zt S)) zt = General.tau X L pot zt
+General.stripSmall {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (g : TopEnd.Simple G) (all : TopEnd.verts G ⊆ X) (p : General.HasPM G X)
+  (d : General.Dual G X L w pot zt) (l : General.Laminar L) (r : ∀ S ∈ L, x ∉ S) :
+  ∃ A y, General.Dual G X A w y zt ∧ General.tau X A y zt = General.tau X L pot zt ∧ General.Reduced X A x
+General.reducedDual {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {w : Finset V → ℚ} (g : TopEnd.Simple G)
+  (all : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (i : x ∈ X) (nn : ∀ e ∈ G, 0 ≤ w e) {B : ℚ}
+  (bound : ∀ (t : Finset V → ℚ), General.Fractional G X (General.oddFamily X x) t → General.valLP G w t ≤ B) :
+  ∃ L y z, General.Reduced X L x ∧ General.Dual G X L w y z ∧ General.tau X L y z ≤ B
+General.IntegralPM {V : Type} (G : TopEnd.Edges V) (X : Finset V) (x : V) : Prop
+General.dualScore {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} (g : TopEnd.Simple G)
+  (all : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (i : x ∈ X) (int : General.IntegralPM G X x)
+  (ok : General.ScoreOne G X M) :
+  ∃ L y z, General.Reduced X L x ∧ General.Dual G X L (General.pmVec M) y z ∧ General.tau X L y z ≤ 1
+General.bicriticalViaIntegrality {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (g : TopEnd.Simple G)
+  (all : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (bc : General.Bicritical G X) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y)
+  (int : General.IntegralPM G X x) (m : General.PM G (X \ {x, y}) M) (ok : General.ScoreOne G X M)
+  (ns : ∀ (S : Finset V), ¬General.Split G M X S) : X.card ≤ 8
+General.mass {V : Type} (G : TopEnd.Edges V) (t : Finset V → ℚ) (S : Finset V) : ℚ
+General.supportG {V : Type} (G : TopEnd.Edges V) (t : Finset V → ℚ) : Finset (Finset V)
+General.Fraction {V : Type} (G : TopEnd.Edges V) (X : Finset V) (t : Finset V → ℚ) : Prop
+General.fullFraction {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (ev : X.card % 2 = 0) (p : General.Fractional G X (General.oddFamily X x) t) :
+  General.Fraction G X t
+General.massSum {V : Type} (G : TopEnd.Edges V) (t : Finset V → ℚ) (S : Finset V) :
+  General.mass G t S = ∑ e ∈ G, t e * General.mu e S
+General.vertexMass {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {t : Finset V → ℚ} (p : General.Fraction G X t)
+  (s : S ⊆ X) : (∑ e ∈ G, ∑ x ∈ S, if x ∈ e then t e else 0) = ↑S.card
+General.oddEndpoint {V : Type} {G : TopEnd.Edges V} {X U S e : Finset V} (m : TopEnd.Simple G)
+  (all : TopEnd.verts G ⊆ X) (h : e ∈ G) (c : U ∈ General.oddBlocks G (X \ S)) (r : General.crosses U e) :
+  ∃ x ∈ e, ∃ y ∈ e, x ∈ U ∧ y ∈ S ∧ x ≠ y
+General.edgeBill {V : Type} {G : TopEnd.Edges V} {X e : Finset V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Fraction G X t) (S : Finset V) (i : e ∈ G) :
+  ∑ U ∈ General.oddBlocks (General.supportG G t) (X \ S), t e * General.mu e U ≤ ∑ x ∈ S, if x ∈ e then t e else 0
+General.fractionalTutte {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Fraction G X t) (s : S ⊆ X) :
+  (General.oddBlocks (General.supportG G t) (X \ S)).card ≤ S.card
+General.fractionalSupport {V : Type} {G : TopEnd.Edges V} {X : Finset V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Fraction G X t) : ∃ M, General.PM G X M ∧ ∀ e ∈ M, 0 < t e
+General.optimalFace {I J : Type} [Fintype I] {s : Finset J} {a : J → I → ℚ} {b u : I → ℚ} {c q : J → ℚ}
+  (p : General.feasible s a b q) (n : ∀ (i : I), 0 ≤ u i) (e : ∀ j ∈ s, General.lin u (a j) + c j = 0)
+  (k : General.valLP s c q = General.lin u b) (f : J → ℚ)
+  (eq : ∀ (i : I), b i + ∑ j ∈ s, q j * a j i = 0 → b i + ∑ j ∈ s, f j * a j i = 0) :
+  General.valLP s c q = General.valLP s c f
+General.fracEdgeLe {V : Type} {G : TopEnd.Edges V} {X e : Finset V} {t : Finset V → ℚ} {L : TopEnd.Edges V}
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Fractional G X L t) (i : e ∈ G) : t e ≤ 1
+General.optFraction {V : Type} {G : TopEnd.Edges V} {X : Finset V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Fraction G X t) (w : Finset V → ℚ) (x : V) :
+  ∃ q u,
+    General.feasible G (General.colPM G X (General.oddFamily X x)) (General.rhsPM G X (General.oddFamily X x)) q ∧
+      (∀ (i : General.PMRow G X (General.oddFamily X x)), 0 ≤ u i) ∧
+        (∀ e ∈ G, General.lin u (General.colPM G X (General.oddFamily X x) e) + w e = 0) ∧
+          General.valLP G w q = General.lin u (General.rhsPM G X (General.oddFamily X x)) ∧
+            General.valLP G w t ≤ General.valLP G w q
+General.massSingle {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (p : General.Fraction G X t) (i : x ∈ X) : General.mass G t {x} = 1
+General.pmVecValue {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (w : Finset V → ℚ) :
+  General.valLP G w (General.pmVec M) = ∑ e ∈ M, w e
+General.activeRows {V : Type} {G : TopEnd.Edges V} {X : Finset V} {t : Finset V → ℚ} {L : TopEnd.Edges V}
+  {q : Finset V → ℚ} (_p : General.Fractional G X L q) (f : General.Fractional G X L t)
+  (edge : ∀ e ∈ G, q e = 0 → t e = 0) (cut : ∀ S ∈ L, General.mass G q S = 1 → General.mass G t S = 1)
+  (i : General.PMRow G X L) :
+  General.rhsPM G X L i + ∑ e ∈ G, q e * General.colPM G X L e i = 0 →
+    General.rhsPM G X L i + ∑ e ∈ G, t e * General.colPM G X L e i = 0
+General.strictFacePM {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {w t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (ev : X.card % 2 = 0) (p : General.Fractional G X (General.oddFamily X x) t)
+  (u : General.PMRow G X (General.oddFamily X x) → ℚ) (n : ∀ (i : General.PMRow G X (General.oddFamily X x)), 0 ≤ u i)
+  (k : ∀ e ∈ G, General.lin u (General.colPM G X (General.oddFamily X x) e) + w e = 0)
+  (eq : General.valLP G w t = General.lin u (General.rhsPM G X (General.oddFamily X x)))
+  (strict : ∀ S ∈ General.oddFamily X x, 3 ≤ S.card → 3 ≤ (X \ S).card → General.mass G t S ≠ 1) :
+  ∃ M, General.PM G X M ∧ General.valLP G w t = ∑ e ∈ M, w e
+General.project {V : Type} (S : Finset V) (x : V) (e : Finset V) : Finset V
+General.touching {V : Type} (G : TopEnd.Edges V) (S : Finset V) : Finset (Finset V)
+General.contract {V : Type} (G : TopEnd.Edges V) (S : Finset V) (x : V) : Finset (Finset V)
+General.pushMass {V : Type} (G : TopEnd.Edges V) (S : Finset V) (x : V) (t : Finset V → ℚ) (f : Finset V) : ℚ
+General.projectValue {V : Type} (G : TopEnd.Edges V) (S : Finset V) (x : V) (t w : Finset V → ℚ) :
+  General.valLP (General.contract G S x) w (General.pushMass G S x t) =
+    ∑ e ∈ General.touching G S, t e * w (General.project S x e)
+General.projSub {V : Type} (S : Finset V) (x : V) (e : Finset V) : General.project S x e ⊆ insert x S
+General.incidentCross {V : Type} {G : TopEnd.Edges V} {S e : Finset V} (g : TopEnd.Simple G)
+  (i : e ∈ General.touching G S) : e ⊆ S ∨ General.crosses S e
+General.contractSimple {V : Type} {G : TopEnd.Edges V} {S : Finset V} {x : V} (g : TopEnd.Simple G) (i : x ∉ S) :
+  TopEnd.Simple (General.contract G S x)
+General.contractAll {V : Type} (G : TopEnd.Edges V) (S : Finset V) (x : V) :
+  TopEnd.verts (General.contract G S x) ⊆ insert x S
+General.projectMass {V : Type} {U S : Finset V} {x : V} (i : x ∉ S) (p : U ⊆ S) (G : TopEnd.Edges V)
+  (t : Finset V → ℚ) : General.mass (General.contract G S x) (General.pushMass G S x t) U = General.mass G t U
+General.vertexCut {V : Type} {G : TopEnd.Edges V} (g : TopEnd.Simple G) (x : V) (t : Finset V → ℚ) :
+  General.mass G t {x} = ∑ e ∈ G, if x ∈ e then t e else 0
+General.contractFeasible {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} {t : Finset V → ℚ}
+  (g : TopEnd.Simple G) (p : General.Fraction G X t) (s : S ⊆ X) (i : x ∉ S) (eq : General.mass G t S = 1) :
+  General.Fractional (General.contract G S x) (insert x S) (General.oddFamily (insert x S) x) (General.pushMass G S x t)
+General.crossingProject {V : Type} {G : TopEnd.Edges V} {S e : Finset V} (g : TopEnd.Simple G)
+  (i : e ∈ General.boundary G S) (a : V) : General.project S a e = insert a (e ∩ S)
+General.touchingCross {V : Type} {G : TopEnd.Edges V} {S e : Finset V} (i : e ∈ General.boundary G S) :
+  e ∈ General.touching G S
+General.projectDelete {V : Type} {G : TopEnd.Edges V} {S e : Finset V} {a : V} (g : TopEnd.Simple G)
+  (i : e ∈ General.boundary G S) (u : a ∉ S) : S \ General.project S a e = S \ e
+General.unproject {V : Type} {G M : TopEnd.Edges V} {S f : Finset V} {a : V} (g : TopEnd.Simple G) (_u : a ∉ S)
+  (m : General.PM (General.contract G S a) (insert a S) M) (i : f ∈ M) (j : a ∈ f) :
+  General.PM G (S \ f) (Finset.erase M f)
+General.positiveEdge {V : Type} {G : TopEnd.Edges V} {X f : Finset V} {x : V} {t : Finset V → ℚ}
+  (h : General.IntegralPM G X x) (p : General.Fractional G X (General.oddFamily X x) t) (i : f ∈ G) (j : 0 < t f) :
+  ∃ M, General.PM G X M ∧ f ∈ M
+General.supportedInterior {V : Type} {G : TopEnd.Edges V} {X S e : Finset V} {a : V} {t : Finset V → ℚ}
+  (g : TopEnd.Simple G) (u : a ∉ S) (p : General.Fraction G X t) (s : S ⊆ X) (z : General.mass G t S = 1)
+  (h : General.IntegralPM (General.contract G S a) (insert a S) a) (i : e ∈ General.boundary G S) (r : 0 < t e) :
+  General.HasPM G (S \ e)
+General.shoreWeight {V : Type} (a : V) (w l : Finset V → ℚ) (f : Finset V) : ℚ
+General.shorePM {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {a : V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (u : a ∉ S) (p : General.Fraction G X t) (s : S ⊆ X) (z : General.mass G t S = 1)
+  (h : General.IntegralPM (General.contract G S a) (insert a S) a) (w l : Finset V → ℚ) :
+  ∃ e ∈ General.boundary G S,
+    ∃ F,
+      General.PM G (S \ e) F ∧
+        ∑ d ∈ General.touching G S, t d * General.shoreWeight a w l (General.project S a d) ≤
+          ∑ d ∈ F, w d + l (General.project S a e)
+General.bestValue {I : Type} (D : Finset I) (f : I → ℚ) : ℚ
+General.bestAttain {I : Type} {D : Finset I} (f : I → ℚ) (h : D.Nonempty) : ∃ i ∈ D, f i = General.bestValue D f
+General.bestUpper {I : Type} {D : Finset I} (f : I → ℚ) {i : I} (h : i ∈ D) : f i ≤ General.bestValue D f
+General.completions {V : Type} (G : TopEnd.Edges V) (S : Finset V) : Finset (TopEnd.Edges V)
+General.memCompletions {V : Type} {G M : TopEnd.Edges V} {S : Finset V} : M ∈ General.completions G S ↔ General.PM G S M
+General.interiorValue {V : Type} (G : TopEnd.Edges V) (w : Finset V → ℚ) (T f : Finset V) : ℚ
+General.recombine {V : Type} {G M F : TopEnd.Edges V} {X S e : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (s : S ⊆ X) (i : e ∈ General.boundary G S) (m : General.PM G (S \ e) M) (p : General.PM G ((X \ S) \ e) F)
+  (w : Finset V → ℚ) : ∃ A, General.PM G X A ∧ ∑ d ∈ A, w d = ∑ d ∈ M, w d + (w e + ∑ d ∈ F, w d)
+General.preimagesAt {V : Type} (G : TopEnd.Edges V) (X S : Finset V) (a : V) (f : Finset V) : Finset (Finset V)
+General.leftBonus {V : Type} (G : TopEnd.Edges V) (X S : Finset V) (a : V) (w : Finset V → ℚ) (f : Finset V) : ℚ
+General.shoreComparison {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {a b : V} {t : Finset V → ℚ}
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (u : a ∉ S) (j : b ∉ X \ S) (p : General.Fraction G X t)
+  (z : General.mass G t (X \ S) = 1) (h : General.IntegralPM (General.contract G (X \ S) b) (insert b (X \ S)) b)
+  (w : Finset V → ℚ) :
+  General.valLP G w t ≤
+    ∑ d ∈ General.touching G S, t d * General.shoreWeight a w (General.leftBonus G X S a w) (General.project S a d) +
+      ∑ d ∈ General.touching G (X \ S),
+        t d * General.shoreWeight b w (fun f => -General.interiorValue G w (X \ S) f) (General.project (X \ S) b d)
+General.coupleShores {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {a b : V} {t : Finset V → ℚ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (s : S ⊆ X) (u : a ∉ S) (j : b ∉ X \ S) (p : General.Fraction G X t)
+  (z : General.mass G t S = 1) (pos : ∀ e ∈ G, 0 < t e) (h : General.IntegralPM (General.contract G S a) (insert a S) a)
+  (k : General.IntegralPM (General.contract G (X \ S) b) (insert b (X \ S)) b) (w : Finset V → ℚ) :
+  ∃ F, General.PM G X F ∧ General.valLP G w t ≤ ∑ d ∈ F, w d
+General.trimFraction {V : Type} {G : TopEnd.Edges V} {X : Finset V} {t : Finset V → ℚ} (p : General.Fraction G X t)
+  (w : Finset V → ℚ) :
+  General.Fraction (General.supportG G t) X t ∧
+    (∀ (S : Finset V), General.mass (General.supportG G t) t S = General.mass G t S) ∧
+      General.valLP (General.supportG G t) w t = General.valLP G w t
+General.edmondsIntegral {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (ev : X.card % 2 = 0) (i : x ∈ X) : General.IntegralPM G X x
+General.integralOfPM {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (i : x ∈ X) : General.IntegralPM G X x
+General.laminarScore {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (i : x ∈ X) (ok : General.ScoreOne G X M) :
+  ∃ L y z, General.Reduced X L x ∧ General.Dual G X L (General.pmVec M) y z ∧ General.tau X L y z ≤ 1
+General.bicriticalEight {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (bc : General.Bicritical G X) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : General.ScoreOne G X M) (ns : ∀ (S : Finset V), ¬General.Split G M X S) :
+  X.card ≤ 8
+General.portsIn {V : Type} (M : TopEnd.Edges V) (Z U : Finset V) : ℕ
+General.portIdentity {V : Type} {G M : TopEnd.Edges V} {X U Z : Finset V} (m : General.PM G (X \ Z) M) (s : U ⊆ X) :
+  2 * (General.inside M U).card + General.portsIn M Z U = U.card
+General.crossPairIn {V : Type} {G : TopEnd.Edges V} {U e : Finset V} (g : TopEnd.Simple G)
+  (i : e ∈ General.boundary G U) : ∃ x ∈ U, ∃ y ∉ U, TopEnd.adj G x y ∧ e = {x, y}
+General.columnExit {V : Type} {G M : TopEnd.Edges V} {X U e R : Finset V} (m : TopEnd.Match G M)
+  (v : TopEnd.verts M ⊆ X) (c : U ∈ General.blocks G (X \ R)) (i : e ∈ General.boundary M U) :
+  ∃ x ∈ R, ∃ y ∈ U, TopEnd.adj G x y ∧ e = {x, y}
+General.columnSum {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (m : TopEnd.Match G M) (v : TopEnd.verts M ⊆ X)
+  (R : Finset V) : ∑ U ∈ General.blocks G (X \ R), (General.boundary M U).card = (General.boundary M R).card
+General.columnPartition {V : Type} (G : TopEnd.Edges V) (X Z : Finset V) :
+  ∑ U ∈ General.blocks G X, (Z ∩ U).card = (Z ∩ X).card
+General.portSum {V : Type} {G M : TopEnd.Edges V} {X R Z : Finset V} (m : General.PM G (X \ Z) M) (z : Z ⊆ X)
+  (r : R ⊆ X) :
+  ∑ U ∈ General.blocks G (X \ R), General.portsIn M Z U + 2 * ((Z ∩ R).card + (General.inside M R).card) =
+    R.card + Z.card
+General.oddPort {V : Type} {G M : TopEnd.Edges V} {X U R Z : Finset V} (m : General.PM G (X \ Z) M)
+  (c : U ∈ General.blocks G (X \ R)) (fc : General.FC G U) : General.portsIn M Z U % 2 = 1
+General.columnTight {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x : V} (p : General.Elementary G X) (v : x ∈ X)
+  (c : U ∈ General.blocks G (X \ General.rows G X x)) : General.Tight G X U
+General.elementaryPorts {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {Z : Finset V}
+  (p : General.Elementary G X) (v : x ∈ X) (m : General.PM G (X \ Z) M) (z : Z ⊆ X) (sz : Z.card = 2) :
+  (Z ∩ General.rows G X x).card + (General.inside M (General.rows G X x)).card ≤ 1 ∧
+    (∀ U ∈ General.blocks G (X \ General.rows G X x), General.portsIn M Z U = 1 ∨ General.portsIn M Z U = 3) ∧
+      ∀ U ∈ General.blocks G (X \ General.rows G X x),
+        ∀ T ∈ General.blocks G (X \ General.rows G X x), General.portsIn M Z U = 3 → General.portsIn M Z T = 3 → U = T
+General.sameRows {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (p : General.Elementary G X) (i : x ∈ X)
+  (h : y ∈ General.rows G X x) : General.rows G X y = General.rows G X x
+General.strictRows {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} {R : Finset V} (p : General.Elementary G X)
+  (i : x ∈ X) (r : R = General.rows G X x) (sub : S ⊂ R) (ne : S.Nonempty) :
+  S.card < (General.touches G (General.blocks G (X \ R)) S).card
+General.Contact {V : Type} (G : TopEnd.Edges V) (x : V) (U : Finset V) : Prop
+General.diagonalAt {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x a : V} {R : Finset V} {C : TopEnd.Edges V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (c : C = General.blocks G (X \ R)) (v : a ∈ R)
+  (j : U ∈ C) (aU : General.Contact G a U) :
+  ∃ f, Function.Injective f ∧ (∀ (b : ↥R), f b ∈ C ∧ General.Contact G (↑b) (f b)) ∧ f ⟨a, v⟩ = U
+General.mergePieces {V : Type} {G : TopEnd.Edges V} {I : Type} (D : Finset I) (P : I → Finset V)
+  (L : I → TopEnd.Edges V) (pm : ∀ (i : I), General.PM G (P i) (L i))
+  (dis : ∀ (i j : I), i ≠ j → Disjoint (P i) (P j)) : General.PM G (D.biUnion P) (D.biUnion L)
+General.fullImage {I J : Type} [Fintype I] [DecidableEq J] {D : Finset J} {f : I → J} (inj : Function.Injective f)
+  (s : ∀ (i : I), f i ∈ D) (k : D.card = Fintype.card I) : Finset.image f Finset.univ = D
+General.realizeContacts {V : Type} {G : TopEnd.Edges V} {X R : Finset V} {C : TopEnd.Edges V} (r : R ⊆ X)
+  (c : C = General.blocks G (X \ R)) (k : Finset.card C = R.card) (fc : ∀ U ∈ C, General.FC G U) (g : ↥R → Finset V)
+  (inj : Function.Injective g) (d : ∀ (i : ↥R), g i ∈ C ∧ General.Contact G (↑i) (g i)) (M : TopEnd.Edges V)
+  (m : TopEnd.Match G M) :
+  ∃ F,
+    General.PM G X F ∧
+      ∀ (i : ↥R),
+        General.Contact M (↑i) (g i) →
+          General.Contact F (↑i) (g i) ∧ ∃ y ∈ g i, TopEnd.adj M (↑i) y ∧ TopEnd.adj F (↑i) y
+General.markedCols {V : Type} (C M : TopEnd.Edges V) : Finset (Finset V)
+General.projectedHigh {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x a : V} {R : Finset V} {C : TopEnd.Edges V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (c : C = General.blocks G (X \ R))
+  (m : TopEnd.Match G M) (ok : General.ScoreOne G X M) (v : a ∈ R) (j : U ∈ C) (aU : General.Contact M a U) :
+  ∃ A B, A.card + Finset.card B = R.card + 1 ∧ ∀ y ∈ R, ∀ T ∈ C, General.Contact M y T → y ∈ A ∧ T ∈ B
+General.contactBound {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {R : Finset V} {C : TopEnd.Edges V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (c : C = General.blocks G (X \ R))
+  (m : TopEnd.Match G M) (mv : TopEnd.verts M ⊆ X) (ok : General.ScoreOne G X M) :
+  (General.boundary M R).card + (General.markedCols C M).card ≤ R.card + 1
+General.missingColumns {V : Type} {G M : TopEnd.Edges V} {X R Z : Finset V} {C : TopEnd.Edges V}
+  (m : General.PM G (X \ Z) M) (c : C = General.blocks G (X \ R)) (fc : ∀ U ∈ C, General.FC G U) :
+  Finset.card C ≤ (General.markedCols C M).card + Z.card
+General.separatorRows {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {R Z : Finset V} {N : TopEnd.Edges V}
+  {b d : ℕ} (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (cnt : R.card = b + d)
+  (m : General.PM G (X \ Z) M) (z : Z ⊆ X) (sz : Z.card = 2) (sub : N ⊆ M) (ok : General.ScoreOne G X N)
+  (loss : (General.boundary M R \ N).card ≤ d) : b ≤ d + 5
+General.fivePorts {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {Z : Finset V} (p : General.Elementary G X)
+  (i : x ∈ X) (m : General.PM G (X \ Z) M) (z : Z ⊆ X) (sz : Z.card = 2) (ok : General.ScoreOne G X M) :
+  (General.rows G X x).card ≤ 5
+General.fullRows {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {R Z : Finset V} (p : General.Elementary G X)
+  (i : x ∈ X) (r : R = General.rows G X x) (m : General.PM G (X \ Z) M) (z : Z ⊆ X) (sz : Z.card = 2)
+  (ok : General.ScoreOne G X M) (zero : (Z ∩ R).card + (General.inside M R).card = 0) :
+  R.card ≤ 3 ∧
+    ∃ U ∈ General.blocks G (X \ R),
+      (General.boundary M U).card = R.card ∧ ∀ T ∈ General.blocks G (X \ R), T ≠ U → General.boundary M T = ∅
+General.soleInterior {V : Type} {G M : TopEnd.Edges V} {S e : Finset V} (m : TopEnd.Match G M) (s : S ⊆ TopEnd.verts M)
+  (h : (General.boundary M S).card = 1) (i : e ∈ General.boundary M S) : General.PM G (S \ e) (General.inside M S)
+General.copySole {V : Type} {G M F : TopEnd.Edges V} {X S e : Finset V} (m : TopEnd.Match G M) (s : S ⊆ TopEnd.verts M)
+  (sx : S ⊆ X) (h : (General.boundary M S).card = 1) (i : e ∈ General.boundary M S) (p : General.PM G X F)
+  (k : e ∈ General.boundary F S) (l : (General.boundary F S).card = 1) (ok : General.ScoreOne G X M) : S.card = 1
+General.singletonColumn {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x : V} {R Z : Finset V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (big : 2 ≤ R.card) (m : General.PM G (X \ Z) M)
+  (ok : General.ScoreOne G X M) (ns : ∀ (S : Finset V), ¬General.Split G M X S) (c : U ∈ General.blocks G (X \ R))
+  (one : General.portsIn M Z U = 1) : U.card = 1
+General.exhaustedRows {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {R Z : Finset V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (big : 2 ≤ R.card) (m : General.PM G (X \ Z) M)
+  (z : Z ⊆ X) (sz : Z.card = 2) (ok : General.ScoreOne G X M) (ns : ∀ (S : Finset V), ¬General.Split G M X S)
+  (one : (Z ∩ R).card + (General.inside M R).card = 1) : X.card ≤ 10
+General.RowBlock {V : Type} (G M : TopEnd.Edges V) (X Z R U : Finset V) : Prop
+General.exceptionalRows {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {R Z : Finset V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (big : 2 ≤ R.card) (m : General.PM G (X \ Z) M)
+  (z : Z ⊆ X) (sz : Z.card = 2) (ok : General.ScoreOne G X M) (ns : ∀ (S : Finset V), ¬General.Split G M X S)
+  (large : 10 < X.card) : ∃ U, General.RowBlock G M X Z R U
+General.differentNeighbor {V : Type} {G : TopEnd.Edges V} {S : Finset V} {x : V} (c : General.Connected G S)
+  (k : 2 ≤ S.card) (i : x ∈ S) : ∃ y ∈ S, TopEnd.adj G x y
+General.anotherMate {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x a : V} (p : General.Elementary G X) (i : x ∈ X)
+  (j : a ∈ X) (n : a ≠ x) (large : 10 < X.card) : ∃ b ∈ X, b ≠ a ∧ TopEnd.adj (General.Hgraph G X) x b
+General.deletableOutside {V : Type} {G : TopEnd.Edges V} {X : Finset V} {a b : V} (p : General.Elementary G X)
+  (i : a ∈ X) (j : b ∈ X) (k : b ∉ General.rows G X a) : a ≠ b ∧ General.HasPM G (X \ {a, b})
+General.optimumSingle {V : Type} {G M F : TopEnd.Edges V} {X S e : Finset V} {L : TopEnd.Edges V} {zv : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L (General.pmVec M) pot zv) (val : General.tau X L pot zv ≤ 1)
+  (p : General.PM G X F) (i : e ∈ M) (j : e ∈ F) (k : S ∈ L) (pos : 0 < zv S) : (General.boundary F S).card = 1
+General.noSingleAllowed {V : Type} {G M F : TopEnd.Edges V} {X S e : Finset V} {x y : V}
+  (m : General.PM G (X \ {x, y}) M) (_i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (ok : General.ScoreOne G X M)
+  (p : General.PM G X F) (eM : e ∈ M) (eF : e ∈ F) (s : S ⊆ X) (o : S.card % 2 = 1) (l : 3 ≤ S.card)
+  (r : 3 ≤ (X \ S).card) (c : General.crosses S e) (u : (General.boundary F S).card = 1) :
+  (General.boundary M S).card ≠ 1
+General.Arm {V : Type} (G M : TopEnd.Edges V) (X Ls : Finset V) (x a b : V) (pot : V → ℚ) : Prop
+General.Fork {V : Type} (G M : TopEnd.Edges V) (X : Finset V) (x : V) (pot : V → ℚ) : Prop
+General.negativeFork {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V} {zv : Finset V → ℚ}
+  {pot : V → ℚ} (p : General.Elementary G X) (i : x ∈ X) (m : General.PM G (X \ {x, y}) M) (j : y ∈ X) (n : x ≠ y)
+  (ok : General.ScoreOne G X M) (ns : ∀ (S : Finset V), ¬General.Split G M X S) (large : 10 < X.card)
+  (d : General.Dual G X L (General.pmVec M) pot zv) (val : General.tau X L pot zv ≤ 1) (neg : 2 * pot x < -1) :
+  General.Fork G M X x pot
+General.SliceData {V : Type} (G M : TopEnd.Edges V) (X : Finset V) (x y : V) (L : TopEnd.Edges V) (pot : V → ℚ)
+  (zv : Finset V → ℚ) : Prop
+General.chargeLimit {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V} {zv : Finset V → ℚ}
+  {pot : V → ℚ} (q : General.SliceData G M X x y L pot zv) (c : ℚ) (fee : Finset V → ℚ) (cap : c ≤ 2)
+  (bill : -pot x - pot y ≤ c + ∑ S ∈ L, zv S * fee S)
+  (pay : ∀ S ∈ L, 0 < zv S → (General.boundary M S).Nonempty → zv S * (1 - ↑(General.boundary M S).card + fee S) ≤ 0)
+  (save : ∀ S ∈ L, General.boundary M S = ∅ → fee S ≤ 0 ∧ (c = 2 → S.card = 3 → fee S < 0)) : False
+General.muBounds {V : Type} (e S : Finset V) : 0 ≤ General.mu e S ∧ General.mu e S ≤ 1
+General.muLoad {V : Type} (L : TopEnd.Edges V) (zv : Finset V → ℚ) (e : Finset V) :
+  ∑ S ∈ L, zv S * General.mu e S = General.loadCut L zv e
+General.armBound {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {a b : V} {L : TopEnd.Edges V} {zv : Finset V → ℚ}
+  {pot : V → ℚ} {u : V} {R : Finset V} (h : General.Arm G M X R u a b pot)
+  (d : General.Dual G X L (General.pmVec M) pot zv) (val : General.tau X L pot zv ≤ 1) :
+  -pot u ≤ 1 + (General.loadCut L zv {a, b} - General.loadCut L zv {u, a})
+General.armPays {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y a b : V} {L : TopEnd.Edges V}
+  {zv : Finset V → ℚ} {pot : V → ℚ} {u : V} {R : Finset V} (q : General.SliceData G M X x y L pot zv)
+  (h : General.Arm G M X R u a b pot) (k : S ∈ L) (pos : 0 < zv S) (n : (General.boundary M S).Nonempty) :
+  General.mu {a, b} S ≤ ↑(General.boundary M S).card - 1
+General.noFee {V : Type} {M : TopEnd.Edges V} {S e : Finset V} (h : e ∈ M) (t : General.boundary M S = ∅) :
+  General.mu e S = 0
+General.sharedLink {V : Type} {G M : TopEnd.Edges V} {X T : Finset V} {x y a b : V} {L : TopEnd.Edges V}
+  {zv : Finset V → ℚ} {pot : V → ℚ} {u v : V} {R : Finset V} (q : General.SliceData G M X x y L pot zv)
+  (h : General.Arm G M X R x a b pot) (k : General.Arm G M X T y u v pot) (eq : {a, b} = {u, v}) : False
+General.twoArmBill {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x a b : V} {L : TopEnd.Edges V} {zv : Finset V → ℚ}
+  {pot : V → ℚ} {u v : V} {R : Finset V} (d : General.Dual G X L (General.pmVec M) pot zv)
+  (val : General.tau X L pot zv ≤ 1) (h : General.Arm G M X R x a b pot) (k : General.Arm G M X R x u v pot)
+  (ne : {a, b} ≠ {u, v}) :
+  -2 * pot x ≤
+    2 + (∑ e ∈ {{a, b}, {u, v}}, General.loadCut L zv e - General.loadCut L zv {x, a} - General.loadCut L zv {x, u})
+General.gateDiscount {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y a b : V} {L : TopEnd.Edges V}
+  {zv : Finset V → ℚ} {pot : V → ℚ} {u v : V} {R : Finset V} (q : General.SliceData G M X x y L pot zv)
+  (h : General.Arm G M X R y a b pot) (k : General.Arm G M X R y u v pot) (ne : {a, b} ≠ {u, v}) (i : S ∈ L)
+  (t : General.boundary M S = ∅) (s : S.card = 3) : 0 < General.mu {y, a} S + General.mu {y, u} S
+General.twoForks {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {L : TopEnd.Edges V} {zv : Finset V → ℚ}
+  {pot : V → ℚ} (q : General.SliceData G M X x y L pot zv) (f : General.Fork G M X x pot)
+  (g : General.Fork G M X y pot) : False
+General.oneFork {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y a b : V} {L : TopEnd.Edges V} {zv : Finset V → ℚ}
+  {pot : V → ℚ} {u : V} {R : Finset V} (q : General.SliceData G M X x y L pot zv) (h : General.Arm G M X R u a b pot)
+  (le : -pot x - pot y ≤ 1 / 2 - pot u) : False
+General.sharpSlice {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : General.ScoreOne G X M) (ns : ∀ (S : Finset V), ¬General.Split G M X S) :
+  X.card ≤ 10
+General.sliceTwelve {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : General.ScoreOne G X M) (ns : ∀ (S : Finset V), ¬General.Split G M X S) :
+  X.card ≤ 12
+General.localGraph {V : Type} (G : TopEnd.Edges V) (X S : Finset V) : Finset (Finset V)
+General.foldGraph {V : Type} (G : TopEnd.Edges V) (X S : Finset V) (a : V) : Finset (Finset V)
+General.localSub {V : Type} (G : TopEnd.Edges V) (X S : Finset V) : General.localGraph G X S ⊆ G
+General.localSimple {V : Type} {G : TopEnd.Edges V} (g : TopEnd.Simple G) (X S : Finset V) :
+  TopEnd.Simple (General.localGraph G X S)
+General.foldInside {V : Type} {G : TopEnd.Edges V} {S : Finset V} {a : V} (g : TopEnd.Simple G) (X : Finset V) :
+  General.inside G S ⊆ General.foldGraph G X S a
+General.allowedPM {V : Type} {G F : TopEnd.Edges V} {X : Finset V} (p : General.PM G X F) : F ⊆ General.Hgraph G X
+General.foldPM {V : Type} {G F : TopEnd.Edges V} {X S e : Finset V} {a : V} (g : TopEnd.Simple G) (s : S ⊆ X)
+  (t : General.Tight G X S) (n : a ∉ S) (p : General.PM G X F) (i : e ∈ General.boundary F S) :
+  General.PM (General.foldGraph G X S a) (insert a S) (insert (General.project S a e) (General.inside F S))
+General.foldContains {V : Type} {G F : TopEnd.Edges V} {X S e f : Finset V} {a : V} (g : TopEnd.Simple G) (_s : S ⊆ X)
+  (t : General.Tight G X S) (_n : a ∉ S) (p : General.PM G X F) (i : e ∈ General.boundary F S) (j : f ∈ F)
+  (h : ¬Disjoint f S) : General.project S a f ∈ insert (General.project S a e) (General.inside F S)
+General.foldAllowed {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y a : V} (g : TopEnd.Simple G) (s : S ⊆ X)
+  (t : General.Tight G X S) (n : a ∉ S) (p : General.HasPM G X) (h : x ∈ S) (j : TopEnd.adj (General.Hgraph G X) x y) :
+  TopEnd.adj (General.Hgraph (General.foldGraph G X S a) (insert a S)) x (if y ∈ S then y else a)
+General.foldElementary {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {a : V} (g : TopEnd.Simple G) (s : S ⊆ X)
+  (t : General.Tight G X S) (n : a ∉ S) (p : General.Elementary G X) :
+  General.Elementary (General.foldGraph G X S a) (insert a S)
+General.foldScore {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {a : V} (g : TopEnd.Simple G) (s : S ⊆ X)
+  (t : General.Tight G X S) (n : a ∉ S) (p : General.HasPM G X) (ok : General.ScoreOne G X M) :
+  General.ScoreOne (General.foldGraph G X S a) (insert a S) (General.inside M S)
+General.liftTight {V : Type} {G : TopEnd.Edges V} {X U S : Finset V} {a : V} (g : TopEnd.Simple G) (s : S ⊆ X)
+  (t : General.Tight G X S) (n : a ∉ S) (r : U ⊆ S) (o : U.card % 2 = 1)
+  (q : General.Tight (General.foldGraph G X S a) (insert a S) U) : General.Tight G X U
+General.otherShore {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} (m : General.PM G (X \ {x, y}) M)
+  (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (h : General.Split G M X S) : General.Split G M X (X \ S)
+General.Span {V : Type} (G M : TopEnd.Edges V) (X : Finset V) (x y : V) : Finset V → Finset V → Prop
+General.spanSub {V : Type} {G M : TopEnd.Edges V} {X S T : Finset V} {x y : V} (h : General.Span G M X x y S T) : S ⊆ T
+General.reverseSpan {V : Type} {G M : TopEnd.Edges V} {X S T : Finset V} {x y : V} (m : General.PM G (X \ {x, y}) M)
+  (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (h : General.Span G M X y x S T) : General.Span G M X x y (X \ T) (X \ S)
+General.liftSplit {V : Type} {G M : TopEnd.Edges V} {X U S : Finset V} {y : V} (g : TopEnd.Simple G)
+  (m : TopEnd.Match G M) (c : General.Split G M X S) (n : y ∉ S) (v : y ∈ X)
+  (d : General.Split (General.foldGraph G X S y) (General.inside M S) (insert y S) U) (a : y ∉ U) :
+  U ⊆ S ∧ General.Split G M X U
+General.liftSpan {V : Type} {G M : TopEnd.Edges V} {X U S T : Finset V} {x y : V} (g : TopEnd.Simple G)
+  (m : TopEnd.Match G M) (c : General.Split G M X S) (n : y ∉ S) (v : y ∈ X)
+  (h : General.Span (General.foldGraph G X S y) (General.inside M S) (insert y S) x y U T) :
+  General.Span G M X x y (U ∩ S) (T ∩ S)
+General.fullSpan {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : General.ScoreOne G X M) : General.Span G M X x y ∅ X
+General.Narrow {V : Type} (G M : TopEnd.Edges V) (X : Finset V) : List (Finset V) → Finset V → Prop
+General.closedInside {V : Type} {M : TopEnd.Edges V} {X S : Finset V} {H : TopEnd.Edges V} {Z : Finset V}
+  (m : General.PM H (X \ Z) M) (s : S ⊆ X) (cl : General.boundary M S = ∅) : General.PM H (S \ Z) (General.inside M S)
+General.spanLayout {V : Type} {G M : TopEnd.Edges V} {X S T : Finset V} {x y : V} {H : TopEnd.Edges V}
+  (p : General.HasPM G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (m : General.PM G (X \ {x, y}) M)
+  (sel : General.PM H (X \ {x, y}) M) (ok : General.ScoreOne G X M) (h : General.Span G M X x y S T)
+  (s : S = ∅ ∨ General.Split G M X S) (t : T ⊆ X) (cl : General.boundary M T = ∅)
+  (start : ∃ L, General.Narrow G M X L S ∧ General.Layout G H X {x, y} L S (General.inside M S)) :
+  ∃ L, General.Narrow G M X L T ∧ General.Layout G H X {x, y} L T (General.inside M T)
+General.layoutExists {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {H : TopEnd.Edges V}
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (sel : General.PM H (X \ {x, y}) M) (ok : General.ScoreOne G X M) :
+  ∃ L, General.Narrow G M X L X ∧ General.Layout G H X {x, y} L X M
+General.boundedTerminal {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {H : TopEnd.Edges V}
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (sub : H ⊆ G) (w : Finset V → ℕ) (k : ℕ) :
+  (∃ L, General.Table G H X {x, y} w L X ∅ k) ↔
+    ∃ M, General.PM H (X \ {x, y}) M ∧ General.ScoreOne G X M ∧ k ≤ General.gain w M
+General.allInside {V : Type} {G : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) : General.inside G X = G
+General.matchHoles {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M) :
+  General.PM G (X \ (X \ TopEnd.verts M)) M
+General.dCross {V : Type} {G M : TopEnd.Edges V} {X e : Finset V} (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M)
+  (i : e ∈ General.boundary M (General.Dset G X)) :
+  ∃ a ∈ General.Bset G X, ∃ b ∈ General.Dset G X, TopEnd.adj M a b ∧ e = {a, b}
+General.dCrossBound {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M) :
+  (General.boundary M (General.Dset G X)).card ≤ (General.Bset G X).card
+General.dPorts {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M) :
+  ∑ U ∈ General.blocks G (General.Dset G X), General.portsIn M (X \ TopEnd.verts M) U =
+    (X \ TopEnd.verts M ∩ General.Dset G X).card + (General.boundary M (General.Dset G X)).card
+General.dOdd {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M)
+  (i : U ∈ General.blocks G (General.Dset G X)) : General.portsIn M (X \ TopEnd.verts M) U % 2 = 1
+General.dPortSlack {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {k : ℕ} (v : TopEnd.verts G ⊆ X)
+  (m : TopEnd.Match G M) (sz : Finset.card M + k = TopEnd.nu G) (i : U ∈ General.blocks G (General.Dset G X)) :
+  General.portsIn M (X \ TopEnd.verts M) U ≤ 1 + 2 * k
+General.exposedColumn {V : Type} {G F : TopEnd.Edges V} {X U : Finset V} {x : V} (v : TopEnd.verts G ⊆ X)
+  (i : U ∈ General.blocks G (General.Dset G X)) (h : x ∈ U) (p : General.PM G (U.erase x) F) :
+  ∃ N, TopEnd.MaxM G N ∧ F ⊆ N
+General.globalColumnNine {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} (v : TopEnd.verts G ⊆ X)
+  (w : General.good G M) (i : U ∈ General.blocks G (General.Dset G X)) : U.card ≤ 9
+General.subColumns {V : Type} {G : TopEnd.Edges V} {X : Finset V} {C : TopEnd.Edges V} (s : C ⊆ General.blocks G X) :
+  General.Closed G X (TopEnd.verts C) ∧ General.blocks G (TopEnd.verts C) = C
+General.assignedMax {V : Type} {G F : TopEnd.Edges V} {X : Finset V} {C : TopEnd.Edges V} (v : TopEnd.verts G ⊆ X)
+  (s : C ⊆ General.blocks G (General.Dset G X)) (cnt : Finset.card C = (General.Bset G X).card)
+  (p : General.PM G (General.Bset G X ∪ TopEnd.verts C) F) : ∃ N, TopEnd.MaxM G N ∧ F ⊆ N
+General.realizeRows {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M)
+  (f : ↥(General.Bset G X) → Finset V) (inj : Function.Injective f)
+  (h : ∀ (i : ↥(General.Bset G X)), f i ∈ General.blocks G (General.Dset G X) ∧ General.Contact G (↑i) (f i)) :
+  ∃ N,
+    TopEnd.MaxM G N ∧
+      ∀ (i : ↥(General.Bset G X)), General.Contact M (↑i) (f i) → ∃ y ∈ f i, TopEnd.adj M (↑i) y ∧ TopEnd.adj N (↑i) y
+General.deficientHigh {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x : V} (v : TopEnd.verts G ⊆ X)
+  (w : General.good G M) (i : x ∈ General.Bset G X) (j : U ∈ General.blocks G (General.Dset G X))
+  (c : General.Contact M x U) :
+  ∃ R C,
+    R.card + Finset.card C ≤ (General.blocks G (General.Dset G X)).card + 1 ∧
+      ∀ y ∈ General.Bset G X, ∀ T ∈ General.blocks G (General.Dset G X), General.Contact M y T → y ∈ R ∧ T ∈ C
+General.globalSeparator {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X)
+  (w : General.good G M) : (General.Bset G X).card ≤ X.card - 2 * TopEnd.nu G + 5
+General.deficientBounded {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X)
+  (w : General.good G M) (cut : X.card - 2 * TopEnd.nu G ≤ 64) : (General.Dset G X ∪ General.Bset G X).card ≤ 4632
+General.insideVerts {V : Type} (M : TopEnd.Edges V) (J : Finset V) : TopEnd.verts (General.inside M J) ⊆ J
+General.insidePart {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (J : Finset V) :
+  TopEnd.Match G (General.inside M J)
+General.closedMax {V : Type} {G M : TopEnd.Edges V} {X J : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : General.Closed (General.supported G) X J) (m : TopEnd.MaxM G M) : General.boundary M J = ∅
+General.ordinaryClosed {V : Type} {G : TopEnd.Edges V} {X J : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) : General.Closed (General.supported G) X J
+General.ordinaryPM {V : Type} {G M : TopEnd.Edges V} {X J : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (m : TopEnd.MaxM G M) :
+  General.PM G J (General.inside M J)
+General.ordinaryElementary {V : Type} {G : TopEnd.Edges V} {X J : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) : General.Elementary G J
+General.factorMax {V : Type} {G F : TopEnd.Edges V} {X J : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (p : General.PM G J F) :
+  Finset.card F + TopEnd.nu (General.inside G (X \ J)) = TopEnd.nu G
+General.contractInternal {V : Type} {G : TopEnd.Edges V} {S : Finset V} {x : V} (g : TopEnd.Simple G) (n : x ∉ S) :
+  General.inside (General.contract G S x) S = General.inside G S
+General.spokes {V : Type} {G : TopEnd.Edges V} {S : Finset V} {x y : V} (g : TopEnd.Simple G) (n : x ∉ S) (j : y ∈ S) :
+  TopEnd.adj (General.contract G S x) x y ↔ ∃ a ∉ S, TopEnd.adj G a y
+General.exteriorNu {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {J : Finset V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (i : x ∈ J) :
+  TopEnd.nu (General.contract G (X \ J) x) = TopEnd.nu (General.inside G (X \ J))
+General.Accessible {V : Type} (G : TopEnd.Edges V) (J Y : Finset V) : Prop
+General.Exterior {V : Type} (G : TopEnd.Edges V) (X J Y : Finset V) : Prop
+General.restrictInner {V : Type} {G M : TopEnd.Edges V} {S : Finset V} {x : V} (g : TopEnd.Simple G) (n : x ∉ S)
+  (m : TopEnd.Match (General.contract G S x) M) (v : TopEnd.verts M ⊆ S) : TopEnd.Match G M
+General.accessibleRoot {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {J Y : Finset V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (n : x ∈ J) (s : Y ⊆ X \ J) (fc : General.FC (General.contract G (X \ J) x) (insert x Y)) :
+  General.HasPM G Y ∧ General.Accessible G J Y
+General.tailEstimate {V : Type} {G M : TopEnd.Edges V} {X U R : Finset V} (v : TopEnd.verts G ⊆ X)
+  (cl : General.Closed G (X \ R) U) (m : TopEnd.Match G M) :
+  Finset.card (M \ General.inside M U) ≤ TopEnd.nu (General.inside G ((X \ U) \ R)) + R.card
+General.exteriorBarrier {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {J Y R : Finset V} {P : TopEnd.Edges V}
+  (g : TopEnd.Simple G) (sub : J ⊆ X) (i : x ∈ J) (y : Y ⊆ X \ J) (p : P = General.contract G (X \ J) x)
+  (rx : R ⊆ X \ J) (cl : General.Closed P (insert x (X \ J) \ R) (insert x Y)) : General.Closed G (X \ R) (J ∪ Y)
+General.rootBlock {V : Type} (G : TopEnd.Edges V) (X J : Finset V) (x : V) (D : Finset V) : Prop
+General.chooseExterior {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {J : Finset V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (i : x ∈ J) :
+  ∃ D, General.rootBlock G X J x D ∧ General.Exterior G X J (D.erase x)
+General.peelPM {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} (m : General.PM G X M) (i : x ∈ X) :
+  ∃ y ∈ X, TopEnd.adj G x y ∧ General.PM G (X \ {x, y}) (M \ {{x, y}})
+General.pmEven {V : Type} {G : TopEnd.Edges V} {X : Finset V} (h : General.HasPM G X) : X.card % 2 = 0
+General.pmClosed {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} (p : General.PM G X M) (c : General.Closed G X U) :
+  General.HasPM G U
+General.pocketReach {V : Type} {G : TopEnd.Edges V} {J Q Y : Finset V} (pm : General.HasPM G Y)
+  (reach : General.Accessible G J Y) (i : Q ∈ General.blocks G Y) : General.HasPM G Q ∧ General.Accessible G J Q
+General.innerAdj {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (v : x ∈ X) (u : y ∈ X)
+  (p : TopEnd.adj G x y) : TopEnd.adj (General.inside G X) x y
+General.splitRootPM {V : Type} {G F : TopEnd.Edges V} {a b : V} {Q : Finset V} (p : General.HasPM G Q)
+  (c : General.Connected G Q) (a0 : a ∉ Q) (b0 : b ∉ Q) (n : a ≠ b) (sub : General.inside G Q ⊆ F)
+  (l : General.Contact F a Q) (r : General.Contact F b Q)
+  (h : ∀ x ∈ Q, ∃ y ∈ Q, (TopEnd.adj F a y ∨ TopEnd.adj F b y) ∧ x ≠ y ∧ General.HasPM G (Q \ {x, y})) :
+  General.HasPM F (insert a (insert b Q))
+General.pocketSide {V : Type} (G : TopEnd.Edges V) (Q J : Finset V) : Finset V
+General.neighborCut {V : Type} {G : TopEnd.Edges V} {a b : V} {J Q L R : Finset V} (p : General.HasPM G Q)
+  (c : General.Connected G Q) (h : General.Accessible G J Q) (d : Disjoint J Q) (aJ : a ∈ J) (bJ : b ∈ J) (n : a ≠ b)
+  (ls : L ⊆ Q) (rs : R ⊆ Q) (cover : General.pocketSide G Q J ⊆ L ∪ R) (l : L.Nonempty) (r : R.Nonempty) :
+  ∃ x ∈ L, ∃ y ∈ R, x ≠ y ∧ General.HasPM G (Q \ {x, y})
+General.neighborBridge {V : Type} {G : TopEnd.Edges V} {S T : Finset V} {a b : V} {J Q : Finset V}
+  (p : General.HasPM G Q) (c : General.Connected G Q) (h : General.Accessible G J Q) (d : Disjoint J Q) (aJ : a ∈ J)
+  (bJ : b ∈ J) (n : a ≠ b) (s : S ⊆ J) (t : T ⊆ J) (cover : J ⊆ S ∪ T) (l : (General.pocketSide G Q S).Nonempty)
+  (r : (General.pocketSide G Q T).Nonempty) :
+  ∃ x ∈ General.pocketSide G Q S, ∃ y ∈ General.pocketSide G Q T, x ≠ y ∧ General.HasPM G (Q \ {x, y})
+General.compatiblePairs {V : Type} (G : TopEnd.Edges V) (Q : Finset V) : Finset (Finset V)
+General.pocketNeighbors {V : Type} {G : TopEnd.Edges V} {J Q : Finset V} (p : General.HasPM G Q)
+  (c : General.Connected G Q) (h : General.Accessible G J Q) (d : Disjoint J Q) (size : 2 ≤ J.card) :
+  General.Connected (General.compatiblePairs G Q) (General.pocketSide G Q J) ∧
+    ∀ x ∈ General.pocketSide G Q J, ∃ y ∈ General.pocketSide G Q J, TopEnd.adj (General.compatiblePairs G Q) x y
+General.rootedPocket {V : Type} (G : TopEnd.Edges V) (J Q : Finset V) (a : V) : Finset (Finset V)
+General.pocketFC {V : Type} {G : TopEnd.Edges V} {a : V} {J Q : Finset V} (p : General.HasPM G Q)
+  (h : General.Accessible G J Q) (d : Disjoint J Q) (i : a ∈ J) : General.FC (General.rootedPocket G J Q a) (insert a Q)
+General.exteriorPocket {V : Type} {G : TopEnd.Edges V} {X : Finset V} {a : V} {J Q Y : Finset V}
+  (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X))
+  (h : General.Exterior G X J Y) (i : Q ∈ General.blocks G Y) (j : a ∈ J) :
+  General.FC (General.rootedPocket G J Q a) (insert a Q) ∧
+    General.Connected (General.compatiblePairs G Q) (General.pocketSide G Q J) ∧
+      ∀ x ∈ General.pocketSide G Q J, ∃ y ∈ General.pocketSide G Q J, TopEnd.adj (General.compatiblePairs G Q) x y
+General.portSet {V : Type} (G : TopEnd.Edges V) (J Q : Finset V) : Finset V
+General.clique {V : Type} (S : Finset V) : Finset (Finset V)
+General.augment {V : Type} (G : TopEnd.Edges V) (J : Finset V) (C : TopEnd.Edges V) : Finset (Finset V)
+General.filled {V : Type} (G : TopEnd.Edges V) (J : Finset V) (C : TopEnd.Edges V) : Finset (Finset V)
+General.joinPM {V : Type} {G M F : TopEnd.Edges V} {S T : Finset V} (p : General.PM G S M) (q : General.PM G T F)
+  (d : Disjoint S T) : General.PM G (S ∪ T) (M ∪ F)
+General.liftAllowed {V : Type} {G : TopEnd.Edges V} {X J : Finset V} {P : TopEnd.Edges V} (p : General.Elementary G J)
+  (s : J ⊆ X) (sub : G ⊆ P) (t : General.HasPM G (X \ J)) : General.HasPM P X ∧ General.Connected (General.Hgraph P X) J
+General.pocketCrossPM {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y a b : V} {Q : Finset V} {P : TopEnd.Edges V}
+  (d : Disjoint X Q) (i : a ∈ X) (j : b ∈ X) (u : x ∈ Q) (v : y ∈ Q) (ax : TopEnd.adj G a x) (by' : TopEnd.adj G b y)
+  (sub : G ⊆ P) (p : General.HasPM P (X \ {a, b})) (q : General.HasPM G (Q \ {x, y})) (n : a ≠ b) (k : x ≠ y) :
+  ∃ M, General.PM P (X ∪ Q) M ∧ {a, x} ∈ M
+General.onePortClass {V : Type} {G : TopEnd.Edges V} {X : Finset V} {a : V} {J Q : Finset V} {P : TopEnd.Edges V}
+  (p : General.Elementary G J) (s : J ⊆ X) (sub : G ⊆ P) (t : General.HasPM G (X \ J)) (d : Disjoint X Q)
+  (q : General.HasPM G Q) (c : General.Connected G Q) (h : General.Accessible G J Q)
+  (cl : ∀ (M : TopEnd.Edges V), General.PM P (X ∪ Q) M → General.boundary M J = ∅) (i : a ∈ General.portSet G J Q) :
+  General.portSet G J Q ⊆ General.rows P X a
+General.portSaturation {V : Type} {G M : TopEnd.Edges V} {X J Q : Finset V} {P : TopEnd.Edges V}
+  (p : General.Elementary G J) (s : J ⊆ X) (sub : G ⊆ P) (t : General.HasPM G (X \ J)) (d : Disjoint X Q)
+  (q : General.HasPM G Q) (c : General.Connected G Q) (h : General.Accessible G J Q)
+  (cl : ∀ (M : TopEnd.Edges V), General.PM P (X ∪ Q) M → General.boundary M J = ∅)
+  (m : General.PM (P ∪ General.clique (General.portSet G J Q)) X M) : General.PM P X M
+General.removePockets {V : Type} {G M : TopEnd.Edges V} {J Y : Finset V} {P C : TopEnd.Edges V}
+  (p : General.Elementary G J) (d : Disjoint J Y) (pm : General.HasPM G Y) (reach : General.Accessible G J Y)
+  (s : C ⊆ General.blocks G Y) (sub : G ⊆ P)
+  (inv :
+    ∀ (F : TopEnd.Edges V), General.PM P (J ∪ TopEnd.verts C) F → General.boundary F J = ∅ ∧ General.inside F J ⊆ G)
+  (m : General.PM (P ∪ General.augment G J C) J M) : General.PM G J M
+General.extendSaturated {V : Type} {G M : TopEnd.Edges V} {X J : Finset V} (_v : TopEnd.verts G ⊆ X) (_s : J ⊆ X)
+  (full : ∀ (F : TopEnd.Edges V), TopEnd.MaxM G F → General.PM G J (General.inside F J)) (p : General.PM G J M) :
+  ∃ F, TopEnd.MaxM G F ∧ M ⊆ F
+General.exteriorFull {V : Type} {G M : TopEnd.Edges V} {X J Y : Finset V} (h : General.Exterior G X J Y)
+  (m : TopEnd.MaxM G M) : General.PM G (J ∪ Y) (General.inside M (J ∪ Y))
+General.hubClosed {V : Type} {G F : TopEnd.Edges V} {X J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y)
+  (p : General.PM G (J ∪ Y) F) : General.boundary F J = ∅
+General.fillSub {V : Type} (G : TopEnd.Edges V) (J : Finset V) (C : TopEnd.Edges V) :
+  General.inside G J ⊆ General.filled G J C
+General.filledPM {V : Type} {G M : TopEnd.Edges V} {X J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y) :
+  General.PM (General.filled G J (General.blocks G Y)) J M ↔ General.PM G J M
+General.filledElementary {V : Type} {G : TopEnd.Edges V} {X J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y) :
+  General.Elementary (General.filled G J (General.blocks G Y)) J
+General.filledSimple {V : Type} {G : TopEnd.Edges V} (g : TopEnd.Simple G) (J : Finset V) (C : TopEnd.Edges V) :
+  TopEnd.Simple (General.filled G J C)
+General.portClique {V : Type} {G : TopEnd.Edges V} {a b : V} {J Q : Finset V} {C : TopEnd.Edges V} (i : Q ∈ C)
+  (p : a ∈ General.portSet G J Q) (q : b ∈ General.portSet G J Q) (n : a ≠ b) : TopEnd.adj (General.filled G J C) a b
+General.coveredPorts {V : Type} {G : TopEnd.Edges V} {X : Finset V} {a : V} {J Y Q : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y)
+  (i : Q ∈ General.blocks G Y) (p : a ∈ General.portSet G J Q) :
+  General.portSet G J Q ⊆ General.rows (General.filled G J (General.blocks G Y)) J a
+General.addedPairForbidden {V : Type} {G M : TopEnd.Edges V} {X e J Y Q : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y)
+  (i : Q ∈ General.blocks G Y) (eQ : e ∈ General.clique (General.portSet G J Q))
+  (m : General.PM (General.filled G J (General.blocks G Y)) J M) : e ∉ M
+General.hub {V : Type} (G : TopEnd.Edges V) (J Y : Finset V) : Finset (Finset V)
+General.Pattern {V : Type} (G : TopEnd.Edges V) (J Q Z D : Finset V) : Prop
+General.RealInside {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (M : TopEnd.Edges V) : Prop
+General.evenPairs {V : Type} {S T : Finset V} (s : S ⊆ T) (o : S.card % 2 = 0) : General.HasPM (General.clique T) S
+General.patternPair {V : Type} {G : TopEnd.Edges V} {J Q Z D : Finset V} (p : General.Pattern G J Q Z D)
+  (q : General.HasPM G Q) (d : Disjoint J Q) :
+  ∃ E ⊆ D, ∃ B, General.PM (General.clique (General.portSet G J Q)) (D \ E) B ∧ E.card ≤ (Z ∩ Q).card
+General.usedPorts {V : Type} (M : TopEnd.Edges V) (J Q : Finset V) : Finset V
+General.touchSubset {V : Type} (M : TopEnd.Edges V) (Q : Finset V) : General.touching M Q ⊆ M
+General.pocketEdge {V : Type} {G M : TopEnd.Edges V} {e J Y Q Z : Finset V} (m : General.RealInside G J Y Z M)
+  (d : Disjoint J Y) (c : Q ∈ General.blocks G Y) (i : e ∈ General.touching M Q) :
+  e ⊆ J ∪ Q ∧ e ∈ General.touching (TopEnd.forb G) Q
+General.portPattern {V : Type} {G M : TopEnd.Edges V} {J Y Q Z : Finset V} (m : General.RealInside G J Y Z M)
+  (d : Disjoint J Y) (c : Q ∈ General.blocks G Y) : General.Pattern G J Q Z (General.usedPorts M J Q)
+General.portDisjoint {V : Type} {G M : TopEnd.Edges V} {S T J Y Z : Finset V} (m : General.RealInside G J Y Z M)
+  (d : Disjoint J Y) (i : S ∈ General.blocks G Y) (j : T ∈ General.blocks G Y) (n : S ≠ T) :
+  Disjoint (General.usedPorts M J S) (General.usedPorts M J T)
+General.portCover {V : Type} {G M : TopEnd.Edges V} {J Y Z : Finset V} (m : General.RealInside G J Y Z M)
+  (d : Disjoint J Y) :
+  J \ Z = TopEnd.verts (General.inside M J) ∪ (General.blocks G Y).biUnion (General.usedPorts M J) ∧
+    Disjoint (TopEnd.verts (General.inside M J)) ((General.blocks G Y).biUnion (General.usedPorts M J))
+General.mergeOn {V : Type} {G : TopEnd.Edges V} {I : Type} (D : Finset I) (P : I → Finset V) (L : I → TopEnd.Edges V)
+  (pm : ∀ i ∈ D, General.PM G (P i) (L i)) (dis : ∀ i ∈ D, ∀ j ∈ D, i ≠ j → Disjoint (P i) (P j)) :
+  General.PM G (D.biUnion P) (D.biUnion L)
+General.cliqueSub {V : Type} {G : TopEnd.Edges V} {J Y Q : Finset V} (i : Q ∈ General.blocks G Y) :
+  General.clique (General.portSet G J Q) ⊆ General.hub G J Y
+General.notPerfect {V : Type} {G M F : TopEnd.Edges V} {X J Y Z : Finset V} (_v : TopEnd.verts G ⊆ X)
+  (_c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (_h : General.Exterior G X J Y)
+  (m : General.RealInside G J Y Z M) (p : General.PM (General.hub G J Y) J F) (sub : General.inside M J ⊆ F) : False
+General.exposed {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) : Finset V
+General.Special {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) : Prop
+General.Allocation {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) (W : TopEnd.Edges V)
+  (Bq : Finset V → TopEnd.Edges V) : Prop
+General.projectPatterns {V : Type} {G M : TopEnd.Edges V} {X J Y Z : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y) (z : Z ⊆ J ∪ Y)
+  (two : Z.card = 2) (m : General.RealInside G J Y Z M) :
+  ∃ E W Bq,
+    General.Special G J Y Z E ∧
+      General.PM (General.hub G J Y) (J \ General.exposed G J Y Z E) W ∧
+        General.ScoreOne (General.hub G J Y) J W ∧ General.Allocation G J Y Z E W Bq
+General.menu {V : Type} (G : TopEnd.Edges V) (J Z : Finset V) (E : Finset V → Finset V) (Q : Finset V) :
+  Finset (Finset V)
+General.must {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) : Finset (Finset V)
+General.eligible {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) : Finset (Finset V)
+General.prize {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) : Finset (Finset V)
+General.reward {V : Type} (P : TopEnd.Edges V) (e : Finset V) : ℕ
+General.SeparateClasses {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) : Prop
+General.rewardCount {V : Type} (P W : TopEnd.Edges V) : General.gain (General.reward P) W = Finset.card (W ∩ P)
+General.eligibleSub {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (E : Finset V → Finset V) :
+  General.eligible G J Y Z E ⊆ General.hub G J Y
+General.oneClassPair {V : Type} {G : TopEnd.Edges V} {e f : Finset V} {x : V} {J D : Finset V} {W : TopEnd.Edges V}
+  (p : General.Elementary G J) (m : General.PM G (J \ D) W) (d : D ⊆ J) (k : D.card = 2) (xv : x ∈ J) (i : e ∈ W)
+  (j : f ∈ W) (u : e ⊆ General.rows G J x) (v : f ⊆ General.rows G J x) : e = f
+General.portPairUnique {V : Type} {G : TopEnd.Edges V} {X e f J Y Q Z : Finset V} {W : TopEnd.Edges V}
+  {E : Finset V → Finset V} (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X))
+  (h : General.Exterior G X J Y) (s : General.Special G J Y Z E)
+  (m : General.PM (General.hub G J Y) (J \ General.exposed G J Y Z E) W) (q : Q ∈ General.blocks G Y) (i : e ∈ W)
+  (j : f ∈ W) (u : e ⊆ General.portSet G J Q) (t : f ⊆ General.portSet G J Q) : e = f
+General.allocationReward {V : Type} {G : TopEnd.Edges V} {X J Y Z : Finset V} {W : TopEnd.Edges V}
+  {E : Finset V → Finset V} {Bq : Finset V → TopEnd.Edges V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y)
+  (s : General.Special G J Y Z E) (m : General.PM (General.hub G J Y) (J \ General.exposed G J Y Z E) W)
+  (ok : General.ScoreOne (General.hub G J Y) J W) (r : General.Allocation G J Y Z E W Bq) :
+  (∀ Q ∈ General.blocks G Y, (General.portSet G J Q).card ≤ 5 ∧ Finset.card (Bq Q) ≤ 1) ∧
+    General.SeparateClasses G J Y Z E ∧
+      General.PM (General.eligible G J Y Z E) (J \ General.exposed G J Y Z E) W ∧
+        (General.must G J Y Z E).card ≤ General.gain (General.reward (General.prize G J Y Z E)) W
+General.rewardAllocation {V : Type} {G : TopEnd.Edges V} {X J Y Z : Finset V} {W : TopEnd.Edges V}
+  {E : Finset V → Finset V} (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X))
+  (h : General.Exterior G X J Y) (s : General.Special G J Y Z E)
+  (m : General.PM (General.eligible G J Y Z E) (J \ General.exposed G J Y Z E) W)
+  (target : (General.must G J Y Z E).card ≤ General.gain (General.reward (General.prize G J Y Z E)) W) :
+  ∃ Bq,
+    General.Allocation G J Y Z E W Bq ∧
+      General.gain (General.reward (General.prize G J Y Z E)) W = (General.must G J Y Z E).card
+General.specialDisjoint {V : Type} {G : TopEnd.Edges V} {J Y Z : Finset V} {E : Finset V → Finset V} (d : Disjoint J Y)
+  (z : Z ⊆ J ∪ Y) (two : Z.card = 2) (s : General.Special G J Y Z E) : Disjoint (J ∩ Z) ((General.blocks G Y).biUnion E)
+General.liftAllocation {V : Type} {G : TopEnd.Edges V} {J Y Z : Finset V} {W : TopEnd.Edges V} {E : Finset V → Finset V}
+  {Bq : Finset V → TopEnd.Edges V} (d : Disjoint J Y) (z : Z ⊆ J ∪ Y) (two : Z.card = 2) (s : General.Special G J Y Z E)
+  (m : General.PM (General.hub G J Y) (J \ General.exposed G J Y Z E) W) (r : General.Allocation G J Y Z E W Bq) :
+  ∃ M, General.PM G ((J ∪ Y) \ Z) M ∧ ∀ e ∈ M, TopEnd.Allowed G e → e ∈ W
+General.pocketTable {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) : Prop
+General.pocketForward {V : Type} {G M : TopEnd.Edges V} {X J Y Z : Finset V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X))
+  (h : General.Exterior G X J Y) (z : Z ⊆ J ∪ Y) (two : Z.card = 2) (m : General.RealInside G J Y Z M) :
+  General.pocketTable G J Y Z
+General.pocketBackward {V : Type} {G : TopEnd.Edges V} {X J Y Z : Finset V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X))
+  (h : General.Exterior G X J Y) (z : Z ⊆ J ∪ Y) (two : Z.card = 2) (t : General.pocketTable G J Y Z) :
+  ∃ M, General.PM G ((J ∪ Y) \ Z) M ∧ ∀ (F : TopEnd.Edges V), TopEnd.MaxM G F → ∀ e ∈ M, ∀ f ∈ M, e ∈ F → f ∈ F → e = f
+General.trialExact {V : Type} {G A : TopEnd.Edges V} (t : General.Trial G A) :
+  ∃ M, General.good G M ∧ Finset.filter (TopEnd.Allowed G) M = A
+General.localTwo {V : Type} {G M : TopEnd.Edges V} {X J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y)
+  (w : General.good G M) (a : 2 ≤ (Finset.filter (TopEnd.Allowed G) M).card)
+  (s : TopEnd.verts (Finset.filter (TopEnd.Allowed G) M) ⊆ J) : 2 * (General.inside M (J ∪ Y)).card + 2 = (J ∪ Y).card
+General.exteriorCounts {V : Type} {G M : TopEnd.Edges V} {X J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y)
+  (w : General.good G M) (a : 2 ≤ (Finset.filter (TopEnd.Allowed G) M).card)
+  (s : TopEnd.verts (Finset.filter (TopEnd.Allowed G) M) ⊆ J) :
+  (General.boundary M (J ∪ Y)).card ≤ 2 ∧
+    ((X \ (J ∪ Y)) \ TopEnd.verts M).card = X.card - 2 * TopEnd.nu G + (General.boundary M (J ∪ Y)).card
+General.tailFits {V : Type} (G : TopEnd.Edges V) (U Z : Finset V) : Prop
+General.OrdinaryTest {V : Type} (G : TopEnd.Edges V) (X J : Finset V) : Prop
+General.ordinaryForward {V : Type} {G A : TopEnd.Edges V} {X J : Finset V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (t : General.Trial G A)
+  (a : 2 ≤ Finset.card A) (s : TopEnd.verts A ⊆ J) : General.OrdinaryTest G X J
+General.ordinaryBackward {V : Type} {G : TopEnd.Edges V} {X J : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (t : General.OrdinaryTest G X J) :
+  ∃ M, General.good G M
+General.DeficientTest {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+General.BoundedRegions {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+General.boundedRegionsIff {V : Type} {G : TopEnd.Edges V} {X : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (cut : X.card - 2 * TopEnd.nu G ≤ 64) : General.Regions G X ↔ General.BoundedRegions G X
+General.betaViaBounded {V : Type} {G : TopEnd.Edges V} {X K : Finset V} (s : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (c : General.Capped G X K 1) (l : 2 ≤ TopEnd.nu G) (b : ℕ) :
+  TopEnd.beta G (TopEnd.nu G - 2) ≤ b ↔
+    TopEnd.nu G = 2 ∨
+      TopEnd.nu G ≤ b ∨
+        TopEnd.nu G - 1 ≤ b ∧ K.card - 2 * TopEnd.nu G ≤ 64 ∧ General.BoundedRegions (TopEnd.trim G X K) K
+General.satellites {V : Type} (G : TopEnd.Edges V) (X R : Finset V) : Finset V
+General.bunch {V : Type} (G : TopEnd.Edges V) (X R : Finset V) : Finset V
+General.BlockForm {V : Type} (G : TopEnd.Edges V) (X Z : Finset V) : Prop
+General.blockSatellites {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {a : V} {R Z : Finset V}
+  (p : General.Elementary G X) (i : a ∈ X) (r : R = General.rows G X a) (q : General.RowBlock G M X Z R U) :
+  General.satellites G X R = (X \ R) \ U ∧ General.satellites G X R ⊆ Z ∧ (General.satellites G X R).card + 1 = R.card
+General.blockFormOfLarge {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} (p : General.Elementary G X)
+  (m : General.PM G (X \ Z) M) (z : Z ⊆ X) (sz : Z.card = 2) (ok : General.ScoreOne G X M)
+  (ns : ∀ (S : Finset V), ¬General.Split G M X S) (large : 10 < X.card) : General.BlockForm G X Z
+General.manyRows {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset (Finset V)
+General.manyMem {V : Type} {G : TopEnd.Edges V} {X R : Finset V} :
+  R ∈ General.manyRows G X ↔ (∃ a ∈ X, General.rows G X a = R) ∧ 2 ≤ R.card
+General.bunchEqual {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} {R Z : Finset V}
+  (p : General.Elementary G X) (f : General.BlockForm G X Z) (i : R ∈ General.manyRows G X)
+  (j : S ∈ General.manyRows G X) (l : x ∈ General.bunch G X R) (k : x ∈ General.bunch G X S) : R = S
+General.markerCases {V : Type} {G : TopEnd.Edges V} {X Z : Finset V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (sz : Z.card = 2) :
+  General.Bicritical G X ∨
+    ((General.manyRows G X).card = 1 ∧ ∃ R ∈ General.manyRows G X, R.card = 3) ∨
+      1 ≤ (General.manyRows G X).card ∧ (General.manyRows G X).card ≤ 2 ∧ ∀ R ∈ General.manyRows G X, R.card = 2
+General.markerAt {V : Type} (G : TopEnd.Edges V) (X : Finset V) (x : V) : Finset V
+General.markerVerts {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset (Finset V)
+General.fiberAt {V : Type} (G : TopEnd.Edges V) (X R : Finset V) : Finset V
+General.projected {V : Type} (G : TopEnd.Edges V) (X : Finset V) (M : TopEnd.Edges V) : Finset (Finset (Finset V))
+General.markerOn {V : Type} {G : TopEnd.Edges V} {X Z R : Finset V} {x : V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (j : R ∈ General.manyRows G X) (u : x ∈ General.bunch G X R) :
+  General.markerAt G X x = R
+General.fiberData {V : Type} {G : TopEnd.Edges V} {X Z R : Finset V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (i : R ∈ General.markerVerts G X) :
+  (∃ a ∈ X, General.rows G X a = R) ∧
+    General.fiberAt G X R = General.bunch G X R ∧ (General.satellites G X R).card + 1 = R.card
+General.rowMarker {V : Type} {G : TopEnd.Edges V} {X Z : Finset V} {x y : V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (i : x ∈ X) (j : y ∈ General.rows G X x) :
+  General.markerAt G X x = General.markerAt G X y
+General.rowNotSatellite {V : Type} {G : TopEnd.Edges V} {X Z R : Finset V} {x : V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (i : R ∈ General.markerVerts G X) (j : x ∈ R) (T : Finset V)
+  (k : T ∈ General.markerVerts G X) : x ∉ General.satellites G X T
+General.markerBoundary {V : Type} {G M : TopEnd.Edges V} {X Z R D : Finset V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (m : General.PM G (X \ D) M)
+  (s : ∀ R ∈ General.markerVerts G X, Disjoint D (General.satellites G X R)) (i : R ∈ General.markerVerts G X) :
+  (General.boundary M (General.fiberAt G X R)).card = if Disjoint D (General.fiberAt G X R) then 1 else 0
+General.markerCross {V : Type} {G : TopEnd.Edges V} {X e R : Finset V} (k : e.card = 2) (u : e ⊆ X) :
+  General.crosses (General.fiberAt G X R) e ↔
+    (Finset.image (General.markerAt G X) e).card = 2 ∧ R ∈ Finset.image (General.markerAt G X) e
+General.markerProjection {V : Type} {G M : TopEnd.Edges V} {X Z D : Finset V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (m : General.PM G (X \ D) M) (dx : D ⊆ X)
+  (s : ∀ R ∈ General.markerVerts G X, Disjoint D (General.satellites G X R)) :
+  General.PM (General.projected G X G) (General.markerVerts G X \ Finset.image (General.markerAt G X) D)
+    (General.projected G X M)
+General.projectPerfect {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (m : General.PM G X M) :
+  General.PM (General.projected G X G) (General.markerVerts G X) (General.projected G X M)
+General.markerBicritical {V : Type} {G : TopEnd.Edges V} {X Z : Finset V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) : General.Bicritical (General.projected G X G) (General.markerVerts G X)
+General.pullShore {V : Type} (G : TopEnd.Edges V) (X : Finset V) (A : TopEnd.Edges V) : Finset V
+General.projectedCross {V : Type} {G A : TopEnd.Edges V} {X e : Finset V} (k : e.card = 2) (l : e ⊆ X) :
+  General.crosses (General.pullShore G X A) e ↔
+    (Finset.image (General.markerAt G X) e).card = 2 ∧ General.crosses A (Finset.image (General.markerAt G X) e)
+General.markerAllowed {V : Type} {G : TopEnd.Edges V} {X e Z : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (p : General.Elementary G X) (f : General.BlockForm G X Z) (j : e ∈ G)
+  (h : (Finset.image (General.markerAt G X) e).card = 2) : ∃ F, General.PM G X F ∧ e ∈ F
+General.markerPiece {V : Type} {G A : TopEnd.Edges V} {X Z : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (p : General.Elementary G X) (f : General.BlockForm G X Z) (i : A ∈ General.projected G X G) :
+  ∃ F, General.PM G (General.pullShore G X A) F ∧ A ∈ General.projected G X F
+General.liftMarkers {V : Type} {G : TopEnd.Edges V} {X Z : Finset V} {P : TopEnd.Edges (Finset V)} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (f : General.BlockForm G X Z)
+  (m : General.PM (General.projected G X G) (General.markerVerts G X) P) :
+  ∃ F, General.PM G X F ∧ General.projected G X F = P
+General.liftMarkerCut {V : Type} {G A : TopEnd.Edges V} {X Z : Finset V} (p : General.Elementary G X)
+  (f : General.BlockForm G X Z) (h : General.Tight (General.projected G X G) (General.markerVerts G X) A) :
+  General.Tight G X (General.pullShore G X A)
+General.pmWeakDual {V : Type} {G F : TopEnd.Edges V} {X : Finset V} {L : TopEnd.Edges V} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (p : General.PM G X F) (d : General.Dual G X L w pot zt) : ∑ e ∈ F, w e ≤ General.tau X L pot zt
+General.optimalLaminar {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (i : x ∈ X) (ok : General.ScoreOne G X M) :
+  ∃ F L y z,
+    General.PM G X F ∧
+      General.Reduced X L x ∧
+        General.Dual G X L (General.pmVec M) y z ∧
+          General.tau X L y z = ∑ e ∈ F, General.pmVec M e ∧
+            General.tau X L y z ≤ 1 ∧
+              (∀ (A : TopEnd.Edges V), General.PM G X A → ∑ e ∈ A, General.pmVec M e ≤ General.tau X L y z) ∧
+                ∀ (K : TopEnd.Edges V) (u : V → ℚ) (r : Finset V → ℚ),
+                  General.Dual G X K (General.pmVec M) u r → General.tau X L y z ≤ General.tau X K u r
+General.layoutLength {V : Type} {G : TopEnd.Edges V} {X S Z : Finset V} {H W : TopEnd.Edges V} {L : List (Finset V)}
+  (h : General.Layout G H X Z L S W) : L.length ≤ S.card
+General.tableLength {V : Type} {G : TopEnd.Edges V} {X S Z : Finset V} {H W : TopEnd.Edges V} {L : List (Finset V)}
+  {r : Finset V → ℕ} {k : ℕ} (g : TopEnd.Simple G) (t : General.Table G H X Z r L S W k) : L.length ≤ S.card
+General.markedPorts {V : Type} (G : TopEnd.Edges V) (Y : Finset V) (E : Finset V → Finset V) : Finset (Finset V × V)
+General.encodeSpecial {V : Type} {G : TopEnd.Edges V} {J Z Y : Finset V} {E : Finset V → Finset V}
+  (s : General.Special G J Y Z E) (sz : Z.card = 2) :
+  General.markedPorts G Y E ⊆ General.blocks G Y ×ˢ J ∧
+    (General.markedPorts G Y E).card ≤ 2 ∧ ∀ Q ∈ General.blocks G Y, E Q = {x ∈ J | (Q, x) ∈ General.markedPorts G Y E}
+General.markerSingleExcluded {V : Type} {G M : TopEnd.Edges V} {X S e : Finset V} {x y : V} {Z : Finset V}
+  {L : TopEnd.Edges V} {zt : Finset V → ℚ} {pot : V → ℚ} (p : General.Elementary G X) (f : General.BlockForm G X Z)
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (ok : General.ScoreOne G X M) (l : General.Reduced X L x) (d : General.Dual G X L (General.pmVec M) pot zt)
+  (t : General.tau X L pot zt ≤ 1) (k : S ∈ L) (pos : 0 < zt S) (link : e ∈ General.boundary M S)
+  (cross : (Finset.image (General.markerAt G X) e).card = 2) : (General.boundary M S).card ≠ 1
+General.perfectExteriorCounts {V : Type} {G M A : TopEnd.Edges V} {X J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (p : General.HasPM G X) (s : J ⊆ X) (h : General.Exterior G X J Y) (m : TopEnd.Match G M)
+  (holes : (X \ TopEnd.verts M).card = 2) (ok : General.ScoreOne G X A)
+  (many : 2 ≤ Finset.card (A ∩ General.inside M J)) :
+  (General.boundary M (J ∪ Y)).card ≤ 2 ∧
+    ((X \ (J ∪ Y)) \ TopEnd.verts M).card = (General.boundary M (J ∪ Y)).card ∧
+      2 * (General.inside M (J ∪ Y)).card + 2 = (J ∪ Y).card
+'General.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.zeroRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.radiusScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.betaTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.betaTwoDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pairScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.adjSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.memNb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.memFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.neighborClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pairEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.independentIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fiberIndep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fiberUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.quota' depends on axioms: [propext, Quot.sound]
+'General.Capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.capExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.removedQuota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.removedIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.repOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.capAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.reducedNb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.unchangedClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.survivingCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fitExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.packLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.capNu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.capCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.capSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.singleEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposedNo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shortestSpur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tipBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposedSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.maxSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.typeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.supportOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deficiency64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.cappedDeficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.HasPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.FC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Dset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Bset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Cset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.insideIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.adjInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.joinVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.eraseVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.plusEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shiftHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fcInternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exchangeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.eraseMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposeBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deleteBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.stripRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.memBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blockExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blockEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blockUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.restrictClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blockSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.closedD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.closedTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.closedRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.gallaiFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.gallaiC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oddBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fcParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.meetsOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oddHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deletedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tutteUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blocksAtB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Bsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.gallaiCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tutteBerge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposedErase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.strictSurplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rowHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rowAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rowForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.FreeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.freeMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.freeEx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.matePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.walkStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.walkBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.walkSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.reachBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pairCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.earGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.farSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposureBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nearMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposureLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nbrs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.inNbrs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nbrsMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.matesCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fcSurplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.singleHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fcDeleteTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.restorePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.residualD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.countBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.residualTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tightCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.threeIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.threeHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deficientRegionSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.weakHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.checkM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.readM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.checkHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.readHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.checkPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.readPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nineW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nineTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nodesEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.overlapLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.overlapIntro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.lowBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.lowTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nineScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nineSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ninePM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.readFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.nineFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.maxOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portsPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portForbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Hgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.insideDel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.maxPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmEssential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dropMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rowBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.barrierPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.allowedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.allowedClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.onComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.incompatibleTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.barrierSaturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.elementaryColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.scalarFM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.linEliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.linStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.linSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fmProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rationalFarkas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.valLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.weakDuality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.extendRow' does not depend on any axioms
+'General.tailRow' does not depend on any axioms
+'General.linExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.linDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rationalDuality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pairCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.verticesSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shoreCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oddBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.loadCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.totalLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.slackIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.cutCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.heavyTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.optimumCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.loadTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deleteMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dualEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.twoNeighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Laminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.zeroCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Bicritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.splitSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.zeroChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.chainLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.noSplitLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.selectedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ordinarySlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bicriticalPotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bicriticalSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerThreeCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerTwoCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Co' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ScoreOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tightIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.complementVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.extendPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.coQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.crossOrInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.crossesOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.interiorVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.coSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.stepIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.unionMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.finalEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.gain' depends on axioms: [propext, Quot.sound]
+'General.retainBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.interfaceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.availableIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.disjointEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Extendible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.maxQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.trialFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.trialTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.capGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.supportedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.closedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.canJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.productMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.trialLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deficientClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.betaViaRegions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.marksRare' does not depend on any axioms
+'General.colMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.twoForced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.coneMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.safeCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.coneStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.noClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.noReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markedSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.High' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.assignmentCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.noMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fiveRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deficientRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contactMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pairOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.countDummy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dummyRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dummyExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.completionPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.completionScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.CompletedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dummyEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmInsert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.elementaryAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.elementaryContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.scoreIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.degreeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.endsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.witnessInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.replaceInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.interfaceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.complementBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.splitSixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.layoutPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.localOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.stateStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tableIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.terminalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.stateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.growBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.cutBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.codeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.decodeUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.splitCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.PMRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rhsPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.colPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.vecPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.matchingObjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.matchingColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.matchingDuality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ZRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.zCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.zRhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.zFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.costZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.minSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oddFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oddMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.uncrossIndicators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.spreadEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.uncross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shiftMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shiftLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.loadAsSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.swapDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.laminarSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.singletonCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.stripSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.reducedDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.IntegralPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dualScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bicriticalViaIntegrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.supportG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fullFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.massSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.vertexMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oddEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.edgeBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fractionalTutte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fractionalSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.optimalFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fracEdgeLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.optFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.massSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmVecValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.activeRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.strictFacePM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pushMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projectValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.incidentCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contractSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contractAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projectMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.vertexCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contractFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.crossingProject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.touchingCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projectDelete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.unproject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.positiveEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.supportedInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shoreWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shorePM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bestValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bestAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bestUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.memCompletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.interiorValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.recombine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.preimagesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.leftBonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.shoreComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.coupleShores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.trimFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.edmondsIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.integralOfPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.laminarScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bicriticalEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portsIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.crossPairIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.columnExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.columnSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.columnPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oddPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.columnTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.elementaryPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.sameRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.strictRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.diagonalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.mergePieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fullImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.realizeContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markedCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projectedHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contactBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.missingColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.separatorRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fivePorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fullRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.soleInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.copySole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.singletonColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exhaustedRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.RowBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exceptionalRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.differentNeighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.anotherMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deletableOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.optimumSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.noSingleAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.negativeFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.SliceData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.chargeLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.muBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.muLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.armBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.armPays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.noFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.sharedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.twoArmBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.gateDiscount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.twoForks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oneFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.sharpSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.sliceTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.localGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.foldGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.localSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.localSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.foldInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.allowedPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.foldPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.foldContains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.foldAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.foldElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.foldScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.otherShore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.spanSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.reverseSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fullSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.closedInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.spanLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.layoutExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.boundedTerminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.allInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.matchHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dCrossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.dPortSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposedColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.globalColumnNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.subColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.assignedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.realizeRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deficientHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.globalSeparator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.deficientBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.insideVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.insidePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.closedMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ordinaryClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ordinaryPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ordinaryElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.factorMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.contractInternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.spokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exteriorNu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.restrictInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.accessibleRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tailEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exteriorBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rootBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.chooseExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.peelPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.innerAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.splitRootPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.neighborCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.neighborBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.compatiblePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketNeighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rootedPocket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exteriorPocket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.joinPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketCrossPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.onePortClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.removePockets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.extendSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exteriorFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.hubClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fillSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.filledPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.filledElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.filledSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.coveredPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.addedPairForbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.RealInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.evenPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.patternPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.usedPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.touchSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.mergeOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.cliqueSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.notPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.Allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projectPatterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.must' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.prize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.SeparateClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rewardCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.eligibleSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.oneClassPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.portPairUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.allocationReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rewardAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.specialDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pocketBackward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.trialExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.localTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.exteriorCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tailFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.OrdinaryTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ordinaryForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.ordinaryBackward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.DeficientTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.BoundedRegions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.boundedRegionsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.betaViaBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.satellites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bunch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.BlockForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blockSatellites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.blockFormOfLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.manyRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.manyMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.bunchEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fiberAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.fiberData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rowMarker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.rowNotSatellite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projectPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerBicritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pullShore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.projectedCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftMarkers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.liftMarkerCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.pmWeakDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.optimalLaminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.layoutLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.tableLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markedPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.encodeSpecial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.markerSingleExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'General.perfectExteriorCounts' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+name = "matching"
+version = "0.1.0"
+defaultTargets = ["Matching", "Frontiers"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Matching"
+roots = ["Defs", "PrivatePath", "ShortestAug", "VaryingGap", "ColorClasses", "Subdivision", "BColoring", "Layers", "Reduced", "Witness", "MainConstruction", "Bounds", "Consequences", "Verify"]
+
+[[lean_lib]]
+name = "Frontiers"
+srcDir = "Frontiers"
+roots = ["WallCounts", "WallClosure", "WallGraph", "ClosedPart", "RepairLabels", "SCCTransfer", "GuardRouting", "Cloning", "GuardClass", "Guard4", "SparseBounds", "VerifyFrontiers"]

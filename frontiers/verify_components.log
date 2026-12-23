@@ -1,0 +1,11 @@
+exhaustive through side 4 with identity PM plus 420 seeded samples {'longest DAG path': 6, 'graphs': 4585, 'attainable pairs': 61124, 'unattainable pairs': 20405, 'reducible': 2938}
+facts (5, 9, 2, inf, 1, 1, False, True, True, True) R 5
+3 73 136 cadical195/g4 SAT
+4 83 159 cadical195/g4 SAT
+facts (6, 13, 3, 6, 2, 2, False, True, True, True) R 4
+3 97 191 cadical195/g4 SAT
+4 109 223 cadical195/g4 UNSAT
+facts (7, 19, 5, 4, 3, 2, True, True, False, True) R 2
+3 118 259 cadical195/g4 UNSAT
+4 132 304 cadical195/g4 UNSAT
+PASS

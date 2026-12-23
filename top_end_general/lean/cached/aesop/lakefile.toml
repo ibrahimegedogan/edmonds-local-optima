@@ -1,0 +1,3 @@
+name = "aesop"
+buildDir = "."
+leanLibDir = "../../../../lean/.lake/packages/aesop/.lake/build/lib/lean"

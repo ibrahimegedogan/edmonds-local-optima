@@ -1,0 +1,2210 @@
+C3.Witness {V : Type} (G M : TopEnd.Edges V) (h : ℕ) : Prop
+C3.Score {V : Type} (G : TopEnd.Edges V) (X : Finset V) (M : TopEnd.Edges V) (h : ℕ) : Prop
+C3.dropIff {V : Type} {G : TopEnd.Edges V} {c : ℕ} (cp : 1 ≤ c) (cn : c ≤ TopEnd.nu G) :
+  TopEnd.beta G (TopEnd.nu G - c) < TopEnd.nu G ↔ ∃ M, C3.Witness G M (c - 1)
+C3.radiusIff {V : Type} {G : TopEnd.Edges V} {c : ℕ} (cp : 1 ≤ c) (cn : c ≤ TopEnd.nu G) :
+  TopEnd.nu G - c + 1 ≤ TopEnd.R G ↔ ∃ M, C3.Witness G M (c - 1)
+C3.dichotomy {V : Type} {G : TopEnd.Edges V} {c : ℕ} (big : 2 * c - 1 ≤ TopEnd.nu G) :
+  TopEnd.beta G (TopEnd.nu G - c) = TopEnd.nu G - 1 ∨ TopEnd.beta G (TopEnd.nu G - c) = TopEnd.nu G
+C3.budgetIff {V : Type} {G : TopEnd.Edges V} {c : ℕ} (cp : 1 ≤ c) (big : 2 * c - 1 ≤ TopEnd.nu G) (q : ℕ) :
+  TopEnd.beta G (TopEnd.nu G - c) ≤ q ↔ TopEnd.nu G ≤ q ∨ TopEnd.nu G - 1 ≤ q ∧ ∃ M, C3.Witness G M (c - 1)
+C3.capInside {V : Type} {G : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) (K : Finset V) :
+  TopEnd.verts (TopEnd.trim G X K) ⊆ K
+C3.capLocal {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (s : TopEnd.Simple G) (p : General.Capped G X K h)
+  (r l : ℕ) :
+  (∃ M, TopEnd.Local G r M ∧ Finset.card M = l) ↔ ∃ M, TopEnd.Local (TopEnd.trim G X K) r M ∧ Finset.card M = l
+C3.capBeta {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (s : TopEnd.Simple G) (p : General.Capped G X K h)
+  (r : ℕ) : TopEnd.beta (TopEnd.trim G X K) r = TopEnd.beta G r
+C3.kernelSize (n : ℕ) : ℕ
+C3.smallKernel {V : Type} {G : TopEnd.Edges V} {X : Finset V} {c : ℕ} (s : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (small : TopEnd.nu G < 2 * c - 1) :
+  ∃ K ⊆ X,
+    K.card ≤ C3.kernelSize (2 * c) ∧
+      TopEnd.verts (TopEnd.trim G X K) ⊆ K ∧
+        TopEnd.nu (TopEnd.trim G X K) = TopEnd.nu G ∧ ∀ (r : ℕ), TopEnd.beta (TopEnd.trim G X K) r = TopEnd.beta G r
+C3.cappedBound {V : Type} {G M : TopEnd.Edges V} {X K : Finset V} {h : ℕ} (v : TopEnd.verts G ⊆ X)
+  (p : General.Capped G X K h) (w : C3.Witness (TopEnd.trim G X K) M h) :
+  K.card - 2 * TopEnd.nu (TopEnd.trim G X K) ≤ (2 * h + 4) * 2 ^ (2 * h + 2)
+C3.cappedDrop {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {c : ℕ} (s : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (cp : 1 ≤ c) (cn : c ≤ TopEnd.nu G) (p : General.Capped G X K (c - 1)) :
+  TopEnd.beta G (TopEnd.nu G - c) < TopEnd.nu G ↔
+    K.card - 2 * TopEnd.nu G ≤ (2 * (c - 1) + 4) * 2 ^ (2 * (c - 1) + 2) ∧ ∃ M, C3.Witness (TopEnd.trim G X K) M (c - 1)
+C3.weightCount {V : Type} (F M : TopEnd.Edges V) : ∑ e ∈ F, General.pmVec M e = ↑(Finset.card (F ∩ M))
+C3.optimalLaminar {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {h : ℕ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.HasPM G X) (i : x ∈ X) (ok : C3.Score G X M h) :
+  ∃ F L y z,
+    General.PM G X F ∧
+      General.Reduced X L x ∧
+        General.Dual G X L (General.pmVec M) y z ∧
+          General.tau X L y z = ∑ e ∈ F, General.pmVec M e ∧
+            General.tau X L y z ≤ ↑h ∧
+              (∀ (A : TopEnd.Edges V), General.PM G X A → ∑ e ∈ A, General.pmVec M e ≤ General.tau X L y z) ∧
+                ∀ (K : TopEnd.Edges V) (u : V → ℚ) (r : Finset V → ℚ),
+                  General.Dual G X K (General.pmVec M) u r → General.tau X L y z ≤ General.tau X K u r
+C3.massTight {V : Type} {G L : TopEnd.Edges V} {X S : Finset V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (i : S ∈ L) (val : General.tau X L pot zt ≤ ↑h) (big : ↑h / 2 < zt S) :
+  General.Tight G X S
+C3.tripleLimit {V : Type} {G M L : TopEnd.Edges V} {X S : Finset V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (i : S ∈ L) (p : General.PM G X M) (val : General.tau X L pot zt ≤ 2)
+  (big : 1 / 2 < zt S) : (General.boundary M S).card = 1 ∨ (General.boundary M S).card = 3
+C3.exclusiveTriple {V : Type} {G M L : TopEnd.Edges V} {X S T : Finset V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (i : S ∈ L) (j : T ∈ L) (p : General.PM G X M) (val : General.tau X L pot zt ≤ 2)
+  (a : 1 / 2 < zt S) (b : 1 / 2 < zt T) (s : (General.boundary M S).card = 3) (t : (General.boundary M T).card = 3) :
+  S = T
+C3.unitTriple {V : Type} {G M L W : TopEnd.Edges V} {X S : Finset V} {zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L (General.pmVec W) pot zt) (i : S ∈ L) (p : General.PM G X M)
+  (val : General.tau X L pot zt ≤ 2) (a : zt S = 1) (s : (General.boundary M S).card = 3) : M ∩ W = ∅
+C3.exposedDegree {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (has : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (d : x ≠ y) (low : C3.Score G X M h) :
+  (General.nb (General.Hgraph G X) x).card ≤ 2 * (h + 1)
+C3.interfaceSize {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} {h : ℕ} (has : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (s : S ⊆ X) (i : x ∈ S) (j : y ∉ S) (t : General.Tight G X S)
+  (cl : General.boundary M S = ∅) (low : C3.Score G X M h) : (General.endsOn (General.Hgraph G X) S).card ≤ 2 * (h + 1)
+C3.interfaceProduct {V : Type} {G : TopEnd.Edges V} {U S T : Finset V} {h : ℕ} (simple : TopEnd.Simple G)
+  (l : U.card ≤ 2 * (h + 1)) (r : T.card ≤ 2 * (h + 1))
+  (touch : ∀ e ∈ General.boundary G S, ∃ a ∈ U, ∃ b ∈ T, a ∈ e ∧ b ∈ e ∧ a ≠ b) :
+  (General.boundary G S).card ≤ 2 * (h + 1) * (2 * (h + 1))
+C3.splitWidth {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} {h : ℕ} (has : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (d : x ≠ y) (split : General.Split G M X S)
+  (low : C3.Score G X M h) : (General.boundary (General.Hgraph G X) S).card ≤ 2 * (h + 1) * (2 * (h + 1))
+C3.rename {V D : Type} (ι : V → D) (G : TopEnd.Edges V) : TopEnd.Edges D
+C3.edgeEmbedding {V D : Type} {ι : V → D} (inj : Function.Injective ι) : Function.Injective (Finset.image ι)
+C3.renameVerts {V D : Type} (ι : V → D) (G : TopEnd.Edges V) :
+  TopEnd.verts (C3.rename ι G) = Finset.image ι (TopEnd.verts G)
+C3.renameSimple {V : Type} {G : TopEnd.Edges V} {D : Type} {ι : V → D} (inj : Function.Injective ι)
+  (s : TopEnd.Simple G) : TopEnd.Simple (C3.rename ι G)
+C3.renameMatch {V : Type} {G M : TopEnd.Edges V} {D : Type} {ι : V → D} (inj : Function.Injective ι)
+  (m : TopEnd.Match G M) : TopEnd.Match (C3.rename ι G) (C3.rename ι M)
+C3.renamePM {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {D : Type} {ι : V → D} (inj : Function.Injective ι)
+  (m : General.PM G X M) : General.PM (C3.rename ι G) (Finset.image ι X) (C3.rename ι M)
+C3.unrenamePM {V : Type} {G : TopEnd.Edges V} {X : Finset V} {D : Type} {ι : V → D} (inj : Function.Injective ι)
+  {N : TopEnd.Edges D} (m : General.PM (C3.rename ι G) (Finset.image ι X) N) : ∃ M, General.PM G X M ∧ N = C3.rename ι M
+C3.renameFC {V : Type} {G : TopEnd.Edges V} {X : Finset V} {D : Type} {ι : V → D} (inj : Function.Injective ι)
+  (f : General.FC G X) : General.FC (C3.rename ι G) (Finset.image ι X)
+C3.intersectionSize {V D : Type} {ι : V → D} (inj : Function.Injective ι) (F M : TopEnd.Edges V) :
+  Finset.card (C3.rename ι F ∩ C3.rename ι M) = Finset.card (F ∩ M)
+C3.NearScore {V : Type} (G : TopEnd.Edges V) (X : Finset V) (M : TopEnd.Edges V) (h : ℕ) : Prop
+C3.apexUpper {V : Type} {G M H L : TopEnd.Edges V} {X : Finset V} {a : V} {h : ℕ} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (d : General.Dual H (insert a X) L (General.pmVec M) pot zt) (v : General.tau (insert a X) L pot zt ≤ ↑h)
+  (r : General.Reduced (insert a X) L a) (na : a ∉ X) (fc : General.FC G X) (gh : G ⊆ H) (big : 1 < X.card) : pot a ≤ ↑h
+C3.apexCharge {V : Type} {M H L : TopEnd.Edges V} {X : Finset V} {a : V} {h : ℕ} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (d : General.Dual H (insert a X) L (General.pmVec M) pot zt) (v : General.tau (insert a X) L pot zt ≤ ↑h)
+  (r : General.Reduced (insert a X) L a) (na : a ∉ X) (m : TopEnd.Match H M) (u : TopEnd.verts M ⊆ X)
+  (pos : 1 ≤ (X \ TopEnd.verts M).card) (all : ∀ x ∈ X, TopEnd.adj H a x) (ub : pot a ≤ ↑h) :
+  Finset.card M ≤ (X \ TopEnd.verts M).card * h
+C3.coneWithLabel {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {a : V} {h : ℕ} (s : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (fc : General.FC G X) (na : a ∉ X) (m : TopEnd.Match G M) (low : C3.NearScore G X M h) :
+  Finset.card M ≤ (X \ TopEnd.verts M).card * h
+C3.coneInjective {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} {Y : Type} {ι : V → Y}
+  (inj : Function.Injective ι) (a : Y) (fresh : a ∉ Finset.image ι X) (s : TopEnd.Simple G) (fc : General.FC G X)
+  (m : TopEnd.Match G M) (u : TopEnd.verts M ⊆ X) (low : C3.NearScore G X M h) :
+  Finset.card M ≤ (X \ TopEnd.verts M).card * h ∧ X.card ≤ (X \ TopEnd.verts M).card * (2 * h + 1)
+C3.coneTheorem {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} (s : TopEnd.Simple G) (fc : General.FC G X)
+  (m : TopEnd.Match G M) (u : TopEnd.verts M ⊆ X) (low : C3.NearScore G X M h) :
+  Finset.card M ≤ (X \ TopEnd.verts M).card * h ∧ X.card ≤ (X \ TopEnd.verts M).card * (2 * h + 1)
+C3.globalColumn {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {h : ℕ} (s : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (w : C3.Witness G M h) (i : U ∈ General.blocks G (General.Dset G X)) :
+  U.card ≤ 3 * (2 * h + 1)
+C3.columnFifteen {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} (s : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M 2) (i : U ∈ General.blocks G (General.Dset G X)) : U.card ≤ 15
+C3.cost {I : Type} [Fintype I] (p q : I → ℤ) : ℤ
+C3.Priced {I : Type} (E W : I → I → Prop) (p q : I → ℤ) : Prop
+C3.priceNonneg {I : Type} [Fintype I] {E W : I → I → Prop} {p q : I → ℤ} (diag : ∀ (i : I), E i i)
+  (ok : C3.Priced E W p q) : 0 ≤ C3.cost p q
+C3.priceMin {I : Type} [Fintype I] {E : I → I → Prop} (diag : ∀ (i : I), E i i) (W : I → I → Prop) :
+  ∃ p q, C3.Priced E W p q ∧ ∀ (a b : I → ℤ), C3.Priced E W a b → C3.cost p q ≤ C3.cost a b
+C3.tightAssignment {I : Type} [Fintype I] {E W : I → I → Prop} {p q : I → ℤ} (ok : C3.Priced E W p q)
+  (opt : ∀ (a b : I → ℤ), C3.Priced E W a b → C3.cost p q ≤ C3.cost a b) :
+  ∃ f, Function.Injective f ∧ (∀ (i : I), E i (f i)) ∧ C3.cost p q = ↑{i | W i (f i)}.card
+C3.pairPrice {I : Type} [Fintype I] {E W : I → I → Prop} {p q : I → ℤ} (sur : General.surplus E)
+  (ok : C3.Priced E W p q) (a b : I) : p a + q b ≤ C3.cost p q
+C3.Cheap {I : Type} [Fintype I] (E W : I → I → Prop) (h : ℕ) : Prop
+C3.coverage {I : Type} [Fintype I] {E W : I → I → Prop} {J : Type} [Fintype J] {h k : ℕ} (diag : ∀ (i : I), E i i)
+  (sur : General.surplus E) (cheap : C3.Cheap E W h) (R : Finset I) (dummy : ∀ i ∉ R, ∀ (j : I), E i j) (a b : J → I)
+  (ra : ∀ (t : J), a t ∈ R) (ia : Function.Injective a) (ib : Function.Injective b) (mark : ∀ (t : J), W (a t) (b t))
+  (sub : ∀ (i j : I), W i j → E i j) (miss : R.card ≤ Fintype.card J + k) : Fintype.card J ≤ (k + 1) * h
+C3.filteredWitness {I : Type} {P : I → Prop} {dp : DecidablePred P} {s : Finset I} {i : I} (a : i ∈ Finset.filter P s) :
+  P i
+C3.deficientRows {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M h) : (General.Bset G X).card ≤ 3 * h + 2
+C3.deficientRowsWeak {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M h) (d : ℕ) : (General.Bset G X).card ≤ 2 + (d + 3) * h
+C3.regionLimit (d h : ℕ) : ℕ
+C3.regionBound {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h d : ℕ} (s : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M h) (cap : X.card - 2 * TopEnd.nu G ≤ d) :
+  (General.Dset G X ∪ General.Bset G X).card ≤ C3.regionLimit d h
+C3.markRow {V : Type} {G M : TopEnd.Edges V} {X U R : Finset V} {C : TopEnd.Edges V} (m : TopEnd.Match G M)
+  (v : TopEnd.verts M ⊆ X) (c : C ⊆ General.blocks G (X \ R)) (i : U ∈ General.markedCols C M) :
+  ∃ a, General.Contact M (↑a) U
+C3.countedContacts {V : Type} {M F : TopEnd.Edges V} {R : Finset V} {I : Type} (P : Finset I) (col : I → Finset V)
+  (row : I → V) (inj : Set.InjOn row ↑P) (sep : ∀ i ∈ P, ∀ y ∈ col i, y ∉ R) (real : ∀ i ∈ P, row i ∈ R)
+  (joint : ∀ i ∈ P, ∃ y ∈ col i, TopEnd.adj M (row i) y ∧ TopEnd.adj F (row i) y) : P.card ≤ Finset.card (F ∩ M)
+C3.project {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h k : ℕ} {R : Finset V} {C : TopEnd.Edges V} {I : Type}
+  [Fintype I] {E W : I → I → Prop} (m : TopEnd.Match G M) (v : TopEnd.verts M ⊆ X) (c : C ⊆ General.blocks G (X \ R))
+  (ρ : ↥R → I) (ir : Function.Injective ρ) (f : I → Finset V) (all : Finset.image f Finset.univ = C)
+  (diag : ∀ (i : I), E i i) (sur : General.surplus E) (cheap : C3.Cheap E W h)
+  (dum : ∀ (i : I), (∀ (a : ↥R), ρ a ≠ i) → ∀ (j : I), E i j)
+  (liftM : ∀ (a : ↥R) (j : I), General.Contact M (↑a) (f j) → W (ρ a) j) (sub : ∀ (i j : I), W i j → E i j)
+  (gap : R.card ≤ (General.markedCols C M).card + k) : (General.markedCols C M).card ≤ (k + 1) * h
+C3.missingOffRows {V : Type} {G M : TopEnd.Edges V} {X Z R : Finset V} {C : TopEnd.Edges V} (m : General.PM G (X \ Z) M)
+  (c : C = General.blocks G (X \ R)) (fc : ∀ U ∈ C, General.FC G U) :
+  Finset.card C ≤ (General.markedCols C M).card + (Z \ R).card
+C3.ordinaryMarks {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {h k : ℕ} {R : Finset V} {C : TopEnd.Edges V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (c : C = General.blocks G (X \ R))
+  (m : TopEnd.Match G M) (mv : TopEnd.verts M ⊆ X) (ok : C3.Score G X M h)
+  (gap : R.card ≤ (General.markedCols C M).card + k) : (General.markedCols C M).card ≤ (k + 1) * h
+C3.portBound {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {x : V} {h k : ℕ} {R : Finset V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (m : General.PM G (X \ Z) M)
+  (sz : (Z \ R).card ≤ k) (ok : C3.Score G X M h) : R.card ≤ (k + 1) * h + k
+C3.rowBound {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {x : V} {h : ℕ} (p : General.Elementary G X) (i : x ∈ X)
+  (m : General.PM G (X \ Z) M) (sz : Z.card = 2) (ok : C3.Score G X M h) : (General.rows G X x).card ≤ 3 * h + 2
+C3.holeRowBound {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {x : V} {h : ℕ} (p : General.Elementary G X)
+  (i : x ∈ X) (m : General.PM G (X \ Z) M) (sz : Z.card = 2) (xZ : x ∈ Z) (ok : C3.Score G X M h) :
+  (General.rows G X x).card ≤ 2 * h + 1
+C3.Numbering {I V : Type} (t : I → ℕ → V) : Prop
+C3.arm {I V : Type} (t : I → ℕ → V) (h : ℕ) (i : I) : Finset V
+C3.fan {I V : Type} [Fintype I] (t : I → ℕ → V) (h : ℕ) : Finset V
+C3.link {I : Type} (i j : I) (r s h : ℕ) : Prop
+C3.arms {I V : Type} [Fintype I] (t : I → ℕ → V) (h : ℕ) : Finset (Finset V)
+C3.selected {I V : Type} (t : I → ℕ → V) (h : ℕ) (i : I) : Finset (Finset V)
+C3.allSelected {I V : Type} [Fintype I] (t : I → ℕ → V) (h : ℕ) : Finset (Finset V)
+C3.armMem {I V : Type} {t : I → ℕ → V} {h : ℕ} {i : I} {x : V} : x ∈ C3.arm t h i ↔ ∃ r ≤ 2 * h, t i r = x
+C3.armTag {I V : Type} {t : I → ℕ → V} {h s : ℕ} {i j : I} (n : C3.Numbering t) :
+  t j s ∈ C3.arm t h i ↔ i = j ∧ s ≤ 2 * h
+C3.fanMem {I V : Type} [Fintype I] {t : I → ℕ → V} {h : ℕ} {x : V} : x ∈ C3.fan t h ↔ ∃ i, ∃ r ≤ 2 * h, t i r = x
+C3.fanIn {I V : Type} [Fintype I] {t : I → ℕ → V} {h r : ℕ} (i : I) (l : r ≤ 2 * h) : t i r ∈ C3.fan t h
+C3.armCount {I V : Type} {t : I → ℕ → V} (n : C3.Numbering t) (h : ℕ) (i : I) : (C3.arm t h i).card = 2 * h + 1
+C3.armApart {I V : Type} {t : I → ℕ → V} {i j : I} (n : C3.Numbering t) (h : ℕ) (d : i ≠ j) :
+  Disjoint (C3.arm t h i) (C3.arm t h j)
+C3.fanCount {I V : Type} [Fintype I] {t : I → ℕ → V} (n : C3.Numbering t) (h : ℕ) :
+  (C3.fan t h).card = Fintype.card I * (2 * h + 1)
+C3.armsSimple {I V : Type} [Fintype I] (t : I → ℕ → V) (h : ℕ) : TopEnd.Simple (C3.arms t h)
+C3.armsSupport {I V : Type} [Fintype I] (t : I → ℕ → V) (h : ℕ) : TopEnd.verts (C3.arms t h) ⊆ C3.fan t h
+C3.armEdge {I V : Type} [Fintype I] {t : I → ℕ → V} {h r s : ℕ} {i j : I} (n : C3.Numbering t) (a : r ≤ 2 * h)
+  (b : s ≤ 2 * h) (d : t i r ≠ t j s) (l : C3.link i j r s h) : TopEnd.adj (C3.arms t h) (t i r) (t j s)
+C3.armNext {I V : Type} [Fintype I] {t : I → ℕ → V} {h r s : ℕ} (n : C3.Numbering t) (a : r ≤ 2 * h) (b : s ≤ 2 * h)
+  (d : r ≠ s) (l : r ≤ s + 2) (u : s ≤ r + 2) (i : I) : TopEnd.adj (C3.arms t h) (t i r) (t i s)
+C3.armSucc {I V : Type} (t : I → ℕ → V) (i : I) (k : ℕ) :
+  C3.arm t (k + 1) i = insert (t i (2 * k + 1)) (insert (t i (2 * k + 2)) (C3.arm t k i))
+C3.selectedPM {I V : Type} [Fintype I] {t : I → ℕ → V} {h k : ℕ} (n : C3.Numbering t) (i : I) (l : k ≤ h) :
+  General.PM (C3.arms t h) ((C3.arm t k i).erase (t i 0)) (C3.selected t k i)
+C3.armFC {I V : Type} [Fintype I] {t : I → ℕ → V} {h k r : ℕ} (n : C3.Numbering t) (i : I) (l : k ≤ h) (a : r ≤ 2 * k) :
+  General.HasPM (C3.arms t h) ((C3.arm t k i).erase (t i r))
+C3.selectedCount {I V : Type} {t : I → ℕ → V} (n : C3.Numbering t) (h : ℕ) (i : I) : (C3.selected t h i).card = h
+C3.chosenMatch {I V : Type} [Fintype I] {t : I → ℕ → V} (n : C3.Numbering t) (h : ℕ) :
+  TopEnd.Match (C3.arms t h) (C3.allSelected t h) ∧ (C3.allSelected t h).card = Fintype.card I * h
+C3.freeArm {I V : Type} [Fintype I] {t : I → ℕ → V} {h : ℕ} {i : I} {x : V} {F : TopEnd.Edges V} (n : C3.Numbering t)
+  (m : General.PM (C3.arms t h) ((C3.fan t h).erase x) F) (free : x ∉ C3.arm t h i) : Disjoint F (C3.selected t h i)
+C3.fanBound {I V : Type} [Fintype I] {t : I → ℕ → V} (n : C3.Numbering t) (h : ℕ) :
+  C3.NearScore (C3.arms t h) (C3.fan t h) (C3.allSelected t h) h
+C3.fanExtend {I V : Type} [Fintype I] {t : I → ℕ → V} {h r : ℕ} {i : I} {M : TopEnd.Edges V} (n : C3.Numbering t)
+  (o : Fintype.card I % 2 = 1) (a : r ≤ 2 * h) (m : General.PM (C3.arms t h) ((C3.arm t h i).erase (t i r)) M) :
+  ∃ F, General.PM (C3.arms t h) ((C3.fan t h).erase (t i r)) F ∧ M ⊆ F
+C3.fanFC {I V : Type} [Fintype I] {t : I → ℕ → V} (n : C3.Numbering t) (o : Fintype.card I % 2 = 1) (h : ℕ) :
+  General.FC (C3.arms t h) (C3.fan t h)
+C3.fanAttain {I V : Type} [Fintype I] {t : I → ℕ → V} (n : C3.Numbering t) (o : Fintype.card I % 2 = 1) (h : ℕ) :
+  ∃ x ∈ C3.fan t h, ∃ F, General.PM (C3.arms t h) ((C3.fan t h).erase x) F ∧ Finset.card (F ∩ C3.allSelected t h) = h
+C3.FanLabel (p : ℕ) : Type
+C3.armLabel (p : ℕ) : Fin p → ℕ → C3.FanLabel p
+C3.coneSharp {p : ℕ} (o : p % 2 = 1) (h : ℕ) :
+  ∃ G M X,
+    TopEnd.Simple G ∧
+      TopEnd.verts G ⊆ X ∧
+        General.FC G X ∧
+          TopEnd.Match G M ∧
+            (X \ TopEnd.verts M).card = p ∧
+              Finset.card M = p * h ∧
+                X.card = p * (2 * h + 1) ∧
+                  C3.NearScore G X M h ∧ ∃ x ∈ X, ∃ F, General.PM G (X.erase x) F ∧ Finset.card (F ∩ M) = h
+C3.fcConnected {V : Type} {G : TopEnd.Edges V} {X : Finset V} (p : General.FC G X) : General.Connected G X
+C3.fcRegion {V : Type} {G : TopEnd.Edges V} {X : Finset V} (fc : General.FC G X) :
+  X ∈ General.blocks G (General.Dset G X)
+C3.threeArms (h : ℕ) :
+  ∃ G M X,
+    TopEnd.Simple G ∧
+      TopEnd.verts G ⊆ X ∧
+        General.FC G X ∧
+          X ∈ General.blocks G (General.Dset G X) ∧
+            X.card = 6 * h + 3 ∧
+              X.card - 2 * TopEnd.nu G = 1 ∧
+                C3.Witness G M h ∧
+                  TopEnd.best G (TopEnd.nu G) M = h ∧ TopEnd.beta G (TopEnd.nu G - (h + 1)) < TopEnd.nu G
+C3.fifteenSharp :
+  ∃ G M X,
+    TopEnd.Simple G ∧
+      TopEnd.verts G ⊆ X ∧
+        General.FC G X ∧
+          X ∈ General.blocks G (General.Dset G X) ∧
+            X.card = 15 ∧
+              X.card - 2 * TopEnd.nu G = 1 ∧
+                C3.Witness G M 2 ∧ TopEnd.best G (TopEnd.nu G) M = 2 ∧ TopEnd.beta G (TopEnd.nu G - 3) < TopEnd.nu G
+C3.readPerfect {G F : TopEnd.Edges ℕ} {X : Finset ℕ} (q : General.checkM G F = true ∧ General.nodes F = X) :
+  General.PM G X F
+C3.readHoles {G F : TopEnd.Edges ℕ} {X S : Finset ℕ} (q : General.checkM G F = true ∧ General.nodes F = X \ S) :
+  General.PM G (X \ S) F
+C3.allowedInPM {V : Type} {G F : TopEnd.Edges V} {X : Finset V} (p : General.PM G X F) : F ⊆ General.Hgraph G X
+C3.rankedConnected {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (r : V → ℕ) (i : x ∈ X)
+  (a : ∀ v ∈ X, v ≠ x → ∃ u ∈ X, r u < r v ∧ TopEnd.adj G v u) : General.Connected G X
+C3.checkedElementary {G A B : TopEnd.Edges ℕ} {X : Finset ℕ} (r : ℕ → ℕ) (i : 0 ∈ X)
+  (a : General.checkM G A = true ∧ General.nodes A = X) (b : General.checkM G B = true ∧ General.nodes B = X)
+  (path : ∀ v ∈ X, v ≠ 0 → ∃ u ∈ X, r u < r v ∧ {v, u} ∈ A ∪ B) : General.Elementary G X
+C3.halfRows {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (p : General.Elementary G X) (i : x ∈ X) :
+  2 * (General.rows G X x).card ≤ X.card
+C3.independentRows {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} [dec : DecidableEq V]
+  (p : General.Elementary G X) (s : S ⊆ X) (i : x ∈ S) (size : X.card = 2 * S.card) (free : ∀ e ∈ G, ¬e ⊆ X \ S) :
+  General.rows G X x = S
+C3.readPrice {V : Type} {G W : TopEnd.Edges V} {X : Finset V} {h : ℕ} [dec : DecidableEq V] (r : V → ℕ)
+  (edges : ∀ e ∈ G, (6 + if e ∈ W then 1 else 0) ≤ ∑ i ∈ e, r i) (sum : ∑ i ∈ X, r i ≤ 3 * X.card + h) :
+  C3.Score G X W h
+C3.scoreWitness {V : Type} {G F W : TopEnd.Edges V} {X : Finset V} {h : ℕ} (v : TopEnd.verts G ⊆ X)
+  (p : General.PM G X F) (w : TopEnd.Match G W) (t : Finset.card W + 1 = Finset.card F) (s : C3.Score G X W h) :
+  C3.Witness G W h
+C3.attained {V : Type} {G F W : TopEnd.Edges V} {X : Finset V} {h : ℕ} [dec : DecidableEq V] (v : TopEnd.verts G ⊆ X)
+  (p : General.PM G X F) (eq : Finset.card (F ∩ W) = h) (s : C3.Score G X W h) : TopEnd.best G (TopEnd.nu G) W = h
+C3.cycleRank (n i : ℕ) : ℕ
+C3.eightG : TopEnd.Edges ℕ
+C3.eightW : TopEnd.Edges ℕ
+C3.eightA : TopEnd.Edges ℕ
+C3.eightB : TopEnd.Edges ℕ
+C3.eightBest : TopEnd.Edges ℕ
+C3.eightPrice (i : ℕ) : ℕ
+C3.eightElementary : General.Elementary C3.eightG (Finset.range 16)
+C3.eightRows : General.rows C3.eightG (Finset.range 16) 0 = Finset.range 8
+C3.eightSharp :
+  TopEnd.Simple C3.eightG ∧
+    TopEnd.verts C3.eightG ⊆ Finset.range 16 ∧
+      General.PM C3.eightG (Finset.range 16 \ {14, 15}) C3.eightW ∧
+        (General.rows C3.eightG (Finset.range 16) 0).card = 8 ∧
+          C3.Score C3.eightG (Finset.range 16) C3.eightW 2 ∧
+            C3.Witness C3.eightG C3.eightW 2 ∧ TopEnd.best C3.eightG (TopEnd.nu C3.eightG) C3.eightW = 2
+C3.fiveG : TopEnd.Edges ℕ
+C3.fiveW : TopEnd.Edges ℕ
+C3.fiveA : TopEnd.Edges ℕ
+C3.fiveB : TopEnd.Edges ℕ
+C3.fiveBest : TopEnd.Edges ℕ
+C3.fivePrice (i : ℕ) : ℕ
+C3.fiveElementary : General.Elementary C3.fiveG (Finset.range 10)
+C3.fiveRows : General.rows C3.fiveG (Finset.range 10) 0 = Finset.range 5
+C3.fiveSharp :
+  TopEnd.Simple C3.fiveG ∧
+    TopEnd.verts C3.fiveG ⊆ Finset.range 10 ∧
+      General.PM C3.fiveG (Finset.range 10 \ {0, 9}) C3.fiveW ∧
+        (General.rows C3.fiveG (Finset.range 10) 0).card = 5 ∧
+          C3.Score C3.fiveG (Finset.range 10) C3.fiveW 2 ∧
+            C3.Witness C3.fiveG C3.fiveW 2 ∧ TopEnd.best C3.fiveG (TopEnd.nu C3.fiveG) C3.fiveW = 2
+C3.pairExterior {V : Type} {G : TopEnd.Edges V} {X S T : Finset V} {x y z : V} (v : TopEnd.verts G ⊆ X)
+  (has : General.HasPM G X) (eq : X = S ∪ T) (d : Disjoint S T) (q : T = {x, y}) (a : TopEnd.adj G x y) (i : z ∈ S)
+  (b : TopEnd.adj G z x) (c : TopEnd.adj G z y) : General.Exterior G X S T ∧ T ∈ General.blocks G T
+C3.confirmPair {V : Type} {G : TopEnd.Edges V} {x y : V} [dec : DecidableEq V] (d : x ≠ y) (i : {x, y} ∈ G) :
+  TopEnd.adj G x y
+C3.confirmPorts {V : Type} {G : TopEnd.Edges V} {U S T : Finset V} [dec : DecidableEq V] (s : U ⊆ S)
+  (check : ∀ x ∈ S, (∃ y ∈ T, x ≠ y ∧ {x, y} ∈ G) ↔ x ∈ U) : General.portSet G S T = U
+C3.noExit {V : Type} {G W : TopEnd.Edges V} {X S : Finset V} [dec : DecidableEq V] (p : General.Elementary G S)
+  (v : TopEnd.verts G ⊆ X) (has : General.HasPM G X) (s : S ⊆ X) (t : General.HasPM G (X \ S)) (low : C3.Score G X W 0)
+  (test : ∀ e ∈ G, ∀ a ∈ e, ∀ b ∈ e, a ∈ S → b ∉ S → e ∈ W) :
+  S ∈ General.blocks (General.Hgraph G X) X ∧ ∀ e ∈ W, ¬TopEnd.Allowed G e
+C3.pairQ : Finset ℕ
+C3.eightLinks : TopEnd.Edges ℕ
+C3.pocketG : TopEnd.Edges ℕ
+C3.pocketW : TopEnd.Edges ℕ
+C3.pocketBest : TopEnd.Edges ℕ
+C3.linkPrice (i : ℕ) : ℕ
+C3.pocketPerfect : General.PM C3.pocketG (Finset.range 18) C3.pocketBest
+C3.eightPocket :
+  TopEnd.Simple C3.pocketG ∧
+    TopEnd.verts C3.pocketG ⊆ Finset.range 18 ∧
+      General.Elementary C3.pocketG (Finset.range 16) ∧
+        Finset.range 16 ∈ General.blocks (General.Hgraph C3.pocketG (Finset.range 18)) (Finset.range 18) ∧
+          General.Exterior C3.pocketG (Finset.range 18) (Finset.range 16) C3.pairQ ∧
+            C3.pairQ ∈ General.blocks C3.pocketG C3.pairQ ∧
+              General.portSet C3.pocketG (Finset.range 16) C3.pairQ = Finset.range 8 ∧
+                (∀ e ∈ C3.eightLinks, ¬TopEnd.Allowed C3.pocketG e) ∧
+                  C3.Witness C3.pocketG C3.pocketW 2 ∧ TopEnd.best C3.pocketG (TopEnd.nu C3.pocketG) C3.pocketW = 2
+C3.nonadjacentHoles {V : Type} {G W : TopEnd.Edges V} {X : Finset V} {x y : V} (p : General.PM G (X \ {x, y}) W)
+  (i : x ∈ X) (j : y ∈ X) (no : ¬TopEnd.adj G x y) : C3.Score G X W (Finset.card W - 1)
+C3.certifyDegree {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} {L : Finset (TopEnd.Edges V)}
+  [dec : DecidableEq V] (s : ∀ t ∈ S, x ≠ t ∧ ∃ F ∈ L, General.PM G X F ∧ {x, t} ∈ F) :
+  S.card ≤ (General.nb (General.Hgraph G X) x).card
+C3.minusPair : TopEnd.Edges ℕ
+C3.sixW : TopEnd.Edges ℕ
+C3.sixBest : TopEnd.Edges ℕ
+C3.sixPMs : Finset (TopEnd.Edges ℕ)
+C3.checkSix (x : ℕ) (i : x ∈ {2, 3, 4, 5, 6, 7}) :
+  0 ≠ x ∧ ∃ F ∈ C3.sixPMs, General.PM C3.minusPair (Finset.range 8) F ∧ {0, x} ∈ F
+C3.noPair {V : Type} {G : TopEnd.Edges V} {x y : V} [dec : DecidableEq V] (n : {x, y} ∉ G) : ¬TopEnd.adj G x y
+C3.degreeCheck {V : Type} {G W : TopEnd.Edges V} {X : Finset V} {x y : V} [dec : DecidableEq V]
+  (p : General.PM G (X \ {x, y}) W) (i : x ∈ X) (j : y ∈ X) (d : x ≠ y) (n : ¬TopEnd.adj G x y)
+  (has : General.HasPM G X) (size : Finset.card W = 3) : C3.Score G X W 2 ∧ (General.nb (General.Hgraph G X) x).card ≤ 6
+C3.sixSharp :
+  TopEnd.Simple C3.minusPair ∧
+    TopEnd.verts C3.minusPair ⊆ Finset.range 8 ∧
+      General.Elementary C3.minusPair (Finset.range 8) ∧
+        General.PM C3.minusPair (Finset.range 8 \ {0, 1}) C3.sixW ∧
+          (General.nb (General.Hgraph C3.minusPair (Finset.range 8)) 0).card = 6 ∧
+            C3.Witness C3.minusPair C3.sixW 2 ∧ TopEnd.best C3.minusPair (TopEnd.nu C3.minusPair) C3.sixW = 2
+C3.B₀ (h : ℕ) : ℕ
+C3.width (h : ℕ) : ℕ
+C3.D₀ (h : ℕ) : ℕ
+C3.widthsAtTwo : C3.B₀ 2 = 48 ∧ C3.width 2 = 3000 ∧ C3.D₀ 2 = 9000072
+C3.copyContact {V : Type} {G M F : TopEnd.Edges V} {X S e : Finset V} {h : ℕ} (m : TopEnd.Match G M)
+  (s : S ⊆ TopEnd.verts M) (sx : S ⊆ X) (one : (General.boundary M S).card = 1) (i : e ∈ General.boundary M S)
+  (p : General.PM G X F) (k : e ∈ General.boundary F S) (l : (General.boundary F S).card = 1) (ok : C3.Score G X M h) :
+  S.card + 1 ≤ 2 * h
+C3.smallColumn {V : Type} {G M : TopEnd.Edges V} {X U Z : Finset V} {x : V} {h : ℕ} {R : Finset V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (pos : 1 ≤ h) (big : 2 ≤ R.card)
+  (m : General.PM G (X \ Z) M) (ok : C3.Score G X M h) (ns : ∀ (S : Finset V), ¬General.Split G M X S)
+  (c : U ∈ General.blocks G (X \ R)) (one : General.portsIn M Z U = 1) : U.card + 1 ≤ 2 * h
+C3.outsideBound {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {x : V} {h : ℕ} {R : Finset V}
+  (p : General.Elementary G X) (i : x ∈ X) (r : R = General.rows G X x) (m : General.PM G (X \ Z) M) (z : Z ⊆ X)
+  (sz : Z.card = 2) (pos : 1 ≤ h) (ok : C3.Score G X M h) (ns : ∀ (S : Finset V), ¬General.Split G M X S) :
+  ∃ U ∈ General.blocks G (X \ R), (X \ U).card < C3.B₀ h
+C3.largeColumn {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {x : V} {h : ℕ} (p : General.Elementary G X)
+  (i : x ∈ X) (m : General.PM G (X \ Z) M) (z : Z ⊆ X) (sz : Z.card = 2) (pos : 1 ≤ h) (ok : C3.Score G X M h)
+  (ns : ∀ (S : Finset V), ¬General.Split G M X S) (big : 2 * C3.B₀ h < X.card) :
+  ∃! U, U ∈ General.blocks G (X \ General.rows G X x) ∧ X.card - C3.B₀ h < U.card
+C3.nodesOf {V : Type} (X : Finset V) (L : TopEnd.Edges V) : TopEnd.Edges V
+C3.Parent {V : Type} (X : Finset V) (L : TopEnd.Edges V) (S T : Finset V) : Prop
+C3.nodePoint {V : Type} (zt : Finset V → ℚ) (U S : Finset V) : ℚ
+C3.label {V : Type} (zt : Finset V → ℚ) (x : V) (S : Finset V) : ℚ
+C3.along {V : Type} (zt : Finset V → ℚ) (U : Finset V) (r : ℚ) (S : Finset V) : ℚ
+C3.dz {V : Type} (L : TopEnd.Edges V) (s t : Finset V → ℚ) : ℚ
+C3.adjusted {V : Type} (L : TopEnd.Edges V) (pot : V → ℚ) (zt : Finset V → ℚ) (x : V) (t : Finset V → ℚ) : ℚ
+C3.IsLow {V : Type} (L : TopEnd.Edges V) (pot : V → ℚ) (zt : Finset V → ℚ) (h : ℕ) (X : Finset V) (t : Finset V → ℚ) :
+  Prop
+C3.Routes {V : Type} (L : TopEnd.Edges V) (zt : Finset V → ℚ) (x y : V) (t : Finset V → ℚ) : Prop
+C3.comparableAt {V : Type} {G L : TopEnd.Edges V} {X S T : Finset V} {x a : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (p : S ∈ C3.nodesOf X L) (q : T ∈ C3.nodesOf X L)
+  (i : x ∈ S) (j : x ∈ T) : S ⊆ T ∨ T ⊆ S
+C3.parentUnique {V : Type} {G L : TopEnd.Edges V} {X U : Finset V} {a : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (u : U ∈ L) : ∃! T, C3.Parent X L U T
+C3.labelNode {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x a : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (i : x ∈ X) :
+  ∃ U ∈ C3.nodesOf X L, x ∈ U ∧ (∀ S ∈ C3.nodesOf X L, x ∈ S → U ⊆ S) ∧ ∀ S ∈ L, C3.label zt x S = C3.nodePoint zt U S
+C3.parentPoint {V : Type} {L : TopEnd.Edges V} {X U S T : Finset V} {zt : Finset V → ℚ} (p : C3.Parent X L U T)
+  (i : S ∈ L) : C3.along zt U 0 S = C3.nodePoint zt T S
+C3.dzSelf {V : Type} {L : TopEnd.Edges V} {t : Finset V → ℚ} : C3.dz L t t = 0
+C3.dzSym {V : Type} {L : TopEnd.Edges V} {s t : Finset V → ℚ} : C3.dz L s t = C3.dz L t s
+C3.dzTriangle {V : Type} {L : TopEnd.Edges V} {s t u : Finset V → ℚ} : C3.dz L s t ≤ C3.dz L s u + C3.dz L t u
+C3.dzLabel {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x y : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (ne : x ≠ y) : C3.dz L (C3.label zt x) (C3.label zt y) = General.loadCut L zt {x, y}
+C3.alongLength {V : Type} {L : TopEnd.Edges V} {U : Finset V} {zt : Finset V → ℚ} (i : U ∈ L) (r q : ℚ) :
+  C3.dz L (C3.along zt U r) (C3.along zt U q) = |r - q|
+C3.crossRoutes {V : Type} {L : TopEnd.Edges V} {U : Finset V} {x y : V} {zt : Finset V → ℚ} {r : ℚ}
+  (l : General.Laminar L) (u : U ∈ L) (i : x ∈ U) (j : y ∉ U) (a : 0 ≤ r) (b : r ≤ zt U) :
+  C3.Routes L zt x y (C3.along zt U r)
+C3.adjustedDeletion {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} {w zt : Finset V → ℚ}
+  {pot : V → ℚ} (d : General.Dual G X L w pot zt) (val : General.tau X L pot zt ≤ ↑h) (i : x ∈ X) (j : y ∈ X)
+  (ne : x ≠ y) (p : General.HasPM G (X \ {x, y})) (t : Finset V → ℚ) :
+  C3.adjusted L pot zt x t + C3.adjusted L pot zt y t ≤ ↑h
+C3.adjustedEdge {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x y : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {t : Finset V → ℚ} (d : General.Dual G X L w pot zt) (e : TopEnd.adj G x y) (r : C3.Routes L zt x y t) :
+  w {x, y} ≤ C3.adjusted L pot zt x t + C3.adjusted L pot zt y t
+C3.edgeSpan {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {s t : Finset V → ℚ} (d : General.Dual G X L w pot zt) (e : TopEnd.adj G x y) (i : x ∈ X) (j : y ∈ X)
+  (a : C3.IsLow L pot zt h X s) (b : C3.IsLow L pot zt h X t)
+  (path :
+    C3.dz L (C3.label zt x) (C3.label zt y) = C3.dz L (C3.label zt x) s + C3.dz L s t + C3.dz L (C3.label zt y) t) :
+  C3.dz L s t ≤ 2 * ↑h
+C3.Avoids {V : Type} (G L : TopEnd.Edges V) (zt : Finset V → ℚ) (U : Finset V) (t : Finset V → ℚ) : Prop
+C3.HighBranch {V : Type} (G L : TopEnd.Edges V) (X : Finset V) (pot : V → ℚ) (zt : Finset V → ℚ) (h : ℕ) : Prop
+C3.highBranch {V : Type} {G M L : TopEnd.Edges V} {X Z : Finset V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (p : General.Elementary G X) (m : General.PM G (X \ Z) M) (z : Z ⊆ X) (sz : Z.card = 2) (pos : 1 ≤ h)
+  (ok : C3.Score G X M h) (ns : ∀ (S : Finset V), ¬General.Split G M X S) (d : General.Dual G X L w pot zt)
+  (val : General.tau X L pot zt ≤ ↑h) : C3.HighBranch G L X pot zt h
+C3.avoidsSide {V : Type} {G L : TopEnd.Edges V} {U S : Finset V} {x : V} {zt : Finset V → ℚ} {r : ℚ}
+  (l : General.Laminar L) (q : S ∈ L) (v : 0 ≤ r) (b : r ≤ zt S) (c : General.Connected G U)
+  (h : C3.Avoids G L zt U (C3.along zt S r)) (i : x ∈ U) (j : x ∈ S) : U ⊆ S
+C3.deepLow {V : Type} {G L : TopEnd.Edges V} {X S : Finset V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ} {r : ℚ}
+  (l : General.Laminar L) (d : General.Dual G X L w pot zt) (hB : C3.HighBranch G L X pot zt h) (q : S ∈ L)
+  (a : C3.B₀ h ≤ S.card) (b : C3.B₀ h ≤ (X \ S).card) (v : 0 ≤ r) (k : r ≤ zt S) :
+  C3.IsLow L pot zt h X (C3.along zt S r)
+C3.midpointLow {V : Type} {G L : TopEnd.Edges V} {X S : Finset V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Laminar L) (d : General.Dual G X L w pot zt) (hB : C3.HighBranch G L X pot zt h) (q : S ∈ L)
+  (a : C3.B₀ h < S.card) (b : C3.B₀ h < (X \ S).card) : C3.IsLow L pot zt h X (C3.along zt S (zt S / 2))
+C3.avoidsCongr {V : Type} {G L : TopEnd.Edges V} {U : Finset V} {zt s t : Finset V → ℚ} (a : C3.Avoids G L zt U s)
+  (eq : ∀ S ∈ L, s S = t S) : C3.Avoids G L zt U t
+C3.avoidedNode {V : Type} {G L : TopEnd.Edges V} {X U S : Finset V} {x a : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (c : General.Connected G U) (big : 2 ≤ U.card)
+  (q : S ∈ C3.nodesOf X L) (av : C3.Avoids G L zt U (C3.nodePoint zt S)) (i : x ∈ U) (j : x ∈ S) :
+  ∃ T ∈ L, T ⊂ S ∧ U ⊆ T
+C3.CoreNode {V : Type} (L : TopEnd.Edges V) (X S : Finset V) (k : ℕ) : Prop
+C3.coreLow {V : Type} {G L : TopEnd.Edges V} {X S : Finset V} {a : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (hB : C3.HighBranch G L X pot zt h)
+  (big : 2 * C3.B₀ h < X.card) (q : S ∈ C3.nodesOf X L) (core : C3.CoreNode L X S (C3.B₀ h)) :
+  C3.IsLow L pot zt h X (C3.nodePoint zt S)
+C3.centroidLow {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {a : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (hB : C3.HighBranch G L X pot zt h)
+  (big : 2 * C3.B₀ h < X.card) :
+  ∃ S ∈ C3.nodesOf X L,
+    X.card < 2 * S.card ∧ (∀ T ∈ L, T ⊂ S → 2 * T.card ≤ X.card) ∧ C3.IsLow L pot zt h X (C3.nodePoint zt S)
+C3.TrimEnd {V : Type} (L : TopEnd.Edges V) (X : Finset V) (zt : Finset V → ℚ) (x : V) (S : Finset V)
+  (s : Finset V → ℚ) : Prop
+C3.lowCongr {V : Type} {L : TopEnd.Edges V} {X : Finset V} {h : ℕ} {zt : Finset V → ℚ} {pot : V → ℚ}
+  {s t : Finset V → ℚ} (p : C3.IsLow L pot zt h X s) (eq : ∀ S ∈ L, s S = t S) : C3.IsLow L pot zt h X t
+C3.trimEnd {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x a : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (hB : C3.HighBranch G L X pot zt h)
+  (big : 2 * C3.B₀ h < X.card) (i : x ∈ X) :
+  ∃ S ⊆ X, S.card ≤ C3.B₀ h ∧ ∃ t, C3.TrimEnd L X zt x S t ∧ C3.IsLow L pot zt h X t
+C3.keptLower {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (p : General.HasPM G X) (i : x ∈ X) (q : C3.IsLow L pot zt h X (C3.label zt x)) :
+  -↑h ≤ pot x
+C3.closedMass {V : Type} {G M L : TopEnd.Edges V} {X S : Finset V} {x : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (v : General.tau X L pot zt ≤ ↑h) (l : General.Reduced X L x)
+  (ns : ∀ (S : Finset V), ¬General.Split G M X S) (q : S ∈ General.zeroCuts L M) : zt S ≤ ↑h / 2
+C3.deepCuts {V : Type} (L M : TopEnd.Edges V) (X : Finset V) (h : ℕ) : Finset (Finset V)
+C3.shallowCount {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {x y : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (r : x ≠ y) (l : General.Reduced X L x)
+  (d : General.Dual G X L w pot zt) (h : ℕ) : (General.zeroCuts L M \ C3.deepCuts L M X h).card ≤ 2 * C3.B₀ h
+C3.Chain {V : Type} (P : Finset V → Prop) (k : ℕ) (S T : Finset V) : Prop
+C3.jump {V : Type} {S T : Finset V} {k : ℕ} {P : Finset V → Prop} (s : S ⊆ T) (b : (T \ S).card ≤ k) : C3.Chain P k S T
+C3.concat {V : Type} {U S T : Finset V} {k : ℕ} {P : Finset V → Prop} (u : P U) (s : C3.Chain P k S U)
+  (t : C3.Chain P k U T) : C3.Chain P k S T
+C3.chainMap {V : Type} {S T : Finset V} {k : ℕ} {P Q : Finset V → Prop} (f : Finset V → Finset V)
+  (mono : ∀ (A B : Finset V), A ⊆ B → f A ⊆ f B) (short : ∀ (A B : Finset V), (f B \ f A).card ≤ (B \ A).card)
+  (keep : ∀ (A : Finset V), P A → Q (f A)) (s : C3.Chain P k S T) : C3.Chain Q k (f S) (f T)
+C3.Shore {V : Type} (M : TopEnd.Edges V) (X : Finset V) (x y : V) (U : Finset V) : Prop
+C3.Fence {V : Type} (G M : TopEnd.Edges V) (X : Finset V) (x y : V) (U : Finset V) : Prop
+C3.Guarded {V : Type} (G M : TopEnd.Edges V) (X : Finset V) (x y : V) (h : ℕ) (U : Finset V) : Prop
+C3.BoundedShore {V : Type} (G M : TopEnd.Edges V) (X : Finset V) (x y : V) (h : ℕ) (U : Finset V) : Prop
+C3.splitGuard {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x y : V} (sp : General.Split G M X U) (a : x ∈ U)
+  (b : y ∉ U) (h : ℕ) : C3.Guarded G M X x y h U
+C3.plainGuard {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x y : V} {h : ℕ} (q : C3.Shore M X x y U)
+  (b : (General.boundary (General.Hgraph G X) U).card ≤ C3.width h ^ 2) : C3.Guarded G M X x y h U
+C3.allowedData {V : Type} (G : TopEnd.Edges V) (X : Finset V) :
+  TopEnd.Simple (General.Hgraph G X) ∧ TopEnd.verts (General.Hgraph G X) ⊆ X
+C3.reverseFence {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x y : V} (m : General.PM G (X \ {x, y}) M)
+  (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (f : C3.Fence G M X y x U) : C3.Fence G M X x y (X \ U)
+C3.reverseGuard {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x y : V} {h : ℕ} (p : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (q : C3.Guarded G M X y x h U) :
+  C3.Guarded G M X x y h (X \ U)
+C3.reverseChain {V : Type} {G M : TopEnd.Edges V} {X S T : Finset V} {x y : V} {h k : ℕ} (p : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (s : C3.Chain (C3.Guarded G M X y x h) k S T) :
+  C3.Chain (C3.Guarded G M X x y h) k (X \ T) (X \ S)
+C3.fenceWidth {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x y : V} {h : ℕ} (p : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (ok : C3.Score G X M h)
+  (q : C3.Fence G M X x y U) : (General.boundary (General.Hgraph G X) U).card ≤ (2 * h + 2) ^ 2
+C3.guardWidth {V : Type} {G M : TopEnd.Edges V} {X U : Finset V} {x y : V} {h : ℕ} (p : General.HasPM G X)
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (ok : C3.Score G X M h)
+  (q : C3.Guarded G M X x y h U) : C3.BoundedShore G M X x y h U
+C3.foldBound {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {a : V} {h : ℕ} (g : TopEnd.Simple G) (s : S ⊆ X)
+  (t : General.Tight G X S) (n : a ∉ S) (p : General.HasPM G X) (ok : C3.Score G X M h) :
+  C3.Score (General.foldGraph G X S a) (insert a S) (General.inside M S) h
+C3.liftFence {V : Type} {G M : TopEnd.Edges V} {X U S : Finset V} {x y : V} (g : TopEnd.Simple G) (m : TopEnd.Match G M)
+  (sp : General.Split G M X S) (i : x ∈ S) (n : y ∉ S) (j : y ∈ X)
+  (f : C3.Fence (General.foldGraph G X S y) (General.inside M S) (insert y S) x y U) : C3.Fence G M X x y (U ∩ S)
+C3.liftGuard {V : Type} {G M : TopEnd.Edges V} {X U S : Finset V} {x y : V} {h : ℕ} (g : TopEnd.Simple G)
+  (p : General.Elementary G X) (m : TopEnd.Match G M) (sp : General.Split G M X S) (i : x ∈ S) (n : y ∉ S) (j : y ∈ X)
+  (q : C3.Guarded (General.foldGraph G X S y) (General.inside M S) (insert y S) x y h U) :
+  C3.Guarded G M X x y h (U ∩ S)
+C3.liftChain {V : Type} {G M : TopEnd.Edges V} {X U S T : Finset V} {x y : V} {h k : ℕ} (g : TopEnd.Simple G)
+  (p : General.Elementary G X) (m : TopEnd.Match G M) (sp : General.Split G M X S) (i : x ∈ S) (n : y ∉ S) (j : y ∈ X)
+  (q : C3.Chain (C3.Guarded (General.foldGraph G X S y) (General.inside M S) (insert y S) x y h) k U T) :
+  C3.Chain (C3.Guarded G M X x y h) k (U ∩ S) (T ∩ S)
+C3.SplitFreeCase (V : Type) (h : ℕ) : Prop
+C3.restore {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (base : C3.SplitFreeCase V h)
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : C3.Score G X M h) : C3.Chain (C3.Guarded G M X x y h) (C3.width h) ∅ X
+C3.restoreWidth {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (base : C3.SplitFreeCase V h)
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : C3.Score G X M h) : C3.Chain (C3.BoundedShore G M X x y h) (C3.width h) ∅ X
+C3.splitFreeOne (V : Type) : C3.SplitFreeCase V 1
+C3.chainAtOne {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (m : General.PM G (X \ {x, y}) M)
+  (ok : C3.Score G X M 1) : C3.Chain (C3.BoundedShore G M X x y 1) (C3.width 1) ∅ X
+C3.indices {V : Type} (G : TopEnd.Edges V) (X S : Finset V) : Finset (Finset (Finset V))
+C3.conditional {V : Type} (G : TopEnd.Edges V) (X S : Finset V) (J : TopEnd.Edges V) : Finset (TopEnd.Edges V)
+C3.vector {V : Type} (G : TopEnd.Edges V) (X S : Finset V) (A J : TopEnd.Edges V) : ℕ
+C3.indexMem {V : Type} {G A : TopEnd.Edges V} {X S : Finset V} :
+  A ∈ C3.indices G X S ↔ ∃ F, General.PM G X F ∧ General.boundary F S = A
+C3.indexBound {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {h : ℕ}
+  (b : (General.boundary (General.Hgraph G X) S).card ≤ C3.D₀ h) : (C3.indices G X S).card ≤ 2 ^ C3.D₀ h
+C3.insideExact {V : Type} {G F : TopEnd.Edges V} {X S : Finset V} (p : General.PM G X F) (s : S ⊆ X) :
+  TopEnd.verts (General.inside F S) = S \ TopEnd.verts (General.boundary F S)
+C3.exchange {V : Type} (F M : TopEnd.Edges V) (S : Finset V) : TopEnd.Edges V
+C3.exactSplice {V : Type} {G M F : TopEnd.Edges V} {X S : Finset V} (p : General.PM G X F) (q : General.PM G X M)
+  (s : S ⊆ X) (same : General.boundary F S = General.boundary M S) : General.PM G X (C3.exchange F M S)
+C3.exchangeOut {V : Type} {M F : TopEnd.Edges V} {S e : Finset V} (u : ¬e ⊆ S) : e ∈ C3.exchange F M S ↔ e ∈ F
+C3.exchangeIn {V : Type} {M F : TopEnd.Edges V} {S e : Finset V} (u : e ⊆ S) : e ∈ C3.exchange F M S ↔ e ∈ M
+C3.exchangeOuter {V : Type} {G M F : TopEnd.Edges V} {X S T : Finset V} (p : General.PM G X F) (q : General.PM G X M)
+  (s : S ⊆ X) (t : S ⊆ T) (same : General.boundary F S = General.boundary M S) :
+  General.boundary (C3.exchange F M S) T = General.boundary F T
+C3.checkIndex {V : Type} {G A : TopEnd.Edges V} {X S : Finset V} (s : S ⊆ X) :
+  A ∈ C3.indices G X S ↔
+    TopEnd.Match G A ∧
+      TopEnd.verts A ⊆ X ∧
+        General.boundary A S = A ∧ General.HasPM G (S \ TopEnd.verts A) ∧ General.HasPM G ((X \ S) \ TopEnd.verts A)
+C3.vecLe {V : Type} {G A : TopEnd.Edges V} {X : Finset V} {h : ℕ} (ok : C3.Score G X A h) (S : Finset V)
+  (J : TopEnd.Edges V) : C3.vector G X S A J ≤ h
+C3.leVec {V : Type} {G F : TopEnd.Edges V} {X : Finset V} (p : General.PM G X F) (A : TopEnd.Edges V) (S : Finset V) :
+  Finset.card (F ∩ A) ≤ C3.vector G X S A (General.boundary F S)
+C3.conditionalBest {V : Type} {G F : TopEnd.Edges V} {X : Finset V} (p : General.PM G X F) (A : TopEnd.Edges V)
+  (S : Finset V) :
+  ∃ M,
+    General.PM G X M ∧
+      General.boundary F S = General.boundary M S ∧ C3.vector G X S A (General.boundary F S) ≤ Finset.card (M ∩ A)
+C3.scoreVector {V : Type} {G A : TopEnd.Edges V} {X S : Finset V} {h : ℕ} :
+  C3.Score G X A h ↔ ∀ (J : TopEnd.Edges V), C3.vector G X S A J ≤ h
+C3.vecMono {V : Type} {G A B : TopEnd.Edges V} {X S T : Finset V} {C : TopEnd.Edges V} (s : S ⊆ X) (t : S ⊆ T)
+  (va : TopEnd.verts A ⊆ S) (vc : TopEnd.verts C ⊆ S) (out : ∀ e ∈ B, ¬e ⊆ S)
+  (same : C3.vector G X S A = C3.vector G X S C) (J : TopEnd.Edges V) :
+  C3.vector G X T (A ∪ B) J ≤ C3.vector G X T (C ∪ B) J
+C3.vectorStep {V : Type} {G A B : TopEnd.Edges V} {X S T : Finset V} {C : TopEnd.Edges V} (s : S ⊆ X) (t : S ⊆ T)
+  (va : TopEnd.verts A ⊆ S) (vc : TopEnd.verts C ⊆ S) (out : ∀ e ∈ B, ¬e ⊆ S)
+  (same : C3.vector G X S A = C3.vector G X S C) : C3.vector G X T (A ∪ B) = C3.vector G X T (C ∪ B)
+C3.states {V : Type} (G H : TopEnd.Edges V) (X S : Finset V) (h : ℕ) : Finset (TopEnd.Edges V → ℕ)
+C3.vecOffIndex {V : Type} {G A : TopEnd.Edges V} {X S : Finset V} (j : A ∉ C3.indices G X S) (W : TopEnd.Edges V) :
+  C3.vector G X S W A = 0
+C3.stateCount {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {h : ℕ}
+  (b : (General.boundary (General.Hgraph G X) S).card ≤ C3.D₀ h) (H : TopEnd.Edges V) :
+  (C3.states G H X S h).card ≤ (h + 1) ^ 2 ^ C3.D₀ h
+C3.shoreCodes {V : Type} (R : TopEnd.Edges V) (h : ℕ) : Finset (Finset (Finset V))
+C3.codeSize {V : Type} (R : TopEnd.Edges V) (h : ℕ) :
+  (C3.shoreCodes R h).card ≤ ∑ k ∈ Finset.range (C3.D₀ h + 1), (Finset.card R).choose k
+C3.fullBoundary {V : Type} {G : TopEnd.Edges V} {X : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) :
+  General.boundary G X = ∅
+C3.emptyBoundary {V : Type} (G : TopEnd.Edges V) : General.boundary G ∅ = ∅
+C3.basisConnected {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (i : x ∈ X) (r : General.Determines G X x) : General.Connected G X
+C3.spanningCode {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} (p : General.Elementary G X) (i : x ∈ X)
+  (h : ℕ) :
+  ∃ R ⊆ General.Hgraph G X,
+    General.Connected R X ∧
+      R.card < X.card ∧
+        General.Determines R X x ∧
+          (∀ (S : Finset V),
+              (General.boundary (General.Hgraph G X) S).card ≤ C3.D₀ h → General.boundary R S ∈ C3.shoreCodes R h) ∧
+            ∀ (S T : Finset V), S ⊆ X → T ⊆ X → x ∈ S → x ∈ T → General.boundary R S = General.boundary R T → S = T
+C3.dominate {V : Type} {G A B : TopEnd.Edges V} {X S T : Finset V} {h : ℕ} {C : TopEnd.Edges V} (w : Finset V → ℕ)
+  (s : S ⊆ X) (t : S ⊆ T) (va : TopEnd.verts A ⊆ S) (vc : TopEnd.verts C ⊆ S) (out : ∀ e ∈ B, ¬e ⊆ S)
+  (same : C3.vector G X S A = C3.vector G X S C) (high : General.gain w A ≤ General.gain w C)
+  (ok : C3.Score G X (A ∪ B) h) :
+  C3.Score G X (C ∪ B) h ∧
+    C3.vector G X T (A ∪ B) = C3.vector G X T (C ∪ B) ∧ General.gain w (A ∪ B) ≤ General.gain w (C ∪ B)
+C3.advance {V : Type} (G : TopEnd.Edges V) (X S T : Finset V) (v : TopEnd.Edges V → ℕ) (B J : TopEnd.Edges V) : ℕ
+C3.advanceExact {V : Type} {G A B : TopEnd.Edges V} {X S T : Finset V} (s : S ⊆ X) (t : S ⊆ T) (a : TopEnd.verts A ⊆ S)
+  (out : ∀ e ∈ B, ¬e ⊆ S) : C3.advance G X S T (C3.vector G X S A) B = C3.vector G X T (A ∪ B)
+C3.Next {V : Type} (G : TopEnd.Edges V) (X : Finset V) (x y : V) (h : ℕ) (S T : Finset V) : Prop
+C3.Prefix {V : Type} (G H : TopEnd.Edges V) (X : Finset V) (x y : V) (h : ℕ) :
+  List (Finset V) → Finset V → TopEnd.Edges V → Prop
+C3.DP {V : Type} (G H : TopEnd.Edges V) (X : Finset V) (x y : V) (h : ℕ) (w : Finset V → ℕ) :
+  List (Finset V) → Finset V → (TopEnd.Edges V → ℕ) → ℕ → Prop
+C3.prefixPM {V : Type} {G H W : TopEnd.Edges V} {X T : Finset V} {x y : V} {h : ℕ} {D : List (Finset V)}
+  (p : C3.Prefix G H X x y h D T W) : General.PM H (T \ {x, y}) W
+C3.prefixStep {V : Type} {G A B H : TopEnd.Edges V} {X S T : Finset V} {x y : V} {h : ℕ} {w : Finset V → ℕ}
+  {D : List (Finset V)} (l : C3.Next G X x y h S T) (a : C3.Prefix G H X x y h D S A)
+  (b : General.PM H ((T \ S) \ {x, y}) B) :
+  C3.advance G X S T (C3.vector G X S A) B = C3.vector G X T (A ∪ B) ∧
+    General.gain w (A ∪ B) = General.gain w A + General.gain w B
+C3.vectorEmpty {V : Type} (G : TopEnd.Edges V) (X S : Finset V) : C3.vector G X S ∅ = fun x => 0
+C3.dpExact {V : Type} (G H : TopEnd.Edges V) (X : Finset V) (x y : V) (h : ℕ) (w : Finset V → ℕ) (D : List (Finset V))
+  (T : Finset V) (v : TopEnd.Edges V → ℕ) (n : ℕ) :
+  C3.DP G H X x y h w D T v n ↔
+    ∃ W, C3.Prefix G H X x y h D T W ∧ C3.Score G X W h ∧ v = C3.vector G X T W ∧ n ≤ General.gain w W
+C3.chainPrefix {V : Type} {G H W : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (m : General.PM H (X \ {x, y}) W)
+  (c : C3.Chain (C3.BoundedShore G W X x y h) (C3.width h) ∅ X) : ∃ D, C3.Prefix G H X x y h D X W
+C3.ChainTest {V : Type} (G H : TopEnd.Edges V) (X : Finset V) (x y : V) (h : ℕ) (w : Finset V → ℕ) (n : ℕ) : Prop
+C3.chainSound {V : Type} {G H : TopEnd.Edges V} {X : Finset V} {x y : V} {h n : ℕ} {w : Finset V → ℕ}
+  (p : C3.ChainTest G H X x y h w n) : ∃ W, General.PM H (X \ {x, y}) W ∧ C3.Score G X W h ∧ n ≤ General.gain w W
+C3.chainComplete {V : Type} {G H W : TopEnd.Edges V} {X : Finset V} {x y : V} {h n : ℕ} {w : Finset V → ℕ}
+  (m : General.PM H (X \ {x, y}) W) (ok : C3.Score G X W h) (r : n ≤ General.gain w W)
+  (c : C3.Chain (C3.BoundedShore G W X x y h) (C3.width h) ∅ X) : C3.ChainTest G H X x y h w n
+C3.elementaryTest {V : Type} {G H : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (base : C3.SplitFreeCase V h)
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (sub : H ⊆ G) (w : Finset V → ℕ) (k : ℕ) :
+  C3.ChainTest G H X x y h w k ↔ ∃ W, General.PM H (X \ {x, y}) W ∧ C3.Score G X W h ∧ k ≤ General.gain w W
+C3.cutBalance {V : Type} {G M A : TopEnd.Edges V} {X : Finset V} {k : ℕ} {J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (p : General.HasPM G X) (s : J ⊆ X) (h : General.Exterior G X J Y) (m : TopEnd.Match G M)
+  (holes : (X \ TopEnd.verts M).card = 2) (ok : C3.Score G X A k) (many : k < Finset.card (A ∩ General.inside M J)) :
+  (General.boundary M (J ∪ Y)).card ≤ 2 ∧
+    ((X \ (J ∪ Y)) \ TopEnd.verts M).card = (General.boundary M (J ∪ Y)).card ∧
+      2 * (General.inside M (J ∪ Y)).card + 2 = (J ∪ Y).card
+C3.active {V : Type} (G W : TopEnd.Edges V) (X : Finset V) (h : ℕ) : Finset (Finset V)
+C3.activeCount {V : Type} {G W : TopEnd.Edges V} {X : Finset V} {h : ℕ} (v : TopEnd.verts G ⊆ X)
+  (ok : TopEnd.best G (TopEnd.nu G) W ≤ h) (k : ℕ) : (C3.active G W X k).card ≤ h
+C3.ordinaryBalance {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} {J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M h) (j : J ∈ C3.active G M X h) (u : General.Exterior G X J Y) :
+  (General.boundary M (J ∪ Y)).card ≤ 2 ∧
+    ((X \ (J ∪ Y)) \ TopEnd.verts M).card = X.card - 2 * TopEnd.nu G + (General.boundary M (J ∪ Y)).card ∧
+      2 * (General.inside M (J ∪ Y)).card + 2 = (J ∪ Y).card
+C3.activePorts {V : Type} {G W : TopEnd.Edges V} {X Z : Finset V} {h : ℕ} {J Y Q : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (u : General.Exterior G X J Y)
+  (q : Q ∈ General.blocks G Y) (w : General.PM (General.hub G J Y) (J \ Z) W) (z : Z.card = 2)
+  (ok : C3.Score (General.hub G J Y) J W h) : (General.portSet G J Q).card ≤ 3 * h + 2
+C3.LocalSelection {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (M : TopEnd.Edges V) (k : ℕ) : Prop
+C3.localPocketEdge {V : Type} {G M : TopEnd.Edges V} {Z e : Finset V} {k : ℕ} {J Y Q : Finset V}
+  (m : C3.LocalSelection G J Y Z M k) (d : Disjoint J Y) (c : Q ∈ General.blocks G Y) (i : e ∈ General.touching M Q) :
+  e ⊆ J ∪ Q ∧ e ∈ General.touching (TopEnd.forb G) Q
+C3.localPortPattern {V : Type} {G M : TopEnd.Edges V} {Z : Finset V} {k : ℕ} {J Y Q : Finset V}
+  (m : C3.LocalSelection G J Y Z M k) (d : Disjoint J Y) (c : Q ∈ General.blocks G Y) :
+  General.Pattern G J Q Z (General.usedPorts M J Q)
+C3.localPortDisjoint {V : Type} {G M : TopEnd.Edges V} {S T Z : Finset V} {k : ℕ} {J Y : Finset V}
+  (m : C3.LocalSelection G J Y Z M k) (d : Disjoint J Y) (i : S ∈ General.blocks G Y) (j : T ∈ General.blocks G Y)
+  (n : S ≠ T) : Disjoint (General.usedPorts M J S) (General.usedPorts M J T)
+C3.localPortCover {V : Type} {G M : TopEnd.Edges V} {Z : Finset V} {k : ℕ} {J Y : Finset V}
+  (m : C3.LocalSelection G J Y Z M k) (d : Disjoint J Y) :
+  J \ Z = TopEnd.verts (General.inside M J) ∪ (General.blocks G Y).biUnion (General.usedPorts M J) ∧
+    Disjoint (TopEnd.verts (General.inside M J)) ((General.blocks G Y).biUnion (General.usedPorts M J))
+C3.projectLocal {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {k : ℕ} {J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y) (z : Z ⊆ J ∪ Y)
+  (two : Z.card = 2) (m : C3.LocalSelection G J Y Z M k) :
+  ∃ E W Bq,
+    General.Special G J Y Z E ∧
+      General.PM (General.hub G J Y) (J \ General.exposed G J Y Z E) W ∧
+        C3.Score (General.hub G J Y) J W k ∧ General.Allocation G J Y Z E W Bq
+C3.pricedAllocation {V : Type} {G W : TopEnd.Edges V} {X Z : Finset V} {k : ℕ} {J Y : Finset V}
+  {E : Finset V → Finset V} {Bq : Finset V → TopEnd.Edges V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y)
+  (s : General.Special G J Y Z E) (m : General.PM (General.hub G J Y) (J \ General.exposed G J Y Z E) W)
+  (ok : C3.Score (General.hub G J Y) J W k) (r : General.Allocation G J Y Z E W Bq) :
+  (∀ Q ∈ General.blocks G Y, (General.portSet G J Q).card ≤ 3 * k + 2 ∧ Finset.card (Bq Q) ≤ 1) ∧
+    General.SeparateClasses G J Y Z E ∧
+      General.PM (General.eligible G J Y Z E) (J \ General.exposed G J Y Z E) W ∧
+        (General.must G J Y Z E).card ≤ General.gain (General.reward (General.prize G J Y Z E)) W
+C3.PricedTest {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (k : ℕ) : Prop
+C3.pricedForward {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {k : ℕ} {J Y : Finset V}
+  (base : C3.SplitFreeCase V k) (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y) (z : Z ⊆ J ∪ Y)
+  (two : Z.card = 2) (m : C3.LocalSelection G J Y Z M k) : C3.PricedTest G J Y Z k
+C3.pricedBackward {V : Type} {G : TopEnd.Edges V} {X Z : Finset V} {k : ℕ} {J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y) (z : Z ⊆ J ∪ Y)
+  (two : Z.card = 2) (t : C3.PricedTest G J Y Z k) :
+  ∃ M, General.PM G ((J ∪ Y) \ Z) M ∧ TopEnd.best G (TopEnd.nu G) M ≤ k
+C3.supportedPocket {V : Type} {G : TopEnd.Edges V} {X J Y Q : Finset V} (v : TopEnd.verts G ⊆ X)
+  (j : J ∈ General.blocks (General.supported G) (General.Cset G X)) (u : General.Exterior G X J Y)
+  (q : Q ∈ General.blocks G Y) : General.Closed (General.supported G) X Q
+C3.connectedIn {V : Type} {G : TopEnd.Edges V} {X S Q : Finset V} (c : General.Connected G S) (s : S ⊆ X)
+  (q : General.Closed G X Q) (i : ¬Disjoint S Q) : S ⊆ Q
+C3.hitPockets {V : Type} (G : TopEnd.Edges V) (Y D : Finset V) : Finset (Finset V)
+C3.occupied {V : Type} (G : TopEnd.Edges V) (Y : Finset V) (C : TopEnd.Edges V) : Finset (Finset V)
+C3.specialPockets {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (C B : TopEnd.Edges V) : Finset (Finset V)
+C3.hitCount {V : Type} (G : TopEnd.Edges V) (Y D : Finset V) : (C3.hitPockets G Y D).card ≤ D.card
+C3.occupiedBound {V : Type} {G : TopEnd.Edges V} {X J Y : Finset V} {C : TopEnd.Edges V} (v : TopEnd.verts G ⊆ X)
+  (j : J ∈ General.blocks (General.supported G) (General.Cset G X)) (u : General.Exterior G X J Y)
+  (c : C ⊆ General.blocks (General.supported G) (General.Cset G X)) : (C3.occupied G Y C).card ≤ Finset.card C
+C3.specialBound {V : Type} {G B : TopEnd.Edges V} {X Z : Finset V} {h : ℕ} {J Y : Finset V} {C : TopEnd.Edges V}
+  (v : TopEnd.verts G ⊆ X) (j : J ∈ C) (c : C ⊆ General.blocks (General.supported G) (General.Cset G X))
+  (u : General.Exterior G X J Y) (n : Finset.card C ≤ h) (z : Z.card ≤ 2) (b : TopEnd.Match G B)
+  (sz : Finset.card B ≤ 2 * h) : (C3.specialPockets G J Y Z C B).card ≤ 5 * h + 1
+C3.jointBoundarySize {V : Type} {M : TopEnd.Edges V} {h : ℕ} (D : TopEnd.Edges V) (n : Finset.card D ≤ h)
+  (U : Finset V → Finset V) (b : ∀ J ∈ D, (General.boundary M (U J)).card ≤ 2) :
+  (Finset.biUnion D fun J => General.boundary M (U J)).card ≤ 2 * h
+C3.residualPocket {V : Type} {G F : TopEnd.Edges V} {S J Y Q : Finset V} (f : F ⊆ G) (q : Q ∈ General.blocks G Y)
+  (cl : General.boundary F (J ∪ Y) = ∅) (c : General.Connected F S) (d : Disjoint S J) (i : ¬Disjoint S Q) : S ⊆ Q
+C3.isolatedOwner {V : Type} {G F B : TopEnd.Edges V} {S Z : Finset V} {x a : V} {J Y : Finset V} {C : TopEnd.Edges V}
+  (f : F ⊆ G) (j : J ∈ C) (cl : General.boundary F (J ∪ Y) = ∅)
+  (block : ∀ Q ∈ C3.specialPockets G J Y Z C B, ∀ a ∈ J, ∀ b ∈ Q, ¬TopEnd.adj F a b) (c : General.Connected F S)
+  (outside : ∀ K ∈ C, Disjoint S K) (i : a ∈ J) (t : x ∈ S) (e : TopEnd.adj F a x) :
+  ∃ Q ∈ General.blocks G Y, Q ∉ C3.specialPockets G J Y Z C B ∧ S ⊆ Q ∧ ∀ K ∈ C, K ≠ J → Disjoint K Q
+C3.HasCutwidth {V : Type} (G : TopEnd.Edges V) (X : Finset V) (k : ℕ) : Prop
+C3.intervalBound {V : Type} {G : TopEnd.Edges V} {U S T : Finset V} {h n : ℕ} (g : TopEnd.Simple G) (a : S ⊆ U)
+  (b : U ⊆ T) (l : (General.boundary G S).card ≤ n) (r : (General.boundary G T).card ≤ n) (k : (T \ S).card ≤ h) :
+  (General.boundary G U).card ≤ 2 * n + h ^ 2
+C3.unitSteps {V : Type} {S T : Finset V} {P : Finset V → Prop} (s : S ⊆ T) (p : ∀ (U : Finset V), S ⊆ U → U ⊆ T → P U) :
+  C3.Chain P 1 S T
+C3.chainCutwidth {V : Type} {G W : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ}
+  (c : C3.Chain (C3.BoundedShore G W X x y h) (C3.width h) ∅ X) :
+  C3.HasCutwidth (General.Hgraph G X) X (2 * C3.D₀ h + C3.width h ^ 2)
+C3.allowedCutwidth {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (base : C3.SplitFreeCase V h)
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : C3.Score G X M h) :
+  C3.HasCutwidth (General.Hgraph G X) X (2 * C3.D₀ h + C3.width h ^ 2)
+C3.touchInternal {V : Type} {G M : TopEnd.Edges V} {S Q : Finset V} (p : General.PM G S M) (u : S ⊆ Q) :
+  General.PM (General.touching G Q) S M
+C3.outsideMate {V : Type} {G : TopEnd.Edges V} {x y : V} {Q : Finset V} (i : x ∉ Q)
+  (e : TopEnd.adj (General.touching G Q) x y) : y ∈ Q ∧ TopEnd.adj G x y
+C3.jointPair {V : Type} {F : TopEnd.Edges V} {x y : V} {Q : Finset V} (i : x ∉ Q) (j : y ∉ Q) (n : x ≠ y) :
+  General.HasPM (General.touching F Q) (insert x (insert y Q)) ↔
+    ∃ a ∈ Q, ∃ b ∈ Q, a ≠ b ∧ TopEnd.adj F x a ∧ TopEnd.adj F y b ∧ General.HasPM F (Q \ {a, b})
+C3.jointEmpty {V : Type} {F : TopEnd.Edges V} {Q : Finset V} :
+  General.HasPM (General.touching F Q) Q ↔ General.HasPM F Q
+C3.pocketIsolation {V : Type} {G F B : TopEnd.Edges V} {X S Z : Finset V} {x a : V} {J Y : Finset V}
+  {C : TopEnd.Edges V} (f : F ⊆ G) (j : J ∈ C) (cc : C ⊆ General.blocks (General.supported G) (General.Cset G X))
+  (cl : General.boundary F (J ∪ Y) = ∅)
+  (block : ∀ Q ∈ C3.specialPockets G J Y Z C B, ∀ a ∈ J, ∀ b ∈ Q, ¬TopEnd.adj F a b) (c : General.Connected F S)
+  (outside : ∀ K ∈ C, Disjoint S K) (i : a ∈ J) (t : x ∈ S) (e : TopEnd.adj F a x) (K : Finset V) :
+  K ∈ C → ∀ b ∈ K, ∀ z ∈ S, TopEnd.adj F b z → K = J
+C3.Internal {V : Type} (X U S : Finset V) : Prop
+C3.branchCuts {V : Type} (L : TopEnd.Edges V) (X U : Finset V) : Finset (Finset V)
+C3.AtRim {V : Type} (L : TopEnd.Edges V) (X U : Finset V) (zt t : Finset V → ℚ) : Prop
+C3.rimIn {V : Type} {L : TopEnd.Edges V} {X U : Finset V} {a : V} {zt : Finset V → ℚ} (l : General.Reduced X L a)
+  (i : a ∈ X) (u : U ∈ L) : C3.AtRim L X U zt (C3.along zt U 0)
+C3.rimOut {V : Type} {G L : TopEnd.Edges V} {X U : Finset V} {a : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (u : U ∈ L) :
+  C3.AtRim L X (X \ U) zt (C3.nodePoint zt U)
+C3.cropLoad {V : Type} {G L : TopEnd.Edges V} {X U : Finset V} {x y : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {t : Finset V → ℚ} (d : General.Dual G X L w pot zt) (r : C3.AtRim L X U zt t) (i : x ∈ U) (j : y ∈ X \ U)
+  (n : x ≠ y) : General.loadCut (C3.branchCuts L X U) zt {x, y} = C3.dz L (C3.label zt x) t ∧ C3.Routes L zt x y t
+C3.loadInternal {V : Type} {L : TopEnd.Edges V} {X U e : Finset V} {zt t : Finset V → ℚ} (r : C3.AtRim L X U zt t)
+  (g : e.card = 2) (u : e ⊆ U) : General.loadCut (C3.branchCuts L X U) zt e = General.loadCut L zt e
+C3.loadExternal {V : Type} {L : TopEnd.Edges V} {X U e : Finset V} {zt t : Finset V → ℚ} (r : C3.AtRim L X U zt t)
+  (g : e.card = 2) (u : e ⊆ X \ U) : General.loadCut (C3.branchCuts L X U) zt e = 0
+C3.net {V : Type} (L : TopEnd.Edges V) (pot : V → ℚ) (zt : Finset V → ℚ) (e : Finset V) : ℚ
+C3.toll {V : Type} (M : TopEnd.Edges V) (zt : Finset V → ℚ) (S : Finset V) : ℚ
+C3.netGe {V : Type} {G L : TopEnd.Edges V} {X e : Finset V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (i : e ∈ G) : w e ≤ C3.net L pot zt e
+C3.endpointBill {V : Type} {G L : TopEnd.Edges V} {X U : Finset V} {x y : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {t : Finset V → ℚ} (d : General.Dual G X L w pot zt) (u : U ⊆ X) (rim : C3.AtRim L X U zt t)
+  (low : C3.IsLow L pot zt h X t) (i : x ∈ U) (j : y ∈ X \ U) (a : TopEnd.adj G x y) :
+  |pot x - General.loadCut (C3.branchCuts L X U) zt {x, y}| ≤ ↑h
+C3.branchBill {V : Type} {G M L : TopEnd.Edges V} {X U : Finset V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {t : Finset V → ℚ} (d : General.Dual G X L w pot zt) (u : U ⊆ X) (rim : C3.AtRim L X U zt t)
+  (low : C3.IsLow L pot zt h X t) (m : TopEnd.Match G M) (v : TopEnd.verts M ⊆ X) :
+  |∑ i ∈ TopEnd.verts M ∩ U, pot i - ∑ S ∈ C3.branchCuts L X U, C3.toll M zt S -
+        ∑ e ∈ General.inside M U, C3.net L pot zt e| ≤
+    ↑(General.boundary M U).card * ↑h
+C3.oddToll {V : Type} {G F L : TopEnd.Edges V} {X S : Finset V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (f : General.PM G X F) (q : S ∈ L) : zt S ≤ C3.toll F zt S
+C3.branchLower {V : Type} {G F L : TopEnd.Edges V} {X U : Finset V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {t : Finset V → ℚ} (d : General.Dual G X L w pot zt) (u : U ⊆ X) (rim : C3.AtRim L X U zt t)
+  (low : C3.IsLow L pot zt h X t) (f : General.PM G X F) (one : (General.boundary F U).card = 1) :
+  ∑ S ∈ C3.branchCuts L X U, zt S - ↑h ≤ ∑ i ∈ U, pot i
+C3.branchUnion {V : Type} (L : TopEnd.Edges V) (X : Finset V) (C : TopEnd.Edges V) : Finset (Finset V)
+C3.removed {V : Type} (M C : TopEnd.Edges V) : Finset (Finset V)
+C3.saving {V : Type} (M : TopEnd.Edges V) (zt : Finset V → ℚ) (S : Finset V) : ℚ
+C3.branchDisjoint {V : Type} {G L : TopEnd.Edges V} {X U T : Finset V} {x a : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Reduced X L a) (av : a ∈ X) (d : General.Dual G X L w pot zt) (sep : Disjoint U T)
+  (outside : x ∈ X \ (U ∪ T)) : Disjoint (C3.branchCuts L X U) (C3.branchCuts L X T)
+C3.singleRemoval {V : Type} {G M F L : TopEnd.Edges V} {X U : Finset V} {h : ℕ} {zt : Finset V → ℚ} {pot : V → ℚ}
+  {t : Finset V → ℚ} (d : General.Dual G X L (General.pmVec M) pot zt) (u : U ⊆ X) (rim : C3.AtRim L X U zt t)
+  (low : C3.IsLow L pot zt h X t) (f : General.PM G X F) (one : (General.boundary F U).card = 1) (m : TopEnd.Match G M)
+  (v : TopEnd.verts M ⊆ X) :
+  ∑ S ∈ C3.branchCuts L X U, C3.saving M zt S - ∑ e ∈ General.inside M U, C3.net L pot zt e -
+      ∑ x ∈ U \ TopEnd.verts M, pot x ≤
+    ↑h + ↑(General.boundary M U).card * ↑h
+C3.insideSeparated {V : Type} {G M : TopEnd.Edges V} {S T : Finset V} (m : TopEnd.Match G M) (d : Disjoint S T) :
+  Disjoint (General.inside M S) (General.inside M T)
+C3.removeBound {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x a : V} {h : ℕ} {zt : Finset V → ℚ} {pot : V → ℚ}
+  {C : TopEnd.Edges V} (l : General.Reduced X L a) (i : a ∈ X) (d : General.Dual G X L (General.pmVec M) pot zt)
+  (m : TopEnd.Match G M) (v : TopEnd.verts M ⊆ X) (f : General.PM G X F)
+  (atU : ∀ U ∈ C, U ⊆ X ∧ (General.boundary F U).card = 1 ∧ ∃ t, C3.AtRim L X U zt t ∧ C3.IsLow L pot zt h X t)
+  (dis : ∀ S ∈ C, ∀ T ∈ C, S ≠ T → Disjoint S T) (p : x ∈ X \ TopEnd.verts C) (cnt : Finset.card C ≤ 4)
+  (ex : ∑ U ∈ C, (General.boundary M U).card ≤ 2 * C3.B₀ h) :
+  ∑ S ∈ C3.branchUnion L X C, C3.saving M zt S - ∑ e ∈ C3.removed M C, C3.net L pot zt e -
+      ∑ y ∈ TopEnd.verts C \ TopEnd.verts M, pot y ≤
+    4 * ↑h + 2 * ↑(C3.B₀ h) * ↑h
+C3.clipIdentity {V : Type} {G M : TopEnd.Edges V} {X : Finset V} (m : TopEnd.Match G M) (v : TopEnd.verts M ⊆ X)
+  (L : TopEnd.Edges V) (pot : V → ℚ) (zt : Finset V → ℚ) :
+  ∑ e ∈ M, C3.net L pot zt e + ∑ x ∈ X \ TopEnd.verts M, pot x = General.tau X L pot zt + ∑ S ∈ L, C3.saving M zt S
+C3.netCount {V : Type} {G M A L : TopEnd.Edges V} {X : Finset V} {zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L (General.pmVec M) pot zt) (m : TopEnd.Match G M) (u : A ⊆ M) :
+  ↑(Finset.card A) ≤ ∑ e ∈ A, C3.net L pot zt e
+C3.savedMass {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} {zt : Finset V → ℚ} {pot : V → ℚ}
+  (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (l : General.Reduced X L x)
+  (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ ↑h)
+  (ns : ∀ (S : Finset V), ¬General.Split G M X S) (A : TopEnd.Edges V) :
+  ∑ S ∈ L \ A, C3.saving M zt S ≤ ↑(C3.B₀ h) * ↑h + ∑ S ∈ C3.deepCuts L M X h \ A, zt S
+C3.clippedCount {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x y a : V} {h : ℕ} {zt : Finset V → ℚ}
+  {pot : V → ℚ} {C : TopEnd.Edges V} (m : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (l : General.Reduced X L x) (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ ↑h)
+  (ns : ∀ (S : Finset V), ¬General.Split G M X S) (f : General.PM G X F)
+  (atU : ∀ U ∈ C, U ⊆ X ∧ (General.boundary F U).card = 1 ∧ ∃ t, C3.AtRim L X U zt t ∧ C3.IsLow L pot zt h X t)
+  (dis : ∀ S ∈ C, ∀ T ∈ C, S ≠ T → Disjoint S T) (p : a ∈ X \ TopEnd.verts C) (cnt : Finset.card C ≤ 4)
+  (ex : ∑ U ∈ C, (General.boundary M U).card ≤ 2 * C3.B₀ h)
+  (keep : ∀ b ∈ {x, y}, b ∉ TopEnd.verts C → C3.IsLow L pot zt h X (C3.label zt b)) :
+  ↑(Finset.card (M \ C3.removed M C)) ≤
+    ↑h + 2 * ↑h + 4 * ↑h + 2 * ↑(C3.B₀ h) * ↑h + ↑(C3.B₀ h) * ↑h +
+      ∑ S ∈ C3.deepCuts L M X h \ C3.branchUnion L X C, zt S
+C3.Side {V : Type} (L : TopEnd.Edges V) (X U : Finset V) : Prop
+C3.Rim {V : Type} (L : TopEnd.Edges V) (X : Finset V) (pot : V → ℚ) (zt : Finset V → ℚ) (h : ℕ) (U : Finset V) : Prop
+C3.outermost {V : Type} (D : TopEnd.Edges V) : Finset (Finset V)
+C3.maximalCover {V : Type} {U : Finset V} {x : V} {D : TopEnd.Edges V} (i : U ∈ D) (j : x ∈ U) :
+  ∃ T ∈ C3.outermost D, U ⊆ T
+C3.maximalVertices {V : Type} (D : TopEnd.Edges V) : TopEnd.verts (C3.outermost D) = TopEnd.verts D
+C3.sideCompare {V : Type} {G L : TopEnd.Edges V} {X S T : Finset V} {x : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (l : General.Laminar L) (d : General.Dual G X L w pot zt) (a : C3.Side L X S) (b : C3.Side L X T)
+  (p : x ∈ X \ (S ∪ T)) : S ⊆ T ∨ T ⊆ S ∨ Disjoint S T
+C3.maximalApart {V : Type} {G L : TopEnd.Edges V} {X : Finset V} {x : V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {D : TopEnd.Edges V} (l : General.Laminar L) (d : General.Dual G X L w pot zt)
+  (side : ∀ S ∈ D, S.Nonempty → C3.Side L X S) (p : x ∈ X \ TopEnd.verts D) (U : Finset V) :
+  U ∈ C3.outermost D → ∀ T ∈ C3.outermost D, U ≠ T → Disjoint U T
+C3.trimRim {V : Type} {G L : TopEnd.Edges V} {X U : Finset V} {x a : V} {h : ℕ} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  {t : Finset V → ℚ} (l : General.Reduced X L a) (d : General.Dual G X L w pot zt) (i : a ∈ X)
+  (t' : C3.TrimEnd L X zt x U t) (low : C3.IsLow L pot zt h X t) (ne : U.Nonempty) : C3.Rim L X pot zt h U
+C3.rimCross {V : Type} {G F L : TopEnd.Edges V} {X U : Finset V} {w zt : Finset V → ℚ} {pot : V → ℚ}
+  (d : General.Dual G X L w pot zt) (one : ∀ S ∈ L, (General.boundary F S).card = 1) (f : General.PM G X F)
+  (q : C3.Side L X U) : U ⊆ X ∧ (General.boundary F U).card = 1
+C3.crossingCount {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (U : Finset V) :
+  (General.boundary M U).card ≤ U.card
+C3.fourBounds {V : Type} {G M : TopEnd.Edges V} {X U S T : Finset V} {h : ℕ} {C : TopEnd.Edges V} (m : TopEnd.Match G M)
+  (s : S.card ≤ C3.B₀ h) (t : T.card ≤ C3.B₀ h) (a : General.boundary M X = ∅) (b : General.boundary M U = ∅)
+  (c : C ⊆ {S, T, X, U}) : Finset.card C ≤ 4 ∧ ∑ R ∈ C, (General.boundary M R).card ≤ 2 * C3.B₀ h
+C3.Landscape {V : Type} (G M F L : TopEnd.Edges V) (X : Finset V) (x y : V) (pot : V → ℚ) (zt : Finset V → ℚ) (h : ℕ) :
+  Prop
+C3.between {V : Type} (D : TopEnd.Edges V) (P Q : Finset V) : Finset (Finset V)
+C3.deepInfo {V : Type} {G M F L : TopEnd.Edges V} {X S : Finset V} {x y : V} {h : ℕ} {zt : Finset V → ℚ} {pot : V → ℚ}
+  (g : C3.Landscape G M F L X x y pot zt h) (q : S ∈ C3.deepCuts L M X h) :
+  S ∈ L ∧
+    S ⊆ X ∧
+      y ∈ S ∧
+        x ∉ S ∧
+          S.card % 2 = 1 ∧
+            General.boundary M S = ∅ ∧ C3.Rim L X pot zt h S ∧ C3.Rim L X pot zt h (X \ S) ∧ zt S ≤ ↑h / 2
+C3.orderedDeep {V : Type} {G M F L : TopEnd.Edges V} {X S T : Finset V} {x y : V} {h : ℕ} {zt : Finset V → ℚ}
+  {pot : V → ℚ} (g : C3.Landscape G M F L X x y pot zt h) (p : S ∈ C3.deepCuts L M X h) (q : T ∈ C3.deepCuts L M X h) :
+  S ⊆ T ∨ T ⊆ S
+C3.labelEstimate {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {C : TopEnd.Edges V}
+  (m : General.PM G (X \ {x, y}) M) (Y : Finset V) (h : ℕ) (s : Y ⊆ X) (b : (Y ∩ TopEnd.verts C).card ≤ 2 * C3.B₀ h)
+  (count : Finset.card (M \ C3.removed M C) ≤ 13 * h + 3 * C3.B₀ h * h) : Y.card ≤ C3.width h
+C3.intervalBounded {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} {zt : Finset V → ℚ}
+  {pot : V → ℚ} {P Q : Finset V} (g : C3.Landscape G M F L X x y pot zt h) (left : P = ∅ ∨ P ∈ C3.deepCuts L M X h)
+  (right : Q = X ∨ Q ∈ C3.deepCuts L M X h) (mass : ∑ S ∈ C3.between (C3.deepCuts L M X h) P Q, zt S ≤ 6 * ↑h) :
+  (Q \ P).card ≤ C3.width h
+C3.deepSpan {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x y a b : V} {h : ℕ} {P Q : Finset V} {pot : V → ℚ}
+  {zt : Finset V → ℚ} (g : C3.Landscape G M F L X x y pot zt h) (p : P ∈ C3.deepCuts L M X h)
+  (q : Q ∈ C3.deepCuts L M X h) (s : P ⊂ Q) (e : TopEnd.adj G a b) (u : a ∈ P) (v : b ∈ X \ Q) :
+  ∑ T ∈ C3.between (C3.deepCuts L M X h) P Q, zt T ≤ 2 * ↑h
+C3.leftWindow {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (g : C3.Landscape G M F L X x y pot zt h) {U : Finset V} :
+  ∃ P,
+    (P = ∅ ∨ P ∈ C3.deepCuts L M X h ∧ P ⊂ U ∧ 2 * ↑h < ∑ T ∈ C3.between (C3.deepCuts L M X h) P U, zt T) ∧
+      ∑ T ∈ C3.between (C3.deepCuts L M X h) P U, zt T ≤ 2 * ↑h + ↑h / 2
+C3.rightWindow {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (g : C3.Landscape G M F L X x y pot zt h) {U : Finset V} :
+  ∃ Q,
+    (Q = X ∨ Q ∈ C3.deepCuts L M X h ∧ U ⊂ Q ∧ 2 * ↑h < ∑ T ∈ C3.between (C3.deepCuts L M X h) U Q, zt T) ∧
+      ∑ T ∈ C3.between (C3.deepCuts L M X h) U Q, zt T ≤ 2 * ↑h + ↑h / 2
+C3.massWindow {V : Type} {G M F L : TopEnd.Edges V} {X U : Finset V} {x y : V} {h : ℕ} {P Q : Finset V} {pot : V → ℚ}
+  {zt : Finset V → ℚ} (g : C3.Landscape G M F L X x y pot zt h) (u : U ∈ C3.deepCuts L M X h)
+  (b : ∑ T ∈ C3.between (C3.deepCuts L M X h) P U, zt T ≤ 2 * ↑h + ↑h / 2)
+  (c : ∑ T ∈ C3.between (C3.deepCuts L M X h) U Q, zt T ≤ 2 * ↑h + ↑h / 2) :
+  ∑ T ∈ C3.between (C3.deepCuts L M X h) P Q, zt T ≤ 6 * ↑h
+C3.deepGuard {V : Type} {G M F L : TopEnd.Edges V} {X U : Finset V} {x y : V} {h : ℕ} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (g : C3.Landscape G M F L X x y pot zt h) (u : U ∈ C3.deepCuts L M X h) : C3.Guarded G M X y x h U
+C3.deepChain {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} {P Q : Finset V} {pot : V → ℚ}
+  {zt : Finset V → ℚ} (g : C3.Landscape G M F L X x y pot zt h) (sub : P ⊆ Q) (left : P = ∅ ∨ P ∈ C3.deepCuts L M X h)
+  (right : Q = X ∨ Q ∈ C3.deepCuts L M X h) : C3.Chain (C3.Guarded G M X y x h) (C3.width h) P Q
+C3.positiveSupport {V : Type} {G M F L : TopEnd.Edges V} {X : Finset V} {x : V} {h : ℕ} {pot : V → ℚ}
+  {zt : Finset V → ℚ} (l : General.Reduced X L x) (d : General.Dual G X L (General.pmVec M) pot zt)
+  (f : General.PM G X F) (eq : General.tau X L pot zt = ∑ e ∈ F, General.pmVec M e) (v : General.tau X L pot zt ≤ ↑h) :
+  ∃ D,
+    General.Reduced X D x ∧
+      General.Dual G X D (General.pmVec M) pot zt ∧
+        General.tau X D pot zt ≤ ↑h ∧ ∀ S ∈ D, 0 < zt S ∧ (General.boundary F S).card = 1
+C3.splitFreeGeneral {V : Type} (h : ℕ) (pos : 1 ≤ h) : C3.SplitFreeCase V h
+C3.boundedChain {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (pos : 1 ≤ h) (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : C3.Score G X M h) : C3.Chain (C3.BoundedShore G M X x y h) (C3.width h) ∅ X
+C3.cutwidthGeneral {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (pos : 1 ≤ h)
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (m : General.PM G (X \ {x, y}) M) (ok : C3.Score G X M h) :
+  C3.HasCutwidth (General.Hgraph G X) X (2 * C3.D₀ h + C3.width h ^ 2)
+C3.elementaryTestGeneral {V : Type} {G H : TopEnd.Edges V} {X : Finset V} {x y : V} {h : ℕ} (pos : 1 ≤ h)
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (p : General.Elementary G X) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y)
+  (sub : H ⊆ G) (w : Finset V → ℕ) (k : ℕ) :
+  C3.ChainTest G H X x y h w k ↔ ∃ W, General.PM H (X \ {x, y}) W ∧ C3.Score G X W h ∧ k ≤ General.gain w W
+C3.ordinary {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Finset (Finset V)
+C3.componentCap {V : Type} (G M : TopEnd.Edges V) (J : Finset V) : ℕ
+C3.attainOverlap {V : Type} (G M : TopEnd.Edges V) :
+  ∃ F, TopEnd.MaxM G F ∧ TopEnd.best G (TopEnd.nu G) M = Finset.card (F ∩ M)
+C3.ordinaryApart {V : Type} {G : TopEnd.Edges V} {X K J : Finset V} (a : J ∈ C3.ordinary G X) (b : K ∈ C3.ordinary G X)
+  (n : J ≠ K) : Disjoint J K
+C3.coattain {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {C : TopEnd.Edges V} (v : TopEnd.verts G ⊆ X)
+  (c : C ⊆ C3.ordinary G X) (a : M ⊆ G) (w : TopEnd.Simple G) (B : TopEnd.Edges V) (dis : ∀ J ∈ C, ∀ e ∈ B, ¬e ⊆ J) :
+  ∃ F,
+    TopEnd.MaxM G F ∧
+      TopEnd.best G (TopEnd.nu G) B ≤ Finset.card (F ∩ B) ∧
+        ∀ J ∈ C, C3.componentCap G M J ≤ Finset.card (F ∩ General.inside M J)
+C3.totalCaps {V : Type} {G M B : TopEnd.Edges V} {X : Finset V} {h : ℕ} {C : TopEnd.Edges V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (c : C ⊆ C3.ordinary G X) (w : C3.Witness G M h) (b : B ⊆ M)
+  (dis : ∀ J ∈ C, ∀ e ∈ B, ¬e ⊆ J) : TopEnd.best G (TopEnd.nu G) B + ∑ J ∈ C, C3.componentCap G M J ≤ h
+C3.capScore {V : Type} {G : TopEnd.Edges V} {X J Y : Finset V} (v : TopEnd.verts G ⊆ X) (j : J ∈ C3.ordinary G X)
+  (u : General.Exterior G X J Y) (M : TopEnd.Edges V) :
+  C3.Score (General.hub G J Y) J (General.inside M J) (C3.componentCap G M J)
+C3.capPositive {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} {J : Finset V} (a : J ∈ C3.active G M X h) :
+  1 ≤ C3.componentCap G M J
+C3.fixedPaid {V : Type} (G W C : TopEnd.Edges V) : Finset (Finset V)
+C3.paidCount {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h k : ℕ} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M h) (cap : X.card - 2 * TopEnd.nu G ≤ k) :
+  (C3.fixedPaid G M (C3.active G M X h)).card ≤ C3.regionLimit k h + h * h
+C3.FullPattern {V : Type} (G : TopEnd.Edges V) (J Q Z D : Finset V) : Prop
+C3.fullPair {V : Type} {G : TopEnd.Edges V} {Z J Q D : Finset V} (p : C3.FullPattern G J Q Z D) (q : General.HasPM G Q)
+  (d : Disjoint J Q) :
+  ∃ E ⊆ D, ∃ B, General.PM (General.clique (General.portSet G J Q)) (D \ E) B ∧ E.card ≤ (Z ∩ Q).card
+C3.FullSelection {V : Type} (G : TopEnd.Edges V) (J Y Z : Finset V) (M : TopEnd.Edges V) (k : ℕ) : Prop
+C3.fullPocketEdge {V : Type} {G M : TopEnd.Edges V} {Z e : Finset V} {k : ℕ} {J Y Q : Finset V}
+  (m : C3.FullSelection G J Y Z M k) (c : Q ∈ General.blocks G Y) (i : e ∈ General.touching M Q) :
+  e ⊆ J ∪ Q ∧ e ∈ General.touching G Q
+C3.fullPortPattern {V : Type} {G M : TopEnd.Edges V} {Z : Finset V} {k : ℕ} {J Y Q : Finset V}
+  (m : C3.FullSelection G J Y Z M k) (d : Disjoint J Y) (c : Q ∈ General.blocks G Y) :
+  C3.FullPattern G J Q Z (General.usedPorts M J Q)
+C3.fullPortDisjoint {V : Type} {G M : TopEnd.Edges V} {S T Z : Finset V} {k : ℕ} {J Y : Finset V}
+  (m : C3.FullSelection G J Y Z M k) (d : Disjoint J Y) (i : S ∈ General.blocks G Y) (j : T ∈ General.blocks G Y)
+  (n : S ≠ T) : Disjoint (General.usedPorts M J S) (General.usedPorts M J T)
+C3.fullPortCover {V : Type} {G M : TopEnd.Edges V} {Z : Finset V} {k : ℕ} {J Y : Finset V}
+  (m : C3.FullSelection G J Y Z M k) (d : Disjoint J Y) :
+  J \ Z = TopEnd.verts (General.inside M J) ∪ (General.blocks G Y).biUnion (General.usedPorts M J) ∧
+    Disjoint (TopEnd.verts (General.inside M J)) ((General.blocks G Y).biUnion (General.usedPorts M J))
+C3.projectFull {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} {k : ℕ} {J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (c : J ∈ General.blocks (General.supported G) (General.Cset G X)) (h : General.Exterior G X J Y) (z : Z ⊆ J ∪ Y)
+  (two : Z.card = 2) (m : C3.FullSelection G J Y Z M k) :
+  ∃ E W Bq,
+    General.Special G J Y Z E ∧
+      General.PM (General.hub G J Y) (J \ General.exposed G J Y Z E) W ∧
+        C3.Score (General.hub G J Y) J W k ∧
+          W = General.inside M J ∪ (General.blocks G Y).biUnion Bq ∧
+            ∀ Q ∈ General.blocks G Y,
+              E Q ⊆ General.usedPorts M J Q ∧
+                General.PM (General.clique (General.portSet G J Q)) (General.usedPorts M J Q \ E Q) (Bq Q)
+C3.Tracks {V : Type} (M : TopEnd.Edges V) (S : Finset V) : Prop
+C3.tracksPM {V : Type} {G M : TopEnd.Edges V} {S : Finset V} (m : TopEnd.Match G M) (t : C3.Tracks M S)
+  (s : S ⊆ TopEnd.verts M) : General.PM G S (General.inside M S)
+C3.twoEndpoints {V : Type} {e : Finset V} {x y : V} (p : e.card = 2) (i : x ∈ e) (j : y ∈ e) (n : x ≠ y) : {x, y} = e
+C3.trackOutside {V : Type} {G M : TopEnd.Edges V} {S e : Finset V} {x : V} (m : TopEnd.Match G M) (i : e ∈ M)
+  (n : e ∉ General.boundary M S) (j : x ∈ e) (t : x ∈ S) : e ⊆ S
+C3.cell {V : Type} (C : TopEnd.Edges V) (Uj : Finset V → Finset V) (R J : Finset V) : Finset V
+C3.cellApart {V : Type} {K J : Finset V} {C : TopEnd.Edges V} {R : Finset V} {Uj : Finset V → Finset V} (j : J ∈ C)
+  (n : J ≠ K) : Disjoint (C3.cell C Uj R J) (C3.cell C Uj R K)
+C3.cellTracks {V : Type} {M : TopEnd.Edges V} {J : Finset V} {C : TopEnd.Edges V} {Uj : Finset V → Finset V}
+  (t : ∀ J ∈ C, C3.Tracks M (Uj J)) (j : J ∈ C) : C3.Tracks M (C3.cell C Uj (TopEnd.verts M) J)
+C3.tailTracks {V : Type} {M C : TopEnd.Edges V} {Uj : Finset V → Finset V} (t : ∀ J ∈ C, C3.Tracks M (Uj J)) :
+  C3.Tracks M (TopEnd.verts M \ Finset.biUnion C Uj)
+C3.foot {V : Type} (J : Finset V) (P : TopEnd.Edges V) : Finset V
+C3.loss {V : Type} (M : TopEnd.Edges V) (U : Finset V) : Finset V
+C3.lossPM {V : Type} {G M : TopEnd.Edges V} (m : TopEnd.Match G M) (U : Finset V) :
+  General.PM G (U \ C3.loss M U) (General.inside M U)
+C3.normalTrack {V : Type} {G M : TopEnd.Edges V} {e : Finset V} {x : V} {J Y Q : Finset V} (m : TopEnd.Match G M)
+  (q : Q ∈ General.blocks G Y) (d : Disjoint (C3.loss M (J ∪ Y)) Q) (i : e ∈ M) (t : x ∈ e) (l : x ∈ Q) : e ⊆ J ∪ Q
+C3.clearPockets {V : Type} (G M : TopEnd.Edges V) (J Y : Finset V) (C : TopEnd.Edges V) : Finset (Finset V)
+C3.clearProperties {V : Type} {G M : TopEnd.Edges V} {J Y Q : Finset V} {C : TopEnd.Edges V}
+  (i : Q ∈ C3.clearPockets G M J Y C) :
+  Q ∈ General.blocks G Y ∧ Disjoint (C3.loss M (J ∪ Y)) Q ∧ ∀ K ∈ C, K ≠ J → Disjoint K Q
+C3.footEdge {V : Type} {G M : TopEnd.Edges V} {e J Y : Finset V} {C : TopEnd.Edges V} (m : TopEnd.Match G M)
+  (i : e ∈ General.boundary M (C3.foot J (C3.clearPockets G M J Y C))) : (∃ x ∈ e, x ∈ J) ∧ ¬e ⊆ J
+C3.matchHits {V : Type} {G M B : TopEnd.Edges V} {S : Finset V} (m : TopEnd.Match G M) (sub : B ⊆ M)
+  (hit : ∀ e ∈ B, ∃ x ∈ e, x ∈ S) : Finset.card B ≤ S.card
+C3.activeFoot {V : Type} (G M C : TopEnd.Edges V) (Yj : Finset V → Finset V) (J : Finset V) : Finset V
+C3.locked {V : Type} (G M C : TopEnd.Edges V) (Yj : Finset V → Finset V) : Finset (Finset V)
+C3.lockSub {V : Type} (G M C : TopEnd.Edges V) (Yj : Finset V → Finset V) : C3.locked G M C Yj ⊆ M
+C3.footAvoid {V : Type} {G M : TopEnd.Edges V} {X K J : Finset V} {C : TopEnd.Edges V} {Uj : Finset V → Finset V}
+  (c : C ⊆ C3.ordinary G X) (j : J ∈ C) (k : K ∈ C) (n : J ≠ K) : Disjoint J (C3.activeFoot G M C Uj K)
+C3.lockAvoid {V : Type} {G M : TopEnd.Edges V} {X e J : Finset V} {C : TopEnd.Edges V} {Uj : Finset V → Finset V}
+  (m : TopEnd.Match G M) (c : C ⊆ C3.ordinary G X) (j : J ∈ C) (i : e ∈ C3.locked G M C Uj) : ¬e ⊆ J
+C3.restTracks {V : Type} {G M : TopEnd.Edges V} {J : Finset V} {C : TopEnd.Edges V} {Uj : Finset V → Finset V}
+  (m : TopEnd.Match G M) (j : J ∈ C) : C3.Tracks (M \ C3.locked G M C Uj) (C3.activeFoot G M C Uj J)
+C3.normalContact {V : Type} {G M : TopEnd.Edges V} {X e : Finset V} {x y : V} {J Q : Finset V} {C : TopEnd.Edges V}
+  {Uj : Finset V → Finset V} (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M) (c : C ⊆ C3.ordinary G X) (j : J ∈ C)
+  (u : General.Exterior G X J (Uj J)) (q : Q ∈ C3.clearPockets G M J (Uj J) C) (i : e ∈ M) (a : x ∈ e) (b : x ∈ J)
+  (l : y ∈ e) (r : y ∈ Q) : e ∈ M \ C3.locked G M C Uj
+C3.fullActive {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} {J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M h) (j : J ∈ C3.active G M X h) (u : General.Exterior G X J Y) :
+  (C3.loss M (J ∪ Y)).card = 2 ∧
+    C3.FullSelection G J Y (C3.loss M (J ∪ Y)) (General.inside M (J ∪ Y)) (C3.componentCap G M J)
+C3.footSize {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} {J Y : Finset V} (v : TopEnd.verts G ⊆ X)
+  (w : C3.Witness G M h) (j : J ∈ C3.active G M X h) (u : General.Exterior G X J Y) :
+  (General.boundary M (C3.foot J (C3.clearPockets G M J Y (C3.active G M X h)))).card ≤ 2 + (5 * h + 1) * (3 * h + 2)
+C3.groupMenu {V : Type} (G : TopEnd.Edges V) (J R Q : Finset V) : Finset (Finset V)
+C3.obligatory {V : Type} (G : TopEnd.Edges V) (Y R : Finset V) : Finset (Finset V)
+C3.groupPrize {V : Type} (G : TopEnd.Edges V) (J Y R : Finset V) : Finset (Finset V)
+C3.available {V : Type} (G : TopEnd.Edges V) (J Y R : Finset V) : Finset (Finset V)
+C3.CellTest {V : Type} (G : TopEnd.Edges V) (J Y R : Finset V) (k : ℕ) : Prop
+C3.availableSub {V : Type} (G : TopEnd.Edges V) (J Y R : Finset V) : C3.available G J Y R ⊆ General.hub G J Y
+C3.menuInside {V : Type} {G : TopEnd.Edges V} {e J Q R : Finset V} (i : e ∈ C3.groupMenu G J R Q) : e ⊆ J ∩ R
+C3.availablePart {V : Type} {G W : TopEnd.Edges V} {Z J Y R : Finset V}
+  (m : General.PM (C3.available G J Y R) (J \ Z) W) (s : Z ⊆ J \ R) :
+  General.PM (C3.available G J Y R) (J ∩ R) (General.inside W (J ∩ R))
+C3.replaced {V : Type} (G W : TopEnd.Edges V) (J Y R : Finset V) : Finset (Finset V)
+C3.groupAllocation {V : Type} {G W : TopEnd.Edges V} {X Z J Y R : Finset V} (v : TopEnd.verts G ⊆ X)
+  (j : J ∈ C3.ordinary G X) (u : General.Exterior G X J Y) (m : General.PM (C3.available G J Y R) (J \ Z) W)
+  (s : Z ⊆ J \ R) (two : Z.card = 2)
+  (t : (C3.obligatory G Y R).card ≤ General.gain (General.reward (C3.groupPrize G J Y R)) W) :
+  ∃ f,
+    Set.InjOn f ↑(C3.replaced G W J Y R) ∧
+      (∀ e ∈ C3.replaced G W J Y R, f e ∈ General.blocks G Y ∧ e ∈ C3.groupMenu G J R (f e)) ∧
+        C3.obligatory G Y R ⊆ Finset.image f (C3.replaced G W J Y R)
+C3.mergeGroups {V : Type} {G B H : TopEnd.Edges V} {J Y R : Finset V} (d : Disjoint J Y) (sub : R ⊆ J ∪ Y)
+  (m : TopEnd.Match H B) (b : TopEnd.verts B ⊆ J ∩ R) {f : Finset V → Finset V} (inj : Set.InjOn f ↑B)
+  (p : ∀ e ∈ B, f e ∈ General.blocks G Y ∧ e ∈ C3.groupMenu G J R (f e)) (c : C3.obligatory G Y R ⊆ Finset.image f B) :
+  General.HasPM (TopEnd.forb G) (R \ J ∪ TopEnd.verts B)
+C3.cellSound {V : Type} {G : TopEnd.Edges V} {X : Finset V} {k : ℕ} {J Y R : Finset V} (v : TopEnd.verts G ⊆ X)
+  (j : J ∈ C3.ordinary G X) (u : General.Exterior G X J Y) (test : C3.CellTest G J Y R k) :
+  ∃ M, General.PM G R M ∧ TopEnd.best G (TopEnd.nu G) M ≤ k
+C3.rest {V : Type} (G M C : TopEnd.Edges V) (Uj : Finset V → Finset V) : TopEnd.Edges V
+C3.zone {V : Type} (G M C : TopEnd.Edges V) (Uj : Finset V → Finset V) (J : Finset V) : Finset V
+C3.coreZone {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x : V} {J : Finset V} {C : TopEnd.Edges V}
+  {Uj : Finset V → Finset V} (c : C ⊆ C3.ordinary G X) (j : J ∈ C) (a : x ∈ TopEnd.verts (C3.rest G M C Uj))
+  (b : x ∈ J) : x ∈ C3.zone G M C Uj J
+C3.footSub {V : Type} (G M C : TopEnd.Edges V) (Uj : Finset V → Finset V) (J : Finset V) :
+  C3.activeFoot G M C Uj J ⊆ J ∪ Uj J
+C3.zoneSub {V : Type} (G M C : TopEnd.Edges V) (Uj : Finset V → Finset V) (J : Finset V) : C3.zone G M C Uj J ⊆ J ∪ Uj J
+C3.zoneTracks {V : Type} {G M : TopEnd.Edges V} {J : Finset V} {C : TopEnd.Edges V} {Uj : Finset V → Finset V}
+  (m : TopEnd.Match G M) (j : J ∈ C) : C3.Tracks (C3.rest G M C Uj) (C3.zone G M C Uj J)
+C3.zoneEdge {V : Type} {G M : TopEnd.Edges V} {e : Finset V} {x : V} {J : Finset V} {C : TopEnd.Edges V}
+  {Uj : Finset V → Finset V} (m : TopEnd.Match G M) (j : J ∈ C) (a : x ∈ C3.zone G M C Uj J) (i : e ∈ M) (l : x ∈ e) :
+  e ∈ C3.rest G M C Uj ∧ e ⊆ C3.zone G M C Uj J
+C3.remainingPaid {V : Type} {G M : TopEnd.Edges V} {e : Finset V} {C : TopEnd.Edges V} {Uj : Finset V → Finset V}
+  (m : TopEnd.Match G M) (i : e ∈ C3.rest G M C Uj) (p : TopEnd.Allowed G e) : ∃ K ∈ C, e ⊆ K
+C3.zoneGroup {V : Type} {G M : TopEnd.Edges V} {X J Q : Finset V} {C : TopEnd.Edges V} {Uj : Finset V → Finset V}
+  (v : TopEnd.verts G ⊆ X) (m : TopEnd.Match G M) (c : C ⊆ C3.ordinary G X) (j : J ∈ C)
+  (u : General.Exterior G X J (Uj J)) (q : Q ∈ General.blocks G (Uj J)) :
+  have R := C3.zone G M C Uj J;
+  have D := General.usedPorts (General.inside M (J ∪ Uj J)) J Q;
+  if Q ∈ C3.clearPockets G M J (Uj J) C then
+    D ⊆ R ∧ General.HasPM (General.touching (TopEnd.forb G) (Q ∩ R)) (Q ∩ R ∪ D)
+  else Q ∩ R = ∅ ∧ Disjoint D R
+C3.cellComplete {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h : ℕ} {J : Finset V} {Uj : Finset V → Finset V}
+  (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X) (w : C3.Witness G M h) (j : J ∈ C3.active G M X h)
+  (u : General.Exterior G X J (Uj J)) :
+  C3.CellTest G J (Uj J) (C3.zone G M (C3.active G M X h) Uj J) (C3.componentCap G M J)
+C3.fixedLimit (k h : ℕ) : ℕ
+C3.rooted {V : Type} (G : TopEnd.Edges V) (X J Y : Finset V) : Prop
+C3.rootedExterior {V : Type} {G : TopEnd.Edges V} {X J Y : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (j : J ∈ C3.ordinary G X) (r : C3.rooted G X J Y) : General.Exterior G X J Y
+C3.footprints {V : Type} (G C : TopEnd.Edges V) (Yj Zj : Finset V → Finset V) (J : Finset V) : Finset V
+C3.BoundedSearch {V : Type} (G : TopEnd.Edges V) (X : Finset V) (k h : ℕ) : Prop
+C3.searchSound {V : Type} {G : TopEnd.Edges V} {X : Finset V} {h k : ℕ} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (t : C3.BoundedSearch G X k h) : ∃ M, C3.Witness G M h
+C3.searchComplete {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {h k : ℕ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (cap : X.card - 2 * TopEnd.nu G ≤ k) (w : C3.Witness G M h) : C3.BoundedSearch G X k h
+C3.deficitLimit (h : ℕ) : ℕ
+C3.cappedSearch {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {c : ℕ} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (cp : 1 ≤ c) (cn : c ≤ TopEnd.nu G) (p : General.Capped G X K (c - 1)) :
+  TopEnd.beta G (TopEnd.nu G - c) < TopEnd.nu G ↔
+    K.card - 2 * TopEnd.nu G ≤ C3.deficitLimit (c - 1) ∧
+      C3.BoundedSearch (TopEnd.trim G X K) K (C3.deficitLimit (c - 1)) (c - 1)
+C3.smallCap {V : Type} {G : TopEnd.Edges V} {X K : Finset V} {c : ℕ} (s : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (small : TopEnd.nu G < 2 * c - 1) (p : General.Capped G X K (TopEnd.nu G)) : K.card ≤ C3.kernelSize (2 * c)
+C3.budgetTest {V : Type} (G : TopEnd.Edges V) (X : Finset V) (c b : ℕ) : Prop
+C3.decideBudget {V : Type} {G : TopEnd.Edges V} {X : Finset V} {c : ℕ} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (cp : 1 ≤ c) (b : ℕ) : TopEnd.beta G (TopEnd.nu G - c) ≤ b ↔ C3.budgetTest G X c b
+C3.dropTest {V : Type} (G : TopEnd.Edges V) (X : Finset V) (c : ℕ) : Prop
+C3.betaViaBoundedGeneral {V : Type} {G : TopEnd.Edges V} {X : Finset V} {c : ℕ} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (cp : 1 ≤ c) :
+  (TopEnd.beta G (TopEnd.nu G - c) < TopEnd.nu G ↔ C3.dropTest G X c) ∧
+    ∀ (b : ℕ), TopEnd.beta G (TopEnd.nu G - c) ≤ b ↔ C3.budgetTest G X c b
+C3.ThreeConnected {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+C3.Brick {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+C3.Rail : Type
+C3.posV (i : ℕ) : C3.Rail
+C3.negV (i : ℕ) : C3.Rail
+C3.posInj : Function.Injective C3.posV
+C3.negInj : Function.Injective C3.negV
+C3.posEq (i j : ℕ) : C3.posV i = C3.posV j ↔ i = j
+C3.negEq (i j : ℕ) : C3.negV i = C3.negV j ↔ i = j
+C3.posNeg (i j : ℕ) : C3.posV i ≠ C3.negV j
+C3.negPos (i j : ℕ) : C3.negV i ≠ C3.posV j
+C3.bands (n : ℕ) : Finset C3.Rail
+C3.stripX (k : ℕ) : Finset C3.Rail
+C3.location (k : ℕ) (x : C3.Rail) : ℕ
+C3.twiceY (k : ℕ) (x : C3.Rail) : ℤ
+C3.stripLink (k : ℕ) (x y : C3.Rail) : Prop
+C3.permitted (k : ℕ) (e : Finset C3.Rail) : Prop
+C3.strip (k : ℕ) : Finset (Finset C3.Rail)
+C3.bandCases {n : ℕ} {u : C3.Rail} (a : u ∈ C3.bands n) : (∃ i < n, C3.negV i = u) ∨ ∃ i < n + 2, C3.posV i = u
+C3.negBand {n i : ℕ} : C3.negV i ∈ C3.bands n ↔ i < n
+C3.posBand {n i : ℕ} : C3.posV i ∈ C3.bands n ↔ i < n + 2
+C3.bandCard (n : ℕ) : (C3.bands n).card = 2 * n + 2
+C3.stripOrder (k : ℕ) : (C3.stripX k).card = 2 * k + 10
+C3.stripSimple (k : ℕ) : TopEnd.Simple (C3.strip k)
+C3.stripSupport (k : ℕ) : TopEnd.verts (C3.strip k) ⊆ C3.stripX k
+C3.stripAdj {k : ℕ} {u v : C3.Rail} (a : u ∈ C3.stripX k) (b : v ∈ C3.stripX k) (d : u ≠ v) (l : C3.stripLink k u v) :
+  TopEnd.adj (C3.strip k) u v
+C3.bandNP {k i j : ℕ} (a : i < k + 4) (b : i ≤ j) (c : j ≤ i + 2) : TopEnd.adj (C3.strip k) (C3.negV i) (C3.posV j)
+C3.bandPP {k i j : ℕ} (a : i < k + 6) (b : j < k + 6) (c : i ≤ j + 3) (d : j ≤ i + 3) (l : i ≠ j) :
+  TopEnd.adj (C3.strip k) (C3.posV i) (C3.posV j)
+C3.bandNeighbors {k i j : ℕ} {v : C3.Rail} (a : i < k + 4) (b : i ≤ j) (c : j ≤ i + 2)
+  (e : TopEnd.adj (C3.strip k) (C3.negV i) v) (d : C3.posV j ≠ v) : TopEnd.adj (C3.strip k) (C3.posV j) v
+C3.tripleSurvivor {T : Finset C3.Rail} (small : T.card ≤ 2) (i : ℕ) : ∃ j, i ≤ j ∧ j ≤ i + 2 ∧ C3.posV j ∉ T
+C3.stripThree (k : ℕ) : C3.ThreeConnected (C3.strip k) (C3.stripX k)
+C3.railPairs (D : Finset ℕ) (p : ℕ → ℕ) : Finset (Finset C3.Rail)
+C3.railMatching {k : ℕ} {D : Finset ℕ} {p : ℕ → ℕ}
+  (edges : ∀ i ∈ D, TopEnd.adj (C3.strip k) (C3.negV i) (C3.posV (p i))) (inj : Set.InjOn p ↑D) :
+  General.PM (C3.strip k) (Finset.image C3.negV D ∪ Finset.image (C3.posV ∘ p) D) (C3.railPairs D p)
+C3.bypass (a b i : ℕ) : ℕ
+C3.stripDeletePos {k i j : ℕ} (d : i < j) (b : j < k + 6) :
+  General.HasPM (C3.strip k) (C3.stripX k \ {C3.posV i, C3.posV j})
+C3.substituteDeletion {k j : ℕ} {u : C3.Rail} (_i : u ∈ C3.stripX k) (a : j < k + 4) (d : u ≠ C3.negV j)
+  (f : ∀ s < k + 6, u ≠ C3.posV s → General.HasPM (C3.strip k) (C3.stripX k \ {u, C3.posV s})) :
+  General.HasPM (C3.strip k) (C3.stripX k \ {u, C3.negV j})
+C3.stripBicritical (k : ℕ) : General.Bicritical (C3.strip k) (C3.stripX k)
+C3.stripBrick (k : ℕ) : C3.Brick (C3.strip k) (C3.stripX k)
+C3.stripW (k : ℕ) : TopEnd.Edges C3.Rail
+C3.stripNear (k : ℕ) : General.PM (C3.strip k) (C3.stripX k \ {C3.negV 0, C3.negV (k + 3)}) (C3.stripW k)
+C3.frontShift (i : ℕ) : ℕ
+C3.stripF (k : ℕ) : TopEnd.Edges C3.Rail
+C3.stripFull (k : ℕ) : General.PM (C3.strip k) (C3.stripX k) (C3.stripF k)
+C3.stripAttains (k : ℕ) : 2 ≤ Finset.card (C3.stripF k ∩ C3.stripW k)
+C3.gap (i : ℕ) : Finset C3.Rail
+C3.gaps (k : ℕ) : Finset (Finset C3.Rail)
+C3.stripPot (k : ℕ) (x : C3.Rail) : ℚ
+C3.gapCard (i : ℕ) : (C3.gap i).card = 2 * i + 5
+C3.gapInj : Function.Injective C3.gap
+C3.gapLocation {k i : ℕ} {u : C3.Rail} (a : u ∈ C3.stripX k) (b : i < k + 1) : u ∈ C3.gap i ↔ C3.location k u ≤ i
+C3.stripLoad {k : ℕ} {u v : C3.Rail} (a : u ∈ C3.stripX k) (b : v ∈ C3.stripX k) (d : u ≠ v)
+  (l : C3.location k u ≤ C3.location k v) :
+  General.loadCut (C3.gaps k) (fun x => 1) {u, v} = ↑(C3.location k v) - ↑(C3.location k u)
+C3.selectedWeight {k : ℕ} {e : Finset C3.Rail} (i : e ∈ C3.stripW k) :
+  ∑ x ∈ e, C3.stripPot k x = 1 ∧ General.loadCut (C3.gaps k) (fun x => 1) e = 0
+C3.stripDual (k : ℕ) :
+  General.Dual (C3.strip k) (C3.stripX k) (C3.gaps k) (General.pmVec (C3.stripW k)) (C3.stripPot k) fun x => 1
+C3.stripValue (k : ℕ) : (General.tau (C3.stripX k) (C3.gaps k) (C3.stripPot k) fun x => 1) = 2
+C3.stripScore (k : ℕ) :
+  C3.Score (C3.strip k) (C3.stripX k) (C3.stripW k) 2 ∧
+    General.PM (C3.strip k) (C3.stripX k) (C3.stripF k) ∧ Finset.card (C3.stripF k ∩ C3.stripW k) = 2
+C3.extendPairs {k i j : ℕ} {p : ℕ → ℕ} (d : i < j) (b : j < k + 6) (ij : Set.InjOn p ↑(Finset.range (k + 4)))
+  (ok : ∀ s < k + 4, s ≤ p s ∧ p s ≤ s + 2 ∧ p s ≠ i ∧ p s ≠ j) :
+  General.PM (C3.strip k) (C3.stripX k) (insert {C3.posV i, C3.posV j} (C3.railPairs (Finset.range (k + 4)) p)) ∨
+    3 < j - i
+C3.stepPM {k i j : ℕ} (d : i < j) (b : j < k + 6) (l : j ≤ i + 3) :
+  General.PM (C3.strip k) (C3.stripX k)
+    (insert {C3.posV i, C3.posV j} (C3.railPairs (Finset.range (k + 4)) (C3.bypass i j)))
+C3.bridgePM {k i : ℕ} (a : i + 1 < k + 4) :
+  General.PM (C3.strip k) (C3.stripX k)
+    (insert {C3.posV i, C3.posV (i + 3)}
+      (C3.railPairs (Finset.range (k + 4)) (C3.bypass i (i + 3) ∘ ⇑(Equiv.swap i (i + 1)))))
+C3.sameSide {k i j r : ℕ} {S : Finset C3.Rail} {p : ℕ → ℕ} (t : General.Tight (C3.strip k) (C3.stripX k) S)
+  (m : General.PM (C3.strip k) (C3.stripX k) (insert {C3.posV i, C3.posV j} (C3.railPairs (Finset.range (k + 4)) p)))
+  (n : i ≠ j) (a : r < k + 4) (b : ¬(C3.posV i ∈ S ↔ C3.posV j ∈ S)) : C3.negV r ∈ S ↔ C3.posV (p r) ∈ S
+C3.agrees (S : Finset C3.Rail) (u v : C3.Rail) : Prop
+C3.majorityWindow {k i : ℕ} {S : Finset C3.Rail} (t : General.Tight (C3.strip k) (C3.stripX k) S) (a : i < k + 4) :
+  (¬C3.agrees S (C3.posV i) (C3.posV (i + 1)) → C3.agrees S (C3.negV i) (C3.posV (i + 2))) ∧
+    (¬C3.agrees S (C3.posV i) (C3.posV (i + 2)) → C3.agrees S (C3.negV i) (C3.posV (i + 1))) ∧
+      (¬C3.agrees S (C3.posV (i + 1)) (C3.posV (i + 2)) → C3.agrees S (C3.negV i) (C3.posV i))
+C3.bridgeSide {k i : ℕ} {S : Finset C3.Rail} (t : General.Tight (C3.strip k) (C3.stripX k) S) (a : i + 1 < k + 4) :
+  C3.agrees S (C3.posV i) (C3.posV (i + 3)) ∨ C3.agrees S (C3.posV (i + 1)) (C3.posV (i + 2))
+C3.sparseTriple (S : Finset C3.Rail) (i : ℕ) : Prop
+C3.sparseSide {k i : ℕ} {S : Finset C3.Rail} (t : General.Tight (C3.strip k) (C3.stripX k) S) (a : i < k + 4)
+  (s : C3.sparseTriple S 0) : C3.sparseTriple S i
+C3.sparseBound {k : ℕ} {S : Finset C3.Rail} (t : General.Tight (C3.strip k) (C3.stripX k) S) (a : S ⊆ C3.stripX k)
+  (s : C3.sparseTriple S 0) : S.card ≤ 1
+C3.stripNoSplit {M : TopEnd.Edges C3.Rail} (k : ℕ) (S : Finset C3.Rail) : ¬General.Split (C3.strip k) M (C3.stripX k) S
+C3.stripNoOne {k : ℕ} (a : 2 ≤ k) {M : TopEnd.Edges C3.Rail} {Z : Finset C3.Rail} (s : Z ⊆ C3.stripX k) (b : Z.card = 2)
+  (m : General.PM (C3.strip k) (C3.stripX k \ Z) M) : ¬C3.Score (C3.strip k) (C3.stripX k) M 1
+C3.Resistant {V : Type} (G : TopEnd.Edges V) (X : Finset V) (M : TopEnd.Edges V) : Prop
+C3.perfectNumber {V : Type} {G : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) (p : General.HasPM G X) :
+  X.card = 2 * TopEnd.nu G ∧ ∀ (F : TopEnd.Edges V), TopEnd.MaxM G F ↔ General.PM G X F
+C3.dropThree {V : Type} {G : TopEnd.Edges V} {X : Finset V} (v : TopEnd.verts G ⊆ X) (p : General.HasPM G X)
+  (big : 4 ≤ TopEnd.nu G) :
+  TopEnd.beta G 3 < TopEnd.nu G ↔ ∃ M x y, x ∈ X ∧ y ∈ X ∧ x ≠ y ∧ General.PM G (X \ {x, y}) M ∧ C3.Resistant G X M
+C3.noPatch {V : Type} {G M A : TopEnd.Edges V} {X Z : Finset V} (s : Z ⊆ X) (m : General.PM G (X \ Z) M)
+  (t : C3.Resistant G X M) (a : A ⊆ M) (small : Finset.card A ≤ 2) : ¬General.HasPM G (Z ∪ TopEnd.verts A)
+C3.edgeDist {V : Type} {G M : TopEnd.Edges V} {e f : Finset V} (m : TopEnd.Match G M) (i : e ∈ M) (j : f ∈ M)
+  (n : e ≠ f) : Disjoint e f
+C3.noFirst {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (i : x ∈ X) (j : y ∈ X)
+  (m : General.PM G (X \ {x, y}) M) (t : C3.Resistant G X M) : ¬TopEnd.adj G x y
+C3.noSecond {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y a b : V} (i : x ∈ X) (j : y ∈ X)
+  (m : General.PM G (X \ {x, y}) M) (t : C3.Resistant G X M) (xy : x ≠ y) (l : {a, b} ∈ M) (p : TopEnd.adj G x a)
+  (q : TopEnd.adj G b y) : False
+C3.pairDistinct {V : Type} {G M : TopEnd.Edges V} {x y : V} (m : TopEnd.Match G M) (i : {x, y} ∈ M) : x ≠ y
+C3.patchThree {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y a b c d : V} (i : x ∈ X) (j : y ∈ X)
+  (m : General.PM G (X \ {x, y}) M) (t : C3.Resistant G X M) (xy : x ≠ y) (l : {a, b} ∈ M) (r : {c, d} ∈ M)
+  (n : {a, b} ≠ {c, d}) (p : TopEnd.adj G x a) (q : TopEnd.adj G b c) (w : TopEnd.adj G d y) : False
+C3.pmReverse {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (h : General.PM G (X \ {x, y}) M) :
+  General.PM G (X \ {y, x}) M
+C3.mateExists {V : Type} {G M : TopEnd.Edges V} {x : V} (m : TopEnd.Match G M) (i : x ∈ TopEnd.verts M) :
+  ∃ y, {x, y} ∈ M
+C3.mateSym {V : Type} {M : TopEnd.Edges V} {x y : V} (p : {x, y} ∈ M) : {y, x} ∈ M
+C3.mateEq {V : Type} {G M : TopEnd.Edges V} {x y z : V} (m : TopEnd.Match G M) (i : {x, y} ∈ M) (j : {x, z} ∈ M) : y = z
+C3.mateMany {V : Type} {G M : TopEnd.Edges V} {D : Finset V} (m : TopEnd.Match G M) (s : D ⊆ TopEnd.verts M) :
+  ∃ P, P.card = D.card ∧ ∀ a ∈ P, ∃ b ∈ D, {a, b} ∈ M
+C3.dim (a : ℕ) : ℕ
+C3.ord (a : ℕ) : ℕ
+C3.redN (a : ℕ) : ℕ
+C3.lows (a : ℕ) : Finset ℕ
+C3.highs (a : ℕ) : Finset ℕ
+C3.chosen (a p : ℕ) : Finset ℕ
+C3.redX (a : ℕ) : Finset C3.Rail
+C3.entry {a : ℕ} (A : Fin a → Fin a → Bool) (i j : ℕ) : Prop
+C3.HasAllOnesSquare {a : ℕ} (A : Fin a → Fin a → Bool) (p : ℕ) : Prop
+C3.rectangle {a : ℕ} (A : Fin a → Fin a → Bool) (p : ℕ) : Prop
+C3.linkRC {a : ℕ} (A : Fin a → Fin a → Bool) (p i j : ℕ) : Prop
+C3.bonus (a : ℕ) (f : ℕ → C3.Rail) : Finset C3.Rail
+C3.redEdge {a : ℕ} (A : Fin a → Fin a → Bool) (p : ℕ) (e : Finset C3.Rail) : Prop
+C3.brickReduction {a : ℕ} (A : Fin a → Fin a → Bool) (p : ℕ) : Finset (Finset C3.Rail)
+C3.redSimple {a : ℕ} (A : Fin a → Fin a → Bool) (p : ℕ) : TopEnd.Simple (C3.brickReduction A p)
+C3.redSupport {a : ℕ} (A : Fin a → Fin a → Bool) (p : ℕ) : TopEnd.verts (C3.brickReduction A p) ⊆ C3.redX a
+C3.redCases {a : ℕ} {u : C3.Rail} (h : u ∈ C3.redX a) : (∃ i ≤ C3.ord a, C3.posV i = u) ∨ ∃ i ≤ C3.ord a, C3.negV i = u
+C3.rowMem {a i : ℕ} : C3.posV i ∈ C3.redX a ↔ i ≤ C3.ord a
+C3.colMem {a i : ℕ} : C3.negV i ∈ C3.redX a ↔ i ≤ C3.ord a
+C3.redOrder (a : ℕ) : (C3.redX a).card = 2 * C3.redN a
+C3.chosenHigh {a p : ℕ} (b : p ≤ a) : C3.chosen a p ⊆ C3.highs a
+C3.chosenSize (a p : ℕ) : (C3.chosen a p).card = p + 2
+C3.highSize (a : ℕ) : (C3.highs a).card = C3.dim a + 4
+C3.highRange {a j : ℕ} (i : j ∈ C3.highs a) : C3.dim a ≤ j ∧ j < C3.ord a
+C3.redCross {a p i j : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) (t : C3.linkRC A p i j) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)
+C3.crossOnly {a p i j : ℕ} {A : Fin a → Fin a → Bool} (t : TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)) :
+  C3.linkRC A p i j
+C3.highRow {a p i j : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) (h : i ∈ C3.highs a) (l : j < C3.ord a) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)
+C3.highCol {a p i j : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) (l : i < C3.ord a) (h : j ∈ C3.highs a) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)
+C3.allRows {a p i j : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) (l : i ≤ C3.ord a) (h : j ∈ C3.chosen a p) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)
+C3.allCols {a p i j : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) (h : i ∈ C3.chosen a p) (l : j ≤ C3.ord a) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)
+C3.paddedSquare {a p : ℕ} {A : Fin a → Fin a → Bool} : C3.HasAllOnesSquare A p ↔ C3.rectangle A p
+C3.grid (I J : Finset ℕ) : Finset C3.Rail
+C3.gridDelete (I J : Finset ℕ) (i j : ℕ) : C3.grid I J \ {C3.posV i, C3.negV j} = C3.grid (I.erase i) (J.erase j)
+C3.ordinaryFill {a p : ℕ} {A : Fin a → Fin a → Bool} {I J : Finset ℕ} (b : p ≤ a) (d : I ⊆ Finset.range (C3.ord a))
+  (e : J ⊆ Finset.range (C3.ord a)) (eq : I.card = J.card)
+  (enough : (I ∩ C3.lows a).card + (J ∩ C3.lows a).card ≤ I.card) : General.HasPM (C3.brickReduction A p) (C3.grid I J)
+C3.chooseSurvivor {V : Type} {p : ℕ} (b : 1 ≤ p) {T : Finset V} (small : T.card ≤ 2) (f : ℕ → V)
+  (inj : Function.Injective f) (a : ℕ) : ∃ i ∈ C3.chosen a p, f i ∉ T
+C3.redThree {a p : ℕ} {A : Fin a → Fin a → Bool} (l : 1 ≤ p) (b : p ≤ a) :
+  C3.ThreeConnected (C3.brickReduction A p) (C3.redX a)
+C3.gridAdd {a p i j : ℕ} {A : Fin a → Fin a → Bool} {I J : Finset ℕ} (h : i ∈ I) (t : j ∈ J)
+  (e : TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j))
+  (m : General.HasPM (C3.brickReduction A p) (C3.grid (I.erase i) (J.erase j))) :
+  General.HasPM (C3.brickReduction A p) (C3.grid I J)
+C3.availableChosen {a p : ℕ} {I : Finset ℕ} (l : 1 ≤ p) (b : p ≤ a) (s : I ⊆ Finset.range (C3.redN a))
+  (c : C3.redN a ≤ I.card + 2) : ∃ i ∈ C3.chosen a p, i ∈ I
+C3.removeExtra {a : ℕ} {I : Finset ℕ} (s : I ⊆ Finset.range (C3.redN a)) : I.erase (C3.ord a) ⊆ Finset.range (C3.ord a)
+C3.balancedFill {a p : ℕ} {A : Fin a → Fin a → Bool} {I J : Finset ℕ} (l : 1 ≤ p) (b : p ≤ a)
+  (s : I ⊆ Finset.range (C3.redN a)) (t : J ⊆ Finset.range (C3.redN a)) (e : I.card = J.card)
+  (c : C3.redN a ≤ I.card + 2) : General.HasPM (C3.brickReduction A p) (C3.grid I J)
+C3.bonusIndex (a p : ℕ) : C3.dim a ∈ C3.chosen a p ∧ C3.dim a + 1 ∈ C3.chosen a p
+C3.redBonus {a : ℕ} (A : Fin a → Fin a → Bool) (p : ℕ) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV (C3.dim a)) (C3.posV (C3.dim a + 1)) ∧
+    TopEnd.adj (C3.brickReduction A p) (C3.negV (C3.dim a)) (C3.negV (C3.dim a + 1))
+C3.gridTwo (a i j r s : ℕ) :
+  (C3.redX a \ {C3.posV i, C3.posV j}) \ {C3.negV r, C3.negV s} =
+    C3.grid (Finset.range (C3.redN a) \ {i, j}) (Finset.range (C3.redN a) \ {r, s})
+C3.redBicritical {a p : ℕ} {A : Fin a → Fin a → Bool} (l : 1 ≤ p) (b : p ≤ a) :
+  General.Bicritical (C3.brickReduction A p) (C3.redX a)
+C3.reductionBrick {a p : ℕ} {A : Fin a → Fin a → Bool} (l : 1 ≤ p) (b : p ≤ a) :
+  C3.Brick (C3.brickReduction A p) (C3.redX a)
+C3.redNumber {a p : ℕ} {A : Fin a → Fin a → Bool} (l : 1 ≤ p) (b : p ≤ a) :
+  TopEnd.nu (C3.brickReduction A p) = C3.redN a
+C3.rowSide (a : ℕ) : Finset C3.Rail
+C3.colSide (a : ℕ) : Finset C3.Rail
+C3.sideBalance {a p : ℕ} {A : Fin a → Fin a → Bool} {W : TopEnd.Edges C3.Rail} {Z : Finset C3.Rail} (_s : Z ⊆ C3.redX a)
+  (m : General.PM (C3.brickReduction A p) (C3.redX a \ Z) W) :
+  2 * (General.inside W (C3.rowSide a)).card + (Z ∩ C3.rowSide a).card =
+    2 * (General.inside W (C3.colSide a)).card + (Z ∩ C3.colSide a).card
+C3.rowBonusUsed {a p : ℕ} {A : Fin a → Fin a → Bool} {W : TopEnd.Edges C3.Rail}
+  (m : TopEnd.Match (C3.brickReduction A p) W) (z : 0 < (General.inside W (C3.rowSide a)).card) : C3.bonus a C3.posV ∈ W
+C3.colBonusUsed {a p : ℕ} {A : Fin a → Fin a → Bool} {W : TopEnd.Edges C3.Rail}
+  (m : TopEnd.Match (C3.brickReduction A p) W) (z : 0 < (General.inside W (C3.colSide a)).card) : C3.bonus a C3.negV ∈ W
+C3.excludeSame {a p i j : ℕ} {A : Fin a → Fin a → Bool} {W : TopEnd.Edges C3.Rail} (b : p ≤ a) (i1 : i ≤ C3.ord a)
+  (j1 : j ≤ C3.ord a) (d : i ≠ j) (t : C3.Resistant (C3.brickReduction A p) (C3.redX a) W) :
+  ¬General.PM (C3.brickReduction A p) (C3.redX a \ {C3.posV i, C3.posV j}) W ∧
+    ¬General.PM (C3.brickReduction A p) (C3.redX a \ {C3.negV i, C3.negV j}) W
+C3.orientHoles {a p : ℕ} {A : Fin a → Fin a → Bool} {u v : C3.Rail} {W : TopEnd.Edges C3.Rail} (b : p ≤ a)
+  (x : u ∈ C3.redX a) (y : v ∈ C3.redX a) (n : u ≠ v) (m : General.PM (C3.brickReduction A p) (C3.redX a \ {u, v}) W)
+  (t : C3.Resistant (C3.brickReduction A p) (C3.redX a) W) :
+  ∃ i ≤ C3.ord a, ∃ j ≤ C3.ord a, General.PM (C3.brickReduction A p) (C3.redX a \ {C3.posV i, C3.negV j}) W
+C3.excludeBonuses {a p i j : ℕ} {A : Fin a → Fin a → Bool} {W : TopEnd.Edges C3.Rail} (b : p ≤ a) (i1 : i ≤ C3.ord a)
+  (j1 : j ≤ C3.ord a) (m : General.PM (C3.brickReduction A p) (C3.redX a \ {C3.posV i, C3.negV j}) W)
+  (t : C3.Resistant (C3.brickReduction A p) (C3.redX a) W) : C3.bonus a C3.posV ∉ W ∧ C3.bonus a C3.negV ∉ W
+C3.pool (a p i : ℕ) : Finset ℕ
+C3.poolSize {a p : ℕ} (l : 1 ≤ p) (b : p ≤ a) (i : ℕ) :
+  p + 2 ≤ (C3.pool a p i).card ∧ ((C3.pool a p i).card ≤ C3.dim a + 1 → i = C3.ord a) ∧ 3 ≤ (C3.pool a p i).card
+C3.poolRow {a p i j : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) (x : i ≤ C3.ord a) (s : j ∈ C3.pool a p i) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)
+C3.poolCol {a p i j : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) (y : j ≤ C3.ord a) (s : i ∈ C3.pool a p j) :
+  TopEnd.adj (C3.brickReduction A p) (C3.posV i) (C3.negV j)
+C3.partnerSets {a p i j : ℕ} {A : Fin a → Fin a → Bool} {W : TopEnd.Edges C3.Rail} (b : p ≤ a) (x : i ≤ C3.ord a)
+  (y : j ≤ C3.ord a) (m : General.PM (C3.brickReduction A p) (C3.redX a \ {C3.posV i, C3.negV j}) W)
+  (t : C3.Resistant (C3.brickReduction A p) (C3.redX a) W) :
+  ∃ I J,
+    I.card = (C3.pool a p i).card ∧
+      J.card = (C3.pool a p j).card ∧
+        (∀ r ∈ I, r ≤ C3.ord a ∧ r ≠ i) ∧
+          (∀ s ∈ J, s ≤ C3.ord a ∧ s ≠ j) ∧
+            ∀ r ∈ I, ∀ s ∈ J, ¬TopEnd.adj (C3.brickReduction A p) (C3.posV r) (C3.negV s)
+C3.missingRectangle {a p i j : ℕ} {A : Fin a → Fin a → Bool} {W : TopEnd.Edges C3.Rail} (l : 1 ≤ p) (b : p ≤ a)
+  (x : i ≤ C3.ord a) (y : j ≤ C3.ord a) (m : General.PM (C3.brickReduction A p) (C3.redX a \ {C3.posV i, C3.negV j}) W)
+  (t : C3.Resistant (C3.brickReduction A p) (C3.redX a) W) : i = C3.ord a ∧ j = C3.ord a ∧ C3.rectangle A p
+C3.forcedMiddle {V : Type} {G M F : TopEnd.Edges V} {X : Finset V} {x y a b c d : V} (m : TopEnd.Match G M)
+  (f : General.PM G X F) (mv : TopEnd.verts M = X \ {x, y}) (l : {x, a} ∈ F) (r : {y, b} ∈ F) (u : {a, c} ∈ M)
+  (w : {b, d} ∈ M) (n : {a, c} ≠ {b, d}) (small : Finset.card (M \ F) ≤ 2) : TopEnd.adj G c d
+C3.crossFill {I J : Finset ℕ} {G : TopEnd.Edges C3.Rail} (s : I.card = J.card)
+  (t : ∀ i ∈ I, ∀ j ∈ J, TopEnd.adj G (C3.posV i) (C3.negV j)) :
+  ∃ M,
+    General.PM G (C3.grid I J) M ∧
+      (∀ i ∈ I, ∃ j ∈ J, {C3.posV i, C3.negV j} ∈ M) ∧ ∀ j ∈ J, ∃ i ∈ I, {C3.posV i, C3.negV j} ∈ M
+C3.gridJoin {D E I J : Finset ℕ} {M N G : TopEnd.Edges C3.Rail} (m : General.PM G (C3.grid I J) M)
+  (n : General.PM G (C3.grid D E) N) (u : Disjoint I D) (v : Disjoint J E) :
+  General.PM G (C3.grid (I ∪ D) (J ∪ E)) (M ∪ N)
+C3.squareMatching {a p : ℕ} {A : Fin a → Fin a → Bool} {I J : Finset ℕ} (b : p ≤ a) (hi : I ⊆ C3.lows a)
+  (hj : J ⊆ C3.lows a) (ci : I.card = p + 2) (cj : J.card = p + 2) :
+  ∃ W,
+    General.PM (C3.brickReduction A p) (C3.redX a \ {C3.posV (C3.ord a), C3.negV (C3.ord a)}) W ∧
+      (∀ r ∈ C3.chosen a p, ∃ s ∈ J, {C3.posV r, C3.negV s} ∈ W) ∧
+        ∀ s ∈ C3.chosen a p, ∃ r ∈ I, {C3.posV r, C3.negV s} ∈ W
+C3.specialMates {a p : ℕ} {A : Fin a → Fin a → Bool} (b : p ≤ a) {F : TopEnd.Edges C3.Rail}
+  (f : General.PM (C3.brickReduction A p) (C3.redX a) F) :
+  (∃ j ∈ C3.chosen a p, {C3.posV (C3.ord a), C3.negV j} ∈ F) ∧ ∃ i ∈ C3.chosen a p, {C3.negV (C3.ord a), C3.posV i} ∈ F
+C3.squareDrop {a p : ℕ} {A : Fin a → Fin a → Bool} (l : 1 ≤ p) (b : p ≤ a) (q : C3.rectangle A p) :
+  TopEnd.beta (C3.brickReduction A p) 3 < TopEnd.nu (C3.brickReduction A p)
+C3.strictDrop {V : Type} (G : TopEnd.Edges V) (c : ℕ) : Prop
+C3.brickRadiusThree {a p : ℕ} {A : Fin a → Fin a → Bool} (l : 1 ≤ p) (b : p ≤ a) :
+  C3.HasAllOnesSquare A p ↔ TopEnd.beta (C3.brickReduction A p) 3 < TopEnd.nu (C3.brickReduction A p)
+C3.brickReductionIff {a p : ℕ} (A : Fin a → Fin a → Bool) (l : 1 ≤ p) (b : p ≤ a) :
+  C3.Brick (C3.brickReduction A p) (C3.redX a) ∧
+    TopEnd.nu (C3.brickReduction A p) = C3.redN a ∧
+      (C3.HasAllOnesSquare A p ↔ C3.strictDrop (C3.brickReduction A p) (C3.redN a - 3)) ∧
+        (C3.HasAllOnesSquare A p ↔
+          TopEnd.beta (C3.brickReduction A p) (TopEnd.nu (C3.brickReduction A p) - (C3.redN a - 3)) ≤ C3.redN a - 1)
+C3.BarrierFamily {V : Type} (G : TopEnd.Edges V) (X R : Finset V) (C : TopEnd.Edges V) : Prop
+C3.oddBudget {V : Type} {G : TopEnd.Edges V} {X R : Finset V} (p : General.HasPM G X) (r : R ⊆ X) :
+  (General.oddBlocks G (X \ R)).card ≤ R.card
+C3.fullFromNumber {V : Type} {G : TopEnd.Edges V} {X : Finset V} (s : X.card ≤ 2 * TopEnd.nu (General.inside G X)) :
+  General.HasPM G X
+C3.blockChange {V : Type} {G : TopEnd.Edges V} {S T Q : Finset V} (q : Q ∈ General.oddBlocks G S) (t : Q ⊆ T)
+  (no : ∀ x ∈ Q, ∀ y ∈ T, TopEnd.adj G x y → y ∈ S) : Q ∈ General.oddBlocks G T
+C3.oddClosed {V : Type} {G : TopEnd.Edges V} {S Q : Finset V} (q : Q ∈ General.oddBlocks G S) : General.Closed G S Q
+C3.familyRest {V : Type} {G : TopEnd.Edges V} {X R : Finset V} {C : TopEnd.Edges V} (p : General.HasPM G X)
+  (w : C3.BarrierFamily G X R C) : General.HasPM G (X \ (R ∪ TopEnd.verts C))
+C3.seedFamily {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (p : General.HasPM G X) (i : x ∈ X)
+  (no : ¬General.HasPM G (X \ {x, y})) : ∃ R C, C3.BarrierFamily G X R C ∧ x ∉ TopEnd.verts C ∧ y ∉ TopEnd.verts C
+C3.DenseFamily {V : Type} (G : TopEnd.Edges V) (X R : Finset V) (C : TopEnd.Edges V) : Prop
+C3.fewerRows {V : Type} {G : TopEnd.Edges V} {X S R : Finset V} {C : TopEnd.Edges V} (w : C3.BarrierFamily G X R C)
+  (_s : S ⊆ R) : C \ General.touches G C S ⊆ General.oddBlocks G (X \ (R \ S))
+C3.familyDense {V : Type} {G : TopEnd.Edges V} {X R : Finset V} {C : TopEnd.Edges V} (p : General.HasPM G X)
+  (w : C3.BarrierFamily G X R C) : ∃ D P, C3.DenseFamily G X D P ∧ P ⊆ C
+C3.denseAssign {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {R Q : Finset V} {C : TopEnd.Edges V}
+  (w : C3.DenseFamily G X R C) (i : x ∈ R) (q : Q ∈ C) (j : y ∈ Q) (e : TopEnd.adj G x y) :
+  ∃ f, General.Assignment G R C f ∧ f x = Q
+C3.denseSet {V : Type} {G : TopEnd.Edges V} {X R : Finset V} {C : TopEnd.Edges V} (w : C3.BarrierFamily G X R C) :
+  TopEnd.verts C ⊆ X \ R ∧ General.blocks G (TopEnd.verts C) = C
+C3.denseContact {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {R Q : Finset V} {C : TopEnd.Edges V}
+  (p : General.HasPM G X) (w : C3.DenseFamily G X R C) (i : x ∈ R) (q : Q ∈ C) (j : y ∈ Q) (e : TopEnd.adj G x y) :
+  ∃ M, General.PM G X M ∧ {x, y} ∈ M ∧ ∃ F ⊆ M, General.PM G (Q.erase y) F
+C3.leavesSet {V : Type} {G : TopEnd.Edges V} {X U : Finset V} {x y : V} (c : General.Connected G X) (i : x ∈ X)
+  (a : x ∈ U) (j : y ∈ X) (b : y ∉ U) : ∃ u ∈ X, u ∈ U ∧ ∃ v ∈ X, v ∉ U ∧ TopEnd.adj G u v
+C3.tracksOther {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} (m : General.PM G X M) (t : C3.Tracks M S) :
+  C3.Tracks M (X \ S)
+C3.contactParity {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y : V} {R Q : Finset V} {C : TopEnd.Edges V}
+  (p : General.HasPM G X) (w : C3.DenseFamily G X R C) (no : ∀ (M : TopEnd.Edges V), General.PM G X M → C3.Tracks M S)
+  (q : Q ∈ C) (i : x ∈ R) (j : y ∈ Q) (e : TopEnd.adj G x y) (a : x ∈ S) : (S ∩ Q).card % 2 = 1
+C3.hitFromShore {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y : V} {R Q : Finset V} {C : TopEnd.Edges V}
+  (p : General.HasPM G X) (w : C3.DenseFamily G X R C) (s : S ⊆ X) (c : General.Connected G S)
+  (no : ∀ (M : TopEnd.Edges V), General.PM G X M → C3.Tracks M S) (i : x ∈ S) (n : x ∉ TopEnd.verts C) (q : Q ∈ C)
+  (j : y ∈ S) (t : y ∈ Q) : (S ∩ Q).card % 2 = 1 ∧ ∃ r ∈ R, r ∈ S
+C3.touchParity {V : Type} {G : TopEnd.Edges V} {X S R Q : Finset V} {C : TopEnd.Edges V} (p : General.HasPM G X)
+  (w : C3.DenseFamily G X R C) (no : ∀ (M : TopEnd.Edges V), General.PM G X M → C3.Tracks M S)
+  (q : Q ∈ General.touches G C (R ∩ S)) : (S ∩ Q).card % 2 = 1
+C3.parityClash {V : Type} {G : TopEnd.Edges V} {X S R Q : Finset V} {C : TopEnd.Edges V} (w : C3.DenseFamily G X R C)
+  (q : Q ∈ C) (a : (S ∩ Q).card % 2 = 1) (b : (X \ S ∩ Q).card % 2 = 1) : False
+C3.unsplitRows {V : Type} {G : TopEnd.Edges V} {X S R : Finset V} {C : TopEnd.Edges V} (p : General.HasPM G X)
+  (w : C3.DenseFamily G X R C) (no : ∀ (M : TopEnd.Edges V), General.PM G X M → C3.Tracks M S) : R ⊆ S ∨ R ⊆ X \ S
+C3.shoreFamily {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y : V} (p : General.HasPM G X) (s : S ⊆ X)
+  (c : General.Connected G S) (d : General.Connected G (X \ S)) (i : x ∈ S) (j : y ∈ X \ S) (e : TopEnd.adj G x y)
+  (no : ∀ (M : TopEnd.Edges V), General.PM G X M → C3.Tracks M S) :
+  ∃ R C, C3.BarrierFamily G X R C ∧ (R ∪ TopEnd.verts C ⊆ S ∨ R ∪ TopEnd.verts C ⊆ X \ S)
+C3.brickOdd {V : Type} {G : TopEnd.Edges V} {X R : Finset V} (bc : General.Bicritical G X) (r : R ⊆ X)
+  (sz : 2 ≤ R.card) : (General.oddBlocks G (X \ R)).card + 2 ≤ R.card
+C3.blockRestrict {V : Type} {G : TopEnd.Edges V} {S T Q : Finset V} {H : TopEnd.Edges V} (sub : H ⊆ G)
+  (q : Q ∈ General.oddBlocks H S) (w : General.Closed G T Q) : Q ∈ General.oddBlocks G T
+C3.barrierCrash {V : Type} {G H : TopEnd.Edges V} {X : Finset V} {x : V} {R Y : Finset V} {C : TopEnd.Edges V}
+  (bc : General.Bicritical G X) (sub : H ⊆ G) (w : C3.BarrierFamily H Y R C) (r : R ⊆ X) (xv : x ∈ X) (n : x ∉ R)
+  (cl : ∀ Q ∈ C, General.Closed G (X \ insert x R) Q) : False
+C3.noRowStar {V : Type} {G H : TopEnd.Edges V} {X : Finset V} {x : V} {R : Finset V} {C : TopEnd.Edges V}
+  (bc : General.Bicritical G X) (p : C3.ThreeConnected G X) (sub : H ⊆ G) (w : C3.BarrierFamily H X R C) (xv : x ∈ X)
+  (a : ∃ y z, y ≠ z ∧ TopEnd.adj H x y ∧ TopEnd.adj H x z) (v : TopEnd.verts H ⊆ X)
+  (outside : ∃ z ∈ X, z ∉ insert x (R ∪ TopEnd.verts C)) (cl : ∀ Q ∈ C, x ∉ Q → General.Closed G (X \ R) Q)
+  (cut : ∀ Q ∈ C, ∀ z ∈ Q, z ≠ x → ∀ y ∈ X \ insert x R, TopEnd.adj G z y → y ∈ Q) : False
+C3.fullConnect {V : Type} {G : TopEnd.Edges V} {X : Finset V} (p : C3.ThreeConnected G X) : General.Connected G X
+C3.tightSwap {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (t : General.Tight G X S) : General.Tight G X (X \ S)
+C3.brickPair {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} (bc : General.Bicritical G X) (i : x ∈ X)
+  (j : y ∈ X) (e : TopEnd.adj G x y) : ∃ M, General.PM G X M ∧ {x, y} ∈ M
+C3.tightTrack {V : Type} {G M : TopEnd.Edges V} {X S : Finset V} {x y : V} (t : General.Tight G X S)
+  (m : General.PM G X M) (i : x ∈ S) (j : y ∉ S) (l : {x, y} ∈ M) : C3.Tracks M (S.erase x)
+C3.tightConnected {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (bc : General.Bicritical G X)
+  (p : General.Connected G X) (s : S ⊆ X) (n : S.Nonempty) (out : (X \ S).Nonempty) (t : General.Tight G X S) :
+  General.Connected G S
+C3.smallTight {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} {Q : Finset V} (s : S ⊆ X)
+  (t : General.Tight G X S) (i : x ∈ S) (q : Q ∈ General.blocks G (S.erase x)) (ev : Q.card % 2 = 0) :
+  General.Tight G X (insert x Q)
+C3.leafEnd {V : Type} {G : TopEnd.Edges V} {X S : Finset V} (p : C3.ThreeConnected G X) (s : S ⊆ X)
+  (c : General.Connected G S) (big : 3 ≤ S.card) (out : (X \ S).Nonempty) :
+  ∃ x ∈ S, General.Connected G (S.erase x) ∧ ∃ y ∈ X \ S, TopEnd.adj G x y
+C3.properTight {V : Type} (G : TopEnd.Edges V) (X S : Finset V) : Prop
+C3.goodEnds {V : Type} {G : TopEnd.Edges V} {X U : Finset V} (b : C3.Brick G X) (a : C3.properTight G X U) :
+  ∃ S,
+    C3.properTight G X S ∧
+      ∃ x ∈ S, ∃ y ∈ X \ S, TopEnd.adj G x y ∧ General.Connected G (S.erase x) ∧ General.Connected G ((X \ S).erase y)
+C3.eraseBarrier {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y : V} {R : Finset V} {C : TopEnd.Edges V}
+  (bc : General.Bicritical G X) (s : S ⊆ X) (i : x ∈ S) (_j : y ∈ X \ S) (only : ∀ u ∈ S, TopEnd.adj G u y → u = x)
+  (w : C3.BarrierFamily G (X \ {x, y}) R C) (a : R ∪ TopEnd.verts C ⊆ S.erase x) : False
+C3.uniqueEnds {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y : V} (b : C3.Brick G X) (w : C3.properTight G X S)
+  (i : x ∈ S) (j : y ∈ X \ S) (e : TopEnd.adj G x y) (c : General.Connected G (S.erase x))
+  (d : General.Connected G ((X \ S).erase y)) (left : ∀ u ∈ X \ S, TopEnd.adj G x u → u = y)
+  (right : ∀ u ∈ S, TopEnd.adj G u y → u = x) : False
+C3.cutStar {V : Type} (G : TopEnd.Edges V) (S : Finset V) (x : V) : Finset (Finset V)
+C3.starKeep {V : Type} {G : TopEnd.Edges V} {S : Finset V} {x u v : V} (e : TopEnd.adj G u v) (n : u ≠ x) (l : v ≠ x) :
+  TopEnd.adj (C3.cutStar G S x) u v
+C3.starAt {V : Type} {G : TopEnd.Edges V} {S : Finset V} {x y : V} (_i : x ∈ S) (j : y ∉ S) (e : TopEnd.adj G x y) :
+  TopEnd.adj (C3.cutStar G S x) x y
+C3.starConnected {V : Type} {G : TopEnd.Edges V} {S : Finset V} {x : V} (_i : x ∈ S)
+  (c : General.Connected G (S.erase x)) : General.Connected (C3.cutStar G S x) (S.erase x)
+C3.starOther {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y : V} (s : S ⊆ X) (i : x ∈ S) (j : y ∈ X \ S)
+  (e : TopEnd.adj G x y) (c : General.Connected G (X \ S)) : General.Connected (C3.cutStar G S x) (X \ S.erase x)
+C3.starBad {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x y z : V} (b : C3.Brick G X) (w : C3.properTight G X S)
+  (i : x ∈ S) (j : y ∈ X \ S) (e : TopEnd.adj G x y) (c : General.Connected G (S.erase x)) (k : z ∈ X \ S) (n : y ≠ z)
+  (f : TopEnd.adj G x z) : False
+C3.brickNoTight {V : Type} {G : TopEnd.Edges V} {X : Finset V} (b : C3.Brick G X) (S : Finset V) : ¬C3.properTight G X S
+C3.brickNoSplit {V : Type} {G : TopEnd.Edges V} {X : Finset V} (b : C3.Brick G X) (M : TopEnd.Edges V) (S : Finset V) :
+  ¬General.Split G M X S
+C3.avoidTwo {V : Type} {G : TopEnd.Edges V} {X S : Finset V} {x : V} (p : C3.ThreeConnected G X) (s : S ⊆ X)
+  (t : S.card ≤ 2) (i : x ∈ X) (n : x ∉ S) : ∃ y ∈ X, y ∉ S ∧ TopEnd.adj G x y
+C3.brickLower {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {x y : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (b : C3.Brick G X) (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ 2) (i : x ∈ X)
+  (e : TopEnd.adj G x y) : General.pmVec M {x, y} - 2 ≤ 2 * pot x
+C3.brickBounds {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {x a : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (b : C3.Brick G X) (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ 2)
+  (l : General.Reduced X L a) (i : x ∈ X) : -1 ≤ pot x ∧ pot x ≤ 2
+C3.heavyShore {V : Type} (L M : TopEnd.Edges V) (zt : Finset V → ℚ) : Finset (Finset V)
+C3.costly {V : Type} (M L : TopEnd.Edges V) (pot : V → ℚ) (zt : Finset V → ℚ) : Finset (Finset V)
+C3.deficitSum {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {x y : V} {pot : V → ℚ} {zt : Finset V → ℚ} {m : ℕ}
+  (b : C3.Brick G X) (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ 2)
+  (l : General.Reduced X L x) (i : x ∈ X) (j : y ∈ X) (ne : x ≠ y) (p : General.PM G (X \ {x, y}) M)
+  (sz : X.card = 2 * m) (big : 2 ≤ m) :
+  ↑(m - 2) - ∑ S ∈ General.zeroCuts L M, zt S + ∑ e ∈ M, General.slack L (General.pmVec M) pot zt e ≤ 3
+C3.slot {V : Type} (S : Finset V) : ℕ
+C3.slotSize {V : Type} {G M L : TopEnd.Edges V} {X S : Finset V} {x : V} {pot : V → ℚ} {zt : Finset V → ℚ} {m : ℕ}
+  (d : General.Dual G X L (General.pmVec M) pot zt) (l : General.Reduced X L x) (sz : X.card = 2 * m)
+  (q : S ∈ General.zeroCuts L M) : S.card = 2 * C3.slot S + 3 ∧ C3.slot S ∈ Finset.range (m - 2)
+C3.slotNested {V : Type} {G M L : TopEnd.Edges V} {X S T : Finset V} {x y : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (d : General.Dual G X L (General.pmVec M) pot zt) (l : General.Reduced X L x) (p : General.PM G (X \ {x, y}) M)
+  (a : x ∈ X) (b : y ∈ X) (n : x ≠ y) (q : S ∈ General.zeroCuts L M) (r : T ∈ General.zeroCuts L M)
+  (h : C3.slot S ≤ C3.slot T) : S ⊆ T
+C3.goodCount {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {x y : V} {pot : V → ℚ} {zt : Finset V → ℚ} {m : ℕ}
+  (b : C3.Brick G X) (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ 2)
+  (l : General.Reduced X L x) (i : x ∈ X) (j : y ∈ X) (ne : x ≠ y) (p : General.PM G (X \ {x, y}) M)
+  (sz : X.card = 2 * m) (big : 2 ≤ m) :
+  m - 2 + (C3.costly M L pot zt).card ≤ 300 + (Finset.image C3.slot (C3.heavyShore L M zt)).card
+C3.affected {V : Type} (L M : TopEnd.Edges V) (e : Finset V) : ℕ
+C3.firstAffected {V : Type} {G M L : TopEnd.Edges V} {X S T : Finset V} {x y : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (d : General.Dual G X L (General.pmVec M) pot zt) (l : General.Reduced X L x) (p : General.PM G (X \ {x, y}) M)
+  (a : x ∈ X) (b : y ∈ X) (n : x ≠ y) (q : S ∈ General.zeroCuts L M) (r : T ∈ General.zeroCuts L M)
+  (h : C3.slot S + 1 = C3.slot T) : C3.affected L M (T \ S) = C3.slot T
+C3.fourteen {m : ℕ} {D : Finset ℕ} (big : 4216 ≤ m) (t : (Finset.range (m - 2) \ D).card ≤ 300) :
+  ∃ r, ∀ i < 14, r + i ∈ D
+C3.units {V : Type} (pot : V → ℚ) (x : V) : ℤ
+C3.RunCuts {V : Type} (L M : TopEnd.Edges V) (pot : V → ℚ) (zt : Finset V → ℚ) (D : ℕ → Finset V) (r : ℕ) : Prop
+C3.extractRun {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {x y : V} {pot : V → ℚ} {zt : Finset V → ℚ} {m : ℕ}
+  (b : C3.Brick G X) (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ 2)
+  (l : General.Reduced X L x) (i : x ∈ X) (j : y ∈ X) (ne : x ≠ y) (p : General.PM G (X \ {x, y}) M)
+  (sz : X.card = 2 * m) (big : 4216 ≤ m) : ∃ D r, C3.RunCuts L M pot zt D r
+C3.layerSelected {V : Type} {G M L : TopEnd.Edges V} {X S T : Finset V} {x y : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (d : General.Dual G X L (General.pmVec M) pot zt) (l : General.Reduced X L x) (p : General.PM G (X \ {x, y}) M)
+  (a : x ∈ X) (b : y ∈ X) (n : x ≠ y) (q : S ∈ General.zeroCuts L M) (r : T ∈ General.zeroCuts L M)
+  (size : (T \ S).card = 2) : T \ S ∈ M
+C3.layerConstant {V : Type} {G M L : TopEnd.Edges V} {X U S T : Finset V} {x a b : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (d : General.Dual G X L (General.pmVec M) pot zt) (l : General.Reduced X L x) (s : S ∈ L) (t : T ∈ L) (_sub : S ⊆ T)
+  (eq : T \ S = {a, b}) (q : U ∈ L) (i : a ∈ U) : b ∈ U
+C3.flatLoad {V : Type} {G M L : TopEnd.Edges V} {X S T : Finset V} {x a b : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (d : General.Dual G X L (General.pmVec M) pot zt) (l : General.Reduced X L x) (s : S ∈ L) (t : T ∈ L) (sub : S ⊆ T)
+  (eq : T \ S = {a, b}) (ne : a ≠ b) : General.loadCut L zt {a, b} = 0
+C3.level {V : Type} (D : ℕ → Finset V) (x : V) : ℕ
+C3.levelAt {V : Type} {x : V} {i : ℕ} {D : ℕ → Finset V} (chain : ∀ i < 14, ∀ j < 14, i ≤ j → D i ⊆ D j) (t : i < 14) :
+  C3.level D x ≤ i ↔ x ∈ D i
+C3.levelEdge {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {a b : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  {D : ℕ → Finset V} {r : ℕ} (d : General.Dual G X L (General.pmVec M) pot zt) (run : C3.RunCuts L M pot zt D r)
+  (e : TopEnd.adj G a b) : 990 * ↑(C3.level D b) ≤ 990 * ↑(C3.level D a) + C3.units pot a + C3.units pot b + 1
+C3.Regular {V : Type} (G : TopEnd.Edges V) (X : Finset V) (rank : V → ℕ) (cost : V → ℤ) (lo hi : ℕ → V) (i : ℕ) : Prop
+C3.Geometry {V : Type} (G : TopEnd.Edges V) (X : Finset V) (rank : V → ℕ) (cost : V → ℤ) (lo hi : ℕ → V) : Prop
+C3.layerCosts {V : Type} {G M L : TopEnd.Edges V} {X : Finset V} {z a : V} {pot : V → ℚ} {zt : Finset V → ℚ}
+  (b : C3.Brick G X) (d : General.Dual G X L (General.pmVec M) pot zt) (v : General.tau X L pot zt ≤ 2) (a1 : a ∈ X)
+  (e : TopEnd.adj G a z) (w : {a, z} ∈ M) (h : pot a ≤ pot z) (r : General.loadCut L zt {a, z} = 0)
+  (t : General.slack L (General.pmVec M) pot zt {a, z} ≤ 1 / 100) :
+  C3.units pot a ≤ 505 ∧ C3.units pot z ≤ 1510 ∧ C3.units pot a + C3.units pot z ≤ 1010
+C3.brickGeometry {V : Type} {G M : TopEnd.Edges V} {X : Finset V} {x y : V} (b : C3.Brick G X)
+  (p : General.PM G (X \ {x, y}) M) (i : x ∈ X) (j : y ∈ X) (n : x ≠ y) (ok : C3.Score G X M 2) (size : 8430 < X.card) :
+  ∃ rank cost lo hi, C3.Geometry G X rank cost lo hi
+C3.geoLayer {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V} {i : ℕ}
+  (g : C3.Geometry G X rank cost lo hi) (a : 1 ≤ i) (b : i ≤ 13) : C3.Regular G X rank cost lo hi i
+C3.highAt {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V} {i : ℕ}
+  (g : C3.Geometry G X rank cost lo hi) (a : 1 ≤ i) (b : i ≤ 13) : hi i ∈ X ∧ rank (hi i) = i
+C3.lowAt {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V} {i : ℕ}
+  (g : C3.Geometry G X rank cost lo hi) (a : 1 ≤ i) (b : i ≤ 13) : lo i ∈ X ∧ rank (lo i) = i
+C3.geoCost {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x : V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V}
+  (g : C3.Geometry G X rank cost lo hi) (a : 1 ≤ rank x) (b : rank x ≤ 13) :
+  cost x ≤ 1510 ∧ (x ≠ hi (rank x) → cost x ≤ 505)
+C3.gapBypass {V : Type} {G : TopEnd.Edges V} {X : Finset V} {x y : V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V}
+  {i : ℕ} (g : C3.Geometry G X rank cost lo hi) (p : C3.ThreeConnected G X) (a : 5 ≤ i) (b : i ≤ 8) (u : x ∈ X)
+  (v : y ∈ X) (s : 1 < rank x) (t : rank x < 13) (j : 1 < rank y) (k : rank y < 13) :
+  ∃ z ∈ X, z ≠ x ∧ z ≠ y ∧ rank z ≤ i ∧ ∃ w ∈ X, w ≠ x ∧ w ≠ y ∧ i < rank w ∧ TopEnd.adj G z w
+C3.seedLow {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V}
+  (g : C3.Geometry G X rank cost lo hi) (p : C3.ThreeConnected G X) : ∃ i, 5 ≤ i ∧ i ≤ 9 ∧ cost (lo i) ≤ 20
+C3.lowContacts {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V} {i : ℕ}
+  (g : C3.Geometry G X rank cost lo hi) (p : C3.ThreeConnected G X) (a : 5 ≤ i) (b : i ≤ 9) (l : cost (lo i) ≤ 120) :
+  TopEnd.adj G (lo i) (hi (i - 1)) ∧ TopEnd.adj G (lo i) (hi (i + 1))
+C3.propagateLow {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V} {i : ℕ}
+  (g : C3.Geometry G X rank cost lo hi) (p : C3.ThreeConnected G X) (a : 5 ≤ i) (b : i ≤ 9) : cost (lo i) ≤ 104
+C3.forceSpan {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V} {i : ℕ}
+  (g : C3.Geometry G X rank cost lo hi) (p : C3.ThreeConnected G X) (a : 6 ≤ i) (b : i ≤ 7) :
+  TopEnd.adj G (hi (i - 1)) (hi (i + 2))
+C3.shortPath {V : Type} (G : TopEnd.Edges V) (X : Finset V) (a b : V) : Option V → Prop
+C3.K33Subdivision {V : Type} (G : TopEnd.Edges V) (X : Finset V) : Prop
+C3.interiorHigh {V : Type} (hi : ℕ → V) (i j : Fin 3) : Option V
+C3.centralPaths {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V}
+  (g : C3.Geometry G X rank cost lo hi) (p : C3.ThreeConnected G X) (i j : Fin 3) :
+  C3.shortPath G X (lo (↑i + 6)) (hi (↑j + 6)) (C3.interiorHigh hi i j)
+C3.geometrySubdivision {V : Type} {G : TopEnd.Edges V} {X : Finset V} {rank : V → ℕ} {cost : V → ℤ} {lo hi : ℕ → V}
+  (g : C3.Geometry G X rank cost lo hi) (p : C3.ThreeConnected G X) : C3.K33Subdivision G X
+C3.brickSubdivision {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} (g : TopEnd.Simple G) (v : TopEnd.verts G ⊆ X)
+  (p : C3.ThreeConnected G X) (bc : General.Bicritical G X) (size : 8430 < X.card) (z : Z ⊆ X) (two : Z.card = 2)
+  (m : General.PM G (X \ Z) M) (ok : C3.Score G X M 2) : C3.K33Subdivision G X
+C3.subdivisionFreeCeiling {V : Type} {G M : TopEnd.Edges V} {X Z : Finset V} (g : TopEnd.Simple G)
+  (v : TopEnd.verts G ⊆ X) (p : C3.ThreeConnected G X) (bc : General.Bicritical G X) (z : Z ⊆ X) (two : Z.card = 2)
+  (m : General.PM G (X \ Z) M) (ok : C3.Score G X M 2) (free : ¬C3.K33Subdivision G X) : X.card ≤ 8430
+'C3.Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dropIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.radiusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.budgetIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.capInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.capLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.capBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.kernelSize' depends on axioms: [propext]
+'C3.smallKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cappedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cappedDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.weightCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.optimalLaminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.massTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tripleLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.exclusiveTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.unitTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.exposedDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.interfaceSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.interfaceProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.splitWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.edgeEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.renameVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.renameSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.renameMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.renamePM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.unrenamePM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.renameFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.intersectionSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.NearScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.apexUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.apexCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.coneWithLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.coneInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.coneTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.globalColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.columnFifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.priceNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.priceMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tightAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pairPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.filteredWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deficientRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deficientRowsWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.regionLimit' does not depend on any axioms
+'C3.regionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.markRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.countedContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.missingOffRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.ordinaryMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.portBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.holeRowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Numbering' does not depend on any axioms
+'C3.arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.link' does not depend on any axioms
+'C3.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.allSelected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fanMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fanIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fanCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armsSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armsSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.selectedPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.armFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.selectedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chosenMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.freeArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fanExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fanFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fanAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.FanLabel' does not depend on any axioms
+'C3.armLabel' does not depend on any axioms
+'C3.coneSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fcConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fcRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.threeArms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fifteenSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.readPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.readHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.allowedInPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rankedConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.checkedElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.halfRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.independentRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.readPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.scoreWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cycleRank' does not depend on any axioms
+'C3.eightG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightPrice' depends on axioms: [propext, Classical.choice]
+'C3.eightElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fiveG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fiveW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fiveA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fiveB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fiveBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fivePrice' depends on axioms: [propext, Classical.choice]
+'C3.fiveElementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fiveRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fiveSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pairExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.confirmPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.confirmPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.noExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pairQ' depends on axioms: [propext, Quot.sound]
+'C3.eightLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pocketG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pocketW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pocketBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.linkPrice' does not depend on any axioms
+'C3.pocketPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eightPocket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.nonadjacentHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.certifyDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.minusPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sixW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sixBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sixPMs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.checkSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.noPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.degreeCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sixSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.B₀' does not depend on any axioms
+'C3.width' does not depend on any axioms
+'C3.D₀' depends on axioms: [propext]
+'C3.widthsAtTwo' depends on axioms: [propext]
+'C3.copyContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.smallColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.outsideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.largeColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.nodesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.nodePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.IsLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.comparableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.parentUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.labelNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.parentPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dzSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dzSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dzTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dzLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.alongLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.crossRoutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.adjustedDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.adjustedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.edgeSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.HighBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.highBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.avoidsSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deepLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.midpointLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.avoidsCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.avoidedNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.CoreNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.coreLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.centroidLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.TrimEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.lowCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.trimEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.keptLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.closedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deepCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.shallowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chainMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Shore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Fence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.BoundedShore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.splitGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.plainGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.allowedData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.reverseFence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.reverseGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.reverseChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fenceWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.guardWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.foldBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.liftFence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.liftGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.liftChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.SplitFreeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.restoreWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.splitFreeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chainAtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.indexMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.indexBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.insideExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.exactSplice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.exchangeOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.exchangeIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.exchangeOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.checkIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.vecLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.leVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.conditionalBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.scoreVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.vecMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.vectorStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.vecOffIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stateCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.shoreCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.codeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.emptyBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.basisConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.spanningCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.advanceExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.DP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.prefixPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.prefixStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.vectorEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dpExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chainPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.ChainTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chainSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chainComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.elementaryTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cutBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.activeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.ordinaryBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.activePorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.LocalSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.localPocketEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.localPortPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.localPortDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.localPortCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.projectLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pricedAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.PricedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pricedForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pricedBackward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.supportedPocket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.connectedIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.hitPockets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.specialPockets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.hitCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.occupiedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.specialBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.jointBoundarySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.residualPocket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.isolatedOwner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.HasCutwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.intervalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.unitSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chainCutwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.allowedCutwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.touchInternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.outsideMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.jointPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.jointEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pocketIsolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.branchCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.AtRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rimIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rimOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cropLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.loadInternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.loadExternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.netGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.endpointBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.branchBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.oddToll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.branchLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.branchUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.branchDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.singleRemoval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.insideSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.removeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.clipIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.netCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.savedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.clippedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.outermost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.maximalCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.maximalVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sideCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.maximalApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.trimRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rimCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.crossingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fourBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Landscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deepInfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.orderedDeep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.labelEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.intervalBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deepSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.leftWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rightWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.massWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deepGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deepChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.positiveSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.splitFreeGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.boundedChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cutwidthGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.elementaryTestGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.componentCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.attainOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.ordinaryApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.coattain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.totalCaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.capScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.capPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fixedPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.paidCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.FullPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.FullSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullPocketEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullPortPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullPortDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullPortCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.projectFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tracksPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.twoEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.trackOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cellApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cellTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tailTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.foot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.lossPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.normalTrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.clearPockets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.clearProperties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.footEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.matchHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.activeFoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.lockSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.footAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.lockAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.restTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.normalContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.footSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.groupMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.obligatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.groupPrize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.CellTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.availableSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.menuInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.availablePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.replaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.groupAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.mergeGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cellSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.coreZone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.footSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.zoneSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.zoneTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.zoneEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.remainingPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.zoneGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cellComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fixedLimit' does not depend on any axioms
+'C3.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rootedExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.footprints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.BoundedSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.searchSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.searchComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deficitLimit' depends on axioms: [propext]
+'C3.cappedSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.smallCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.budgetTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.decideBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dropTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.betaViaBoundedGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.ThreeConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Brick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Rail' does not depend on any axioms
+'C3.posV' does not depend on any axioms
+'C3.negV' does not depend on any axioms
+'C3.posInj' does not depend on any axioms
+'C3.negInj' does not depend on any axioms
+'C3.posEq' does not depend on any axioms
+'C3.negEq' does not depend on any axioms
+'C3.posNeg' does not depend on any axioms
+'C3.negPos' does not depend on any axioms
+'C3.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.location' does not depend on any axioms
+'C3.twiceY' does not depend on any axioms
+'C3.stripLink' does not depend on any axioms
+'C3.permitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bandCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.negBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.posBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bandCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bandNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bandPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bandNeighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tripleSurvivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.railPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.railMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bypass' does not depend on any axioms
+'C3.stripDeletePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.substituteDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripBicritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripBrick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.frontShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripPot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gapCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gapInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gapLocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.selectedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.extendPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stepPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bridgePM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sameSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.majorityWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bridgeSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sparseTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sparseSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sparseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripNoSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.stripNoOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Resistant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.perfectNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dropThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.noPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.edgeDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.noFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.noSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pairDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.patchThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pmReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.mateExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.mateSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.mateEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.mateMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.dim' does not depend on any axioms
+'C3.ord' does not depend on any axioms
+'C3.redN' does not depend on any axioms
+'C3.lows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.highs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.entry' does not depend on any axioms
+'C3.HasAllOnesSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.linkRC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rowMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.colMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chosenHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chosenSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.highSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.highRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.crossOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.highRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.highCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.allRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.allCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.paddedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gridDelete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.ordinaryFill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.chooseSurvivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gridAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.availableChosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.removeExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.balancedFill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.bonusIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redBonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gridTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redBicritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.reductionBrick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.redNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rowSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.colSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.sideBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.rowBonusUsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.colBonusUsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.excludeSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.orientHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.excludeBonuses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.poolSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.poolRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.poolCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.partnerSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.missingRectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.forcedMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.crossFill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gridJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.squareMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.specialMates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.squareDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.strictDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickRadiusThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickReductionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.BarrierFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.oddBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullFromNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.blockChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.oddClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.familyRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.seedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.DenseFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fewerRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.familyDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.denseAssign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.denseSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.denseContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.leavesSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tracksOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.contactParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.hitFromShore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.touchParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.parityClash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.unsplitRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.shoreFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.blockRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.barrierCrash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.noRowStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fullConnect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tightSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tightTrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.tightConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.smallTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.leafEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.properTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.goodEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.eraseBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.uniqueEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.cutStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.starKeep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.starAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.starConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.starOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.starBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickNoTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickNoSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.avoidTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.heavyShore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.costly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.deficitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.slot' depends on axioms: [propext, Quot.sound]
+'C3.slotSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.slotNested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.goodCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.affected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.firstAffected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.RunCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.extractRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.layerSelected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.layerConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.flatLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.levelAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.levelEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.Geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.layerCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.geoLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.highAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.lowAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.geoCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.gapBypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.seedLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.lowContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.propagateLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.forceSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.shortPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.K33Subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.interiorHigh' does not depend on any axioms
+'C3.centralPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.geometrySubdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.brickSubdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3.subdivisionFreeCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]

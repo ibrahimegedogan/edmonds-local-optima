@@ -1,0 +1,358 @@
+Blossom.Grid.Site (m k : ℕ) : Type
+Blossom.Grid.tip {m k : ℕ} (p : 0 < k) (s : Bool) (i : Fin m) : Blossom.Grid.Site m k
+Blossom.Grid.K (m k : ℕ) : Set (Blossom.Grid.Site m k)
+Blossom.Grid.pins {m k : ℕ} (p : 0 < k) (s : Bool) (A : Finset (Fin m)) : Finset (Blossom.Grid.Site m k)
+Blossom.Grid.target {m k : ℕ} (p : 0 < k) (A B : Finset (Fin m)) : Set (Blossom.Grid.Site m k)
+Blossom.Grid.out {m k : ℕ} : Blossom.Grid.Site m k → Prop
+Blossom.Grid.wire {m k : ℕ} (_p : 0 < k) : Blossom.Grid.Site m k → Blossom.Grid.Site m k → Prop
+Blossom.Grid.polar {m k : ℕ} {p : 0 < k} {a b : Blossom.Grid.Site m k} (h : Blossom.Grid.wire p a b) :
+  Blossom.Grid.out a ∧ ¬Blossom.Grid.out b
+Blossom.Grid.network {k : ℕ} (m : ℕ) (p : 0 < k) : SimpleGraph (Blossom.Grid.Site m k)
+Blossom.Grid.targetCell {m k : ℕ} {p : 0 < k} {A B : Finset (Fin m)} {o : Bool} {r : Fin (2 * m)} {c : Fin m} :
+  Blossom.Grid.Site.cell o r c ∈ Blossom.Grid.target p A B
+Blossom.Grid.targetArm {m k : ℕ} {p : 0 < k} {A B : Finset (Fin m)} {s : Bool} {i : Fin m} {h : Fin (2 * k)} :
+  Blossom.Grid.Site.arm s i h ∈ Blossom.Grid.target p A B ↔ ↑h = 2 * k - 1 ∧ i ∈ if s = true then B else A
+Blossom.Grid.pinCard {m k : ℕ} (p : 0 < k) (s : Bool) (A : Finset (Fin m)) : (Blossom.Grid.pins p s A).card = A.card
+Blossom.Grid.pinDisjoint {m k : ℕ} (p : 0 < k) (A B : Finset (Fin m)) :
+  Disjoint (Blossom.Grid.pins p false A) (Blossom.Grid.pins p true B)
+Blossom.Grid.orient {V : Type} {G : SimpleGraph V} {S : Set V} (f : V → Prop) (E : Blossom.Reln V)
+  (edges : ∀ ⦃a b : V⦄, E a b → G.Adj a b ∧ f a ∧ ¬f b ∧ a ∈ S ∧ b ∈ S) (left : ∀ a ∈ S, f a → ∃! b, E a b)
+  (right : ∀ b ∈ S, ¬f b → ∃! a, E a b) : ∃ M, Blossom.PM G S M
+Blossom.Grid.shoreCount {V : Type} {G : SimpleGraph V} [Fintype V] {S : Set V} {M : Blossom.Reln V}
+  (h : Blossom.PM G S M) (f : V → Prop) (e : ∀ ⦃a b : V⦄, G.Adj a b → (f a ↔ ¬f b)) :
+  (S ∩ {v | f v}).toFinset.card = (S ∩ {v | ¬f v}).toFinset.card
+Blossom.Grid.necessary {m k : ℕ} {p : 0 < k} {A B : Finset (Fin m)} {M : Blossom.Reln (Blossom.Grid.Site m k)}
+  (h : Blossom.PM (Blossom.Grid.network m p) (Blossom.Grid.target p A B) M) : A.card = B.card
+Blossom.Grid.Routing (m n : ℕ) : Type
+Blossom.Grid.lane {m n : ℕ} (R : Blossom.Grid.Routing m n) (i : Fin n) (r c : ℕ) : Prop
+Blossom.Grid.track {m k n : ℕ} (R : Blossom.Grid.Routing m n) (_p : 0 < k) (i : Fin n) : Blossom.Grid.Site m k → Prop
+Blossom.Grid.level {m k : ℕ} : Blossom.Grid.Site m k → ℕ
+Blossom.Grid.separate {m k n : ℕ} {p : 0 < k} (R : Blossom.Grid.Routing m n) {a : Blossom.Grid.Site m k} {i j : Fin n}
+  (l : Blossom.Grid.track R p i a) (r : Blossom.Grid.track R p j a) : i = j
+Blossom.Grid.uniqueLevel {m k n : ℕ} {p : 0 < k} (R : Blossom.Grid.Routing m n) {i : Fin n}
+  {a b : Blossom.Grid.Site m k} (l : Blossom.Grid.track R p i a) (r : Blossom.Grid.track R p i b)
+  (s : Blossom.Grid.out a ↔ Blossom.Grid.out b) (t : Blossom.Grid.level a = Blossom.Grid.level b) : a = b
+Blossom.Grid.neighbor {m k n : ℕ} {p : 0 < k} (R : Blossom.Grid.Routing m n) {i : Fin n} {a b : Blossom.Grid.Site m k}
+  (l : Blossom.Grid.track R p i a) (r : Blossom.Grid.track R p i b) (s : Blossom.Grid.out a) (t : ¬Blossom.Grid.out b)
+  (d : Blossom.Grid.level b = Blossom.Grid.level a + 1) : Blossom.Grid.wire p a b
+Blossom.Grid.atLevel {m k n : ℕ} (R : Blossom.Grid.Routing m n) (p : 0 < k) (i : Fin n) (h : ℕ) (o : Bool)
+  (lo : ↑(R.src i) < h) (hi : h ≤ m + ↑(R.dst i) + m) :
+  ∃ v, Blossom.Grid.track R p i v ∧ Blossom.Grid.level v = h ∧ (Blossom.Grid.out v ↔ o = true)
+Blossom.Grid.forward {m k n : ℕ} {p : 0 < k} (R : Blossom.Grid.Routing m n) {a : Blossom.Grid.Site m k} {i : Fin n}
+  (u : Blossom.Grid.track R p i a) (f : Blossom.Grid.out a) :
+  ∃ b, Blossom.Grid.track R p i b ∧ ¬Blossom.Grid.out b ∧ Blossom.Grid.level b = Blossom.Grid.level a + 1
+Blossom.Grid.backward {m k n : ℕ} {p : 0 < k} (R : Blossom.Grid.Routing m n) {b : Blossom.Grid.Site m k} {i : Fin n}
+  (u : Blossom.Grid.track R p i b) (f : ¬Blossom.Grid.out b) :
+  ∃ a, Blossom.Grid.track R p i a ∧ Blossom.Grid.out a ∧ Blossom.Grid.level b = Blossom.Grid.level a + 1
+Blossom.Grid.flow {m k n : ℕ} (R : Blossom.Grid.Routing m n) (p : 0 < k) (a b : Blossom.Grid.Site m k) : Prop
+Blossom.Grid.flowRight {m k n : ℕ} {p : 0 < k} (R : Blossom.Grid.Routing m n) {a b c : Blossom.Grid.Site m k}
+  (h : Blossom.Grid.flow R p a b) (q : Blossom.Grid.flow R p a c) : b = c
+Blossom.Grid.flowLeft {m k n : ℕ} {p : 0 < k} (R : Blossom.Grid.Routing m n) {a b c : Blossom.Grid.Site m k}
+  (h : Blossom.Grid.flow R p a b) (q : Blossom.Grid.flow R p c b) : a = c
+Blossom.Grid.routed {m k n : ℕ} (R : Blossom.Grid.Routing m n) (p : 0 < k) {A B : Finset (Fin m)}
+  (L : Set.range ⇑R.src = ↑A) (D : Set.range ⇑R.dst = ↑B) :
+  ∃ M, Blossom.PM (Blossom.Grid.network m p) (Blossom.Grid.target p A B) M
+Blossom.Grid.signature {m k : ℕ} (p : 0 < k) (A B : Finset (Fin m)) :
+  (∃ M, Blossom.PM (Blossom.Grid.network m p) (Blossom.Grid.target p A B) M) ↔ A.card = B.card
+Blossom.Grid.Frame {m k : ℕ} : Blossom.Grid.Site m k → Blossom.Grid.Site m k → Prop
+Blossom.Grid.frameNe {m k : ℕ} {a b : Blossom.Grid.Site m k} (h : Blossom.Grid.Frame a b) : a ≠ b
+Blossom.Grid.ambient {k : ℕ} (m : ℕ) (p : 0 < k) : SimpleGraph (Blossom.Grid.Site m k)
+Blossom.Grid.frameEdge {m k : ℕ} {p : 0 < k} {a b : Blossom.Grid.Site m k} (h : Blossom.Grid.Frame a b) :
+  (Blossom.Grid.ambient m p).Adj a b
+Blossom.Grid.mono {k : ℕ} (p : 0 < k) (m : ℕ) : Blossom.Grid.network m p ≤ Blossom.Grid.ambient m p
+Blossom.Grid.pmMap {V : Type} {G H : SimpleGraph V} {S : Set V} {M : Blossom.Reln V} (q : Blossom.PM G S M)
+  (h : ∀ i ∈ S, ∀ j ∈ S, G.Adj i j → H.Adj i j) : Blossom.PM H S M
+Blossom.Grid.noFrame {m k : ℕ} {p : 0 < k} {a b : Blossom.Grid.Site m k} {A B : Finset (Fin m)}
+  (u : a ∈ Blossom.Grid.target p A B) (v : b ∈ Blossom.Grid.target p A B) : ¬Blossom.Grid.Frame a b
+Blossom.Grid.embeddedSignature {m k : ℕ} (p : 0 < k) (A B : Finset (Fin m)) :
+  (∃ M, Blossom.PM (Blossom.Grid.ambient m p) (Blossom.Grid.target p A B) M) ↔ A.card = B.card
+Blossom.Grid.arms (m k : ℕ) : Set (Blossom.Grid.Site m k)
+Blossom.Grid.armsPM {k : ℕ} (m : ℕ) (p : 0 < k) : ∃ M, Blossom.PM (Blossom.Grid.ambient m p) (Blossom.Grid.arms m k) M
+Blossom.Grid.tailPM {k : ℕ} (m : ℕ) (p : 0 < k) :
+  ∃ M, Blossom.PM (Blossom.Grid.ambient m p) (Blossom.Grid.arms m k ∪ Blossom.Grid.K m k) M
+Blossom.Grid.nearBase {k : ℕ} (m : ℕ) (p : 0 < k) :
+  ∃ M,
+    Blossom.Near (Blossom.Grid.ambient m p) M (Blossom.Grid.Site.base 0) (Blossom.Grid.Site.base 3) ∧
+      M (Blossom.Grid.Site.base 1) (Blossom.Grid.Site.base 2)
+Blossom.Grid.ambientPM {k : ℕ} (m : ℕ) (p : 0 < k) : ∃ M, Blossom.PM (Blossom.Grid.ambient m p) Set.univ M
+Blossom.Grid.baseAdj {m k : ℕ} {p : 0 < k} {a : Blossom.Grid.Site m k} {i : Fin 4}
+  (e : (Blossom.Grid.ambient m p).Adj (Blossom.Grid.Site.base i) a) (t : i ≠ 3) :
+  ∃ j, a = Blossom.Grid.Site.base j ∧ (↑i + 1 = ↑j ∨ ↑j + 1 = ↑i)
+Blossom.Grid.Dbase {m k : ℕ} {p : 0 < k} {a : Blossom.Grid.Site m k} :
+  a ∈ Blossom.D (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) ↔
+    a = Blossom.Grid.Site.base 0 ∨ a = Blossom.Grid.Site.base 2
+Blossom.Grid.Abase {m k : ℕ} {p : 0 < k} {a : Blossom.Grid.Site m k} :
+  a ∈ Blossom.A (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) ↔ a = Blossom.Grid.Site.base 1
+Blossom.Grid.Cbase {k : ℕ} (m : ℕ) (p : 0 < k) :
+  Blossom.C (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) = Blossom.Grid.arms m k ∪ Blossom.Grid.K m k
+Blossom.Grid.depth {m k : ℕ} : Blossom.Grid.Site m k → ℕ
+Blossom.Grid.wireDepth {m k : ℕ} {p : 0 < k} {a b : Blossom.Grid.Site m k} (q : Blossom.Grid.wire p a b) :
+  Blossom.Grid.depth a ≤ Blossom.Grid.depth b + 1 ∧ Blossom.Grid.depth b ≤ Blossom.Grid.depth a + 1
+Blossom.Grid.frameDepth {m k : ℕ} {a b : Blossom.Grid.Site m k} (q : Blossom.Grid.Frame a b) :
+  Blossom.Grid.depth a ≤ Blossom.Grid.depth b + 1 ∧ Blossom.Grid.depth b ≤ Blossom.Grid.depth a + 1
+Blossom.Grid.edgeDepth {m k : ℕ} {p : 0 < k} {a b : Blossom.Grid.Site m k} (q : (Blossom.Grid.ambient m p).Adj a b) :
+  Blossom.Grid.depth b ≤ Blossom.Grid.depth a + 1
+Blossom.Grid.depthBound {m k : ℕ} {p : 0 < k} {a : Blossom.Grid.Site m k} {d : ℕ}
+  (q : Blossom.Within (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) a d) : Blossom.Grid.depth a ≤ d
+Blossom.Grid.armPath {m k : ℕ} (p : 0 < k) (s : Bool) (i : Fin m) (h : Fin (2 * k)) :
+  Blossom.Within (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) (Blossom.Grid.Site.arm s i h) (↑h + 1)
+Blossom.Grid.ball {k : ℕ} (m : ℕ) (p : 0 < k) : Set (Blossom.Grid.Site m k)
+Blossom.Grid.armInside {m k : ℕ} (p : 0 < k) (s : Bool) (i : Fin m) (h : Fin (2 * k)) :
+  Blossom.Grid.Site.arm s i h ∈ Blossom.Grid.ball m p
+Blossom.Grid.terminalDistance {m k : ℕ} (p : 0 < k) (s : Bool) (i : Fin m) (d : ℕ) :
+  Blossom.Within (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) (Blossom.Grid.tip p s i) d ↔ 2 * k ≤ d
+Blossom.Grid.exterior {k : ℕ} (m : ℕ) (p : 0 < k) :
+  Blossom.C (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) \ Blossom.Grid.ball m p = Blossom.Grid.K m k
+Blossom.Grid.gridBranch {m k : ℕ} (p : 0 < k) (pos : 0 < m) :
+  Blossom.Branch (Blossom.Grid.ambient m p) (Blossom.Grid.K m k)
+Blossom.Grid.touches {m k : ℕ} (p : 0 < k) (s : Bool) (i : Fin m) :
+  Blossom.Grid.tip p s i ∈ Blossom.ports (Blossom.Grid.ambient m p) (Blossom.Grid.ball m p) (Blossom.Grid.K m k)
+Blossom.Grid.boundary {k : ℕ} (m : ℕ) (p : 0 < k) :
+  Blossom.ports (Blossom.Grid.ambient m p) (Blossom.Grid.ball m p) (Blossom.Grid.K m k) =
+    ↑(Blossom.Grid.pins p false Finset.univ ∪ Blossom.Grid.pins p true Finset.univ)
+Blossom.Grid.boundarySize {k : ℕ} (m : ℕ) (p : 0 < k) :
+  (Blossom.ports (Blossom.Grid.ambient m p) (Blossom.Grid.ball m p) (Blossom.Grid.K m k)).toFinset.card = 2 * m
+Blossom.Grid.closedGrid {m k : ℕ} {p : 0 < k} {a b : Blossom.Grid.Site m k} (e : (Blossom.Grid.ambient m p).Adj a b)
+  (t : a ∈ Blossom.Grid.K m k) (h : b ∉ Blossom.Grid.ball m p) : b ∈ Blossom.Grid.K m k
+Blossom.Grid.actualComponent {m k : ℕ} (p : 0 < k) (pos : 0 < m) :
+  have P := Blossom.components (Blossom.Grid.ambient m p) (Blossom.Grid.ball m p);
+  ∃ i, Blossom.piece P i = Blossom.Grid.K m k
+Blossom.Grid.triangle {m k : ℕ} (p : 0 < k) (two : 2 ≤ m) :
+  ∃ a b,
+    (Blossom.Grid.ambient m p).Adj (Blossom.Grid.Site.base 3) a ∧
+      (Blossom.Grid.ambient m p).Adj a b ∧ (Blossom.Grid.ambient m p).Adj b (Blossom.Grid.Site.base 3)
+Blossom.Separator.side {J : Type} (T : SimpleGraph J) (z d t : J) : Prop
+Blossom.Separator.away {J : Type} {T : SimpleGraph J} {z d : J} (tree : T.IsTree) (e : T.Adj z d) :
+  ¬Blossom.Separator.side T z d z
+Blossom.Separator.crossing {J : Type} {T : SimpleGraph J} {z d a b : J} (e : T.Adj a b)
+  (h : ¬Blossom.Separator.side T z d a) (q : Blossom.Separator.side T z d b) : a = z ∧ b = d
+Blossom.Separator.directions {J : Type} (T : SimpleGraph J) (z a : J) : Set J
+Blossom.Separator.sameDirection {J : Type} {T : SimpleGraph J} {z a b : J} (e : T.Adj a b) (l : a ≠ z) (r : b ≠ z) :
+  Blossom.Separator.directions T z a = Blossom.Separator.directions T z b
+Blossom.Separator.hasDirection {J : Type} {T : SimpleGraph J} {z a : J} (tree : T.IsTree) (ne : a ≠ z) :
+  (Blossom.Separator.directions T z a).Nonempty
+Blossom.Separator.shorter {J : Type} {T : SimpleGraph J} {z d a b : J} (p : T.Walk a b)
+  (h : ¬Blossom.Separator.side T z d a) (q : Blossom.Separator.side T z d b) : T.dist b d + 1 ≤ p.length
+Blossom.Separator.centroid {J V : Type} {T : SimpleGraph J} (tree : T.IsTree) (W : Finset V) (home : V → J) :
+  ∃ z, ∀ (d : J), T.Adj z d → 2 * {v ∈ W | Blossom.Separator.side T z d (home v)}.card ≤ W.card
+Blossom.Separator.bagSeparator {J V : Type} {T : SimpleGraph J} {G : SimpleGraph V} {B : J → Finset V} {cap : ℕ}
+  (q : Blossom.TreeBags G Set.univ T B cap) (W : Finset V) :
+  ∃ z color,
+    (∀ (v u : V), v ∉ B z → u ∉ B z → G.Adj v u → color v = color u) ∧
+      ∀ v ∈ W \ B z, 2 * {u ∈ W \ B z | color u = color v}.card ≤ W.card
+Blossom.Separator.grouping {V : Type} {m : ℕ} {U : Finset V} {α : Type} (color : V → α) (big : m < U.card)
+  (bound : ∀ v ∈ U, {u ∈ U | color u = color v}.card ≤ m) :
+  ∃ P ⊆ U, m ≤ 2 * P.card ∧ P.card ≤ m ∧ ∀ a ∈ P, ∀ b ∈ U \ P, color a ≠ color b
+Blossom.Separator.splitLabels {V : Type} {m : ℕ} {L R Z P : Finset V} (dj : Disjoint L R) (l : L.card = m)
+  (r : R.card = m) (small : 4 * Z.card < m) (sub : P ⊆ (L ∪ R) \ Z) (low : m ≤ 2 * P.card) (high : P.card ≤ m) :
+  have Q := ((L ∪ R) \ Z) \ P;
+  Z.card < (P ∩ L).card ∧ Z.card < (Q ∩ R).card ∨ Z.card < (P ∩ R).card ∧ Z.card < (Q ∩ L).card
+Blossom.Separator.accepts {V : Type} (G : SimpleGraph V) (I : Set V) (A B : Finset V) : Prop
+Blossom.Separator.Balanced {V : Type} (G : SimpleGraph V) (I : Set V) (L R : Finset V) : Prop
+Blossom.Separator.overlay {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} (u : Blossom.Valid G M)
+  (v : Blossom.Valid G N) : SimpleGraph V
+Blossom.Separator.baseMatching {V : Type} {G : SimpleGraph V} {I : Set V} {L R : Finset V}
+  (s : Blossom.Separator.Balanced G I L R) : ∃ M, Blossom.PM G I M
+Blossom.Separator.localBalance {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {I : Set V} {L R A B : Finset V}
+  (s : Blossom.Separator.Balanced G I L R) (a : A ⊆ L) (b : B ⊆ R) (u : Blossom.PM G I M)
+  (v : Blossom.PM G (I ∪ ↑A ∪ ↑B) N) (D : (Blossom.Separator.overlay ⋯ ⋯).ConnectedComponent) :
+  {x ∈ A | x ∈ D.supp}.card = {x ∈ B | x ∈ D.supp}.card
+Blossom.Separator.leaves {V : Type} {G : SimpleGraph V} [Fintype V] [DecidableRel G.Adj] (c : G.Connected)
+  (bound : ∀ (i : V), G.degree i ≤ 2) : {i | G.degree i ≤ 1}.card ≤ 2
+Blossom.Separator.mate {V : Type} (M : Blossom.Reln V) (i : V) : V
+Blossom.Separator.paired {V : Type} {G : SimpleGraph V} {M : Blossom.Reln V} {i j : V} (u : Blossom.Valid G M)
+  (h : M i j) : Blossom.Separator.mate M i = j
+Blossom.Separator.componentEnds {V : Type} {G : SimpleGraph V} {M N : Blossom.Reln V} {I : Set V} [Fintype V]
+  (u : Blossom.PM G I M) (v : Blossom.Valid G N) (D : (Blossom.Separator.overlay ⋯ v).ConnectedComponent) {a b c : V}
+  (ha : a ∈ D.supp) (hb : b ∈ D.supp) (hc : c ∈ D.supp) (la : a ∉ I) (lb : b ∉ I) (lc : c ∉ I) (ac : a ≠ c)
+  (bc : b ≠ c) : a = b
+Blossom.Separator.linked {V : Type} {G : SimpleGraph V} {I : Set V} {L R A B : Finset V} [Fintype V]
+  (s : Blossom.Separator.Balanced G I L R) (a : A ⊆ L) (b : B ⊆ R) (eq : A.card = B.card) :
+  ∃ H ≤ G, (∀ i ∈ A, ∃ j ∈ B, H.Reachable i j) ∧ ∀ i ∈ A, ∀ j ∈ A, H.Reachable i j → i = j
+Blossom.Separator.capacity {V : Type} {G : SimpleGraph V} {I : Set V} {L R A B Z : Finset V} [Fintype V] {α : Type}
+  (s : Blossom.Separator.Balanced G I L R) (a : A ⊆ L) (b : B ⊆ R) (eq : A.card = B.card) (color : V → α)
+  (flat : ∀ (i j : V), i ∉ Z → j ∉ Z → G.Adj i j → color i = color j) (diff : ∀ i ∈ A, ∀ j ∈ B, color i ≠ color j) :
+  A.card ≤ Z.card
+Blossom.Separator.widthBound {V : Type} {G : SimpleGraph V} {I : Set V} {L R : Finset V} [Fintype V] {J : Type}
+  {T : SimpleGraph J} {Bags : J → Finset V} {w m : ℕ} (s : Blossom.Separator.Balanced G I L R) (l : L.card = m)
+  (r : R.card = m) (q : Blossom.TreeBags G Set.univ T Bags (w + 1)) : m ≤ 4 * (w + 1)
+Blossom.Separator.treewidth {V : Type} (G : SimpleGraph V) : ℕ
+Blossom.Separator.treewidthBound {V : Type} {G : SimpleGraph V} {I : Set V} {L R : Finset V} [Fintype V]
+  (s : Blossom.Separator.Balanced G I L R) {m : ℕ} (l : L.card = m) (r : R.card = m) :
+  m ≤ 4 * (Blossom.Separator.treewidth G + 1)
+Blossom.Grid.subsetTest {V : Type} {G : SimpleGraph V} {I : Set V} {L R : Finset V}
+  (b : Blossom.Separator.Balanced G I L R) (U : Finset V) (sub : U ⊆ L ∪ R) :
+  (∃ M, Blossom.PM G (I ∪ ↑U) M) ↔ (U ∩ L).card = (U ∩ R).card
+Blossom.Grid.decode {m : ℕ} {V : Type} (f : Fin m → V) {A : Finset V} (l : A ⊆ Finset.image f Finset.univ) :
+  ∃ T, A = Finset.image f T
+Blossom.Grid.balancedPins {m k : ℕ} (p : 0 < k) {G : SimpleGraph (Blossom.Grid.Site m k)}
+  (test : ∀ (A B : Finset (Fin m)), (∃ M, Blossom.PM G (Blossom.Grid.target p A B) M) ↔ A.card = B.card) :
+  Blossom.Separator.Balanced G (Blossom.Grid.K m k) (Blossom.Grid.pins p false Finset.univ)
+    (Blossom.Grid.pins p true Finset.univ)
+Blossom.Grid.gridSignature {m k : ℕ} (p : 0 < k) (U : Finset (Blossom.Grid.Site m k))
+  (sub : U ⊆ Blossom.Grid.pins p false Finset.univ ∪ Blossom.Grid.pins p true Finset.univ) :
+  (∃ M, Blossom.PM (Blossom.Grid.network m p) (Blossom.Grid.K m k ∪ ↑U) M) ↔
+    (U ∩ Blossom.Grid.pins p false Finset.univ).card = (U ∩ Blossom.Grid.pins p true Finset.univ).card
+Blossom.Grid.exteriorSignature {m k : ℕ} (p : 0 < k) (U : Finset (Blossom.Grid.Site m k))
+  (sub : U ⊆ (Blossom.ports (Blossom.Grid.ambient m p) (Blossom.Grid.ball m p) (Blossom.Grid.K m k)).toFinset) :
+  (∃ M,
+      Blossom.PM (Blossom.Grid.ambient m p)
+        (Blossom.C (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3) \ Blossom.Grid.ball m p ∪ ↑U) M) ↔
+    (U ∩ Blossom.Grid.pins p false Finset.univ).card = (U ∩ Blossom.Grid.pins p true Finset.univ).card
+Blossom.Grid.Mimics {m k : ℕ} {V : Type} (p : 0 < k) (G : SimpleGraph V) (e : Bool × Fin m ↪ V) : Prop
+Blossom.Grid.mimickingBound {m k : ℕ} {V : Type} {G : SimpleGraph V} [Fintype V] {p : 0 < k} {e : Bool × Fin m ↪ V}
+  (h : Blossom.Grid.Mimics p G e) : m ≤ 4 * (Blossom.Separator.treewidth G + 1)
+Blossom.Grid.Paired {m : ℕ} (U : Finset (Fin m)) : Prop
+Blossom.Grid.available {m k : ℕ} (U : Finset (Fin m)) (i : Fin m) (h : Fin (2 * k)) : Prop
+Blossom.Grid.sends {m k : ℕ} (U : Finset (Fin m)) (i : Fin m) (h : Fin (2 * k)) : Prop
+Blossom.Grid.send {m k : ℕ} (U : Finset (Fin m)) (i : Fin m) (h : Fin (2 * k)) (j : Fin m) (g : Fin (2 * k)) : Prop
+Blossom.Grid.sendSpec {m k : ℕ} {U : Finset (Fin m)} {i j : Fin m} {h g : Fin (2 * k)}
+  (t : Blossom.Grid.send U i h j g) :
+  Blossom.Grid.sends U i h ∧ ¬Blossom.Grid.sends U j g ∧ Blossom.Grid.available U i h ∧ Blossom.Grid.available U j g
+Blossom.Grid.sent {m k : ℕ} {U : Finset (Fin m)} {i : Fin m} {h : Fin (2 * k)} (paired : Blossom.Grid.Paired U)
+  (l : Blossom.Grid.available U i h) (f : Blossom.Grid.sends U i h) : ∃ j g, Blossom.Grid.send U i h j g
+Blossom.Grid.received {m k : ℕ} {U : Finset (Fin m)} {i : Fin m} {h : Fin (2 * k)} (paired : Blossom.Grid.Paired U)
+  (f : ¬Blossom.Grid.sends U i h) : ∃ j g, Blossom.Grid.send U j g i h
+Blossom.Grid.selection {m : ℕ} (A B : Finset (Fin m)) (s : Bool) : Finset (Fin m)
+Blossom.Grid.armChoice {m k : ℕ} (A B : Finset (Fin m)) : Blossom.Reln (Blossom.Grid.Site m k)
+Blossom.Grid.reserve {m k : ℕ} (p : 0 < k) (A B : Finset (Fin m)) : Set (Blossom.Grid.Site m k)
+Blossom.Grid.reserved {m k : ℕ} {p : 0 < k} {A B : Finset (Fin m)} {s : Bool} {i : Fin m} {h : Fin (2 * k)} :
+  Blossom.Grid.Site.arm s i h ∈ Blossom.Grid.reserve p A B ↔ Blossom.Grid.available (Blossom.Grid.selection A B s) i h
+Blossom.Grid.armChoices {m k : ℕ} {A B : Finset (Fin m)} (p : 0 < k) (u : Blossom.Grid.Paired A)
+  (v : Blossom.Grid.Paired B) : ∃ M, Blossom.PM (Blossom.Grid.ambient m p) (Blossom.Grid.reserve p A B) M
+Blossom.Grid.accessible {m k : ℕ} {A B : Finset (Fin m)} (p : 0 < k) (u : Blossom.Grid.Paired A)
+  (v : Blossom.Grid.Paired B) :
+  ∃ M,
+    Blossom.PM (Blossom.Grid.ambient m p) (Blossom.Grid.reserve p A B) M ∧
+      ((∃ N,
+          Blossom.PM (Blossom.Grid.ambient m p) (Blossom.Grid.target p A B) N ∧
+            Blossom.PM (Blossom.Grid.ambient m p) (Blossom.C (Blossom.Grid.ambient m p) (Blossom.Grid.Site.base 3))
+              (Blossom.join M N)) ↔
+        A.card = B.card)
+Blossom.Grid.prefixPairs (m q : ℕ) (le : 2 * q ≤ m) : ∃ U, Blossom.Grid.Paired U ∧ U.card = 2 * q
+Blossom.Grid.splitOrder (m k : ℕ) : (Blossom.Grid.K m k).toFinset.card = 4 * m * m
+Blossom.Grid.sectionSeven (m k : ℕ) (pos : 0 < m) (p : 0 < k) :
+  have G := Blossom.Grid.ambient m p;
+  have L := Blossom.Grid.pins p false Finset.univ;
+  have R := Blossom.Grid.pins p true Finset.univ;
+  (∃ M, Blossom.PM G Set.univ M) ∧
+    Blossom.C G (Blossom.Grid.Site.base 3) \ Blossom.Grid.ball m p = Blossom.Grid.K m k ∧
+      (∃ i, Blossom.piece (Blossom.components G (Blossom.Grid.ball m p)) i = Blossom.Grid.K m k) ∧
+        Blossom.ports G (Blossom.Grid.ball m p) (Blossom.Grid.K m k) = ↑(L ∪ R) ∧
+          (L ∪ R).card = 2 * m ∧
+            (∀ U ⊆ L ∪ R, (∃ M, Blossom.PM G (Blossom.Grid.K m k ∪ ↑U) M) ↔ (U ∩ L).card = (U ∩ R).card) ∧
+              ∀ {V : Type} [Fintype V] (H : SimpleGraph V) (e : Bool × Fin m ↪ V),
+                Blossom.Grid.Mimics p H e → m ≤ 4 * (Blossom.Separator.treewidth H + 1)
+'Blossom.Grid.Site' does not depend on any axioms
+'Blossom.Grid.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.K' does not depend on any axioms
+'Blossom.Grid.pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.out' does not depend on any axioms
+'Blossom.Grid.wire' depends on axioms: [propext, Classical.choice]
+'Blossom.Grid.polar' depends on axioms: [propext, Classical.choice]
+'Blossom.Grid.network' depends on axioms: [propext, Classical.choice]
+'Blossom.Grid.targetCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.targetArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.pinCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.pinDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.shoreCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.Routing' does not depend on any axioms
+'Blossom.Grid.lane' does not depend on any axioms
+'Blossom.Grid.track' does not depend on any axioms
+'Blossom.Grid.level' does not depend on any axioms
+'Blossom.Grid.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.uniqueLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.atLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.flow' does not depend on any axioms
+'Blossom.Grid.flowRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.flowLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.Frame' depends on axioms: [propext]
+'Blossom.Grid.frameNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.frameEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.pmMap' does not depend on any axioms
+'Blossom.Grid.noFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.embeddedSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.arms' does not depend on any axioms
+'Blossom.Grid.armsPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.tailPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.nearBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.ambientPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.baseAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.Dbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.Abase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.Cbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.depth' does not depend on any axioms
+'Blossom.Grid.wireDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.frameDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.edgeDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.depthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.armPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.armInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.terminalDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.gridBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.boundarySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.closedGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.actualComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.sameDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.hasDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.bagSeparator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.splitLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.Balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.overlay' does not depend on any axioms
+'Blossom.Separator.baseMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.localBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.componentEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.widthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.treewidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Separator.treewidthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.subsetTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.balancedPins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.gridSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.exteriorSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.Mimics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.mimickingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.Paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.sendSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.sent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.received' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.selection' depends on axioms: [propext, Quot.sound]
+'Blossom.Grid.armChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.armChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.prefixPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.splitOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blossom.Grid.sectionSeven' depends on axioms: [propext, Classical.choice, Quot.sound]

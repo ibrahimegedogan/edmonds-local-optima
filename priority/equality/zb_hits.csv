@@ -1,0 +1,82 @@
+queries,zb,year,title,doi
+1 2 8 11 12 24,6495641,2015,\(b\)-coloring is NP-hard on co-bipartite graphs and polytime solvable on tree-cographs,10.1007/s00453-014-9921-5
+1 2 8 11 12 24,6495546,2014,\(b\)-coloring is NP-hard on co-bipartite graphs and polytime solvable on tree-cographs,10.1007/978-3-319-09174-7_9
+2,7373209,2021,"Algorithms and discrete applied mathematics. 7th international conference, CALDAM 2021, Rupnagar, India, February 11--13, 2021. Proceedings",10.1007/978-3-030-67899-9
+2,6474418,2014,"Combinatorial optimization. Third international symposium, ISCO 2014, Lisbon, Portugal, March 5--7, 2014. Revised selected papers",10.1007/978-3-319-09174-7
+4 11 14,6109918,2012,\(b\)-coloring of tight graphs,10.1016/j.dam.2011.10.017
+6,858118,1996,A counterexample to Aharoni's strongly maximal matching conjecture,10.1016/0012-365X(95)00243-P
+7,900536479,2022,Strongly maximal matchings and strongly minimal covers,
+7,5541041,2008,Strongly maximal matchings in infinite graphs,
+7,8192154,2026,Counterexamples to conjectures on strong maximality and minimality,10.37236/14948
+8 12 15 27,6039259,2009,"Extended abstracts of the 5th European conference on combinatorics, graph theory and applications, EuroComb'09, Bordeaux, France, September 7--11, 2009",
+9,7209415,2020,\(b\)-continuity and partial Grundy coloring of graphs with large girth,10.1016/j.disc.2020.111920
+9 15 16 17,6579022,2015,"10th international symposium on parameterized and exact computation, IPEC 2015, Patras, Greece, September 16--18, 2015. Proceedings",
+11,6119661,2012,The \(b\)-chromatic number of corona graphs,
+11,902808141,2025,Total b-chromatic Colouring of Graphs,
+11,6375320,2015,On edge-\(b\)-critical graphs,10.1016/j.dam.2014.08.012
+11 12,902995648,2026,Optimal b-Colourings and Fall Colourings in $H$-Free Graphs,
+11 24,6452229,2015,The \(b\)-chromatic index of graphs,10.1016/j.disc.2015.04.026
+11,903066741,2026,Improved bounds on the b-chromatic number using the independence and chromatic numbers,
+11,6157675,2013,A note on approximating the \(b\)-chromatic number,10.1016/j.dam.2012.11.008
+11,6292058,2014,Maximization coloring problems on graphs with few \(P_4\),10.1016/j.dam.2013.10.031
+11 14,6189815,2009,\(B\)-coloring of \(m\)-tight graphs,10.1016/j.endm.2009.11.035
+11 24,6844597,2018,Edge-\(b\)-coloring trees,10.1007/s00453-016-0240-x
+11,7421300,2021,A matheuristic approach for the \(b\)-coloring problem using integer programming and a multi-start multi-greedy randomized metaheuristic,10.1016/j.ejor.2021.02.049
+12 17,1271069,1999,The b-chromatic number of a graph,10.1016/S0166-218X(98)00146-2
+12,5191656,2007,On the \(b\)-continuity property of graphs,10.1016/j.dam.2007.04.011
+12 15,6784986,2015,B-chromatic number: beyond NP-hardness,10.4230/LIPIcs.IPEC.2015.389
+12,6163645,2013,On the Grundy and \(b\)-chromatic numbers of a graph,10.1007/s00453-011-9604-4
+12 15,6652743,2017,On the parameterized complexity of b-\textsc{chromatic number},10.1016/j.jcss.2016.09.012
+12,7721331,2023,More results on the \(z\)-chromatic number of graphs,10.1016/j.dam.2023.05.025
+12 15 24,7186706,2020,A complexity dichotomy for critical values of the \(b\)-chromatic number of graphs,10.1016/j.tcs.2020.02.007
+12,6815839,2018,"\((N, p)\)-equitable \(b\)-coloring of graphs",10.1016/j.dam.2017.09.004
+12 15 24,7561678,2019,A complexity dichotomy for critical values of the \(b\)-chromatic number of graphs,10.4230/LIPIcs.MFCS.2019.34
+12 14 26 27,6039260,2009,"LAGOS'09 -- V Latin-American algorithms, graphs, and optimization symposium. Papers from the symposium, Gramado, Brazil, November 3--7, 2009.",
+13 27 28,6081432,2012,A characterization of \(b\)-perfect graphs,10.1002/jgt.20635
+13 27,6815854,2018,The \(b\)-chromatic number and related topics -- a survey,10.1016/j.dam.2017.08.008
+13,5996500,2012,A characterization of claw-free \(b\)-perfect graphs,10.1016/j.disc.2011.09.029
+13 15 27,6581800,2016,A characterization of \(b\)-chromatic and partial Grundy numbers by induced subgraphs,10.1016/j.disc.2016.03.011
+13,6470122,2012,On characterizing game-perfect graphs by forbidden induced subgraphs,
+13,5547523,2009,Game-perfect graphs,10.1007/s00186-008-0256-3
+14 26,5023276,2006,Bounds for the b-chromatic number of some families of graphs,10.1016/j.disc.2006.01.012
+14 16,6691093,2017,On the b-coloring of tight graphs,10.1007/s10878-015-9946-y
+14,6157667,2013,\(b\)-coloring of tight bipartite graphs and the Erdős-Faber-Lovász conjecture,10.1016/j.dam.2012.11.012
+14,8256086,2026,B-coloring of \(\mathcal{MP}_2\)-graphs,10.1016/j.amc.2026.130186
+14 24,7143729,2019,Tight lower bounds for the complexity of multicoloring,10.1145/3313906
+14,7922400,2024,\(b\)-coloring parameterized by clique-width,10.1007/s00224-023-10132-0
+14,8188925,2021,\(b\)-coloring parameterized by clique-width,10.4230/LIPIcs.STACS.2021.43
+14 24,7204996,2017,Tight lower bounds for the complexity of multicoloring,10.4230/LIPIcs.ESA.2017.18
+14,7359886,2021,"38th international symposium on theoretical aspects of computer science, STACS 2021, Saarbrücken, Germany, virtual conference, March 16--19, 2021",10.4230/LIPIcs.STACS.2021.0
+14,902958179,2026,"Between proper and square coloring of planar graphs, hardness and extremal graphs",
+14 24,6196430,2013,"The seventh European conference on combinatorics, graph theory and applications. Extended abstracts of EuroComb 2013, Pisa, Italy, September 9--13, 2013",10.1007/978-88-7642-475-5
+15,7650943,2020,"Grundy coloring\,\&\,friends, half-graphs, bicliques",10.4230/LIPIcs.STACS.2020.58
+15,6397189,2015,"Algorithms and discrete applied mathematics. First international conference, CALDAM 2015, Kanpur, India, February 8--10, 2015. Proceedings",10.1007/978-3-319-14974-5
+15 17,7123524,2019,"44th international symposium on mathematical foundations of computer science, MFCS 2019, Aachen, Germany, August 26--30, 2019. Proceedings",10.4230/LIPIcs.MFCS.2019.0
+15 24,903124827,2026,From b-Coloring to $b^*$-Coloring: Large Girth and Parameterized Complexity,
+16,1838925,2002,Some bounds for the \(b\)-chromatic number of a graph,10.1016/S0012-365X(01)00469-1
+16,6282268,2013,\(b\)-chromatic numbers of powers of paths and cycles,10.1016/j.dam.2013.05.024
+16,6083265,2012,On the b-chromatic number of some graph products,10.1556/SScMath.49.2012.2.1194
+16,6047063,2012,On the \(b\)-chromatic number of regular graphs without 4-cycle,10.1016/j.dam.2012.02.001
+16,7365970,2021,Some properties on the \(b\)-chromatic number of special graphs,10.3969/j.issn.1005-3085.2021.02.012
+16,7423975,2022,Some comparative results concerning the Grundy and \(b\)-chromatic number of graphs,10.1016/j.dam.2021.09.015
+16,6257545,2013,The \(b\)-chromatic number of powers of cycles,
+16,900471023,2021,Bounds for the b-chromatic number of powers of hypercubes,
+16 17 27,6039261,2011,"LAGOS'11 -- VI Latin-American algorithms, graphs, and optimization symposium. Extended abstracts from the symposium, Bariloche, Argentina, March 28--April 1, 2011",
+17,6323193,2013,The \(b\)-domatic number of a graph,10.7151/dmgt.1709
+17,1931990,2002,"Graph-theoretic concepts in computer science. 28th international workshop, WG 2002, Český Krumlov, Czech Republic, June 13--15, 2002. Revised papers",10.1007/3-540-36379-3
+17,6256112,2014,Investigating the \(b\)-chromatic number of bipartite graphs by using the bicomplement,10.1016/j.dam.2013.06.028
+19 23,5836565,2011,Matchability and \(k\)-maximal matchings,10.1016/j.dam.2010.09.006
+22,5272876,2008,"Theory and applications of models of computation. 5th international conference, TAMC 2008, Xi'an, China, April 25--29, 2008. Proceedings",10.1007/978-3-540-79228-4
+22,6410738,2015,"Proceedings of the 26th annual ACM-SIAM symposium on discrete algorithms, SODA 2015, Portland, San Diego, CA, January 4--6, 2015",10.1137/1.9781611973730
+22,7662701,2023,"Proceedings of the 34th annual ACM-SIAM symposium on discrete algorithms, SODA 2023, Florence, Italy, January 22--25, 2023",10.1137/1.9781611977554
+23,3837387,1983,Efficient algorithms for finding maximal matching in graphs,
+23,5522532,2007,Matchings in graphs. Variations of the problem,10.1007/978-3-540-73556-4_1
+23,840240,1995,Fast interior point methods for bipartite matching,10.1137/0805036
+23,1845335,2002,DNA computing of bipartite graphs for maximum matching,10.1023/A:1020808521487
+23,7063560,2019,Dynamic rank-maximal and popular matchings,10.1007/s10878-018-0348-9
+27 28,5644648,2009,On b-perfect chordal graphs,10.1007/s00373-009-0845-9
+27,5949290,2011,"Colorings of hypergraphs, perfect graphs, and associated primes of powers of monomial ideals",10.1016/j.jalgebra.2010.10.025
+27,6121766,2012,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,
+27,6791239,2017,zbMATH Open Web Interface contents unavailable due to conflicting licenses.,10.1016/j.akcej.2017.02.004
+27,900288554,2016,Fall-colorings and b-colorings of graph products,
+28,5702666,2009,On minimally \(b\)-imperfect graphs,10.1016/j.dam.2009.02.023

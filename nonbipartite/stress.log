@@ -1,0 +1,25 @@
+ordinary 50 checked pairs/budgets 4138
+ordinary 100 checked pairs/budgets 8292
+ordinary 150 checked pairs/budgets 12252
+ordinary 200 checked pairs/budgets 16610
+ordinary 250 checked pairs/budgets 20960
+ordinary 300 checked pairs/budgets 25452
+ordinary 350 checked pairs/budgets 29608
+ears 12 prescribed outcomes [True, True]
+ears_odd 12 prescribed outcomes [True, True]
+ears 22 prescribed outcomes [True, True]
+ears_odd 22 prescribed outcomes [True, True]
+ears 32 prescribed outcomes [True, True]
+ears_odd 32 prescribed outcomes [True, True]
+ears 42 prescribed outcomes [True, True]
+ears_odd 42 prescribed outcomes [True, True]
+ears 16 prescribed outcomes [True, True]
+ears_odd 16 prescribed outcomes [True, True]
+ears 30 prescribed outcomes [True, True]
+ears_odd 30 prescribed outcomes [True, True]
+ears 44 prescribed outcomes [True, True]
+ears_odd 44 prescribed outcomes [True, True]
+ears 58 prescribed outcomes [True, True]
+ears_odd 58 prescribed outcomes [True, True]
+{'bipartite': 280, 'components': 26603, 'ears': 8, 'ears_odd': 8, 'general': 110, 'max_front': 4, 'max_ports': 5, 'max_table': 19, 'prescribed': 33142, 'solver_calls': 67908, 'unrestricted': 780, 'yes_k3': 286, 'yes_k4': 61}
+PASS

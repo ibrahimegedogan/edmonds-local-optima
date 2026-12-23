@@ -1,0 +1,99 @@
+{
+  "version": "1.3.0",
+  "packagesDir": "../../lean/.lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "matchingCache",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/matchingCache",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "plausible",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/plausible",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "importGraph",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/importGraph",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "LeanSearchClient",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/LeanSearchClient",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "proofwidgets",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/proofwidgets",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "Qq",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/Qq",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "aesop",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/aesop",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "batteries",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/batteries",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "mathlib",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "cached/mathlib",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "topEndC3",
+  "lakeDir": ".lake",
+  "fixedToolchain": false
+}

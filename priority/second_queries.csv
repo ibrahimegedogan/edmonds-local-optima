@@ -1,0 +1,44 @@
+id,source,query,reported,received,status
+1,OpenAlex,"{'search': '""k-maximality"" AND ""matching"" AND ""augmenting""', 'page': 2}",123,23,truncated
+2,OpenAlex,{'filter': 'cites:W2246364945'},50,50,ok
+3,OpenAlex,{'filter': 'cites:W2053303140'},4,4,ok
+4,OpenAlex,{'filter': 'cites:W2027960705'},22,22,ok
+5,OpenAlex,{'filter': 'title.search:Generalised maximal independence and clique numbers'},1,1,ok
+6,OpenAlex,{'filter': 'title.search:On generalised minimal domination parameters for paths'},2,2,ok
+7,OpenAlex,{'filter': 'title.search:On the algorithmic complexity of twelve covering and independence parameters'},1,1,ok
+8,OpenAlex,"{'search': '""(k-1,k)-replacement"" AND ""Manlove""'}",0,0,ok
+9,OpenAlex,"{'search': '""maximal matching"" AND ""Manlove"" AND ""minimum"" AND ""McRae""'}",9,9,ok
+10,OpenAlex,"{'search': '""minimum strongly maximal matching""'}",0,0,ok
+11,OpenAlex,"{'search': '""minimum 2-maximal""'}",4,4,ok
+12,OpenAlex,"{'search': '""minimum 3-maximal""'}",3,3,ok
+13,OpenAlex,"{'search': '""k-maximal independent sets"" AND ""bipartite""'}",20,20,ok
+14,OpenAlex,"{'search': '""generalised maximal independence"" AND ""line graph""'}",2,2,ok
+15,OpenAlex,"{'search': '""minimum k-maximal independent set""'}",1,1,ok
+16,OpenAlex,"{'search': '""equimatchability"" AND ""shortest augmenting""'}",0,0,ok
+17,OpenAlex,"{'search': '""strongly maximal matchings"" AND ""augmenting paths"" AND ""minimum""'}",3,3,ok
+18,OpenAlex,"{'search': '""every nonmaximum matching"" AND ""shortest augmenting""'}",1,1,ok
+19,OpenAlex,"{'search': '""every non-maximum matching"" AND ""shortest augmenting""'}",4,4,ok
+20,OpenAlex,"{'search': '""worst local optimum"" AND ""matching"" AND ""augmenting paths""'}",0,0,ok
+21,OpenAlex,"{'search': '""all local optima"" AND ""maximum matching"" AND ""augmenting path""'}",0,0,ok
+22,OpenAlex,"{'search': '""locality gap"" AND ""maximum cardinality matching"" AND ""augmenting paths""'}",0,0,ok
+23,OpenAlex,"{'search': '""augmenting path of length at most 5"" AND ""maximal matching"" AND ""NP-hard""'}",1,1,ok
+24,OpenAlex,"{'search': '""minimum maximal matching"" AND ""augmenting path"" AND ""length three""'}",0,0,ok
+25,OpenAlex,"{'search': '""minimum maximal matching"" AND ""local search"" AND ""augmenting""'}",2,2,ok
+26,OpenAlex,"{'search': '""minimum maximal matching"" AND ""pendant path""'}",0,0,ok
+27,OpenAlex,"{'search': '""minimum maximal matching"" AND ""subdivision graph""'}",6,6,ok
+28,OpenAlex,"{'search': '""well-covered"" AND ""k-maximal"" AND ""independent sets"" AND ""NP-complete""'}",2,2,ok
+29,OpenAlex,"{'search': '""k-maximal"" AND ""matching"" AND ""Mynhardt"" AND ""bipartite""'}",2,2,ok
+30,OpenAlex,"{'search': '""every k-maximal"" AND ""maximum"" AND ""matching"" AND ""graph""'}",1,1,ok
+31,OpenAlex,"{'search': '""k-maximal"" AND ""independent"" AND ""line graphs"" AND ""NP-hard"" AND ""matching""'}",17,17,ok
+32,OpenAlex,"{'search': '""2-maximal"" AND ""line graphs of bipartite graphs""'}",7,7,ok
+33,OpenAlex,"{'search': '""minimum saturating matching"" AND ""augmenting""'}",0,0,ok
+34,OpenAlex,"{'search': '""short augmenting paths"" AND ""near-perfect matchings"" AND ""bipartite graphs""'}",1,1,ok
+35,OpenAlex,"{'search': '""augmenting path"" AND ""near-perfect matching"" AND ""extendable"" AND ""shortest""'}",18,18,ok
+36,OpenAlex,"{'search': '""augmenting path"" AND ""every matching"" AND ""matching covered"" AND ""shortest"" AND ""bipartite""'}",6,6,ok
+37,OpenAlex,"{'search': '""augmenting paths"" AND ""bipartite"" AND ""shortest"" AND ""matching gap"" AND ""equimatchable""'}",0,0,ok
+38,OpenAlex,"{'search': '""local optima"" AND ""maximal matchings"" AND ""augmenting"" AND ""suboptimal""'}",5,5,ok
+39,OpenAlex,"{'search': '""minimum maximal matching"" AND ""approximation ratio"" AND ""short augmenting""'}",0,0,ok
+40,OpenAlex,"{'search': '""maximal independent"" AND ""Manlove"" AND ""generalized maximal independence""'}",1,1,ok
+41,OpenAlex,"{'search': '""largest shortest augmenting path""'}",0,0,ok
+42,OpenAlex,"{'search': '""length of the shortest augmenting path"" AND ""NP-complete"" AND ""near-perfect""'}",1,1,ok
+43,OpenAlex,"{'search': '""depth"" AND ""equimatchable"" AND ""local search"" AND ""matching""'}",2,2,ok

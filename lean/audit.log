@@ -1,0 +1,8 @@
+Authored Lean files checked (excluding .lake): 14
+Forbidden whole tokens (including sorry, admit, axiom, unsafe, implemented_by): 0
+Running lake build
+Running lake env lean Verify.lean
+lake build passed, no diagnostics.
+Declarations verified: 271
+Union of dependencies: Classical.choice, Quot.sound, propext
+Unapproved dependencies: 0

@@ -1,0 +1,10 @@
+arboricity and K33 audit 511 nonempty 3x3 matrices
+free signs, unrestricted k=3 [[1], [1]] 1221 2898 cadical195/g4 SAT
+free signs, unrestricted k=3 [[1, 2], [1], [2]] 3027 7248 cadical195/g4 SAT
+free signs, unrestricted k=3 [[1, 2], [1, 2], [1, 2], [1, 2]] 5617 13501 cadical195/g4 SAT
+systematic k3 witnesses over all signs 276
+after split (174, 683, 161, 4, 2, 2, False, True, False, True)
+cloned unrestricted k=3 3787 9073 cadical195/g4 SAT
+after split (1282, 5105, 1249, 4, 2, 2, False, True, False, True)
+cloned unrestricted k=3 28133 67687 cadical195/g4 SAT
+PASS

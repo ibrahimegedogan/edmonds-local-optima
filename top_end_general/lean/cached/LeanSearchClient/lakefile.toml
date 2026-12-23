@@ -1,0 +1,3 @@
+name = "LeanSearchClient"
+buildDir = "."
+leanLibDir = "../../../../lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean"

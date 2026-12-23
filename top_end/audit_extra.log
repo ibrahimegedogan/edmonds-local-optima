@@ -1,0 +1,5 @@
+3x5 and 4x4 ordered-shore orbit representatives 507 matching thresholds 1056
+First three-chord example, order 8 chords ((0, 2), (1, 4), (3, 7))
+Capped multiplicities checked against SAT
+General nonforced-pair algorithm, atlas thresholds 284
+PASS

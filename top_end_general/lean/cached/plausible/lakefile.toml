@@ -1,0 +1,3 @@
+name = "plausible"
+buildDir = "."
+leanLibDir = "../../../../lean/.lake/packages/plausible/.lake/build/lib/lean"

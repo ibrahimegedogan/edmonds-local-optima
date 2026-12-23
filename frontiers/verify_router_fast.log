@@ -1,0 +1,8 @@
+sign class counts [[1], [1]] {(58, 217, 49, 4, 2, 2, False, True, False, True): 4}
+sign class counts [[1, 2], [1], [2]] {(140, 543, 127, 4, 2, 2, False, True, False, True): 16}
+sign class counts [[1, 2], [1, 2], [1, 2], [1, 2]] {(257, 1011, 241, 4, 3, 2, False, True, False, True): 52, (257, 1011, 241, 4, 2, 2, False, True, False, True): 204}
+PG 4 k4 raw unrestricted cadical195 18983 UNSAT
+PG 4 k4 raw unrestricted g4 17259 UNSAT
+PG 5 k4 raw unrestricted cadical195 200002 LIMIT
+PG 5 k4 raw unrestricted g4 638338 UNSAT
+end of checks

@@ -1,0 +1,55 @@
+database,number,query,total,returned,status
+OpenAlex,1,"""co-extensible"" AND ""matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,2,"""matching covered"" AND ""2-extendable""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,3,"""matching covered"" AND ""mutually exclusive""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,4,"""matching with conflict pairs""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,5,"""perfect matching"" AND ""conflict graph""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,6,"""perfect matching"" AND ""maximum overlap""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,7,"""perfect matchings"" AND ""at most one edge"" AND ""matching covered""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,8,"""tight cuts"" AND ""bricks"" AND ""barriers""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,9,"""Kotzig"" AND ""canonical partition"" AND ""matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,10,"""local search"" AND ""shortest augmenting path""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,11,"""k-maximal matchings""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,12,"""Manlove"" AND ""maximal matchings"" AND ""hierarchy""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,13,"""Manlove"" AND ""beta"" AND ""maximal matchings""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,14,"""matching covered"" AND ""non-extendable matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,15,"""perfect matching"" AND ""exclusive edges""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,16,"""perfect matchings"" AND ""forcing number"" AND ""extendability""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,17,"""robust matching"" AND ""overlap""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+OpenAlex,18,"""anti-Kekulé"" AND ""extendable""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,1,"""co-extensible"" & ""matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,2,"""matching covered"" & ""2-extendable""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,3,"""matching covered"" & ""mutually exclusive""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,4,"""matching with conflict pairs""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,5,"""perfect matching"" & ""conflict graph""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,6,"""perfect matching"" & ""maximum overlap""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,7,"""perfect matchings"" & ""at most one edge"" & ""matching covered""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,8,"""tight cuts"" & ""bricks"" & ""barriers""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,9,"""Kotzig"" & ""canonical partition"" & ""matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,10,"""local search"" & ""shortest augmenting path""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,11,"""k-maximal matchings""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,12,"""Manlove"" & ""maximal matchings"" & ""hierarchy""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,13,"""Manlove"" & ""beta"" & ""maximal matchings""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,14,"""matching covered"" & ""non-extendable matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,15,"""perfect matching"" & ""exclusive edges""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,16,"""perfect matchings"" & ""forcing number"" & ""extendability""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,17,"""robust matching"" & ""overlap""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+zbMATH,18,"""anti-Kekulé"" & ""extendable""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,1,"all:""co-extensible"" AND all:""matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,2,"all:""matching covered"" AND all:""2-extendable""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,3,"all:""matching covered"" AND all:""mutually exclusive""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,4,"all:""matching with conflict pairs""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,5,"all:""perfect matching"" AND all:""conflict graph""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,6,"all:""perfect matching"" AND all:""maximum overlap""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,7,"all:""perfect matchings"" AND all:""at most one edge"" AND all:""matching covered""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,8,"all:""tight cuts"" AND all:""bricks"" AND all:""barriers""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,9,"all:""Kotzig"" AND all:""canonical partition"" AND all:""matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,10,"all:""local search"" AND all:""shortest augmenting path""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,11,"all:""k-maximal matchings""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,12,"all:""Manlove"" AND all:""maximal matchings"" AND all:""hierarchy""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,13,"all:""Manlove"" AND all:""beta"" AND all:""maximal matchings""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,14,"all:""matching covered"" AND all:""non-extendable matching""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,15,"all:""perfect matching"" AND all:""exclusive edges""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,16,"all:""perfect matchings"" AND all:""forcing number"" AND all:""extendability""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,17,"all:""robust matching"" AND all:""overlap""",,,<urlopen error [Errno 11001] getaddrinfo failed>
+arXiv,18,"all:""anti-Kekulé"" AND all:""extendable""",,,<urlopen error [Errno 11001] getaddrinfo failed>

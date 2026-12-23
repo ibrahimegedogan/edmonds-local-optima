@@ -1,0 +1,972 @@
+Matching.mem_rows {L R : Type} {M : Matching.Edges L R} {x : L} : x ∈ Matching.rows M ↔ ∃ y, (x, y) ∈ M
+Matching.mem_cols {L R : Type} {M : Matching.Edges L R} {y : R} : y ∈ Matching.cols M ↔ ∃ x, (x, y) ∈ M
+Matching.row {L R : Type} {M : Matching.Edges L R} {x : L} {y : R} (h : (x, y) ∈ M) : x ∈ Matching.rows M
+Matching.col {L R : Type} {M : Matching.Edges L R} {x : L} {y : R} (h : (x, y) ∈ M) : y ∈ Matching.cols M
+Matching.empty_valid {L R : Type} (G : Matching.Graph L R) : Matching.Valid G ∅
+Matching.Valid.sub {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} (h : Matching.Valid G M)
+  (u : N ⊆ M) : Matching.Valid G N
+Matching.Valid.nr {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} (h : Matching.Valid G M) :
+  (Matching.rows M).card = Finset.card M
+Matching.Valid.nc {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} (h : Matching.Valid G M) :
+  (Matching.cols M).card = Finset.card M
+Matching.Valid.join {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} (h : Matching.Valid G M)
+  (v : Matching.Valid G N) (l : ∀ i ∈ Matching.rows M, i ∉ Matching.rows N)
+  (r : ∀ j ∈ Matching.cols M, j ∉ Matching.cols N) : Matching.Valid G (M ∪ N)
+Matching.one {L R : Type} {G : Matching.Graph L R} {x : L} {y : R} (e : G x y) : Matching.Valid G {(x, y)}
+Matching.Valid.add {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R}
+  (v : Matching.Valid G M) (e : G x y) (l : x ∉ Matching.rows M) (r : y ∉ Matching.cols M) :
+  Matching.Valid G (insert (x, y) M)
+Matching.Walk.start {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) : x ∈ Matching.rows P
+Matching.Walk.suffix {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x z : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (hz : z ∈ Matching.rows P) : ∃ m Q, m ≤ d ∧ Matching.Walk G M z y m Q
+Matching.Walk.next {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y b : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (hb : b ∈ Matching.cols P) (ne : b ≠ y) : ∃ i ∈ Matching.rows P, (i, b) ∈ M
+Matching.Walk.prev {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x z : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (hz : z ∈ Matching.rows P) (ne : z ≠ x) : ∃ j ∈ Matching.cols P, (z, j) ∈ M
+Matching.Walk.minimal {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {d : ℕ}
+  (w : Matching.Walk G M x y d P) (v : Matching.Valid G M) (fy : y ∉ Matching.cols M) (best : Matching.Best G M x y d) :
+  Matching.Simple G M x y d P ∧ ∀ (b : R), (x, b) ∈ M → b ∉ Matching.cols P
+Matching.short_walk {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {k d : ℕ}
+  (v : Matching.Valid G M) (fx : x ∉ Matching.rows M) (fy : y ∉ Matching.cols M) (w : Matching.Walk G M x y d P)
+  (le : d ≤ k) : Matching.Short G M k
+Matching.flip_spec {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {d : ℕ}
+  (v : Matching.Valid G M) (a : Matching.Aug G M x y d P) :
+  Matching.Valid G (Matching.flip M P) ∧ (Matching.flip M P).card = Finset.card M + 1 ∧ Matching.flip M P \ M = P
+Matching.Reach.mono {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {k d : ℕ}
+  (h : Matching.Reach G M d x) (le : d ≤ k) : Matching.Reach G M k x
+Matching.Reach.finish {L R : Type} {G : Matching.Graph L R} {M P : Matching.Edges L R} {x : L} {y : R} {k d : ℕ}
+  (h : Matching.Reach G M k x) (v : Matching.Valid G M) (w : Matching.Walk G M x y d P) (fy : y ∉ Matching.cols M) :
+  Matching.Short G M (k + d)
+Matching.Reach.hit {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k : ℕ}
+  (h : Matching.Reach G M k x) (v : Matching.Valid G M) (e : G x y) (fy : y ∉ Matching.cols M) :
+  Matching.Short G M (k + 1)
+Matching.Short.mono {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k d : ℕ} (h : Matching.Short G M d)
+  (le : d ≤ k) : Matching.Short G M k
+Matching.short_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (v : Matching.Valid G M) :
+  Matching.Short G M (k + 1) ↔ ∃ x y, Matching.Reach G M k x ∧ G x y ∧ y ∉ Matching.cols M
+Matching.no_zero {L R : Type} (G : Matching.Graph L R) (M : Matching.Edges L R) : ¬Matching.Short G M 0
+Matching.Local.cover {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} {y : R} {k d : ℕ}
+  (a : Matching.Local G M k) (r : Matching.Reach G M d x) (e : G x y) (lt : d < k) :
+  ∃ u, (u, y) ∈ M ∧ Matching.Reach G M (d + 1) u
+Matching.Valid.fr {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] (v : Matching.Valid G M) :
+  (Matching.freeL M).card + Finset.card M = Fintype.card L
+Matching.Valid.fc {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype R] (v : Matching.Valid G M) :
+  (Matching.freeR M).card + Finset.card M = Fintype.card R
+Matching.Valid.cut {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} (v : Matching.Valid G M)
+  (u : Matching.Valid G N) (i : ℕ) : Finset.card N ≤ Finset.card M + (Matching.crossing G M N i).card
+Matching.paid_step {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {k : ℕ} (a : Matching.Local G M k)
+  (i : ℕ) (lt : i < k) (u : Matching.Valid G N) :
+  (Matching.paid G M N i).card + (Matching.crossing G M N i).card ≤ (Matching.paid G M N (i + 1)).card
+Matching.Local.charge {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {k : ℕ}
+  (a : Matching.Local G M k) (u : Matching.Valid G N) : (k + 1) * (Finset.card N - Finset.card M) ≤ Finset.card (N \ M)
+Matching.replacement_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} :
+  Matching.Replace G M k ↔ Matching.Local G M k
+Matching.diff_count {L R : Type} (M N : Matching.Edges L R) :
+  Finset.card (N \ M) + Finset.card M = Finset.card (M \ N) + Finset.card N
+Matching.removal_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (hk : 1 ≤ k) :
+  Matching.Remove G M k ↔ Matching.Local G M k
+Matching.ell_le {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} :
+  Matching.ell G M ≤ ↑k ↔ Matching.Short G M k
+Matching.local_iff {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} :
+  Matching.Local G M k ↔ Matching.Valid G M ∧ ↑k < Matching.ell G M
+Matching.hasLocal {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  ∃ n M, Matching.Local G M k ∧ Finset.card M = n
+Matching.mem_family {L R : Type} {M : Matching.Edges L R} [Fintype L] [Fintype R] {p : Matching.Edges L R → Prop} :
+  M ∈ Matching.family p ↔ p M
+Matching.Valid.le {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] [Fintype R]
+  (v : Matching.Valid G M) : Finset.card M ≤ Matching.nu G
+Matching.maximum {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  ∃ M, Matching.Valid G M ∧ Finset.card M = Matching.nu G
+Matching.minimum {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  ∃ M, Matching.Local G M k ∧ Finset.card M = Matching.beta G k
+Matching.Local.le {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} [Fintype L] [Fintype R]
+  (v : Matching.Local G M k) : Matching.beta G k ≤ Finset.card M
+Matching.beta_le_nu {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  Matching.beta G k ≤ Matching.nu G
+Matching.Valid.optimal {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] [Fintype R]
+  (v : Matching.Valid G M) (h : Finset.card M = Matching.nu G) (k : ℕ) : Matching.Local G M k
+Matching.Valid.ell_top {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} [Fintype L] [Fintype R]
+  (v : Matching.Valid G M) : Matching.ell G M = ⊤ ↔ Finset.card M = Matching.nu G
+Matching.mem_pairs {L R : Type} [Fintype L] [Fintype R] {p : Matching.Graph L R} {x : L} {y : R} :
+  (x, y) ∈ Matching.pairs p ↔ p x y
+Matching.local_intro {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (v : Matching.Valid G M)
+  (h : ∀ ⦃n : ℕ⦄ ⦃x : L⦄ ⦃y : R⦄, n < k → Matching.Reach G M n x → G x y → y ∈ Matching.cols M) : Matching.Local G M k
+Matching.Valid.full {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (hl : Finset.card M = Fintype.card L) (hr : Finset.card M = Fintype.card R) :
+  Matching.Perfect M
+Matching.Valid.sizes {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (p : Matching.Perfect M) : Finset.card M = Fintype.card L ∧ Finset.card M = Fintype.card R
+Matching.PrivatePath.proj {L R : Type} [Fintype L] [Fintype R] {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)} {x : L} {y : R} :
+  (x, y) ∈ Matching.PrivatePath.project H ↔ ((x, 0), Sum.inl y) ∈ H
+Matching.PrivatePath.project_valid {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) : Matching.Valid G (Matching.PrivatePath.project H)
+Matching.PrivatePath.orig {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) (y : R) :
+  Sum.inl y ∈ Matching.cols H ↔ y ∈ Matching.cols (Matching.PrivatePath.project H)
+Matching.PrivatePath.outward {L R : Type} {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) (x : L) (i : Fin (d + 1))
+  (ho : ∀ (y : R), ((x, i), Sum.inl y) ∉ H) (hp : ∀ (b : Fin d), ↑i = ↑b + 1 → ((x, i), Sum.inr (x, b)) ∉ H) :
+  Matching.Reach (Matching.PrivatePath.graph G d) H (d - ↑i) (x, i)
+Matching.PrivatePath.covered {L R : Type} {G : Matching.Graph L R} {j d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (a : Matching.Local (Matching.PrivatePath.graph G d) H (j + d)) (x : L) (b : Fin d) : Sum.inr (x, b) ∈ Matching.cols H
+Matching.PrivatePath.root_reach {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H) {n : ℕ} {x : L}
+  (h : Matching.Reach G (Matching.PrivatePath.project H) n x) :
+  Matching.Reach (Matching.PrivatePath.graph G d) H (n + d) (x, 0)
+Matching.PrivatePath.projection {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {j d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (a : Matching.Local (Matching.PrivatePath.graph G d) H (j + d)) : Matching.Local G (Matching.PrivatePath.project H) j
+Matching.PrivatePath.size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (Matching.PrivatePath.Row L d) (Matching.PrivatePath.Col L R d)}
+  (v : Matching.Valid (Matching.PrivatePath.graph G d) H)
+  (c : ∀ (x : L) (b : Fin d), Sum.inr (x, b) ∈ Matching.cols H) :
+  Finset.card H = d * Fintype.card L + Finset.card (Matching.PrivatePath.project H)
+Matching.PrivatePath.lift_old {L R : Type} [Fintype L] [Fintype R] {M : Matching.Edges L R} {d : ℕ} {x : L}
+  {i : Fin (d + 1)} {y : R} : ((x, i), Sum.inl y) ∈ Matching.PrivatePath.lift M d ↔ i = 0 ∧ (x, y) ∈ M
+Matching.PrivatePath.lift_new {L R : Type} [Fintype L] [Fintype R] {M : Matching.Edges L R} {d : ℕ} {x z : L}
+  {i : Fin (d + 1)} {b : Fin d} :
+  ((x, i), Sum.inr (z, b)) ∈ Matching.PrivatePath.lift M d ↔ x = z ∧ ↑i = ↑b + if z ∈ Matching.rows M then 1 else 0
+Matching.PrivatePath.lift_valid {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {d : ℕ} (v : Matching.Valid G M) : Matching.Valid (Matching.PrivatePath.graph G d) (Matching.PrivatePath.lift M d)
+Matching.PrivatePath.lift_private {L R : Type} [Fintype L] [Fintype R] {d : ℕ} (M : Matching.Edges L R) (x : L)
+  (b : Fin d) : Sum.inr (x, b) ∈ Matching.cols (Matching.PrivatePath.lift M d)
+Matching.PrivatePath.project_lift {L R : Type} [Fintype L] [Fintype R] (M : Matching.Edges L R) (d : ℕ) :
+  Matching.PrivatePath.project (Matching.PrivatePath.lift M d) = M
+Matching.PrivatePath.lift_size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (d : ℕ) : Finset.card (Matching.PrivatePath.lift M d) = d * Fintype.card L + Finset.card M
+Matching.PrivatePath.free_tip {L R : Type} [Fintype L] [Fintype R] {M : Matching.Edges L R} {d : ℕ} {x : L}
+  {i : Fin (d + 1)} (f : (x, i) ∉ Matching.rows (Matching.PrivatePath.lift M d)) : x ∉ Matching.rows M ∧ ↑i = d
+Matching.PrivatePath.lift_distance {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R}
+  {M : Matching.Edges L R} {d n : ℕ} {r : Matching.PrivatePath.Row L d}
+  (a : Matching.Reach (Matching.PrivatePath.graph G d) (Matching.PrivatePath.lift M d) n r) :
+  d ≤ n + ↑r.2 ∧ Matching.Reach G M (n + ↑r.2 - d) r.1
+Matching.PrivatePath.lifting {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {j : ℕ} (v : Matching.Local G M j) (d : ℕ) :
+  Matching.Local (Matching.PrivatePath.graph G d) (Matching.PrivatePath.lift M d) (j + d)
+Matching.PrivatePath.identity {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (j d : ℕ) :
+  Matching.beta (Matching.PrivatePath.graph G d) (j + d) = d * Fintype.card L + Matching.beta G j
+Matching.PrivatePath.perfect {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (p : Matching.HasPerfect G)
+  (d : ℕ) : Matching.HasPerfect (Matching.PrivatePath.graph G d)
+Matching.PrivatePath.gap {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (j d : ℕ) :
+  Fintype.card (Matching.PrivatePath.Row L d) - Matching.beta (Matching.PrivatePath.graph G d) (j + d) =
+    Fintype.card L - Matching.beta G j
+Matching.Next.spec {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {n : ℕ} (v : Matching.Valid G M)
+  (t : Matching.Next G M N n) :
+  Matching.Valid G N ∧ Finset.card N = Finset.card M + 1 ∧ Finset.card (N \ M) = n ∧ Matching.ell G M = ↑n ∧ 0 < n
+Matching.next_exists {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) (h : Finset.card M < Matching.nu G) : ∃ N n, Matching.Next G M N n
+Matching.two_steps {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {n m : ℕ} {T : Matching.Edges L R}
+  (v : Matching.Valid G M) (a : Matching.Next G M N n) (b : Matching.Next G N T m) :
+  2 * n ≤ Finset.card (T \ M) ∧ Finset.card (T \ M) ≤ n + m
+Matching.monotone_step {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M N : Matching.Edges L R} {n : ℕ}
+  (v : Matching.Valid G M) (t : Matching.Next G M N n) : Matching.ell G M ≤ Matching.ell G N
+Matching.interpolate {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {k n : ℕ} (h : Matching.beta G k ≤ n)
+  (l : n ≤ Matching.nu G) : ∃ M, Matching.Local G M k ∧ Finset.card M = n
+Matching.exact_size {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k a : ℕ) :
+  Matching.beta G k ≤ Matching.nu G - a ↔ ∃ M, Matching.Local G M k ∧ Finset.card M = Matching.nu G - a
+Matching.HasPerfect.size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (h : Matching.HasPerfect G) :
+  Matching.nu G = Fintype.card L ∧ Fintype.card L = Fintype.card R
+Matching.worst_gt {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (k : ℕ) :
+  ↑k < Matching.worst G ↔ ∃ M, Matching.Local G M k ∧ Finset.card M + 1 = Fintype.card L
+Matching.threshold {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (h : Matching.HasPerfect G) (k : ℕ) :
+  Matching.beta G k < Fintype.card L ↔ ↑k < Matching.worst G
+Matching.reach_zero {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {x : L} :
+  Matching.Reach G M 0 x ↔ x ∉ Matching.rows M
+Matching.reach_succ {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {n : ℕ} {x : L} :
+  Matching.Reach G M (n + 1) x ↔ x ∉ Matching.rows M ∨ ∃ z y, Matching.Reach G M n z ∧ G z y ∧ (x, y) ∈ M
+Matching.free_l {L R : Type} [Fintype L] {M : Matching.Edges L R} {x : L} : x ∈ Matching.freeL M ↔ x ∉ Matching.rows M
+Matching.free_r {L R : Type} [Fintype R] {M : Matching.Edges L R} {y : R} : y ∈ Matching.freeR M ↔ y ∉ Matching.cols M
+Matching.small {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ}
+  (hk : k = 1 ∨ k = 2) :
+  Matching.Local G M k ↔
+    Matching.Clear G (Matching.freeL M) (Matching.freeR M) ∧
+      Matching.Valid (Matching.Allowed G (Matching.freeL M) (Matching.freeR M) k) M
+Matching.exposed {L R : Type} [Fintype L] [Fintype R] {k a : ℕ} (G : Matching.Graph L R) (hk : k = 1 ∨ k = 2)
+  (ha : a ≤ Matching.nu G) :
+  Matching.beta G k ≤ Matching.nu G - a ↔
+    ∃ X Y,
+      X.card = Fintype.card L - Matching.nu G + a ∧ Y.card = Fintype.card R - Matching.nu G + a ∧ Matching.Test G k X Y
+Matching.rectangle {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) {x : L} {y : R} (fx : Matching.freeL M = {x}) (fy : Matching.freeR M = {y}) (xy : ¬G x y) :
+  3 < Matching.ell G M ↔ Matching.Clear G (Matching.T G M x) (Matching.U G M y)
+Matching.nb {L R : Type} [Fintype R] {G : Matching.Graph L R} {X : Finset L} {y : R} :
+  y ∈ Matching.neighbors G X ↔ ∃ x ∈ X, G x y
+Matching.hall {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} [DecidableEq R] {X : Finset L}
+  {Y : Finset R} (eq : X.card = Y.card) (h : ∀ S ⊆ X, S.card ≤ (Matching.neighbors G S ∩ Y).card) :
+  ∃ M, Matching.Block G M X Y
+Matching.box {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {X : Finset L} {Y : Finset R}
+  (eq : X.card = Y.card) (h : ∀ i ∈ X, ∀ j ∈ Y, G i j) : ∃ M, Matching.Block G M X Y
+Matching.Surplus.extend {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ} (s : Matching.Surplus G r)
+  (bal : Fintype.card L = Fintype.card R) : Matching.ExtendsThrough G r
+Matching.Surplus.perfect {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ}
+  (s : Matching.Surplus G r) (bal : Fintype.card L = Fintype.card R) : Matching.HasPerfect G
+Matching.in_reached {L R : Type} [Fintype L] {G : Matching.Graph L R} {M : Matching.Edges L R} {n : ℕ} {x : L} :
+  x ∈ Matching.reached G M n ↔ Matching.Reach G M n x
+Matching.Local.growth {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R} {k n : ℕ}
+  (v : Matching.Local G M k) (lt : n < k) :
+  (Matching.freeL M).card + (Matching.neighbors G (Matching.reached G M n)).card ≤ (Matching.reached G M (n + 1)).card ∧
+    (Matching.neighbors G (Matching.reached G M n)).card ≤ Finset.card M
+Matching.Local.expand {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R} {k n r : ℕ}
+  (v : Matching.Local G M k) (s : Matching.Surplus G r) (f : Finset.card M < Fintype.card L) (l : n ≤ k) :
+  1 + n * (r + 1) ≤ (Matching.reached G M n).card
+Matching.Surplus.bound {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ}
+  (s : Matching.Surplus G r) : Matching.worst G ≤ ↑((Fintype.card L + r) / (r + 1))
+Matching.in_first {k n : ℕ} {i : Fin n} : i ∈ Matching.first n k ↔ ↑i < k
+Matching.first_card (n t : ℕ) : (Matching.first n t).card = min n t
+Matching.stair_surplus (n r : ℕ) : Matching.Surplus (Matching.stair n r) r
+Matching.succ_le_enat {i : ℕ} {u : ℕ∞} (h : ↑i < u) : ↑(i + 1) ≤ u
+Matching.stair_tight {n r : ℕ} (hr : r < n) : Matching.worst (Matching.stair n r) = ↑((n + r) / (r + 1))
+Matching.Layers.Csize {d : ℕ} {O : Type} {s i : ℕ} : (Matching.Layers.C O d s i).card = min d i * s
+Matching.Layers.Xsize {d : ℕ} {O : Type} {s i : ℕ} : (Matching.Layers.X O d s i).card = 1 + min d i * s
+Matching.Layers.inC {d : ℕ} {O : Type} {s i : ℕ} {z : Matching.Layers.Key d s} :
+  Sum.inl z ∈ Matching.Layers.C O d s i ↔ ↑z.1 < i
+Matching.Layers.notC {d : ℕ} {O : Type} {s i : ℕ} {b : Unit ⊕ O} : Sum.inr b ∉ Matching.Layers.C O d s i
+Matching.Layers.inX {d : ℕ} {O : Type} {s i : ℕ} {z : Matching.Layers.Special d s} :
+  Sum.inl z ∈ Matching.Layers.X O d s i ↔ Matching.Layers.level z ≤ i
+Matching.Layers.notX {d : ℕ} {O : Type} {s i : ℕ} {z : O} : Sum.inr z ∉ Matching.Layers.X O d s i
+Matching.Layers.level_le {d s : ℕ} (z : Matching.Layers.Special d s) : Matching.Layers.level z ≤ d
+Matching.Layers.level_zero {d s : ℕ} {z : Matching.Layers.Special d s} : Matching.Layers.level z = 0 → z = Sum.inl ()
+Matching.Layers.count_rows (O : Type) [Fintype O] (d s : ℕ) :
+  Fintype.card (Matching.Layers.Row O d s) = 1 + d * s + Fintype.card O
+Matching.Layers.balanced (O : Type) [Fintype O] (d s : ℕ) :
+  Fintype.card (Matching.Layers.Row O d s) = Fintype.card (Matching.Layers.Col O d s)
+Matching.Layers.Frame.high_mem {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) {i : O} :
+  i ∈ F.high ↔ i ∉ F.low
+Matching.Layers.Frame.high_size {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) :
+  F.high.card = F.low.card + s + 1
+Matching.Layers.Frame.ph {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) {i : O} (b : i ∈ F.P) :
+  i ∈ F.high
+Matching.Layers.Frame.existsP {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) : F.P.Nonempty
+Matching.Layers.Frame.packSize {d : ℕ} {O : Type} {s : ℕ} (A : Finset O) :
+  (Matching.Layers.Frame.packCols d A).card = d * s + A.card
+Matching.Layers.Frame.surplus {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  Matching.Surplus (F.graph d) (s - 1)
+Matching.Layers.Frame.extendable {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  Matching.HasPerfect (F.graph d) ∧ Matching.ExtendsThrough (F.graph d) (s - 1)
+Matching.Layers.Frame.access {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (b : Matching.Layers.Key d s) :
+  ∃ u, Matching.Reach (F.graph d) M (↑b.1) u ∧ F.graph d u (Sum.inl b)
+Matching.Layers.Frame.c_cover {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) : Matching.Layers.C O d s d ⊆ Matching.cols M
+Matching.Layers.Frame.c_mate {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) {u : Matching.Layers.Row O d s} {b : Matching.Layers.Key d s}
+  (m : (u, Sum.inl b) ∈ M) : Matching.Reach (F.graph d) M (↑b.1 + 1) u
+Matching.Layers.Frame.far_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (f : Matching.Layers.Frame.Near M)
+  (v : Matching.Valid (F.graph d) M) : (Matching.freeR M).Nonempty
+Matching.Layers.Frame.cold_fill {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) :
+  Finset.card M + 1 = Fintype.card (Matching.Layers.Row O d s) ∧
+    Matching.freeL M ∪ Matching.pre M (Matching.Layers.C O d s d) = Matching.Layers.X O d s d
+Matching.Layers.Frame.cold_special {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) (u : Matching.Layers.Special d s) :
+  Matching.Reach (F.graph d) M d (Sum.inl u) ∧ ∀ (j : Unit ⊕ O), (Sum.inl u, Sum.inr j) ∉ M
+Matching.Layers.Frame.last_size {d : ℕ} {O : Type} [Fintype O] {s : ℕ} (w : 2 ≤ s) :
+  (Matching.Layers.Frame.lastRows O d s).card ≤ s
+Matching.Layers.Frame.high_reach {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  {i : O} (a : Matching.Reach (F.graph d) M n (Sum.inr i)) (l : n < k) :
+  ∃ z ∈ F.high, Matching.Reach (F.graph d) M (n + 1) (Sum.inr z)
+Matching.Layers.Frame.high_free {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) {i : O} (b : i ∈ F.high)
+  (a : Matching.Reach (F.graph d) M n (Sum.inr i)) (lt : n < k) : Matching.freeR M = {Matching.Layers.y O d s}
+Matching.Layers.Frame.high_impossible {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d < k) {i : O} (b : i ∈ F.high)
+  (a : Matching.Reach (F.graph d) M n (Sum.inr i)) (lt : n + 1 < k) : False
+Matching.Layers.Frame.one_ordinary {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M)
+  (f : Matching.Layers.Frame.Near M) (a : ∃ i, Matching.Reach (F.graph d) M d (Sum.inr i)) :
+  Matching.Short (F.graph d) M (d + 3) ∧
+    ((∃ j, Sum.inr (Sum.inr j) ∉ Matching.cols M) → Matching.Short (F.graph d) M (d + 2))
+Matching.Layers.Frame.deficiency_two {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M)
+  (b : Finset.card M + 2 ≤ Fintype.card (Matching.Layers.Row O d s)) : Matching.Short (F.graph d) M (d + 2)
+Matching.Layers.Frame.cold_of_long {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) : F.Cold M
+Matching.Layers.Frame.top_exists {s : ℕ} (d : ℕ) (hs : 2 ≤ s) : ∃ z, Matching.Layers.level z = d
+Matching.Layers.Frame.top_exit {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) {z : Matching.Layers.Special d s}
+  (e : Matching.Layers.level z = d) (r : Matching.Reach (F.graph d) M n (Sum.inl z)) (lt : n < k) :
+  ∃ i, Matching.Reach (F.graph d) M (n + 1) (Sum.inr i)
+Matching.Layers.Frame.y_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  Matching.freeR M = {Matching.Layers.y O d s}
+Matching.Layers.Frame.universal_bound {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M)
+  (f : Matching.Layers.Frame.Near M) : Matching.Short (F.graph d) M (d + 4)
+Matching.Layers.Frame.upper {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  Matching.worst (F.graph d) ≤ ↑(d + 4)
+Matching.Layers.Frame.rise {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) {u : Matching.Layers.Special d s}
+  (a : Matching.Reach (F.graph d) M n (Sum.inl u)) (l : n < d) (h : Matching.Layers.level u < d) :
+  ∃ z, Matching.Layers.level u < Matching.Layers.level z ∧ Matching.Reach (F.graph d) M (n + 1) (Sum.inl z)
+Matching.Layers.Frame.slow {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {n : ℕ}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) {u : Matching.Layers.Special d s}
+  (r : Matching.Reach (F.graph d) M n (Sum.inl u)) : Matching.Layers.level u ≤ n
+Matching.Layers.Frame.x_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  Matching.freeL M = {Matching.Layers.x O d s}
+Matching.Layers.Frame.prefix_fill {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) (i : ℕ) :
+  insert (Matching.Layers.x O d s) (Matching.pre M (Matching.Layers.C O d s i)) = Matching.Layers.X O d s i
+Matching.Layers.Frame.forcing {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  Matching.freeL M = {Matching.Layers.x O d s} ∧
+    Matching.freeR M = {Matching.Layers.y O d s} ∧ Matching.Layers.Frame.Aligned M
+Matching.Layers.Frame.in_trim {d : ℕ} {O : Type} [Fintype O] {s : ℕ}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {i : O}
+  {j : Matching.Layers.Frame.Base O} : (Sum.inr i, j) ∈ Matching.Layers.Frame.trim M ↔ (Sum.inr i, Sum.inr j) ∈ M
+Matching.Layers.Frame.trim_none {d : ℕ} {O : Type} [Fintype O] {s : ℕ}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {u : Unit}
+  {j : Matching.Layers.Frame.Base O} : (Sum.inl u, j) ∉ Matching.Layers.Frame.trim M
+Matching.Layers.Frame.trim_valid {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Valid (F.graph d) M) :
+  Matching.Valid F.reduced (Matching.Layers.Frame.trim M)
+Matching.Layers.Frame.trim_edge {d : ℕ} {O : Type} [Fintype O] {s : ℕ}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {u : Matching.Layers.Special d s}
+  {i j : Matching.Layers.Frame.Base O} (m : (i, j) ∈ Matching.Layers.Frame.trim M) :
+  (Matching.Layers.Frame.entry u i, Sum.inr j) ∈ M
+Matching.Layers.Frame.entry_edge {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {u : Matching.Layers.Special d s} {i j : Matching.Layers.Frame.Base O} (l : Matching.Layers.level u = d)
+  (e : F.reduced i j) : F.graph d (Matching.Layers.Frame.entry u i) (Sum.inr j)
+Matching.Layers.Frame.cold_trim {k d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M) :
+  Matching.freeL (Matching.Layers.Frame.trim M) = {Matching.Layers.Frame.root O} ∧
+    ∀ (j : Matching.Layers.Frame.Base O),
+      j ∈ Matching.freeR (Matching.Layers.Frame.trim M) ↔ Sum.inr j ∈ Matching.freeR M
+Matching.Layers.Frame.map_reach {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} {u : Matching.Layers.Special d s}
+  {z : Matching.Layers.Frame.Base O} (e : Matching.Layers.level u = d) (h : Matching.Reach (F.graph d) M d (Sum.inl u))
+  (free : Matching.freeL (Matching.Layers.Frame.trim M) = {Matching.Layers.Frame.root O})
+  (r : Matching.Reach F.reduced (Matching.Layers.Frame.trim M) n z) :
+  Matching.Reach (F.graph d) M (n + d) (Matching.Layers.Frame.entry u z)
+Matching.Layers.Frame.lift_short {k d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)} (v : Matching.Local (F.graph d) M k)
+  (f : Matching.Layers.Frame.Near M) (l : d ≤ k) (c : F.Cold M)
+  (h : Matching.Short F.reduced (Matching.Layers.Frame.trim M) n) : Matching.Short (F.graph d) M (n + d)
+Matching.Layers.Frame.in_T {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {u x : L} : u ∈ Matching.T G M x ↔ ∃ b, G x b ∧ (u, b) ∈ M
+Matching.Layers.Frame.in_U {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {b y : R} : b ∈ Matching.U G M y ↔ ∃ i, G i y ∧ (i, b) ∈ M
+Matching.Layers.Frame.extract {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) (f : Matching.Layers.Frame.Near M) :
+  ∃ I J, F.Hole I J ∧ ∀ i ∈ I, ∀ j ∈ J, F.miss i j
+Matching.Layers.Frame.make_design {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  (h : F.Hole I J) : ∃ W, F.Design I J W
+Matching.Layers.Frame.w_valid {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) :
+  Matching.Valid (F.graph d) (Matching.Layers.Frame.witness W d s)
+Matching.Layers.Frame.w_free {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {W : Matching.Edges O O} (p : Matching.Perfect W) :
+  Matching.freeL (Matching.Layers.Frame.witness W d s) = {Matching.Layers.x O d s} ∧
+    Matching.freeR (Matching.Layers.Frame.witness W d s) = {Matching.Layers.y O d s}
+Matching.Layers.Frame.w_near {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) :
+  Finset.card (Matching.Layers.Frame.witness W d s) + 1 = Fintype.card (Matching.Layers.Row O d s)
+Matching.Layers.Frame.walk_lower {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (p : Matching.Perfect W) {u : Matching.Layers.Row O d s}
+  (a : Matching.Reach (F.graph d) (Matching.Layers.Frame.witness W d s) n u) :
+  match u, a with
+  | Sum.inl z, a => Matching.Layers.level z ≤ n
+  | Sum.inr i, a =>
+    d < n ∧
+      Matching.Reach F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) (n - d) (Sum.inr i)
+Matching.Layers.Frame.lower {d : ℕ} {O : Type} [Fintype O] {s n : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W)
+  (h : Matching.Short (F.graph d) (Matching.Layers.Frame.witness W d s) n) :
+  d < n ∧ Matching.Short F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) (n - d)
+Matching.Layers.Frame.w_run {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) :
+  Matching.Local (F.graph d) (Matching.Layers.Frame.witness W d s) d ∧
+    Matching.Layers.Frame.Near (Matching.Layers.Frame.witness W d s) ∧ F.Cold (Matching.Layers.Frame.witness W d s)
+Matching.Layers.Frame.exact_cost {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {W : Matching.Edges O O}
+  (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) (d : ℕ) :
+  Matching.ell (F.graph d) (Matching.Layers.Frame.witness W d s) =
+    ↑d + Matching.ell F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s))
+Matching.Layers.Frame.trim_free {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {W : Matching.Edges O O}
+  (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) (d : ℕ) :
+  Matching.freeL (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) = {Matching.Layers.Frame.root O} ∧
+    Matching.freeR (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s)) = {Matching.Layers.Frame.root O}
+Matching.Layers.Frame.target_sets {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  {W : Matching.Edges O O} (a : F.Design I J W) (d : ℕ) :
+  Matching.T F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s))
+        (Matching.Layers.Frame.root O) =
+      Matching.embedR Unit I ∧
+    Matching.U F.reduced (Matching.Layers.Frame.trim (Matching.Layers.Frame.witness W d s))
+        (Matching.Layers.Frame.root O) =
+      Matching.embedR Unit J
+Matching.Layers.Frame.w_base {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  {W : Matching.Edges O O} (a : F.Design I J W) (h : F.Hole I J) (d : ℕ) :
+  Matching.Local (F.graph d) (Matching.Layers.Frame.witness W d s) (d + 2)
+Matching.Layers.Frame.w_iff {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s} {I J : Finset O}
+  {W : Matching.Edges O O} (a : F.Design I J W) (d : ℕ) :
+  Matching.Local (F.graph d) (Matching.Layers.Frame.witness W d s) (d + 3) ↔ ∀ i ∈ I, ∀ j ∈ J, F.miss i j
+Matching.Layers.Frame.base_worst {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  ↑(d + 3) ≤ Matching.worst (F.graph d)
+Matching.Layers.Frame.local_sizes {d : ℕ} {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {M : Matching.Edges (Matching.Layers.Row O d s) (Matching.Layers.Col O d s)}
+  (v : Matching.Local (F.graph d) M (d + 3)) :
+  Finset.card M + 1 = Fintype.card (Matching.Layers.Row O d s) ∨
+    Finset.card M = Fintype.card (Matching.Layers.Row O d s)
+Matching.Layers.Frame.hardness {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  ↑(d + 3) < Matching.worst (F.graph d) ↔ F.contains
+Matching.Layers.Frame.dichotomy {O : Type} [Fintype O] {s : ℕ} (F : Matching.Layers.Frame O s) (d : ℕ) :
+  (F.contains →
+      Matching.worst (F.graph d) = ↑(d + 4) ∧
+        Matching.beta (F.graph d) (d + 3) + 1 = Fintype.card (Matching.Layers.Row O d s)) ∧
+    (¬F.contains →
+      Matching.worst (F.graph d) = ↑(d + 3) ∧
+        Matching.beta (F.graph d) (d + 3) = Fintype.card (Matching.Layers.Row O d s))
+Matching.Main.pad_witness {h p s : ℕ} {A : Matching.Board h} (hs : 2 ≤ s) {I J : Finset (Fin h)} (a : I.card = p)
+  (b : J.card = p) (e : ∀ i ∈ I, ∀ j ∈ J, A i j) :
+  (Matching.Main.pad s I).card = Matching.Main.q p s ∧
+    (Matching.Main.pad s J).card = Matching.Main.q p s ∧
+      ∀ i ∈ Matching.Main.pad s I, ∀ j ∈ Matching.Main.pad s J, Matching.Main.padded A s i j
+Matching.Main.padding {h s : ℕ} (A : Matching.Board h) (p : ℕ) (hs : 2 ≤ s) :
+  Matching.Square (Matching.Main.padded A s) (Matching.Main.q p s) ↔ Matching.Square A p
+Matching.Main.low_size {s : ℕ} (h : ℕ) (hs : 2 ≤ s) : (Matching.Main.low h s).card = Matching.Main.t h s
+Matching.Main.chosen_size {h p : ℕ} (b : p ≤ h) (s : ℕ) : (Matching.Main.chosen h p s).card = Matching.Main.q p s
+Matching.Main.holes {h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hs : 2 ≤ s) :
+  (Matching.Main.frame A hp ph hs).contains ↔ Matching.Square A p
+Matching.Main.order {k s : ℕ} (h : ℕ) (hk : 3 ≤ k) (hs : 2 ≤ s) :
+  Fintype.card (Matching.Main.Rows h k s) = 2 * h + k * s ∧ Fintype.card (Matching.Main.Columns h k s) = 2 * h + k * s
+Matching.Main.expansion {h p s : ℕ} (A : Matching.Board h) (k : ℕ) (hp : 1 ≤ p) (ph : p ≤ h) (hs : 2 ≤ s) :
+  have G := Matching.Main.graph A k hp ph hs;
+  Matching.Surplus G (s - 1) ∧ Matching.HasPerfect G ∧ Matching.ExtendsThrough G (s - 1)
+Matching.Main.main {k h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k) (hs : 2 ≤ s) :
+  have G := Matching.Main.graph A k hp ph hs;
+  (¬Matching.Square A p → Matching.worst G = ↑k ∧ Matching.beta G k = 2 * h + k * s) ∧
+    (Matching.Square A p → Matching.worst G = ↑(k + 1) ∧ Matching.beta G k = 2 * h + k * s - 1) ∧
+      (↑k < Matching.worst G ↔ Matching.Square A p) ∧
+        ∀ (M : Matching.Edges (Matching.Main.Rows h k s) (Matching.Main.Columns h k s)),
+          Matching.Local G M k → Finset.card M + 1 = 2 * h + k * s ∨ Finset.card M = 2 * h + k * s
+Matching.Main.parameter_reduction {k h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k)
+  (hs : 2 ≤ s) : Matching.beta (Matching.Main.graph A k hp ph hs) k ≤ 2 * h + k * s - 1 ↔ Matching.Square A p
+Matching.Square.down {L R : Type} {G : Matching.Graph L R} {p q : ℕ} (s : Matching.Square G p) (l : q ≤ p) :
+  Matching.Square G q
+Matching.square_zero {L R : Type} (G : Matching.Graph L R) : Matching.Square G 0
+Matching.square_iff {h : ℕ} (A : Matching.Board h) (p : ℕ) : Matching.Square A p ↔ p ≤ Matching.maxBicliqueOrder A
+Matching.el_size {A : Type} (B : Type) (X : Finset A) : (Matching.embedL B X).card = X.card
+Matching.er_size {B : Type} (A : Type) (Y : Finset B) : (Matching.embedR A Y).card = Y.card
+Matching.in_lefts {A B : Type} [Fintype A] {X : Finset (A ⊕ B)} {i : A} : i ∈ Matching.lefts X ↔ Sum.inl i ∈ X
+Matching.in_rights {A B : Type} [Fintype B] {X : Finset (A ⊕ B)} {b : B} : b ∈ Matching.rights X ↔ Sum.inr b ∈ X
+Matching.el_mem {A B : Type} {i : A} {S : Finset A} : Sum.inl i ∈ Matching.embedL B S ↔ i ∈ S
+Matching.er_mem {A B : Type} {b : B} {S : Finset B} : Sum.inr b ∈ Matching.embedR A S ↔ b ∈ S
+Matching.el_no {A B : Type} {b : B} {S : Finset A} : Sum.inr b ∉ Matching.embedL B S
+Matching.er_no {A B : Type} {i : A} {S : Finset B} : Sum.inl i ∉ Matching.embedR A S
+Matching.split_card {A B : Type} [Fintype A] [Fintype B] (X : Finset (A ⊕ B)) :
+  X.card = (Matching.lefts X).card + (Matching.rights X).card
+Matching.restrict_left {A B : Type} [Fintype A] [Fintype B] {X : Finset (A ⊕ B)} (h : ∀ (b : B), Sum.inr b ∉ X) :
+  (Matching.lefts X).card = X.card
+Matching.Block.merge {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {X Z : Finset L} {Y W : Finset R}
+  (b : Matching.Block G M X Y) (c : Matching.Block G N Z W) (l : Disjoint X Z) (r : Disjoint Y W) :
+  Matching.Block G (M ∪ N) (X ∪ Z) (Y ∪ W)
+Matching.full_block {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} [DecidableEq L] [DecidableEq R]
+  {X : Finset L} {Y : Finset R} {P : Finset L} {Q : Finset R} (eq : X.card = Y.card) (le : (X \ P).card ≤ (Y ∩ Q).card)
+  (u : ∀ x ∈ X, ∀ y ∈ Y, x ∈ P ∨ y ∈ Q → G x y) : ∃ M, Matching.Block G M X Y
+Matching.Varying.witness {h p : ℕ} {A : Matching.Board h} (s : Matching.Square A p) :
+  ∃ M, Matching.Local (Matching.Varying.graph A) M 1 ∧ Finset.card M + p = 2 * h
+Matching.Varying.perfect {h : ℕ} (A : Matching.Board h) : Matching.HasPerfect (Matching.Varying.graph A)
+Matching.Varying.extract {h : ℕ} {A : Matching.Board h} {M : Matching.Edges (Fin h ⊕ Fin h) (Fin h ⊕ Fin h)}
+  (v : Matching.Local (Matching.Varying.graph A) M 1) : Matching.Square A (2 * h - Finset.card M)
+Matching.Varying.identity {h : ℕ} (A : Matching.Board h) :
+  2 * h - Matching.beta (Matching.Varying.graph A) 1 = Matching.maxBicliqueOrder A
+Matching.Varying.varying_gap {k h : ℕ} (A : Matching.Board h) (hk : 1 ≤ k) :
+  Matching.HasPerfect (Matching.Varying.enlarged A k) ∧
+    Fintype.card (Matching.PrivatePath.Row (Fin h ⊕ Fin h) (k - 1)) - Matching.beta (Matching.Varying.enlarged A k) k =
+      Matching.maxBicliqueOrder A
+Matching.Varying.preserved {k h : ℕ} (A : Matching.Board h) (hk : 1 ≤ k) (p : ℕ) :
+  p ≤ Matching.nu (Matching.Varying.enlarged A k) - Matching.beta (Matching.Varying.enlarged A k) k ↔
+    Matching.Square A p
+Matching.extend_maximal {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) : ∃ N, Matching.Local G N 1 ∧ M ⊆ N
+Matching.SimpleInput.hood_mem {E V : Type} [Fintype V] (F : Matching.SimpleInput E V) {i j : V} :
+  j ∈ F.hood i ↔ j = i ∨ F.adj i j
+Matching.SimpleInput.endpoints {E V : Type} (F : Matching.SimpleInput E V) {i j : V} {e : E} (ne : i ≠ j)
+  (a : F.incidence e i) (b : F.incidence e j) : F.ends e = {i, j}
+Matching.SimpleInput.other {E V : Type} (F : Matching.SimpleInput E V) {i : V} {e : E} (_a : F.incidence e i) :
+  ∃ j, i ≠ j ∧ F.incidence e j
+Matching.SimpleInput.forced {E V : Type} (F : Matching.SimpleInput E V) {M : Matching.Edges E V}
+  (v : Matching.Local F.incidence M 1) {i j : V} {e : E} (f : i ∉ Matching.cols M) (ne : i ≠ j) (a : F.incidence e i)
+  (b : F.incidence e j) : (e, j) ∈ M
+Matching.SimpleInput.packing_free {E V : Type} [Fintype V] (F : Matching.SimpleInput E V) {M : Matching.Edges E V}
+  (v : Matching.Local F.incidence M 1) : F.packing (Matching.freeR M)
+Matching.SimpleInput.avoid {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) {S : Finset V}
+  (a : F.packing S) : ∃ M, Matching.Local F.incidence M 1 ∧ S ⊆ Matching.freeR M
+Matching.SimpleInput.max_pack {E V : Type} [Fintype V] (F : Matching.SimpleInput E V) :
+  ∃ S, F.packing S ∧ S.card = F.rho
+Matching.SimpleInput.subdivision {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) :
+  Matching.beta F.incidence 1 = Fintype.card V - F.rho
+Matching.SimpleInput.hood_four {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (i : V) : (F.hood i).card = 4
+Matching.SimpleInput.count_hoods {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (S : Finset V) (a : F.packing S) : (S.biUnion F.hood).card = 4 * S.card
+Matching.SimpleInput.perfect_code {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic) :
+  F.code ↔ Fintype.card V ≤ 4 * F.rho
+Matching.SimpleInput.reduction {k : ℕ} {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V)
+  (cu : F.cubic) (hk : 1 ≤ k) :
+  Matching.beta (Matching.PrivatePath.graph F.incidence (k - 1)) k ≤ (k - 1) * Fintype.card E + 3 * Fintype.card V / 4 ↔
+    F.code
+Matching.SimpleInput.nondivisible {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (nd : ¬4 ∣ Fintype.card V) : ¬F.code
+Matching.NoFour.complement {L R : Type} {G : Matching.Graph L R} (g : Matching.NoFour G) : ¬Matching.TwoEdges G
+Matching.NoFour.attach {L R : Type} {G : Matching.Graph L R} (g : Matching.NoFour G) (d : ℕ) :
+  Matching.NoFour (Matching.PrivatePath.graph G d)
+Matching.SimpleInput.no_four {E V : Type} (F : Matching.SimpleInput E V) (d : ℕ) :
+  Matching.NoFour (Matching.PrivatePath.graph F.incidence d)
+Matching.SimpleInput.degree {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic) (d : ℕ) :
+  Matching.Subcubic (Matching.PrivatePath.graph F.incidence d)
+Matching.SimpleInput.supplied {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic) :
+  have G := Matching.PrivatePath.graph F.incidence 1;
+  have b := Fintype.card E + 3 * Fintype.card V / 4;
+  Matching.Subcubic G ∧
+    ¬Matching.TwoEdges G ∧
+      (Matching.Colors.total (Matching.PrivatePath.Row E 1) (Matching.PrivatePath.Col E V 1) - b ≤
+          Matching.Colors.chiB G ↔
+        F.code)
+Matching.Colors.same {L R : Type} [Fintype L] [Fintype R] {C : Type} {f : L ⊕ R → C} {x : L} {y : R} :
+  (x, y) ∈ Matching.Colors.shared f ↔ f (Sum.inl x) = f (Sum.inr y)
+Matching.Colors.Proper.l {L R : Type} {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Function.Injective fun i => f (Sum.inl i)
+Matching.Colors.Proper.r {L R : Type} {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Function.Injective fun j => f (Sum.inr j)
+Matching.Colors.Proper.valid {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Matching.Valid G (Matching.Colors.shared f)
+Matching.Colors.Proper.size {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) :
+  Matching.Colors.count f + Finset.card (Matching.Colors.shared f) = Fintype.card L + Fintype.card R
+Matching.Colors.Proper.repL {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  {x : L} (p : Matching.Colors.Proper G f) :
+  Matching.Colors.Rep G f (Sum.inl x) ↔ ∀ j ∈ Matching.freeR (Matching.Colors.shared f), ¬G x j
+Matching.Colors.Proper.repR {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  {y : R} (p : Matching.Colors.Proper G f) :
+  Matching.Colors.Rep G f (Sum.inr y) ↔ ∀ i ∈ Matching.freeL (Matching.Colors.shared f), ¬G i y
+Matching.Colors.bonomo {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {C : Type} {f : L ⊕ R → C}
+  (p : Matching.Colors.Proper G f) : Matching.Colors.BColor G f ↔ Matching.Local G (Matching.Colors.shared f) 2
+Matching.Colors.paint_same {L R : Type} [Fintype L] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) {i : L} {j : R} :
+  Matching.Colors.paint M (Sum.inl i) = Matching.Colors.paint M (Sum.inr j) ↔ (i, j) ∈ M
+Matching.Colors.paint_ok {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  (v : Matching.Valid G M) :
+  Matching.Colors.Proper G (Matching.Colors.paint M) ∧ Matching.Colors.shared (Matching.Colors.paint M) = M
+Matching.Colors.has_proper {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  ∃ n f, Matching.Colors.Proper G f ∧ Matching.Colors.count f = n
+Matching.Colors.chromatic {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  Matching.Colors.chi G = Matching.Colors.total L R - Matching.nu G
+Matching.Colors.b_chromatic {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  Matching.Colors.chiB G = Matching.Colors.total L R - Matching.beta G 2
+Matching.Colors.gap {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) :
+  Matching.Colors.chiB G - Matching.Colors.chi G = Matching.nu G - Matching.beta G 2
+Matching.Colors.above {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (a : ℕ) (h : a ≤ Matching.nu G) :
+  Matching.Colors.chi G + a ≤ Matching.Colors.chiB G ↔ Matching.beta G 2 ≤ Matching.nu G - a
+Matching.Colors.test_gap {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (a : ℕ) (h : a ≤ Matching.nu G) :
+  Matching.Colors.chi G + a ≤ Matching.Colors.chiB G ↔
+    ∃ X Y,
+      X.card = Fintype.card L - Matching.nu G + a ∧
+        Y.card = Fintype.card R - Matching.nu G + a ∧
+          X.card + Y.card = Matching.Colors.delta G + 2 * a ∧ Matching.Test G 2 X Y
+Matching.mem_pre {L R : Type} {M : Matching.Edges L R} {Y : Finset R} {x : L} :
+  x ∈ Matching.pre M Y ↔ ∃ j ∈ Y, (x, j) ∈ M
+Matching.mem_post {L R : Type} {M : Matching.Edges L R} {X : Finset L} {y : R} :
+  y ∈ Matching.post M X ↔ ∃ i ∈ X, (i, y) ∈ M
+Matching.pre_matched {L R : Type} {M : Matching.Edges L R} {Y : Finset R} : Matching.pre M Y ⊆ Matching.rows M
+Matching.post_matched {L R : Type} {M : Matching.Edges L R} {X : Finset L} : Matching.post M X ⊆ Matching.cols M
+Matching.Valid.pre_size {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {Y : Finset R}
+  (v : Matching.Valid G M) (s : Y ⊆ Matching.cols M) : (Matching.pre M Y).card = Y.card
+Matching.Valid.post_size {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {X : Finset L}
+  (v : Matching.Valid G M) (s : X ⊆ Matching.rows M) : (Matching.post M X).card = X.card
+Matching.Block.combine {L R : Type} {G : Matching.Graph L R} {M N : Matching.Edges L R} {X Z : Finset L}
+  {Y W : Finset R} (b : Matching.Block G M X Y) (c : Matching.Block G N Z W) (l : Disjoint X Z) (r : Disjoint Y W) :
+  ∃ H, Matching.Block G H (X ∪ Z) (Y ∪ W) ∧ M ⊆ H ∧ N ⊆ H
+Matching.Equality.left_size (h : ℕ) : Fintype.card (Matching.Equality.Left h) = 2 * h + 1
+Matching.Equality.right_size (h p : ℕ) : Fintype.card (Matching.Equality.Right h p) = 2 * h + p
+Matching.Equality.maximum_size {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  Matching.nu (Matching.Equality.graph A p) = 2 * h + 1
+Matching.Equality.deficiency {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  Matching.Colors.delta (Matching.Equality.graph A p) = p - 1
+Matching.Equality.reverse {h p : ℕ} {A : Matching.Board h}
+  {H : Matching.Edges (Matching.Equality.Left h) (Matching.Equality.Right h p)}
+  (v : Matching.Local (Matching.Equality.graph A p) H 2) (hp : 1 ≤ p) (lt : Finset.card H < 2 * h + 1) :
+  Finset.card H = 2 * h ∧ Matching.Square A p
+Matching.Equality.forward {h p : ℕ} {A : Matching.Board h} (s : Matching.Square A p) :
+  ∃ H, Matching.Local (Matching.Equality.graph A p) H 2 ∧ Finset.card H = 2 * h
+Matching.Equality.result {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  (Matching.beta (Matching.Equality.graph A p) 2 = 2 * h ↔ Matching.Square A p) ∧
+    (Matching.Colors.chiB (Matching.Equality.graph A p) = Matching.Colors.chi (Matching.Equality.graph A p) + 1 ↔
+        Matching.Square A p) ∧
+      (Matching.Colors.chiB (Matching.Equality.graph A p) = Matching.Colors.chi (Matching.Equality.graph A p) ↔
+          ¬Matching.Square A p) ∧
+        Matching.Colors.chiB (Matching.Equality.graph A p) ≤ Matching.Colors.chi (Matching.Equality.graph A p) + 1
+Matching.Isolate.old {L R : Type} {M : Matching.Edges L R} {d : ℕ} {i : L} {y : R} :
+  (Sum.inl i, y) ∈ Matching.Isolate.extend M d ↔ (i, y) ∈ M
+Matching.Isolate.new {L R : Type} {M : Matching.Edges L R} {d : ℕ} {i : Fin d} {y : R} :
+  (Sum.inr i, y) ∉ Matching.Isolate.extend M d
+Matching.Isolate.size {L R : Type} (M : Matching.Edges L R) (d : ℕ) :
+  Finset.card (Matching.Isolate.extend M d) = Finset.card M
+Matching.Isolate.valid {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {d : ℕ} :
+  Matching.Valid (Matching.Isolate.graph G d) (Matching.Isolate.extend M d) ↔ Matching.Valid G M
+Matching.Isolate.back {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {d : ℕ}
+  {H : Matching.Edges (L ⊕ Fin d) R} (u : Matching.Valid (Matching.Isolate.graph G d) H) :
+  ∃ M, H = Matching.Isolate.extend M d
+Matching.Isolate.diff {L R : Type} (M N : Matching.Edges L R) (d : ℕ) :
+  Matching.exceptEdges (Matching.Isolate.extend M d) (Matching.Isolate.extend N d) =
+    Matching.Isolate.extend (Matching.exceptEdges M N) d
+Matching.Isolate.preserve {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {M : Matching.Edges L R}
+  {k d : ℕ} : Matching.Local (Matching.Isolate.graph G d) (Matching.Isolate.extend M d) k ↔ Matching.Local G M k
+Matching.Isolate.unchanged {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (d k : ℕ) :
+  Matching.nu (Matching.Isolate.graph G d) = Matching.nu G ∧
+    Matching.beta (Matching.Isolate.graph G d) k = Matching.beta G k
+Matching.Isolate.balance {h p : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) :
+  have G := Matching.Equality.graph A p;
+  Fintype.card (Matching.Equality.Left h ⊕ Fin (p - 1)) = Fintype.card (Matching.Equality.Right h p) ∧
+    Matching.nu (Matching.Isolate.graph G (p - 1)) = Matching.nu G ∧
+      Matching.beta (Matching.Isolate.graph G (p - 1)) 2 = Matching.beta G 2
+Matching.color_transfer {h : ℕ} (A : Matching.Board h) (p : ℕ) :
+  have G := Matching.Varying.enlarged A 2;
+  Matching.Colors.delta G = 0 ∧ (p ≤ Matching.Colors.chiB G - Matching.Colors.chi G ↔ Matching.Square A p)
+Matching.diff_disjoint_parts {L R : Type} (M N : Matching.Edges L R) :
+  Finset.card (Matching.symDiff M N) = Finset.card (M \ N) + Finset.card (N \ M)
+Matching.walk_distance {L R : Type} {G : Matching.Graph L R} {M : Matching.Edges L R} {k : ℕ} (v : Matching.Valid G M) :
+  Matching.ell G M ≤ ↑k ↔ ∃ x y d P, d ≤ k ∧ x ∉ Matching.rows M ∧ y ∉ Matching.cols M ∧ Matching.Walk G M x y d P
+Matching.private_bound {L R : Type} [Fintype L] [Fintype R] {k : ℕ} (G : Matching.Graph L R) (b : ℕ) (hk : 1 ≤ k) :
+  Matching.beta (Matching.PrivatePath.graph G (k - 1)) k ≤ b + (k - 1) * Fintype.card L ↔ Matching.beta G 1 ≤ b
+Matching.test_count (L R : Type) [Fintype L] [Fintype R] (a b : ℕ) :
+  (Matching.tests L R a b).card ≤ Fintype.card L ^ a * Fintype.card R ^ b
+Matching.balanced_count {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} (h : Matching.HasPerfect G)
+  (a : ℕ) : (Matching.tests L R a a).card ≤ Fintype.card L ^ (2 * a)
+Matching.general_count {L R : Type} [Fintype L] [Fintype R] (G : Matching.Graph L R) (a : ℕ) :
+  (Matching.tests L R (Fintype.card L - Matching.nu G + a) (Fintype.card R - Matching.nu G + a)).card ≤
+    Matching.Colors.total L R ^ (Matching.Colors.delta G + 2 * a)
+Matching.cutoff {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {k r : ℕ} (v : Matching.Surplus G r)
+  (hk : 0 < k) (h : Fintype.card L / k ≤ r) : Matching.worst G ≤ ↑k
+Matching.Main.constant_exists {k : ℕ} {α : ℝ} (hk : 3 ≤ k) (_a : 0 < α) (b : α < 1 / ↑k) :
+  ∃ c, 2 ≤ c ∧ ↑c * (1 - α * ↑k) ≥ 2 * α + 1
+Matching.Main.scaling {k h c : ℕ} {α : ℝ} (hh : 1 ≤ h) (hc : 2 ≤ c) (choice : ↑c * (1 - α * ↑k) ≥ 2 * α + 1) :
+  α * ↑(2 * h + k * (c * h)) ≤ ↑(c * h - 1)
+Matching.Main.scaled_extension {k h p c : ℕ} (A : Matching.Board h) {α : ℝ} (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k)
+  (hc : 2 ≤ c) (choice : ↑c * (1 - α * ↑k) ≥ 2 * α + 1) :
+  have hs := ⋯;
+  have G := Matching.Main.graph A k hp ph hs;
+  Matching.ExtendsThrough G ⌊α * ↑(Fintype.card (Matching.Main.Rows h k (c * h)))⌋₊
+Matching.Main.every_edge {h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hs : 2 ≤ s) (k : ℕ)
+  (i : Matching.Main.Rows h k s) (j : Matching.Main.Columns h k s) (e : Matching.Main.graph A k hp ph hs i j) :
+  ∃ M, Matching.Valid (Matching.Main.graph A k hp ph hs) M ∧ Matching.Perfect M ∧ (i, j) ∈ M
+Matching.Surplus.connected {L R : Type} [Fintype L] [Fintype R] {G : Matching.Graph L R} {r : ℕ}
+  (s : Matching.Surplus G r) (hr : 1 ≤ r) (n : 0 < Fintype.card L) (bal : Fintype.card L = Fintype.card R) :
+  Matching.Connected G
+Matching.SimpleInput.cubic_sizes {E V : Type} [Fintype E] [Fintype V] (F : Matching.SimpleInput E V) (cu : F.cubic)
+  (d : ℕ) :
+  Fintype.card (Matching.PrivatePath.Row E d) = Fintype.card (Matching.PrivatePath.Col E V d) + Fintype.card V / 2
+Matching.Layers.Frame.exact_layers {d : ℕ} {O : Type} [Fintype O] {s i : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} (v : Matching.Valid F.ordinary W) (p : Matching.Perfect W) (l : i ≤ d) :
+  Matching.reached (F.graph d) (Matching.Layers.Frame.witness W d s) i = Matching.Layers.X O d s i
+Matching.Layers.Frame.reduced_cost {O : Type} [Fintype O] {s : ℕ} {F : Matching.Layers.Frame O s}
+  {W : Matching.Edges O O} {I J : Finset O} (w : F.Design I J W) (d : ℕ) :
+  have M := Matching.Layers.Frame.witness W d s;
+  (∀ i ∈ I, ∀ j ∈ J, F.miss i j) →
+    Matching.ell F.reduced (Matching.Layers.Frame.trim M) = 4 ∧ Matching.ell (F.graph d) M = ↑(d + 4)
+Matching.Main.connected {k h p s : ℕ} (A : Matching.Board h) (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k) (hs : 2 ≤ s) :
+  Matching.Connected (Matching.Main.graph A k hp ph hs)
+Matching.Main.yes_witness {k h p s : ℕ} {A : Matching.Board h} (hp : 1 ≤ p) (ph : p ≤ h) (hk : 3 ≤ k) (hs : 2 ≤ s)
+  {I J : Finset (Fin h)} (a : I.card = p) (b : J.card = p) (e : ∀ i ∈ I, ∀ j ∈ J, A i j) :
+  have F := Matching.Main.frame A hp ph hs;
+  ∃ W,
+    F.Design (Matching.embedL (Fin (Matching.Main.t h s + s + 1)) (Matching.Main.pad s I))
+        (Matching.embedL (Fin (Matching.Main.t h s + s + 1)) (Matching.Main.pad s J)) W ∧
+      have M := Matching.Layers.Frame.witness W (k - 3) s;
+      Matching.Local (Matching.Main.graph A k hp ph hs) M k ∧
+        Finset.card M + 1 = 2 * h + k * s ∧ Matching.ell (Matching.Main.graph A k hp ph hs) M = ↑(k + 1)
+'Matching.mem_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.mem_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.empty_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.nr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.nc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Walk.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Walk.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Walk.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Walk.prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Walk.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.short_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.flip_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Reach.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Reach.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Reach.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Short.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.no_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Local.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.fr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.paid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Local.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.replacement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.diff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.removal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.ell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.hasLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.mem_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Local.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.beta_le_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.ell_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.local_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.project_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.orig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.root_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.lift_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.lift_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.lift_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.lift_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.project_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.lift_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.free_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.lift_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.PrivatePath.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Next.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.next_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.monotone_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.HasPerfect.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.worst_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.reach_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.reach_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.free_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.free_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Surplus.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Surplus.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.in_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Local.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Local.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Surplus.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.in_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.first_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.stair_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.succ_le_enat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.stair_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Csize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Xsize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.inC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.notC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.inX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.notX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.level_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.level_zero' depends on axioms: [propext]
+'Matching.Layers.count_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.high_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.high_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.ph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.existsP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.packSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.extendable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.c_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.c_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.far_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.cold_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.cold_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.last_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.high_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.high_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.high_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.one_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.deficiency_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.cold_of_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.top_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.top_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.y_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.universal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.x_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.prefix_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.in_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.trim_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.trim_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.trim_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.entry_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.cold_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.map_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.lift_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.in_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.in_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.make_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.w_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.w_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.w_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.walk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.w_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.trim_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.target_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.w_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.w_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.base_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.local_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.pad_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.low_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.chosen_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.parameter_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Square.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.el_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.er_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.in_lefts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.in_rights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.el_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.er_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.el_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.er_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.split_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.restrict_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Block.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.full_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Varying.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Varying.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Varying.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Varying.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Varying.varying_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Varying.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.extend_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.hood_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.packing_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.max_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.hood_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.count_hoods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.perfect_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.nondivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.NoFour.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.NoFour.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.Proper.l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.Proper.r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.Proper.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.Proper.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.Proper.repL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.Proper.repR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.bonomo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.paint_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.paint_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.has_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.b_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Colors.test_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.mem_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.mem_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.pre_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.post_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.pre_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Valid.post_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Block.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Equality.left_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Equality.right_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Equality.maximum_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Equality.deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Equality.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Equality.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Equality.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Isolate.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.color_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.diff_disjoint_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.walk_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.private_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.test_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.balanced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.general_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.constant_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.scaled_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.every_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Surplus.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.SimpleInput.cubic_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.exact_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Layers.Frame.reduced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matching.Main.yes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

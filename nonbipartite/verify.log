@@ -1,0 +1,18 @@
+NetworkX 3.7 PySAT 1.9.dev27 cadical195 g4 seed 770313
+50 atlas matching count 413 solver calls 5856
+100 atlas matching count 1313 solver calls 12256
+150 planar matching count 3306 solver calls 24024
+200 planar matching count 5063 solver calls 36440
+250 planar matching count 6629 solver calls 48856
+300 planar matching count 8459 solver calls 61680
+350 planar matching count 9928 solver calls 73688
+400 planar matching count 11616 solver calls 86376
+450 planar matching count 13434 solver calls 98928
+500 planar matching count 15275 solver calls 112160
+550 triangulated matching count 18593 solver calls 124576
+600 bipartite matching count 23318 solver calls 137128
+650 bipartite matching count 24369 solver calls 150768
+700 outside matching count 26285 solver calls 169456
+classes {'atlas': 108, 'wheel': 5, 'Petersen': 1, 'prism': 1, 'K6': 1, 'odd petals': 3, 'planar': 410, 'triangulated': 60, 'bipartite': 68, 'outside': 43, 'nonplanar': 24}
+totals {'C_nonempty': 1585, 'GE_global': 1448, 'GE_pivots': 2538, 'GE_yes': 47, 'PM_deletion': 42444, 'SAT_calls': 175568, 'apparent_leak': 429, 'augmentations': 476919, 'components': 2260, 'global_yes_k3': 154, 'global_yes_k4': 13, 'graphs': 724, 'max_front': 7, 'max_ports': 4, 'max_table': 42, 'near': 31197, 'odd_D_components': 3337, 'odd_path_clauses': 459479, 'planar_bip': 83, 'planar_nonbip': 602, 'torso': 5780, 'torso_yes': 169, 'triangulations': 64}
+PASS

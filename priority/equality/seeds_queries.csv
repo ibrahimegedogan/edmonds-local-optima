@@ -1,0 +1,12 @@
+id,query,reported,received,status
+1,{'filter': 'title.search:b coloring is NP hard on co bipartite graphs'},3,3,ok
+2,{'filter': 'title.search:optimal b colourings and fall colourings'},1,1,ok
+3,{'filter': 'title.search:b coloring of tight graphs'},4,4,ok
+4,{'filter': 'title.search:b chromatic number and related topics'},1,1,ok
+5,{'filter': 'title.search:a characterization of b perfect graphs'},2,2,ok
+6,{'filter': 'title.search:b chromatic number of a graph'},96,96,ok
+7,{'filter': 'title.search:complexity dichotomy for critical values of the b chromatic number'},1,1,ok
+8,{'filter': 'title.search:algorithmic aspects of graph colouring heuristics'},,0,HTTP Error 429: Too Many Requests
+9,{'filter': 'title.search:two extensions of equimatchable graphs'},,0,HTTP Error 429: Too Many Requests
+10,{'filter': 'title.search:strongly maximal matchings'},,0,HTTP Error 429: Too Many Requests
+11,{'filter': 'title.search:matching gap graph'},,0,HTTP Error 429: Too Many Requests

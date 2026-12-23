@@ -1,0 +1,46 @@
+name = "topEndGeneral"
+version = "0.1.0"
+packagesDir = "../../lean/.lake/packages"
+defaultTargets = ["TopEndGeneral"]
+
+# Binary-only views. Lake must never regenerate external package artifacts.
+[[require]]
+name = "mathlib"
+path = "cached/mathlib"
+
+[[require]]
+name = "batteries"
+path = "cached/batteries"
+
+[[require]]
+name = "aesop"
+path = "cached/aesop"
+
+[[require]]
+name = "Qq"
+path = "cached/Qq"
+
+[[require]]
+name = "proofwidgets"
+path = "cached/proofwidgets"
+
+[[require]]
+name = "LeanSearchClient"
+path = "cached/LeanSearchClient"
+
+[[require]]
+name = "importGraph"
+path = "cached/importGraph"
+
+[[require]]
+name = "plausible"
+path = "cached/plausible"
+
+[[lean_lib]]
+name = "TopEnd"
+srcDir = "../../top_end/lean"
+roots = ["Pairs", "Alternation", "Overlap", "GeneralTop", "Relabel", "TwinKernel"]
+
+[[lean_lib]]
+name = "TopEndGeneral"
+roots = ["TwinsDeficiency", "GallaiEdmonds", "DeficientBound", "Witnesses", "Barriers", "PolytopeDual", "SliceBound", "TightChain", "PocketsGlobal", "AssignmentCount", "Completion", "Ports", "ChainDP", "MatchingLP", "Laminar", "FractionalSupport", "Contraction", "ShoreWeights", "Edmonds", "ColumnCounts", "RowProjection", "PortBounds", "ExceptionalRows", "HoleCharges", "SharpSlice", "SplitContraction", "LayoutExistence", "DeficientColumns", "DeficientAssignments", "DeficientSearch", "OrdinaryRegion", "Exterior", "PocketCompatibility", "PortCliques", "Hub", "PocketPatterns", "Projection", "Rewards", "LiftPatterns", "BoundedDecision", "MarkerBlocks", "MarkerMap", "MarkerLift", "Certificates", "VerifyTopEndGeneral"]

@@ -1,0 +1,3 @@
+id,query,total,returned,status
+21,"""2-maximal independent""",4,4,ok
+25,"""b-colouring"" & ""chromatic number"" & ""complexity""",3,3,ok

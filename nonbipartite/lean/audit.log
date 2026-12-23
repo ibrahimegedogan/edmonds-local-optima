@@ -1,0 +1,10 @@
+Sources checked: 16. Forbidden tokens: 0.
+Running lake build Blossom
+Running lake env lean VerifyBlossom.lean
+Running lake env lean --stdin
+Kernel replay passed for 16 modules.
+Verified all 36 original SHA-256 hashes.
+Compiler warnings/errors: 0. Theorems: 127. Other declarations: 82.
+Confirmed 209 #check and 209 #print axioms results.
+Union of dependencies: Classical.choice, Quot.sound, propext
+Unapproved dependencies: 0

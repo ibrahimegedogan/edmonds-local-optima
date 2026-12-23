@@ -1,0 +1,39 @@
+id,source,query,reported,received,status
+1,OpenAlex,"{'search': '""k-maximal matching""'}",14,14,ok
+2,OpenAlex,"{'search': '""k-maximal matchings""'}",14,14,ok
+3,OpenAlex,"{'search': '""3-maximal matching""'}",22,22,ok
+4,OpenAlex,"{'search': '""2-maximal matching""'}",41,41,ok
+5,OpenAlex,"{'search': '""strongly maximal matching"" AND ""bipartite""'}",9,9,ok
+6,OpenAlex,"{'search': '""k-maximal independent set"" AND ""line graphs""'}",7,7,ok
+7,OpenAlex,"{'search': '""k-maximal independent sets"" AND ""Manlove""'}",3,3,ok
+8,OpenAlex,"{'search': '""2-maximal independence number""'}",0,0,ok
+9,OpenAlex,"{'search': '""minimum k-maximal""'}",2,2,ok
+10,OpenAlex,"{'search': '""k-maximality"" AND ""matching"" AND ""augmenting""'}",123,100,truncated
+11,OpenAlex,"{'search': '""minimum maximal matching"" AND ""short augmenting paths""'}",0,0,ok
+12,OpenAlex,"{'search': '""minimum maximal matching"" AND ""augmenting paths"" AND ""bipartite""'}",14,14,ok
+13,OpenAlex,"{'search': '""equimatchable"" AND ""augmenting paths""'}",7,7,ok
+14,OpenAlex,"{'search': '""non-maximum matching"" AND ""short augmenting paths""'}",11,11,ok
+15,OpenAlex,"{'search': '""longest shortest augmenting path""'}",1,1,ok
+16,OpenAlex,"{'search': '""matching"" AND ""maximality"" AND ""augmenting paths of length 5""'}",10,10,ok
+17,OpenAlex,"{'search': '""generalized maximal independence parameters"" AND ""matching""'}",1,1,ok
+18,OpenAlex,"{'search': '""Minimaximal and maximinimal"" AND ""matching"" AND ""maximal""'}",7,7,ok
+19,OpenAlex,"{'search': '""k-maximal"" AND ""Manlove"" AND ""matching""'}",9,9,ok
+20,OpenAlex,"{'search': '""local optima"" AND ""equimatchable""'}",2,2,ok
+21,OpenAlex,"{'search': '""shortest augmenting path"" AND ""k-extendable""'}",4,4,ok
+22,OpenAlex,"{'search': '""k-maximal"" AND ""McRae"" AND ""matching""'}",5,5,ok
+23,OpenAlex,"{'search': '""minimum maximal matching"" AND ""no augmenting path""'}",14,14,ok
+24,OpenAlex,"{'search': '""well-covered"" AND ""k-maximal independent""'}",3,3,ok
+25,OpenAlex,{'filter': 'title.search:maximal independence parameters'},2,2,ok
+26,OpenAlex,{'filter': 'title.search:maximal independence number of a graph'},10,10,ok
+27,OpenAlex,{'filter': 'title.search:Generalizing NP completeness proofs for bipartite'},1,1,ok
+28,OpenAlex,{'filter': 'title.search:Minimaximal and maximinimal optimisation'},1,1,ok
+29,OpenAlex,{'filter': 'title.search:matchability and k maximal matchings'},1,1,ok
+30,OpenAlex,{'filter': 'title.search:maximum matching local optimality'},0,0,ok
+31,OpenAlex,{'filter': 'title.search:bipartite matching augmenting path length'},0,0,ok
+32,OpenAlex,{'filter': 'cites:W1484841927'},25,25,ok
+33,OpenAlex,{'filter': 'cites:W2103599375'},3,3,ok
+34,OpenAlex,{'filter': 'cites:W2170962268'},12,12,ok
+35,OpenAlex,{'filter': 'cites:W1798700822'},0,0,ok
+36,OpenAlex,{'filter': 'cites:W7128696114'},0,0,ok
+37,OpenAlex,{'filter': 'cites:W7138909063'},0,0,ok
+38,OpenAlex,{'filter': 'cites:W7128737329'},0,0,ok

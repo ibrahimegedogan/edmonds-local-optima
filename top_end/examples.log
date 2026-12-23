@@ -1,0 +1,14 @@
+t 3 all allowed 10 cost 3 planar check True
+t 4 all allowed 14 cost 4 planar check True
+t 5 all allowed 18 cost 5 planar check True
+t 6 all allowed 22 cost 6 planar check True
+t 7 all allowed 26 cost 7 planar check True
+t 8 all allowed 30 cost 8 planar check True
+t 9 all allowed 34 cost 9 planar check True
+t 10 all allowed 38 cost 10 planar check True
+t 15 all allowed 58 cost 15 planar check True
+t 24 all allowed 94 cost 24 planar check True
+C8: deleted-pair cost 3, true cost 2, NO
+K4 minus edge: no leaf, cost 2
+Dense twin families passed
+PASS

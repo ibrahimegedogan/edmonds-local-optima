@@ -1,0 +1,22 @@
+# Lean / Lake build & package caches
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+build-*.log
+build.done
+build.request
+
+# Python environments & caches
+__pycache__/
+*.py[cod]
+.deps/
+.cache/
+.venv/
+venv/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.tmp

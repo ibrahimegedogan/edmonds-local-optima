@@ -1,0 +1,5 @@
+versions 3.12.13 3.7 1.9.dev27
+atlas {'checks': 3528, 'graphs': 1253, 'matchings': 57978, 'nonbip': 1103, 'positive': 2253, 'roots': 1868} {'PM': 67, 'brick': 13, 'covered': 24, 'deficient': 774, 'exact': 841, 'multi': 584, 'needmulti': 459, 'nonbip': 760, 'nontrivialD': 504} {'degree': 2519, 'even': 361, 'expanded': 9650, 'flex': 72, 'largest': 9, 'terminals': 124}
+extra {'checks': 201, 'graphs': 50, 'matchings': 9224, 'nonbip': 50, 'positive': 122} {'PM': 15, 'brick': 5, 'covered': 6, 'deficient': 2, 'exact': 17, 'multi': 12, 'needmulti': 10, 'nonbip': 17, 'nontrivialD': 2} {'degree': 232, 'even': 28, 'expanded': 521, 'flex': 27, 'largest': 9, 'terminals': 12}
+exposure bound 57580
+PASS

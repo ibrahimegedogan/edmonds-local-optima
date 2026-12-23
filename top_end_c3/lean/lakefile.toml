@@ -1,0 +1,45 @@
+name = "topEndC3"
+version = "0.1.0"
+packagesDir = "../../lean/.lake/packages"
+defaultTargets = ["TopEndC3"]
+
+# Binary-only views. Lake must never regenerate external package artifacts.
+[[require]]
+name = "mathlib"
+path = "cached/mathlib"
+
+[[require]]
+name = "batteries"
+path = "cached/batteries"
+
+[[require]]
+name = "aesop"
+path = "cached/aesop"
+
+[[require]]
+name = "Qq"
+path = "cached/Qq"
+
+[[require]]
+name = "proofwidgets"
+path = "cached/proofwidgets"
+
+[[require]]
+name = "LeanSearchClient"
+path = "cached/LeanSearchClient"
+
+[[require]]
+name = "importGraph"
+path = "cached/importGraph"
+
+[[require]]
+name = "plausible"
+path = "cached/plausible"
+
+[[require]]
+name = "matchingCache"
+path = "cached/matchingCache"
+
+[[lean_lib]]
+name = "TopEndC3"
+roots = ["Radius", "DualMass", "Interfaces", "Embedding", "Cone", "Prices", "Deficient", "RowPrices", "Arms", "FiniteChecks", "LevelExamples", "EightPorts", "SixNeighbors", "LargeColumn", "DualTree", "LowPoints", "Trimming", "Guards", "Restoration", "CrossingSets", "VectorBounds", "VectorDP", "Localization", "LocalPatterns", "SpecialPockets", "Cutwidth", "JointGroups", "BranchMetric", "BranchBill", "Portion", "ClippedCount", "Rims", "Intervals", "DeepSpan", "Windows", "GeneralChain", "SimultaneousCaps", "FullProjection", "Cells", "FixedEdges", "GroupRewards", "GroupLifting", "ZoneGroups", "CellCompleteness", "BoundedSearch", "GlobalDecision", "StripGraph", "StripBrick", "StripMatchings", "StripDual", "StripValue", "StripWindows", "StripOptimal", "ShortChanges", "ThreeChanges", "BicliqueGraph", "OrdinaryGrid", "ReductionBrick", "FreeEnds", "PartnerSets", "MiddlePair", "RectangleMatching", "BrickReduction", "BarrierFamily", "DenseFamily", "ShoreFamily", "BarrierCrash", "TightShores", "TightEnds", "StarShore", "BrickCuts", "BrickDual", "GoodRun", "RunLayers", "LayerMetric", "BrickGeometry", "LayerEdges", "ForcedLinks", "Subdivision", "VerifyTopEndC3"]
