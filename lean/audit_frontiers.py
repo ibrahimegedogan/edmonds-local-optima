@@ -30,7 +30,7 @@ def inventory(generate):
     files = {SRC / (m + ".lean") for m in GROUPS}
     if not generate or VERIFY.exists():
         files.add(VERIFY)
-    diff = set(SRC.parent.rglob("*.lean")) ^ files
+    diff = set(SRC.rglob("*.lean")) ^ files
     if diff:
         raise SystemExit(f"Missing or unexpected Frontiers sources: {diff}")
     items = []
