@@ -2,7 +2,7 @@
 
 # Minimum-size k-maximal matchings
 
-How small can a $k$-maximal matching be? These notes and Lean 4 proofs study this question from [David Manlove's 1998 thesis](https://theses.gla.ac.uk/536/1/1998manlovephd.pdf#page=103).
+How small can a $k$-maximal matching be? These notes and Lean 4 proofs study this question from [David Manlove's 1998 thesis](https://theses.gla.ac.uk/536/) (§5.3.6, p. 92), also stated in his [technical report](https://www.dcs.gla.ac.uk/~davidm/pubs/6525.pdf#page=8) (§5, p. 8).
 
 A matching is $k$-maximal if every augmenting path uses more than $k$ new edges. Write $\beta_k(G)$ for the minimum size of such a matching and $\nu(G)$ for the maximum matching size.
 
