@@ -48,6 +48,6 @@ python verify_all.py
 
 For the optional Python solvers and SAT checks, run `pip install -r requirements.txt`.
 
-I started this project out of curiosity and used Codex to help write the notes and proofs. This is not a peer-reviewed paper. Lean 4's kernel checks the 1,800 theorems, all proved without `sorry` and with axioms drawn only from `{propext, Classical.choice, Quot.sound}`. The full check replays each module with `LeanChecker`. Equivalence with the Python solvers, word-RAM running times, geometric planarity, SAT proofs and questions of priority in the literature are outside Lean.
+I started this project out of curiosity. OpenAI Codex wrote most of the notes and proofs under my direction. This is not a peer-reviewed paper. Lean 4's kernel checks the 1,800 theorems, all proved without `sorry` and with axioms drawn only from `{propext, Classical.choice, Quot.sound}`. The full check replays each module with `LeanChecker`. Equivalence with the Python solvers, word-RAM running times, geometric planarity, SAT proofs and questions of priority in the literature are outside Lean.
 
 Licensed under [Apache-2.0](LICENSE).

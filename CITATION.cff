@@ -30,3 +30,7 @@ abstract:
   The Lean proofs include the integrality of the perfect matching polytope,
   the Tutte–Berge formula, the Gallai–Edmonds decomposition and the exclusion
   of nontrivial tight cuts in bricks.
+  Most of the notes and Lean proofs were written by OpenAI Codex under the
+  author's direction. The combinatorial statements are checked by Lean's kernel.
+  The complexity arguments are not formalized, and the work has not been peer
+  reviewed.
