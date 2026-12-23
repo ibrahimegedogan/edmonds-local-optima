@@ -214,7 +214,7 @@ Conversely, given such a square, match its p rows to Q and the other data rows i
 
 [1] [D. F. Manlove. On the 2-maximal independence number of a graph.](https://www.dcs.gla.ac.uk/~davidm/pubs/6525.pdf#page=8) Glasgow technical report TR-1997-33, §5, p. 8. Revised copy. See also [2].
 
-[2] [D. F. Manlove. Minimaximal and maximinimal optimisation problems.](https://theses.gla.ac.uk/536/1/1998manlovephd.pdf#page=103) PhD thesis, University of Glasgow, 1998, §5.3.6, printed p. 92, final paragraph.
+[2] [D. F. Manlove. Minimaximal and maximinimal optimisation problems.](https://theses.gla.ac.uk/536/) PhD thesis, University of Glasgow, 1998, §5.3.6, printed p. 92, final paragraph.
 
 [3] [B. C. Dean, S. M. Hedetniemi, S. T. Hedetniemi, J. Lewis and A. A. McRae. Matchability and k-maximal matchings.](https://doi.org/10.1016/j.dam.2010.09.006) Discrete Applied Mathematics 159 (2011), 15–22.
 

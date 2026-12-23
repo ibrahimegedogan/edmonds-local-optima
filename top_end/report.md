@@ -26,7 +26,7 @@ All graphs are finite, simple and undirected. Write $N=|V|$, $m=|E|$, $n=\nu(G)$
 
 ### The replacement rule
 
-I checked [Manlove, Definition 2.4.2, printed p. 26](https://theses.gla.ac.uk/536/1/1998manlovephd.pdf#page=37) and [§5.3.6, printed p. 92](https://theses.gla.ac.uk/536/1/1998manlovephd.pdf#page=103). In a single step remove $j-1$ elements and insert $j$ previously absent ones, for some $1\le j\le r$, retaining feasibility. The order takes transitive closure, whose maximal elements are exactly those with no first step. For these hereditary systems a larger feasible set with at most $r$ new elements suffices. Trim new elements until the gain is one. Here $r=n-c$ or $r=\alpha-c$. The thesis uses $k$ in two roles. Its fixed-radius conjecture and the varying co-budget question are distinct.
+I checked [Manlove, Definition 2.4.2, printed p. 26](https://theses.gla.ac.uk/536/) and [§5.3.6, printed p. 92](https://theses.gla.ac.uk/536/). In a single step remove $j-1$ elements and insert $j$ previously absent ones, for some $1\le j\le r$, retaining feasibility. The order takes transitive closure, whose maximal elements are exactly those with no first step. For these hereditary systems a larger feasible set with at most $r$ new elements suffices. Trim new elements until the gain is one. Here $r=n-c$ or $r=\alpha-c$. The thesis uses $k$ in two roles. Its fixed-radius conjecture and the varying co-budget question are distinct.
 
 ## 2. Common matching facts
 

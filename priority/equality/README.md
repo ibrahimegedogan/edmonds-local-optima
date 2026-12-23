@@ -31,7 +31,7 @@ Every edge gadget consists of two four-edge paths starting at the old endpoints,
 
 Consequently **the gap is m − β₁(F)**. It vanishes exactly when the source edges are pairwise disjoint. In that case every maximal matching contains every edge. If two meet, even a maximum matching has fewer than m edges. Testing equality on these outputs is easy regardless of the input threshold. This calculation is ours, using their published identity.
 
-[Ahn et al., extended Lemma 8](https://arxiv.org/pdf/2603.26214#page=7) and [Mendoza Granada, Glasgow PhD thesis, §5.3, Lemma 5.3.1, printed p. 76](https://theses.gla.ac.uk/86443/3/2026MendozaGranadaPhD.pdf#page=87) explicitly reuse this edge construction to obtain 2P₂-free co-bipartite graphs. The same calculation applies. The separate planar, subcubic, four-cycle-free conclusion on page 8 of the note also concerns a supplied target. No planar restriction is claimed for equality.
+[Ahn et al., extended Lemma 8](https://arxiv.org/pdf/2603.26214#page=7) and [Mendoza Granada, Glasgow PhD thesis, §5.3, Lemma 5.3.1, printed p. 76](https://doi.org/10.5525/gla.thesis.86443) explicitly reuse this edge construction to obtain 2P₂-free co-bipartite graphs. The same calculation applies. The separate planar, subcubic, four-cycle-free conclusion on page 8 of the note also concerns a supplied target. No planar restriction is claimed for equality.
 
 ### Dean et al. from Exact Cover by 3-Sets
 
